@@ -38,10 +38,10 @@
               
               %p.card-text
                 %small.text-muted
-                  - if school.last_checked
-                    Last checked: #{time_ago_in_words(school.last_checked)} ago
+                  - if school.open_school_date
+                    Open date: #{school.open_school_date}
                   - else
-                    Not yet checked
+                    Open date not specified
               .d-flex.gap-2.mt-3
                 = link_to "View Details", school, class: "btn btn-outline-primary btn-sm"
                 - if logged_in?

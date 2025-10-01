@@ -52,6 +52,6 @@ namespace :scraping do
       puts "✗ No matching phrases found"
     end
     
-    puts "Last checked: #{school.reload.last_checked}"
+    puts "Open school date: #{school.open_school_date || 'Not specified'}"
   end
 end

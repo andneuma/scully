@@ -21,13 +21,12 @@ class WebsiteScraperService
     "Informationstag",
     "Informationsabend",
     "Schnuppertag",
-    "Kennenlernabend"
+    "Kennenlernabend",
+    "Kennenlerntag"
   ].freeze
 
   # Alias for backward compatibility with tests
   TARGET_PHRASES = OPEN_HOUSE_KEYWORDS
-
-  # AI service is now handled by separate AiService class
 
   def initialize(school)
     @school = school
@@ -46,7 +45,6 @@ class WebsiteScraperService
       )
       
       unless response.success?
-        @school.update!(last_checked: Time.current)
         return []
       end
 
@@ -72,8 +70,6 @@ class WebsiteScraperService
         end
       end
 
-      # Update last checked timestamp
-      @school.update!(last_checked: Time.current)
       
       # Return found phrases for testing
       if relevant_elements.any?
@@ -91,11 +87,9 @@ class WebsiteScraperService
 
     rescue HTTParty::Error, Timeout::Error, SocketError, Socket::ResolutionError => e
       Rails.logger.error "Error scraping #{@school.website}: #{e.message}"
-      @school.update!(last_checked: Time.current)
       []
     rescue => e
       Rails.logger.error "Unexpected error scraping #{@school.website}: #{e.message}"
-      @school.update!(last_checked: Time.current)
       []
     end
   end

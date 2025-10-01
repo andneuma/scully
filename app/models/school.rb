@@ -9,6 +9,14 @@ class School < ApplicationRecord
   validates :name, presence: true
   validates :website, presence: true, format: { with: URI::RFC2396_PARSER.make_regexp(%w[http https]) }
   validates :address, presence: true
+  validates :open_school_date, format: { 
+    with: /\A\d{4}-\d{2}-\d{2}\z/, 
+    message: "must be in YYYY-MM-DD format" 
+  }, allow_blank: true
+
+  scope :no_upcoming_date, -> { 
+    where('open_school_date IS NULL OR open_school_date < ?', Date.current.strftime('%Y-%m-%d')) 
+  }
 
   def recent_matches
     matches.where('found_at > ?', 1.week.ago).order(found_at: :desc)

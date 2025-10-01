@@ -27,6 +27,77 @@ RSpec.describe School, type: :model do
       school = build(:school, website: 'https://example.com')
       expect(school).to be_valid
     end
+
+    describe 'open_school_date validation' do
+      it 'accepts valid YYYY-MM-DD format' do
+        school = build(:school, open_school_date: '2025-01-15')
+        expect(school).to be_valid
+      end
+
+      it 'accepts nil open_school_date' do
+        school = build(:school, open_school_date: nil)
+        expect(school).to be_valid
+      end
+
+      it 'accepts blank open_school_date' do
+        school = build(:school, open_school_date: '')
+        expect(school).to be_valid
+      end
+
+      it 'rejects invalid date format' do
+        school = build(:school, open_school_date: '15-01-2025')
+        expect(school).not_to be_valid
+        expect(school.errors[:open_school_date]).to include('must be in YYYY-MM-DD format')
+      end
+
+      it 'rejects invalid date format with slashes' do
+        school = build(:school, open_school_date: '2025/01/15')
+        expect(school).not_to be_valid
+        expect(school.errors[:open_school_date]).to include('must be in YYYY-MM-DD format')
+      end
+
+      it 'rejects invalid date format with spaces' do
+        school = build(:school, open_school_date: '2025 01 15')
+        expect(school).not_to be_valid
+        expect(school.errors[:open_school_date]).to include('must be in YYYY-MM-DD format')
+      end
+
+      it 'rejects non-date strings' do
+        school = build(:school, open_school_date: 'not-a-date')
+        expect(school).not_to be_valid
+        expect(school.errors[:open_school_date]).to include('must be in YYYY-MM-DD format')
+      end
+    end
+  end
+
+  describe 'scopes' do
+    describe '.no_upcoming_date' do
+      let!(:school_with_nil_date) { create(:school, open_school_date: nil) }
+      let!(:school_with_past_date) { create(:school, open_school_date: '2020-01-01') }
+      let!(:school_with_future_date) { create(:school, open_school_date: '2026-01-01') }
+      let!(:school_with_today_date) { create(:school, open_school_date: Date.current.strftime('%Y-%m-%d')) }
+
+      it 'includes schools with nil open_school_date' do
+        expect(School.no_upcoming_date).to include(school_with_nil_date)
+      end
+
+      it 'includes schools with past open_school_date' do
+        expect(School.no_upcoming_date).to include(school_with_past_date)
+      end
+
+      it 'excludes schools with future open_school_date' do
+        expect(School.no_upcoming_date).not_to include(school_with_future_date)
+      end
+
+      it 'excludes schools with today open_school_date' do
+        expect(School.no_upcoming_date).not_to include(school_with_today_date)
+      end
+
+      it 'returns only schools with no upcoming date' do
+        result = School.no_upcoming_date
+        expect(result).to contain_exactly(school_with_nil_date, school_with_past_date)
+      end
+    end
   end
 
   describe '#recent_matches' do

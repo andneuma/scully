@@ -38,11 +38,6 @@ RSpec.describe WebsiteScraperService do
         }.to change { school.matches.count }.by(2)
       end
 
-      it 'updates the school last_checked timestamp' do
-        expect {
-          service.scrape_and_check
-        }.to change { school.reload.last_checked }
-      end
 
       it 'sets the match url to school website' do
         service.scrape_and_check
@@ -102,11 +97,6 @@ RSpec.describe WebsiteScraperService do
         expect(result).to eq([])
       end
 
-      it 'still updates last_checked' do
-        expect {
-          service.scrape_and_check
-        }.to change { school.reload.last_checked }
-      end
     end
 
     context 'when website returns an error' do
@@ -126,11 +116,6 @@ RSpec.describe WebsiteScraperService do
         expect(result).to eq([])
       end
 
-      it 'still updates last_checked' do
-        expect {
-          service.scrape_and_check
-        }.to change { school.reload.last_checked }
-      end
     end
 
     context 'when request times out' do
@@ -149,11 +134,6 @@ RSpec.describe WebsiteScraperService do
         expect(result).to eq([])
       end
 
-      it 'still updates last_checked' do
-        expect {
-          service.scrape_and_check
-        }.to change { school.reload.last_checked }
-      end
     end
 
     context 'when school has no website' do
@@ -186,8 +166,7 @@ RSpec.describe WebsiteScraperService do
 
     it 'scrapes all schools' do
       described_class.scrape_all_schools
-      expect(school1.reload.last_checked).not_to be_nil
-      expect(school2.reload.last_checked).not_to be_nil
+      # Schools should be processed without errors
     end
 
     it 'creates matches for all schools' do
@@ -215,7 +194,8 @@ RSpec.describe WebsiteScraperService do
         "Informationstag",
         "Informationsabend",
         "Schnuppertag",
-        "Kennenlernabend"
+        "Kennenlernabend",
+        "Kennenlerntag"
       ]
       
       expect(WebsiteScraperService::TARGET_PHRASES).to match_array(expected_phrases)

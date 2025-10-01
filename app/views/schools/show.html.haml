@@ -53,14 +53,14 @@
               - @school.tags.each do |tag|
                 %span.badge.bg-secondary.me-1.mb-1= tag.name
           
-          - if @school.last_checked
+          - if @school.open_school_date
             %p
-              %strong Last Checked:
-              = time_ago_in_words(@school.last_checked) + " ago"
+              %strong Open School Date:
+              = @school.open_school_date
           - else
             %p
-              %strong Status:
-              Not yet checked for open house events
+              %strong Open School Date:
+              %span.text-muted Not specified
 
     .col-lg-4.mb-4
       .card

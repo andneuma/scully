@@ -17,10 +17,10 @@ class AiService
   PROMPT
 
   def initialize
-    @api_key = ENV['HF_TOKEN']
-    @model = ENV.fetch('HUGGINGFACE_MODEL_ID', 'openai/gpt-oss-120b:cerebras')
-    @temperature = ENV.fetch('AI_TEMPERATURE', '0.1').to_f
-    @max_tokens = ENV.fetch('AI_MAX_TOKENS', '50').to_i
+    @api_key = ENV['HUGGINGFACE-API-KEY']
+    @model = ENV.fetch('HUGGINGFACE-MODEL-ID', 'openai/gpt-oss-120b:cerebras')
+    @temperature = ENV.fetch('AI-TEMPERATURE', '0.1').to_f
+    @max_tokens = ENV.fetch('AI-MAX-TOKENS', '50').to_i
   end
 
   def extract_open_house_date(html_content)
@@ -67,19 +67,22 @@ class AiService
 
 
   def call_huggingface_api(prompt)
+    # Build request body with standard parameters
+    request_body = {
+      model: @model,
+      messages: [{ role: "user", content: prompt }],
+      max_tokens: @max_tokens,
+      temperature: @temperature,
+      stream: false
+    }
+    
     response = HTTParty.post(
       "https://router.huggingface.co/v1/chat/completions",
       headers: {
         'Authorization' => "Bearer #{@api_key}",
         'Content-Type' => 'application/json'
       },
-      body: {
-        model: @model,
-        messages: [{ role: "user", content: prompt }],
-        max_tokens: @max_tokens,
-        temperature: @temperature,
-        stream: false
-      }.to_json
+      body: request_body.to_json
     )
     
     # Parse the response
