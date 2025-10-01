@@ -1,4 +1,4 @@
-class WebsiteScraperService
+module WebsiteScraperService
   require 'nokogiri'
   require 'date'
   require 'net/http'
@@ -28,16 +28,12 @@ class WebsiteScraperService
   # Alias for backward compatibility with tests
   TARGET_PHRASES = OPEN_HOUSE_KEYWORDS
 
-  def initialize(school)
-    @school = school
-  end
-
-  def scrape_and_check
-    return unless @school.website.present?
+  def self.scrape_and_extract_dom_snippets(website_url)
+    return [] unless website_url.present?
 
     begin
       # Step A: Fetch the DOM
-      response = HTTParty.get(@school.website, 
+      response = HTTParty.get(website_url, 
         timeout: 10,
         headers: {
           'User-Agent' => 'Mozilla/5.0 (compatible; SchoolOpenHouseTracker/1.0)'
@@ -52,55 +48,32 @@ class WebsiteScraperService
       doc = Nokogiri::HTML(response.body)
       
       # Step B: Locate all parts where keywords appear
-      relevant_elements = self.class.find_keyword_elements(doc)
+      relevant_elements = find_keyword_elements(doc)
       
       if relevant_elements.any?
-        # Step C: Extract relevant DOM pieces with parent elements
-        dom_pieces = self.class.extract_relevant_dom_pieces(relevant_elements)
-        
-        # Step D: Pass to AI for date extraction
-        extracted_date = AiService.extract_open_house_dates(dom_pieces)
-        
-        if extracted_date && extracted_date != "NO_DATE"
-          # Step E: Create match with extracted date
-          create_match_with_date(extracted_date, relevant_elements.first)
-        else
-          # Create basic matches for found phrases even without AI date extraction
-          create_basic_matches(relevant_elements)
-        end
-      end
-
-      
-      # Return found phrases for testing
-      if relevant_elements.any?
-        found_phrases = []
-        relevant_elements.each do |element|
-          matched_keyword = OPEN_HOUSE_KEYWORDS.find do |keyword|
-            element.text.match?(/#{Regexp.escape(keyword)}/i)
-          end
-          found_phrases << matched_keyword if matched_keyword
-        end
-        return found_phrases.uniq
+        # Step C: Extract relevant DOM pieces with parent elements (up to 2nd level parent)
+        dom_pieces = extract_relevant_dom_pieces(relevant_elements)
+        return dom_pieces
       else
         return []
       end
 
     rescue HTTParty::Error, Timeout::Error, SocketError, Socket::ResolutionError => e
-      Rails.logger.error "Error scraping #{@school.website}: #{e.message}"
+      Rails.logger.error "Error scraping #{website_url}: #{e.message}"
       []
     rescue => e
-      Rails.logger.error "Unexpected error scraping #{@school.website}: #{e.message}"
+      Rails.logger.error "Unexpected error scraping #{website_url}: #{e.message}"
       []
     end
   end
 
   def self.scrape_all_schools
     School.find_each do |school|
-      scraper = new(school)
-      found_phrases = scraper.scrape_and_check
+      dom_snippets = scrape_and_extract_dom_snippets(school.website)
       
-      if found_phrases.any?
+      if dom_snippets.any?
         Rails.logger.info "School #{school.name}: Found open house information"
+        Rails.logger.info "Extracted #{dom_snippets.count} DOM snippets"
       end
       
       # Add a small delay to be respectful to websites
@@ -110,44 +83,30 @@ class WebsiteScraperService
 
   # Test method for Rails console
   def self.test_parser(url)
-    puts "🔍 Testing AI-Powered Website Scraper"
+    puts "🔍 Testing Website Scraper"
     puts "URL: #{url}"
     puts "=" * 60
     
     begin
-      response = HTTParty.get(url, 
-        timeout: 10,
-        headers: {
-          'User-Agent' => 'Mozilla/5.0 (compatible; SchoolOpenHouseTracker/1.0)'
-        }
-      )
+      dom_snippets = scrape_and_extract_dom_snippets(url)
       
-      unless response.success?
-        puts "❌ FAILED: HTTP #{response.code}"
-        return { found: false, error: "HTTP #{response.code}" }
-      end
-
-      doc = Nokogiri::HTML(response.body)
-      relevant_elements = find_keyword_elements(doc)
-      
-      if relevant_elements.any?
-        dom_pieces = extract_relevant_dom_pieces(relevant_elements)
-        extracted_date = AiService.extract_open_house_dates(dom_pieces)
+      if dom_snippets.any?
+        extracted_date = AiService.extract_open_house_dates(dom_snippets)
         
         puts "✅ SUCCESS: Open house information found!"
-        puts "Found #{relevant_elements.count} relevant elements"
+        puts "Found #{dom_snippets.count} DOM snippets"
         puts "Extracted date: #{extracted_date}"
         
         puts "\n📝 Relevant DOM pieces:"
-        dom_pieces.each_with_index do |piece, i|
+        dom_snippets.each_with_index do |piece, i|
           puts "  #{i+1}. #{piece[0..200]}..."
         end
         
         {
           found: true,
           date: extracted_date,
-          elements_found: relevant_elements.count,
-          dom_pieces: dom_pieces
+          snippets_found: dom_snippets.count,
+          dom_snippets: dom_snippets
         }
       else
         puts "❌ FAILED: No open house keywords found"
@@ -207,53 +166,4 @@ class WebsiteScraperService
   end
 
 
-  # Step E: Create match with extracted date
-  def create_match_with_date(extracted_date, element)
-    # Check if we already have this match recently (within last 30 days)
-    existing_match = @school.matches.where(
-      phrase: "Open House Event",
-      found_at: 30.days.ago..Time.current
-    ).first
-
-    unless existing_match
-      @school.matches.create!(
-        phrase: "Open House Event",
-        found_at: Time.current,
-        url: @school.website,
-        notified: false,
-        extracted_date: extracted_date
-      )
-      
-      Rails.logger.info "Found new AI-extracted match: #{extracted_date} for school #{@school.name}"
-    end
-  end
-
-  # Create basic matches for found phrases
-  def create_basic_matches(elements)
-    elements.each do |element|
-      # Find which keyword was matched
-      matched_keyword = OPEN_HOUSE_KEYWORDS.find do |keyword|
-        element.text.match?(/#{Regexp.escape(keyword)}/i)
-      end
-      
-      next unless matched_keyword
-      
-      # Check if we already have this match recently (within last 30 days)
-      existing_match = @school.matches.where(
-        phrase: matched_keyword,
-        found_at: 30.days.ago..Time.current
-      ).first
-
-      unless existing_match
-        @school.matches.create!(
-          phrase: matched_keyword,
-          found_at: Time.current,
-          url: @school.website,
-          notified: false
-        )
-        
-        Rails.logger.info "Found new keyword match: #{matched_keyword} for school #{@school.name}"
-      end
-    end
-  end
 end

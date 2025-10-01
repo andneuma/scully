@@ -2,9 +2,8 @@ require 'rails_helper'
 
 RSpec.describe WebsiteScraperService do
   let(:school) { create(:school, website: 'https://example.com') }
-  let(:service) { described_class.new(school) }
 
-  describe '#scrape_and_check' do
+  describe '.scrape_and_extract_dom_snippets' do
     let(:html_content) do
       <<~HTML
         <!DOCTYPE html>
@@ -26,29 +25,24 @@ RSpec.describe WebsiteScraperService do
           .to_return(status: 200, body: html_content, headers: { 'Content-Type' => 'text/html' })
       end
 
-      it 'finds matching phrases' do
-        found_phrases = service.scrape_and_check
-        expect(found_phrases).to include('Tag der offenen Tür')
-        expect(found_phrases).to include('Informationstag')
+      it 'finds matching phrases and returns DOM snippets' do
+        dom_snippets = described_class.scrape_and_extract_dom_snippets(school.website)
+        expect(dom_snippets).to be_an(Array)
+        expect(dom_snippets).not_to be_empty
+        expect(dom_snippets.first).to include('Tag der offenen Tür')
+        expect(dom_snippets.first).to include('Informationstag')
       end
 
-      it 'creates match records for found phrases' do
-        expect {
-          service.scrape_and_check
-        }.to change { school.matches.count }.by(2)
-      end
-
-
-      it 'sets the match url to school website' do
-        service.scrape_and_check
-        match = school.matches.last
-        expect(match.url).to eq(school.website)
-      end
-
-      it 'sets notified to false for new matches' do
-        service.scrape_and_check
-        match = school.matches.last
-        expect(match.notified).to be false
+      it 'returns DOM snippets containing relevant content' do
+        dom_snippets = described_class.scrape_and_extract_dom_snippets(school.website)
+        expect(dom_snippets).to be_an(Array)
+        expect(dom_snippets).not_to be_empty
+        
+        # Check that snippets contain substantial HTML content
+        dom_snippets.each do |snippet|
+          expect(snippet).to include('<')
+          expect(snippet.length).to be > 50
+        end
       end
     end
 
@@ -64,10 +58,10 @@ RSpec.describe WebsiteScraperService do
         )
       end
 
-      it 'does not create duplicate matches' do
-        expect {
-          service.scrape_and_check
-        }.to change { school.matches.count }.by(1) # Only Informationstag
+      it 'still returns DOM snippets even with existing matches' do
+        dom_snippets = described_class.scrape_and_extract_dom_snippets(school.website)
+        expect(dom_snippets).to be_an(Array)
+        expect(dom_snippets).not_to be_empty
       end
     end
 
@@ -88,12 +82,12 @@ RSpec.describe WebsiteScraperService do
 
       it 'does not create any matches' do
         expect {
-          service.scrape_and_check
+          described_class.scrape_and_extract_dom_snippets(school.website)
         }.not_to change { school.matches.count }
       end
 
       it 'returns an empty array' do
-        result = service.scrape_and_check
+        result = described_class.scrape_and_extract_dom_snippets(school.website)
         expect(result).to eq([])
       end
 
@@ -107,12 +101,12 @@ RSpec.describe WebsiteScraperService do
 
       it 'does not create any matches' do
         expect {
-          service.scrape_and_check
+          described_class.scrape_and_extract_dom_snippets(school.website)
         }.not_to change { school.matches.count }
       end
 
       it 'returns an empty array' do
-        result = service.scrape_and_check
+        result = described_class.scrape_and_extract_dom_snippets(school.website)
         expect(result).to eq([])
       end
 
@@ -125,12 +119,12 @@ RSpec.describe WebsiteScraperService do
 
       it 'handles the error gracefully' do
         expect {
-          service.scrape_and_check
+          described_class.scrape_and_extract_dom_snippets(school.website)
         }.not_to raise_error
       end
 
       it 'returns an empty array' do
-        result = service.scrape_and_check
+        result = described_class.scrape_and_extract_dom_snippets(school.website)
         expect(result).to eq([])
       end
 
@@ -140,9 +134,9 @@ RSpec.describe WebsiteScraperService do
       let(:school_without_website) { build(:school, :without_website) }
       let(:service) { described_class.new(school_without_website) }
 
-      it 'returns nil without making requests' do
-        result = service.scrape_and_check
-        expect(result).to be_nil
+      it 'returns empty array without making requests' do
+        dom_snippets = described_class.scrape_and_extract_dom_snippets(school_without_website.website)
+        expect(dom_snippets).to be_empty
       end
     end
   end
@@ -169,10 +163,9 @@ RSpec.describe WebsiteScraperService do
       # Schools should be processed without errors
     end
 
-    it 'creates matches for all schools' do
-      expect {
-        described_class.scrape_all_schools
-      }.to change { Match.count }.by(2)
+    it 'processes all schools and logs results' do
+      expect(Rails.logger).to receive(:info).at_least(:once)
+      described_class.scrape_all_schools
     end
   end
 
