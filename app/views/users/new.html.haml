@@ -1,0 +1,37 @@
+.auth-container
+  %h1 Sign Up
+
+  = form_with model: @user, local: true, class: "form" do |form|
+    - if @user.errors.any?
+      .alert.alert-danger
+        %h4
+          = pluralize(@user.errors.count, "error")
+          prohibited this account from being created:
+        %ul
+          - @user.errors.full_messages.each do |message|
+            %li= message
+
+    .form-group
+      = form.label :name, class: "form-label"
+      = form.text_field :name, class: "form-control", placeholder: "Your full name"
+
+    .form-group
+      = form.label :email, class: "form-label"
+      = form.email_field :email, class: "form-control", placeholder: "your@email.com"
+
+    .form-group
+      = form.label :password, class: "form-label"
+      = form.password_field :password, class: "form-control"
+      %small.form-text Minimum 6 characters
+
+    .form-group
+      = form.label :password_confirmation, "Confirm Password", class: "form-label"
+      = form.password_field :password_confirmation, class: "form-control"
+
+    .form-actions
+      = form.submit "Sign Up", class: "btn btn-primary"
+
+  .auth-links
+    %p
+      Already have an account?
+      = link_to "Log in", login_path

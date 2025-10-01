@@ -1,0 +1,35 @@
+#!/usr/bin/env ruby
+require "fileutils"
+
+# Path to your application root
+APP_ROOT = File.expand_path("..", __dir__)
+
+def system!(*args)
+  system(*args) || abort("\n== Command #{args} failed ==")
+end
+
+FileUtils.chdir APP_ROOT do
+  puts "\n== Setting up test environment =="
+  
+  puts "\n== Installing dependencies =="
+  system! "gem install bundler --conservative"
+  system("bundle check") || system!("bundle install")
+
+  puts "\n== Preparing test database =="
+  system! "bin/rails db:create RAILS_ENV=test"
+  system! "bin/rails db:schema:load RAILS_ENV=test"
+
+  puts "\n== Running tests to verify setup =="
+  system! "bundle exec rspec"
+
+  puts "\n== Test environment setup complete! =="
+  puts "\nYou can now run tests with:"
+  puts "  bundle exec rspec"
+  puts "\nOr specific test files:"
+  puts "  bundle exec rspec spec/models/school_spec.rb"
+  puts "\nFor documentation format:"
+  puts "  bundle exec rspec --format documentation"
+  puts "\nSee TESTING.md for more information."
+end
+
+

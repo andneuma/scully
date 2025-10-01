@@ -1,0 +1,40 @@
+.hero
+  %h1 School Open House Tracker
+  %p Track "Tag der offenen Tür" events at schools and get notified when new ones are announced.
+  
+  .hero-actions
+    = link_to "Browse Schools", schools_path, class: "btn btn-primary"
+    - unless logged_in?
+      = link_to "Sign Up for Notifications", signup_path, class: "btn btn-secondary"
+
+.dashboard
+  .dashboard-section
+    %h2 Recent Schools
+    - if @recent_schools.any?
+      .school-list
+        - @recent_schools.each do |school|
+          .school-card
+            %h3= link_to school.name, school
+            %p= school.address
+            %p
+              %small
+                Added #{time_ago_in_words(school.created_at)} ago
+    - else
+      %p
+        No schools added yet.
+        = link_to "Add the first one!", new_school_path
+
+  .dashboard-section
+    %h2 Recent Matches
+    - if @recent_matches.any?
+      .match-list
+        - @recent_matches.each do |match|
+          .match-card
+            %h4= link_to match.school.name, match.school
+            %p Found: "#{match.phrase}"
+            %p
+              %small= time_ago_in_words(match.found_at) + " ago"
+            - if match.url.present?
+              %p= link_to "View Source", match.url, target: "_blank", class: "btn btn-sm"
+    - else
+      %p No matches found yet. The system will automatically check school websites for open house announcements.

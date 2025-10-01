@@ -1,0 +1,75 @@
+# This file should ensure the existence of records required to run the application in every environment (production,
+# development, test). The code here should be idempotent so that it can be executed at any point in every environment.
+# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
+
+# Create sample schools
+schools_data = [
+  {
+    name: "Gymnasium Musterstadt",
+    address: "Musterstraße 123\n12345 Musterstadt",
+    website: "https://www.gymnasium-musterstadt.de"
+  },
+  {
+    name: "Realschule Beispielort",
+    address: "Beispielweg 456\n54321 Beispielort",
+    website: "https://www.realschule-beispielort.de"
+  },
+  {
+    name: "Grundschule Testdorf",
+    address: "Testplatz 789\n98765 Testdorf",
+    website: "https://www.grundschule-testdorf.de"
+  }
+]
+
+schools_data.each do |school_data|
+  school = School.find_or_create_by!(name: school_data[:name]) do |s|
+    s.address = school_data[:address]
+    s.website = school_data[:website]
+  end
+  puts "Created/found school: #{school.name}"
+end
+
+# Create a sample user
+sample_user = User.find_or_create_by!(email: "test@example.com") do |u|
+  u.name = "Test User"
+  u.password = "password123"
+  u.password_confirmation = "password123"
+end
+puts "Created/found user: #{sample_user.email}"
+
+# Subscribe the user to the first school
+first_school = School.first
+if first_school && !sample_user.subscribed_to?(first_school)
+  sample_user.subscribe_to(first_school)
+  puts "Subscribed #{sample_user.email} to #{first_school.name}"
+end
+
+# Create some sample matches
+if Match.count == 0
+  sample_matches = [
+    {
+      school: School.first,
+      phrase: "Tag der offenen Tür",
+      found_at: 2.days.ago,
+      url: School.first&.website,
+      notified: true
+    },
+    {
+      school: School.second,
+      phrase: "Informationstag",
+      found_at: 1.day.ago,
+      url: School.second&.website,
+      notified: false
+    }
+  ]
+
+  sample_matches.each do |match_data|
+    if match_data[:school]
+      match = Match.create!(match_data)
+      puts "Created match: #{match.phrase} for #{match.school.name}"
+    end
+  end
+end
+
+puts "\nSeed data created successfully!"
+puts "Sample login: test@example.com / password123"

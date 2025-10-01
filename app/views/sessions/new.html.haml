@@ -1,0 +1,19 @@
+.auth-container
+  %h1 Log In
+
+  = form_with url: login_path, local: true, class: "form" do |form|
+    .form-group
+      = form.label :email, class: "form-label"
+      = form.email_field :email, class: "form-control", placeholder: "your@email.com"
+
+    .form-group
+      = form.label :password, class: "form-label"
+      = form.password_field :password, class: "form-control"
+
+    .form-actions
+      = form.submit "Log In", class: "btn btn-primary"
+
+  .auth-links
+    %p
+      Don't have an account?
+      = link_to "Sign up", signup_path

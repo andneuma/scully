@@ -1,0 +1,30 @@
+.page-header
+  %h1 Add New School
+  = link_to "← Back to Schools", schools_path
+
+= form_with model: @school, local: true, class: "form" do |form|
+  - if @school.errors.any?
+    .alert.alert-danger
+      %h4
+        = pluralize(@school.errors.count, "error")
+        prohibited this school from being saved:
+      %ul
+        - @school.errors.full_messages.each do |message|
+          %li= message
+
+  .form-group
+    = form.label :name, class: "form-label"
+    = form.text_field :name, class: "form-control", placeholder: "e.g., Gymnasium Musterstadt"
+
+  .form-group
+    = form.label :address, class: "form-label"
+    = form.text_area :address, class: "form-control", rows: 3, placeholder: "Full address of the school"
+
+  .form-group
+    = form.label :website, class: "form-label"
+    = form.url_field :website, class: "form-control", placeholder: "https://www.school-website.de"
+    %small.form-text The website will be checked for open house announcements
+
+  .form-actions
+    = form.submit "Add School", class: "btn btn-primary"
+    = link_to "Cancel", schools_path, class: "btn btn-secondary"

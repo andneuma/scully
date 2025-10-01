@@ -1,0 +1,64 @@
+.page-header
+  %h1 Your Profile
+  = link_to "← Back to Home", root_path
+
+.user-profile
+  .profile-info
+    %h2 Account Information
+    %p
+      %strong Name:
+      = @user.name
+    %p
+      %strong Email:
+      = @user.email
+    %p
+      %strong Member since:
+      = @user.created_at.strftime("%B %d, %Y")
+
+  .subscriptions
+    %h2 Your School Subscriptions
+    - if @subscribed_schools.any?
+      .schools-grid
+        - @subscribed_schools.each do |school|
+          .school-card
+            %h3= link_to school.name, school
+            %p.school-address= school.address
+            %p.school-website
+              = link_to school.website, school.website, target: "_blank"
+            
+            .school-meta
+              - recent_matches = school.recent_matches
+              - if recent_matches.any?
+                %small.text-success
+                  = pluralize(recent_matches.count, "recent match", "recent matches")
+              - else
+                %small.text-muted No recent matches
+
+            .school-actions
+              = link_to "View Details", school, class: "btn btn-sm"
+              = link_to "Unsubscribe", unsubscribe_school_path(school), method: :delete, confirm: "Are you sure you want to unsubscribe from #{school.name}?", class: "btn btn-sm btn-secondary"
+    - else
+      .empty-state
+        %h3 No Subscriptions Yet
+        %p You haven't subscribed to any schools yet. Browse schools and subscribe to get notified about open house events.
+        = link_to "Browse Schools", schools_path, class: "btn btn-primary"
+
+  .recent-activity
+    %h2 Recent Activity
+    - recent_matches = Match.joins(:school).where(schools: { id: @subscribed_schools.pluck(:id) }).recent.limit(5).includes(:school)
+    - if recent_matches.any?
+      .match-list
+        - recent_matches.each do |match|
+          .match-item
+            %h4= link_to match.school.name, match.school
+            %p Found: "#{match.phrase}"
+            %p
+              %small= time_ago_in_words(match.found_at) + " ago"
+            - if match.notified?
+              %p
+                %small.text-success ✓ You were notified
+            - else
+              %p
+                %small.text-warning ⏳ Notification pending
+    - else
+      %p No recent activity from your subscribed schools.

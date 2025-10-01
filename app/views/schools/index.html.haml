@@ -1,0 +1,37 @@
+.page-header
+  %h1 Schools
+  - if logged_in?
+    = link_to "Add New School", new_school_path, class: "btn btn-primary"
+
+- if @schools.any?
+  .schools-grid
+    - @schools.each do |school|
+      .school-card
+        %h3= link_to school.name, school
+        %p.school-address= school.address
+        %p.school-website
+          = link_to school.website, school.website, target: "_blank"
+        
+        .school-meta
+          - if school.last_checked
+            %small Last checked: #{time_ago_in_words(school.last_checked)} ago
+          - else
+            %small Not yet checked
+
+        .school-actions
+          = link_to "View Details", school, class: "btn btn-sm"
+          - if logged_in?
+            - if current_user.subscribed_to?(school)
+              = link_to "Unsubscribe", unsubscribe_school_path(school), method: :delete, class: "btn btn-sm btn-secondary"
+            - else
+              = link_to "Subscribe", subscribe_school_path(school), method: :post, class: "btn btn-sm btn-primary"
+- else
+  .empty-state
+    %h2 No schools added yet
+    %p Be the first to add a school to track open house events!
+    - if logged_in?
+      = link_to "Add First School", new_school_path, class: "btn btn-primary"
+    - else
+      %p
+        = link_to "Sign up", signup_path
+        to add schools.

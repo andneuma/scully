@@ -1,0 +1,26 @@
+New Open House Events Found!
+
+Hello <%= @user.name %>,
+
+Great news! We found new open house announcements for a school you're following:
+
+School: <%= @school.name %>
+Address: <%= @school.address %>
+Website: <%= @school.website %>
+
+New Announcements Found:
+
+<% @matches.each do |match| %>
+- Found: "<%= match.phrase %>"
+  Discovered: <%= match.found_at.strftime("%B %d, %Y at %I:%M %p") %>
+  <% if match.url.present? %>Source: <%= match.url %><% end %>
+
+<% end %>
+
+Don't miss out on these opportunities to learn more about <%= @school.name %>!
+
+View school details: <%= Rails.application.routes.url_helpers.school_url(@school, host: 'localhost:3000') %>
+
+---
+You're receiving this email because you subscribed to notifications for <%= @school.name %>.
+Manage your subscriptions: <%= Rails.application.routes.url_helpers.school_url(@school, host: 'localhost:3000') %>
