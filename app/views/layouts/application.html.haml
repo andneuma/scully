@@ -17,9 +17,9 @@
     = javascript_importmap_tags
 
   %body
-    %nav.navbar.navbar-expand-lg.navbar-light.bg-white.border-bottom
+    %nav.navbar.navbar-expand-lg.navbar-dark{style: "background-color: #239BA7; border: none !important;"}
       .container
-        = link_to "School Open House Tracker", root_path, class: "navbar-brand fw-bold text-primary"
+        = link_to "School Open House Tracker", root_path, class: "navbar-brand fw-bold text-white"
         
         %button.navbar-toggler{type: "button", "data-bs-toggle": "collapse", "data-bs-target": "#navbarNav"}
           %span.navbar-toggler-icon
@@ -27,21 +27,21 @@
         #navbarNav.collapse.navbar-collapse
           %ul.navbar-nav.me-auto
             %li.nav-item
-              = link_to "Schools", schools_path, class: "nav-link"
+              = link_to "Schools", schools_path, class: "nav-link text-white"
           
           %ul.navbar-nav
             - if logged_in?
               %li.nav-item
-                = link_to "Profile", user_path(current_user), class: "nav-link"
+                = link_to "Profile", user_path(current_user), class: "nav-link text-white"
               %li.nav-item
-                = link_to "Logout", logout_path, method: :delete, class: "nav-link"
+                = link_to "Logout", logout_path, method: :delete, class: "nav-link text-white"
             - else
               %li.nav-item
-                = link_to "Login", login_path, class: "nav-link"
+                = link_to "Login", login_path, class: "nav-link text-white"
               %li.nav-item
-                = link_to "Sign Up", signup_path, class: "nav-link"
+                = link_to "Sign Up", signup_path, class: "nav-link text-white"
 
-    .container-fluid.py-4
+    .container-fluid.py-4{style: "background-color: #ECECBB; min-height: calc(100vh - 76px);"}
       - if notice
         .alert.alert-success.alert-dismissible.fade.show{role: "alert"}
           = notice

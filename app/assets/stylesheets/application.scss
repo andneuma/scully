@@ -1,4 +1,132 @@
+// Custom Bootstrap theme
+$primary: #239BA7;
+$secondary: #7ADAA5;
+$success: #7ADAA5;
+$info: #239BA7;
+$warning: #E1AA36;
+$light: #ECECBB;
+
 @import "bootstrap";
+
+// Custom color palette
+:root {
+  --primary-mint: #7ADAA5;
+  --primary-teal: #239BA7;
+  --primary-cream: #ECECBB;
+  --primary-orange: #E1AA36;
+  
+  // Bootstrap color overrides
+  --bs-primary: #239BA7;
+  --bs-secondary: #7ADAA5;
+  --bs-success: #7ADAA5;
+  --bs-info: #239BA7;
+  --bs-warning: #E1AA36;
+  --bs-light: #ECECBB;
+}
+
+// Custom styles for the color palette
+.btn-primary {
+  background-color: #239BA7;
+  border: none;
+  color: white;
+  font-weight: 600;
+  
+  &:hover {
+    background-color: #1e8a94;
+  }
+}
+
+.btn-warning {
+  background-color: #E1AA36;
+  border: none;
+  color: #2c3e50;
+  font-weight: 600;
+  
+  &:hover {
+    background-color: #d19a2e;
+  }
+}
+
+.navbar-brand {
+  font-size: 1.5rem;
+}
+
+.alert-success {
+  background-color: #7ADAA5;
+  border: none;
+  color: #2c3e50;
+  font-weight: 500;
+}
+
+.alert-danger {
+  background-color: #e74c3c;
+  border: none;
+  color: white;
+  font-weight: 500;
+}
+
+// Custom form styling
+.form-control {
+  border: 1px solid #ECECBB;
+  border-radius: 4px;
+  
+  &:focus {
+    border-color: #239BA7;
+    box-shadow: 0 0 0 0.2rem rgba(35, 155, 167, 0.25);
+  }
+}
+
+// Custom link styling
+a {
+  color: #239BA7;
+  text-decoration: none;
+  
+  &:hover {
+    color: #1e8a94;
+    text-decoration: underline;
+  }
+}
+
+// Remove navbar border and any default styling
+.navbar {
+  border: none !important;
+  box-shadow: none !important;
+  border-bottom: none !important;
+  border-top: none !important;
+  border-left: none !important;
+  border-right: none !important;
+  outline: none !important;
+}
+
+.navbar.navbar-expand-lg {
+  border: none !important;
+  box-shadow: none !important;
+  border-bottom: none !important;
+  outline: none !important;
+}
+
+.navbar-dark {
+  border: none !important;
+  box-shadow: none !important;
+  border-bottom: none !important;
+  outline: none !important;
+}
+
+// Target the specific navbar in the layout
+nav.navbar {
+  border: none !important;
+  box-shadow: none !important;
+  border-bottom: none !important;
+  outline: none !important;
+  border-width: 0 !important;
+}
+
+// Remove any potential border from the container
+.navbar .container {
+  border: none !important;
+  box-shadow: none !important;
+  border-bottom: none !important;
+}
 
 /* Base styles */
 * {

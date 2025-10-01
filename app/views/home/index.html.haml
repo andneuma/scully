@@ -1,19 +1,19 @@
 .container
   .row.justify-content-center
     .col-lg-10
-      .jumbotron.bg-primary.text-white.text-center.py-5.mb-5.rounded
+      .jumbotron.text-white.text-center.py-5.mb-5.rounded{style: "background-color: #239BA7;"}
         %h1.display-4.fw-bold School Open House Tracker
         %p.lead Track "Tag der offenen Tür" events at schools and get notified when new ones are announced.
         .d-flex.justify-content-center.gap-3.mt-4
-          = link_to "Browse Schools", schools_path, class: "btn btn-light btn-lg"
+          = link_to "Browse Schools", schools_path, class: "btn btn-warning btn-lg text-dark fw-bold"
           - unless logged_in?
-            = link_to "Sign Up for Notifications", signup_path, class: "btn btn-outline-light btn-lg"
+            = link_to "Sign Up for Notifications", signup_path, class: "btn btn-warning btn-lg text-dark fw-bold"
 
 .container
   .row
     .col-lg-6.mb-4
       .card.h-100
-        .card-header.bg-primary.text-white
+        .card-header.text-white{style: "background-color: #239BA7;"}
           %h3.card-title.mb-0 Recent Schools
         .card-body
           - if @recent_schools.any?
@@ -34,7 +34,7 @@
 
     .col-lg-6.mb-4
       .card.h-100
-        .card-header.bg-success.text-white
+        .card-header.text-white{style: "background-color: #7ADAA5;"}
           %h3.card-title.mb-0 Recent Matches
         .card-body
           - if @recent_matches.any?

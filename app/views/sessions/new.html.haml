@@ -2,7 +2,7 @@
   .row.justify-content-center
     .col-md-6.col-lg-4
       .card
-        .card-header.bg-primary.text-white.text-center
+        .card-header.text-white.text-center{style: "background-color: #239BA7;"}
           %h1.h3.mb-0 Log In
         .card-body
           = form_with url: login_path, local: true do |form|
