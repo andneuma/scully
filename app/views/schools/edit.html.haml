@@ -1,31 +1,38 @@
-.page-header
-  %h1 Edit School
-  = link_to "← Back to School", @school
+.container
+  .row.justify-content-center
+    .col-md-8.col-lg-6
+      .d-flex.justify-content-between.align-items-center.mb-4
+        %h1.mb-0 Edit School
+        = link_to "← Back to School", @school, class: "btn btn-outline-secondary"
 
-= form_with model: @school, local: true, class: "form" do |form|
-  - if @school.errors.any?
-    .alert.alert-danger
-      %h4
-        = pluralize(@school.errors.count, "error")
-        prohibited this school from being saved:
-      %ul
-        - @school.errors.full_messages.each do |message|
-          %li= message
+      .card
+        .card-header.text-white{style: "background-color: #239BA7;"}
+          %h3.card-title.mb-0.text-center School Information
+        .card-body
+          = form_with model: @school, local: true do |form|
+            - if @school.errors.any?
+              .alert.alert-danger
+                %h4
+                  = pluralize(@school.errors.count, "error")
+                  prohibited this school from being saved:
+                %ul.mb-0
+                  - @school.errors.full_messages.each do |message|
+                    %li= message
 
-  .form-group
-    = form.label :name, class: "form-label"
-    = form.text_field :name, class: "form-control", placeholder: "e.g., Gymnasium Musterstadt"
+            .mb-3
+              = form.label :name, class: "form-label"
+              = form.text_field :name, class: "form-control", placeholder: "e.g., Gymnasium Musterstadt"
 
-  .form-group
-    = form.label :address, class: "form-label"
-    = form.text_area :address, class: "form-control", rows: 3, placeholder: "Full address of the school"
+            .mb-3
+              = form.label :address, class: "form-label"
+              = form.text_area :address, class: "form-control", rows: 3, placeholder: "Full address of the school"
 
-  .form-group
-    = form.label :website, class: "form-label"
-    = form.url_field :website, class: "form-control", placeholder: "https://www.school-website.de"
-    %small.form-text The website will be checked for open house announcements
+            .mb-3
+              = form.label :website, class: "form-label"
+              = form.url_field :website, class: "form-control", placeholder: "https://www.school-website.de"
+              .form-text The website will be checked for open house announcements
 
-  .form-actions
-    = form.submit "Update School", class: "btn btn-primary"
-    = link_to "Cancel", @school, class: "btn btn-secondary"
-    = link_to "Delete School", @school, method: :delete, confirm: "Are you sure? This will delete all associated matches and subscriptions.", class: "btn btn-secondary"
+            .d-flex.gap-2.justify-content-end
+              = form.submit "Update School", class: "btn btn-primary"
+              = link_to "Cancel", @school, class: "btn btn-secondary"
+              = link_to "Delete School", @school, method: :delete, confirm: "Are you sure? This will delete all associated matches and subscriptions.", class: "btn btn-danger"

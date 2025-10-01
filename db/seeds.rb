@@ -37,6 +37,14 @@ sample_user = User.find_or_create_by!(email: "test@example.com") do |u|
 end
 puts "Created/found user: #{sample_user.email}"
 
+# Create default user
+default_user = User.find_or_create_by!(email: "user@test.com") do |u|
+  u.name = "Default User"
+  u.password = "secret123"
+  u.password_confirmation = "secret123"
+end
+puts "Created/found default user: #{default_user.email}"
+
 # Subscribe the user to the first school
 first_school = School.first
 if first_school && !sample_user.subscribed_to?(first_school)
@@ -73,3 +81,4 @@ end
 
 puts "\nSeed data created successfully!"
 puts "Sample login: test@example.com / password123"
+puts "Default login: user@test.com / secret123"
