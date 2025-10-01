@@ -68,6 +68,34 @@ RSpec.describe School, type: :model do
         expect(school.errors[:open_school_date]).to include('must be in YYYY-MM-DD format')
       end
     end
+
+    describe 'website_dates field' do
+      it 'accepts any string value' do
+        school = build(:school, website_dates: 'Some scraped date information')
+        expect(school).to be_valid
+      end
+
+      it 'accepts nil website_dates' do
+        school = build(:school, website_dates: nil)
+        expect(school).to be_valid
+      end
+
+      it 'accepts blank website_dates' do
+        school = build(:school, website_dates: '')
+        expect(school).to be_valid
+      end
+
+      it 'accepts multiline text' do
+        school = build(:school, website_dates: "Line 1\nLine 2\nLine 3")
+        expect(school).to be_valid
+      end
+
+      it 'accepts long text' do
+        long_text = 'A' * 1000
+        school = build(:school, website_dates: long_text)
+        expect(school).to be_valid
+      end
+    end
   end
 
   describe 'scopes' do

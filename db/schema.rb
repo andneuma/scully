@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_10_01_191514) do
+ActiveRecord::Schema[8.0].define(version: 2025_10_01_192154) do
   create_table "matches", force: :cascade do |t|
     t.integer "school_id", null: false
     t.string "phrase"
@@ -49,6 +49,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_01_191514) do
     t.datetime "updated_at", null: false
     t.integer "school_type_id"
     t.string "open_school_date"
+    t.string "website_dates"
     t.index ["school_type_id"], name: "index_schools_on_school_type_id"
   end
 

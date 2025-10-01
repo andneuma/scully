@@ -63,6 +63,19 @@
               %span.text-muted Not specified
 
     .col-lg-4.mb-4
+      .card.mb-4
+        .card-header.bg-info.text-white
+          %h3.card-title.mb-0 Website Scraped Dates
+        .card-body
+          - if @school.website_dates.present?
+            %p
+              %strong Scraped Information:
+              %br
+              = simple_format(@school.website_dates)
+          - else
+            %p.text-muted No website date information available yet.
+            %p.small.text-muted This field will be populated by the cycling job when scraping the website.
+
       .card
         .card-header.bg-success.text-white
           %h3.card-title.mb-0 Recent Open House Matches

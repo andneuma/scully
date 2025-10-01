@@ -4,6 +4,7 @@ FactoryBot.define do
     address { "#{Faker::Address.street_address}, #{Faker::Address.city}" }
     website { "https://#{Faker::Internet.domain_name}" }
     open_school_date { nil }
+    website_dates { nil }
 
     trait :without_website do
       website { nil }

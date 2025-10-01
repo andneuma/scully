@@ -7,17 +7,23 @@ schools_data = [
   {
     name: "Gymnasium Musterstadt",
     address: "Musterstraße 123\n12345 Musterstadt",
-    website: "https://www.gymnasium-musterstadt.de"
+    website: "https://www.gymnasium-musterstadt.de",
+    open_school_date: "2025-09-01",
+    website_dates: "Tag der offenen Tür: 15. März 2025\nInformationstag: 20. März 2025\nAnmeldung: 1. April - 15. April 2025"
   },
   {
     name: "Realschule Beispielort",
     address: "Beispielweg 456\n54321 Beispielort",
-    website: "https://www.realschule-beispielort.de"
+    website: "https://www.realschule-beispielort.de",
+    open_school_date: "2025-08-15",
+    website_dates: "Schnuppertag: 10. Februar 2025\nElterninfo: 12. Februar 2025\nBesichtigung: 14. Februar 2025"
   },
   {
     name: "Grundschule Testdorf",
     address: "Testplatz 789\n98765 Testdorf",
-    website: "https://www.grundschule-testdorf.de"
+    website: "https://www.grundschule-testdorf.de",
+    open_school_date: nil,
+    website_dates: nil
   }
 ]
 
@@ -25,7 +31,18 @@ schools_data.each do |school_data|
   school = School.find_or_create_by!(name: school_data[:name]) do |s|
     s.address = school_data[:address]
     s.website = school_data[:website]
+    s.open_school_date = school_data[:open_school_date]
+    s.website_dates = school_data[:website_dates]
   end
+  
+  # Update existing schools with new fields if they don't have them
+  if school.open_school_date.blank? && school_data[:open_school_date].present?
+    school.update!(open_school_date: school_data[:open_school_date])
+  end
+  if school.website_dates.blank? && school_data[:website_dates].present?
+    school.update!(website_dates: school_data[:website_dates])
+  end
+  
   puts "Created/found school: #{school.name}"
 end
 
