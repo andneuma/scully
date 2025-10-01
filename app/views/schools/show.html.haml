@@ -12,7 +12,7 @@
               %i.fas.fa-pencil.me-2
               Edit
             - if current_user.subscribed_to?(@school)
-              = link_to "Unsubscribe", unsubscribe_school_path(@school), method: :delete, class: "btn btn-outline-danger"
+              = link_to "Unsubscribe", unsubscribe_school_path(@school), method: :delete, class: "btn btn-outline-danger", data: { "turbo-method": :delete }
             - else
               = link_to "Subscribe to Notifications", subscribe_school_path(@school), method: :post, class: "btn btn-primary"
 

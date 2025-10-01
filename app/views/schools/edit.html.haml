@@ -44,4 +44,4 @@
             .d-flex.gap-2.justify-content-end
               = form.submit "Update School", class: "btn btn-primary"
               = link_to "Cancel", @school, class: "btn btn-secondary"
-              = link_to "Delete School", @school, method: :delete, confirm: "Are you sure? This will delete all associated matches and subscriptions.", class: "btn btn-danger"
+              = link_to "Delete School", @school, method: :delete, confirm: "Are you sure? This will delete all associated matches and subscriptions.", class: "btn btn-danger", data: { "turbo-method": :delete }

@@ -35,7 +35,7 @@
               %li.nav-item
                 = link_to "Profile", user_path(current_user), class: "nav-link text-white"
               %li.nav-item
-                = link_to "Logout", logout_path, method: :delete, class: "nav-link text-white"
+                = button_to "Logout", logout_path, method: :delete, class: "btn btn-link nav-link text-white p-0 border-0 bg-transparent", style: "text-decoration: none;"
             - else
               %li.nav-item
                 = link_to "Login", login_path, class: "nav-link text-white"

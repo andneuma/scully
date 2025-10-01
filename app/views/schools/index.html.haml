@@ -46,7 +46,7 @@
                 = link_to "View Details", school, class: "btn btn-outline-primary btn-sm"
                 - if logged_in?
                   - if current_user.subscribed_to?(school)
-                    = link_to "Unsubscribe", unsubscribe_school_path(school), method: :delete, class: "btn btn-outline-danger btn-sm"
+                    = link_to "Unsubscribe", unsubscribe_school_path(school), method: :delete, class: "btn btn-outline-danger btn-sm", data: { "turbo-method": :delete }
                   - else
                     = link_to "Subscribe", subscribe_school_path(school), method: :post, class: "btn btn-primary btn-sm"
 - else
