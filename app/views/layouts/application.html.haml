@@ -44,14 +44,15 @@
 
     .container-fluid{style: "background-color: #ECECBB; min-height: calc(100vh - 60px); margin-top: 0; padding: 0;"}
       - if notice
-        .alert.alert-success.alert-dismissible.fade.show{role: "alert"}
+        .alert.alert-success{role: "alert", style: "text-align: center; position: relative; padding-right: 40px; animation: fadeOut 1s ease-out 3s forwards;", id: "notice-alert"}
           = notice
-          %button.btn-close{type: "button", "data-bs-dismiss": "alert"}
+          %span{onclick: "this.parentElement.style.transition='opacity 1s ease-out'; this.parentElement.style.opacity='0'; setTimeout(function(){this.parentElement.style.display='none'}.bind(this), 1000)", style: "position: absolute; right: 15px; top: 50%; transform: translateY(-50%); font-size: 20px; cursor: pointer; color: #000; font-weight: bold; line-height: 1;"} ×
       
       - if alert
-        .alert.alert-danger.alert-dismissible.fade.show{role: "alert"}
+        .alert.alert-danger{role: "alert", style: "text-align: center; position: relative; padding-right: 40px; animation: fadeOut 1s ease-out 3s forwards;", id: "alert-alert"}
           = alert
-          %button.btn-close{type: "button", "data-bs-dismiss": "alert"}
+          %span{onclick: "this.parentElement.style.transition='opacity 1s ease-out'; this.parentElement.style.opacity='0'; setTimeout(function(){this.parentElement.style.display='none'}.bind(this), 1000)", style: "position: absolute; right: 15px; top: 50%; transform: translateY(-50%); font-size: 20px; cursor: pointer; color: #000; font-weight: bold; line-height: 1;"} ×
 
       .py-4
         = yield
+
