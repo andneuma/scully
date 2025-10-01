@@ -79,6 +79,26 @@ if Match.count == 0
   end
 end
 
+# Create default school types
+school_types = [
+  { name: "Grundschule (staatlich)", text: "State primary school covering grades 1-4", federal: false },
+  { name: "freie Grundschule", text: "Private primary school covering grades 1-4", federal: false },
+  { name: "freie Schule mit Oberstufe", text: "Private school with upper secondary level", federal: false },
+  { name: "Gymnasium", text: "Academic secondary school leading to Abitur", federal: false },
+  { name: "Integrierte Sekundarstufe (ISS)", text: "Integrated secondary school combining different tracks", federal: false },
+  { name: "Gemeinschaftsschule", text: "Community school with mixed-age learning", federal: false },
+  { name: "Berufliches Gymnasium/Oberstufenzentrum (OSZ)", text: "Vocational upper secondary school", federal: false },
+  { name: "Sonderpädagogische Schule", text: "Special needs school for students with disabilities", federal: false }
+]
+
+school_types.each do |type_attrs|
+  school_type = SchoolType.find_or_create_by(name: type_attrs[:name]) do |st|
+    st.text = type_attrs[:text]
+    st.federal = type_attrs[:federal]
+  end
+  puts "Created/found school type: #{school_type.name}"
+end
+
 puts "\nSeed data created successfully!"
 puts "Sample login: test@example.com / password123"
 puts "Default login: user@test.com / secret123"

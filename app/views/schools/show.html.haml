@@ -13,7 +13,7 @@
               = link_to "Subscribe to Notifications", subscribe_school_path(@school), method: :post, class: "btn btn-primary"
 
   .row
-    .col-lg-4.mb-4
+    .col-lg-8.mb-4
       .card
         .card-header.bg-primary.text-white
           %h3.card-title.mb-0 School Information
@@ -26,6 +26,19 @@
             %strong Website:
             %br
             = link_to @school.website, @school.website, target: "_blank", class: "text-decoration-none"
+          
+          - if @school.school_type
+            %p
+              %strong School Type:
+              %br
+              = @school.school_type.name
+              - if @school.school_type.federal?
+                %span.badge.bg-info.ms-2 Federal
+          - else
+            %p
+              %strong School Type:
+              %br
+              %span.text-muted Not assigned
           
           - if @school.tags.any?
             %p
@@ -43,7 +56,7 @@
               %strong Status:
               Not yet checked for open house events
 
-    .col-lg-8.mb-4
+    .col-lg-4.mb-4
       .card
         .card-header.bg-success.text-white
           %h3.card-title.mb-0 Recent Open House Matches

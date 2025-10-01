@@ -12,6 +12,7 @@ class SchoolsController < ApplicationController
 
   def new
     @school = School.new
+    @school_types = SchoolType.by_name
   end
 
   def create
@@ -25,6 +26,7 @@ class SchoolsController < ApplicationController
   end
 
   def edit
+    @school_types = SchoolType.by_name
   end
 
   def update
@@ -65,6 +67,6 @@ class SchoolsController < ApplicationController
   end
 
   def school_params
-    params.require(:school).permit(:name, :address, :website, :tag_names)
+    params.require(:school).permit(:name, :address, :website, :tag_names, :school_type_id)
   end
 end

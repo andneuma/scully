@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_10_01_093151) do
+ActiveRecord::Schema[8.0].define(version: 2025_10_01_095817) do
   create_table "matches", force: :cascade do |t|
     t.integer "school_id", null: false
     t.string "phrase"
@@ -32,6 +32,15 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_01_093151) do
     t.index ["tag_id"], name: "index_school_tags_on_tag_id"
   end
 
+  create_table "school_types", force: :cascade do |t|
+    t.string "name", null: false
+    t.text "text", null: false
+    t.boolean "federal", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["name"], name: "index_school_types_on_name", unique: true
+  end
+
   create_table "schools", force: :cascade do |t|
     t.string "name"
     t.text "address"
@@ -39,6 +48,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_01_093151) do
     t.datetime "last_checked"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "school_type_id"
+    t.index ["school_type_id"], name: "index_schools_on_school_type_id"
   end
 
   create_table "subscriptions", force: :cascade do |t|
@@ -68,6 +79,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_01_093151) do
   add_foreign_key "matches", "schools"
   add_foreign_key "school_tags", "schools"
   add_foreign_key "school_tags", "tags"
+  add_foreign_key "schools", "school_types"
   add_foreign_key "subscriptions", "schools"
   add_foreign_key "subscriptions", "users"
 end

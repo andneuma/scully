@@ -4,6 +4,7 @@ class School < ApplicationRecord
   has_many :users, through: :subscriptions
   has_many :school_tags, dependent: :destroy
   has_many :tags, through: :school_tags
+  belongs_to :school_type, optional: true
 
   validates :name, presence: true
   validates :website, presence: true, format: { with: URI::RFC2396_PARSER.make_regexp(%w[http https]) }

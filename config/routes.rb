@@ -9,6 +9,9 @@ Rails.application.routes.draw do
     end
   end
 
+  # School type management
+  resources :school_types
+
   # User authentication and management
   resources :users, only: [:new, :create, :show]
   resources :sessions, only: [:new, :create, :destroy]

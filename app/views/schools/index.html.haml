@@ -18,6 +18,16 @@
               %p.card-text.text-muted= school.address
               %p.card-text
                 = link_to school.website, school.website, target: "_blank", class: "text-decoration-none"
+              - if school.school_type
+                %p.card-text
+                  %strong School Type:
+                  = school.school_type.name
+                  - if school.school_type.federal?
+                    %span.badge.bg-info.ms-1 Federal
+              - else
+                %p.card-text
+                  %strong School Type:
+                  %span.text-muted Not assigned
               
               - if school.tags.any?
                 %p.card-text

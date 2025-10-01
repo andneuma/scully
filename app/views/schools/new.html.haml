@@ -24,6 +24,10 @@
               = form.text_field :name, class: "form-control", placeholder: "e.g., Gymnasium Musterstadt"
 
             .mb-3
+              = form.label :school_type_id, "School Type", class: "form-label"
+              = form.select :school_type_id, options_from_collection_for_select(@school_types, :id, :name), { prompt: "Select school type" }, { class: "form-select" }
+
+            .mb-3
               = form.label :address, class: "form-label"
               = form.text_area :address, class: "form-control", rows: 3, placeholder: "Full address of the school"
 
