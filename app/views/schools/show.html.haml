@@ -14,7 +14,9 @@
             - if current_user.subscribed_to?(@school)
               = link_to "Unsubscribe", unsubscribe_school_path(@school), method: :delete, class: "btn btn-outline-danger", data: { "turbo-method": :delete }
             - else
-              = link_to "Subscribe to Notifications", subscribe_school_path(@school), method: :post, class: "btn btn-primary"
+              = link_to subscribe_school_path(@school), method: :post, class: "btn btn-primary" do
+                %i.fas.fa-bell.me-2
+                Subscribe
 
   .row
     .col-lg-8.mb-4
