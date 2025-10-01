@@ -17,6 +17,7 @@ class SchoolsController < ApplicationController
 
   def create
     @school = School.new(school_params)
+    @school_types = SchoolType.by_name
     
     if @school.save
       redirect_to @school, notice: 'School was successfully created.'

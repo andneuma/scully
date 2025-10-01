@@ -3,7 +3,9 @@
     .col-md-8.col-lg-6
       .d-flex.justify-content-between.align-items-center.mb-4
         %h1.mb-0 Edit School
-        = link_to "← Back to School", @school, class: "btn btn-outline-secondary"
+        = link_to @school, class: "btn", style: "background-color: #f8f9fa; color: #495057; border: 1px solid #dee2e6;" do
+          %i.fas.fa-arrow-left.me-2
+          Back to School
 
       .card
         .card-header.text-white{style: "background-color: #239BA7;"}
