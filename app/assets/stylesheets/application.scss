@@ -144,6 +144,8 @@ a.btn {
   border-left: none !important;
   border-right: none !important;
   outline: none !important;
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
 }
 
 .navbar.navbar-expand-lg {
@@ -174,6 +176,17 @@ nav.navbar {
   border: none !important;
   box-shadow: none !important;
   border-bottom: none !important;
+}
+
+// Ensure no gap between navbar and content
+body {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.container-fluid {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
 }
 
 /* Base styles */
