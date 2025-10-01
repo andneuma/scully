@@ -27,6 +27,13 @@
             %br
             = link_to @school.website, @school.website, target: "_blank", class: "text-decoration-none"
           
+          - if @school.tags.any?
+            %p
+              %strong Tags:
+              %br
+              - @school.tags.each do |tag|
+                %span.badge.bg-secondary.me-1.mb-1= tag.name
+          
           - if @school.last_checked
             %p
               %strong Last Checked:

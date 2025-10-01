@@ -18,6 +18,12 @@
               %p.card-text.text-muted= school.address
               %p.card-text
                 = link_to school.website, school.website, target: "_blank", class: "text-decoration-none"
+              
+              - if school.tags.any?
+                %p.card-text
+                  - school.tags.each do |tag|
+                    %span.badge.bg-secondary.me-1.mb-1= tag.name
+              
               %p.card-text
                 %small.text-muted
                   - if school.last_checked

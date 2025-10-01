@@ -32,6 +32,11 @@
               = form.url_field :website, class: "form-control", placeholder: "https://www.school-website.de"
               .form-text The website will be checked for open house announcements
 
+            .mb-3
+              = form.label :tag_names, "Tags", class: "form-label"
+              = form.text_field :tag_names, class: "form-control", placeholder: "Enter tags separated by commas (e.g., gymnasium, public, bilingual)", id: "tag-input"
+              .form-text Start typing to see existing tags, or enter new ones
+
             .d-flex.gap-2.justify-content-end
               = form.submit "Add School", class: "btn btn-primary"
               = link_to "Cancel", schools_path, class: "btn btn-secondary"

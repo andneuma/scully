@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2025_10_01_080717) do
+ActiveRecord::Schema[8.0].define(version: 2025_10_01_093151) do
   create_table "matches", force: :cascade do |t|
     t.integer "school_id", null: false
     t.string "phrase"
@@ -20,6 +20,16 @@ ActiveRecord::Schema[7.2].define(version: 2025_10_01_080717) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["school_id"], name: "index_matches_on_school_id"
+  end
+
+  create_table "school_tags", force: :cascade do |t|
+    t.integer "school_id", null: false
+    t.integer "tag_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["school_id", "tag_id"], name: "index_school_tags_on_school_id_and_tag_id", unique: true
+    t.index ["school_id"], name: "index_school_tags_on_school_id"
+    t.index ["tag_id"], name: "index_school_tags_on_tag_id"
   end
 
   create_table "schools", force: :cascade do |t|
@@ -40,6 +50,13 @@ ActiveRecord::Schema[7.2].define(version: 2025_10_01_080717) do
     t.index ["user_id"], name: "index_subscriptions_on_user_id"
   end
 
+  create_table "tags", force: :cascade do |t|
+    t.string "name", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["name"], name: "index_tags_on_name", unique: true
+  end
+
   create_table "users", force: :cascade do |t|
     t.string "email"
     t.string "password_digest"
@@ -49,6 +66,8 @@ ActiveRecord::Schema[7.2].define(version: 2025_10_01_080717) do
   end
 
   add_foreign_key "matches", "schools"
+  add_foreign_key "school_tags", "schools"
+  add_foreign_key "school_tags", "tags"
   add_foreign_key "subscriptions", "schools"
   add_foreign_key "subscriptions", "users"
 end

@@ -13,6 +13,9 @@ Rails.application.routes.draw do
   resources :users, only: [:new, :create, :show]
   resources :sessions, only: [:new, :create, :destroy]
 
+  # Tag autocomplete
+  get '/tags/autocomplete', to: 'tags#autocomplete'
+
   # Authentication routes
   get '/login', to: 'sessions#new'
   post '/login', to: 'sessions#create'
