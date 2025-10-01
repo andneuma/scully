@@ -87,6 +87,54 @@ a {
   }
 }
 
+// Remove underlines from button links
+.btn a,
+a.btn {
+  text-decoration: none !important;
+  
+  &:hover {
+    text-decoration: none !important;
+  }
+  
+  &:focus {
+    text-decoration: none !important;
+  }
+  
+  &:active {
+    text-decoration: none !important;
+  }
+}
+
+// Remove all borders and outlines from buttons
+.btn,
+.btn:hover,
+.btn:focus,
+.btn:active,
+.btn:focus-visible {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+// Specific overrides for different button types
+.btn-primary,
+.btn-warning,
+.btn-outline-primary,
+.btn-outline-danger {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  
+  &:hover,
+  &:focus,
+  &:active,
+  &:focus-visible {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+  }
+}
+
 // Remove navbar border and any default styling
 .navbar {
   border: none !important;
