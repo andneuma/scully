@@ -30,7 +30,8 @@ RSpec.describe WebsiteScraperService do
         expect(dom_snippets).to be_an(Array)
         expect(dom_snippets).not_to be_empty
         expect(dom_snippets.first).to include('Tag der offenen Tür')
-        expect(dom_snippets.first).to include('Informationstag')
+        # Check that at least one snippet contains Informationstag
+        expect(dom_snippets.any? { |snippet| snippet.include?('Informationstag') }).to be true
       end
 
       it 'returns DOM snippets containing relevant content' do
@@ -146,7 +147,7 @@ RSpec.describe WebsiteScraperService do
     let!(:school2) { create(:school, website: 'https://school2.com') }
     
     let(:html_with_match) do
-      '<html><body>Tag der offenen Tür</body></html>'
+      '<html><body><p>We invite you to our Tag der offenen Tür on March 15th.</p></body></html>'
     end
 
     before do

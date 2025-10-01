@@ -148,11 +148,15 @@ module WebsiteScraperService
       depth = 0
       
       while current && depth < 3
+        # Stop if we hit the html or body element (too high up)
+        break if current.name == 'html' || current.name == 'body'
+        
         # Get the HTML content of this element
         html_content = current.to_html
         
         # Only include if it's substantial content (not just a single word)
-        if html_content.length > 50
+        # and not too large (avoid entire page content)
+        if html_content.length > 50 && html_content.length < 5000
           dom_pieces << html_content
           break # Found substantial content, stop going up
         end

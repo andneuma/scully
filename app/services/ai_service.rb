@@ -1,46 +1,50 @@
 class AiService
   require 'httparty'
+  require 'pry'
 
   # AI prompt for date extraction (from ENV variable)
   DEFAULT_PROMPT = <<~PROMPT
-    You are a German school website parser. Extract ONLY the date of open house events from the provided HTML content.
+    Du bist ein Parser für deutsche Schulwebsites. Extrahiere NUR das Datum von Tag der offenen Tür Veranstaltungen aus dem bereitgestellten HTML-Inhalt.
     
-    Rules:
-    - Return ONLY the date in format DD.MM.YYYY
-    - If no clear date is found, return "NO_DATE"
-    - If multiple dates are found, return the first one
-    - Use current year if only day and month are provided
-    - Ignore times, focus only on dates
-    - Dates will be in german format
+    Regeln:
+    - Gib NUR das Datum im Format DD.MM.YYYY zurück (z.B. 15.05.2024)
+    - Falls kein klares Datum gefunden wird, gib "NO_DATE" zurück
+    - Falls mehrere Daten gefunden werden, gib das erste zurück
+    - Gib nur Tag und Monat zurück, falls nur Tag und Monat angegeben sind
+    - Ignoriere Uhrzeiten, konzentriere dich nur auf Daten
+    - Daten sind im deutschen Format, Monate können gegebenenfalls auch ausgeschrieben sein (z.B. 1. Mai statt 1.05.)
     
-    HTML content:
+    HTML-Inhalt:
   PROMPT
 
   def initialize
-    @api_key = ENV['HUGGINGFACE-API-KEY']
+    @api_key = ENV['HUGGINGFACE_API_KEY']
     @model = ENV.fetch('HUGGINGFACE-MODEL-ID', 'openai/gpt-oss-120b:cerebras')
     @temperature = ENV.fetch('AI-TEMPERATURE', '0.1').to_f
-    @max_tokens = ENV.fetch('AI-MAX-TOKENS', '50').to_i
+    @max_tokens = ENV.fetch('AI-MAX-TOKENS', '500').to_i
   end
 
   def extract_open_house_date(html_content)
-    return "NO_DATE" unless api_key_present?
-    
-    begin
-      prompt = build_prompt(html_content)
-      response = call_huggingface_api(prompt)
-      validate_and_parse_response(response)
-    rescue => e
-      Rails.logger.error "AI Service error: #{e.message}"
-      "NO_DATE"
+    unless api_key_present?
+      Rails.logger.warn "AI Service: HUGGINGFACE-API-KEY not found."
+      return "NO_DATE"
     end
+    
+    prompt = build_prompt(html_content)
+    response = call_huggingface_api(prompt)
+
+    return Date.parse(response.strip)
+  rescue => e
+    Rails.logger.error "AI Service error: #{e.message}"
+    "NO_DATE"
   end
 
   def extract_open_house_dates(html_pieces)
     return "NO_DATE" if html_pieces.empty?
     
     # Combine all HTML pieces
-    combined_html = html_pieces.join("\n\n---\n\n")
+    # combined_html = html_pieces.join("\n\n---\n\n")
+    combined_html = html_pieces.first
     extract_open_house_date(combined_html)
   end
 
@@ -92,26 +96,14 @@ class AiService
       reasoning = parsed_response.dig("choices", 0, "message", "reasoning")
       
       # Log reasoning for debugging (optional)
-      if reasoning.present?
-        Rails.logger.debug "AI reasoning: #{reasoning}"
-      end
+      # if reasoning.present?
+      #   Rails.logger.debug "AI reasoning: #{reasoning}"
+      # end
       
       content
     else
       Rails.logger.error "Hugging Face Router API error: #{response.code} - #{response.body}"
       nil
-    end
-  end
-
-
-  def validate_and_parse_response(response)
-    result = response&.strip
-    
-    # Validate the response format (DD.MM.YYYY)
-    if result&.match?(/\d{1,2}\.\d{1,2}\.\d{4}/)
-      result
-    else
-      "NO_DATE"
     end
   end
 end

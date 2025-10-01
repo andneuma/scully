@@ -48,6 +48,9 @@ gem "font-awesome-sass", "~> 6.0"
 # AI integration for intelligent parsing
 gem "openai", "~> 0.28"
 
+# Environment variable management
+gem "dotenv-rails"
+
 group :development, :test do
   # Static analysis for security vulnerabilities [https://brakemanscanner.org/]
   gem "brakeman", require: false

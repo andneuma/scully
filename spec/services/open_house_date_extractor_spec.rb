@@ -209,6 +209,9 @@ RSpec.describe OpenHouseDateExtractor do
     end
 
     it 'returns success result when date is found' do
+      allow(WebsiteScraperService).to receive(:scrape_and_extract_dom_snippets)
+        .and_return(['<p>Tag der offenen Tür on March 15th, 2025</p>'])
+      
       result = described_class.test_extraction(school.website)
       
       expect(result[:found]).to be true
@@ -228,6 +231,8 @@ RSpec.describe OpenHouseDateExtractor do
     end
 
     it 'returns failure result when AI extraction fails' do
+      allow(WebsiteScraperService).to receive(:scrape_and_extract_dom_snippets)
+        .and_return(['<p>Tag der offenen Tür on March 15th, 2025</p>'])
       allow(AiService).to receive(:extract_open_house_dates).and_return('NO_DATE')
       
       result = described_class.test_extraction(school.website)
