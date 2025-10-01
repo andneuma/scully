@@ -171,24 +171,6 @@ RSpec.describe OpenHouseDateExtractor do
     end
   end
 
-  describe '.extract_date_for_school' do
-    it 'calls extract_date with school website' do
-      expect(described_class).to receive(:extract_date).with(school.website)
-      described_class.extract_date_for_school(school)
-    end
-
-    it 'returns nil for school without website' do
-      school_without_website = build(:school, website: nil)
-      date = described_class.extract_date_for_school(school_without_website)
-      expect(date).to be_nil
-    end
-
-    it 'returns nil for nil school' do
-      date = described_class.extract_date_for_school(nil)
-      expect(date).to be_nil
-    end
-  end
-
   describe '.test_extraction' do
     let(:html_content) do
       <<~HTML

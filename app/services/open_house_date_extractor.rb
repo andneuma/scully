@@ -1,17 +1,30 @@
 module OpenHouseDateExtractor
-  # Extracts open house dates from school websites
+  # Extracts dates from websites along given keywords
   # 
   # This service orchestrates the complete flow:
-  # 1. Scrape website for DOM snippets containing open house keywords
-  # 2. Pass snippets to AI service for date extraction
+  # 1. Scrape given website for DOM snippets containing keywords
+  # 2. Pass snippets to AI service for prompt based date extraction (fixed return format)
   # 3. Return the extracted date or nil
   #
   # Usage:
   #   date = OpenHouseDateExtractor.extract_date('https://school.com')
   #   # Returns: "15.03.2025" or nil
 
+  def self.valid_https_url?(url)
+    uri = URI.parse(url)
+    
+    return false unless uri.scheme == 'https'
+    return false unless uri.host && uri.host.include?('.')
+    return false unless uri.host.split('.').length >= 2
+    return false if uri.host.split('.').any?(&:empty?)
+    
+    true
+  rescue URI::InvalidURIError
+    false
+  end
+
   def self.extract_date(website_url)
-    return nil unless website_url.present?
+    return nil unless valid_https_url?(website_url)
 
     begin
       dom_snippets = WebsiteScraperService.scrape_and_extract_dom_snippets(website_url)
@@ -28,12 +41,6 @@ module OpenHouseDateExtractor
       Rails.logger.error "OpenHouseDateExtractor error for #{website_url}: #{e.message}"
       nil
     end
-  end
-
-  # Convenience method for testing with a school object
-  def self.extract_date_for_school(school)
-    return nil unless school&.website.present?
-    extract_date(school.website)
   end
 
   # Test method for Rails console
@@ -68,9 +75,9 @@ module OpenHouseDateExtractor
       
       {
         found: true,
-        date: extracted_date,
-        snippets_count: dom_snippets.count,
-        dom_snippets: dom_snippets
+        date: extracted_date
+        # snippets_count: dom_snippets.count,
+        # dom_snippets: dom_snippets
       }
       
     rescue => e

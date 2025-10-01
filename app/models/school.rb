@@ -35,4 +35,14 @@ class School < ApplicationRecord
     tag_objects = names.reject(&:blank?).map { |name| Tag.find_or_create_by(name: name.strip.downcase) }
     self.tags = tag_objects
   end
+
+  # Extract open house date from the school's website and update if newer
+  def extract_open_house_date
+    extracted_date = OpenHouseDateExtractor.extract_date(website)
+
+    return nil unless extracted_date.is_a?(Date)
+    return nil if open_school_date.present? && extracted_date <= Date.parse(open_school_date)
+
+    update!(open_school_date: extracted_date)
+  end
 end
