@@ -1,40 +1,53 @@
-.hero
-  %h1 School Open House Tracker
-  %p Track "Tag der offenen Tür" events at schools and get notified when new ones are announced.
-  
-  .hero-actions
-    = link_to "Browse Schools", schools_path, class: "btn btn-primary"
-    - unless logged_in?
-      = link_to "Sign Up for Notifications", signup_path, class: "btn btn-secondary"
+.container
+  .row.justify-content-center
+    .col-lg-10
+      .jumbotron.bg-primary.text-white.text-center.py-5.mb-5.rounded
+        %h1.display-4.fw-bold School Open House Tracker
+        %p.lead Track "Tag der offenen Tür" events at schools and get notified when new ones are announced.
+        .d-flex.justify-content-center.gap-3.mt-4
+          = link_to "Browse Schools", schools_path, class: "btn btn-light btn-lg"
+          - unless logged_in?
+            = link_to "Sign Up for Notifications", signup_path, class: "btn btn-outline-light btn-lg"
 
-.dashboard
-  .dashboard-section
-    %h2 Recent Schools
-    - if @recent_schools.any?
-      .school-list
-        - @recent_schools.each do |school|
-          .school-card
-            %h3= link_to school.name, school
-            %p= school.address
-            %p
-              %small
-                Added #{time_ago_in_words(school.created_at)} ago
-    - else
-      %p
-        No schools added yet.
-        = link_to "Add the first one!", new_school_path
+.container
+  .row
+    .col-lg-6.mb-4
+      .card.h-100
+        .card-header.bg-primary.text-white
+          %h3.card-title.mb-0 Recent Schools
+        .card-body
+          - if @recent_schools.any?
+            - @recent_schools.each do |school|
+              .card.mb-3
+                .card-body
+                  %h5.card-title
+                    = link_to school.name, school, class: "text-decoration-none"
+                  %p.card-text.text-muted= school.address
+                  %p.card-text
+                    %small.text-muted
+                      Added #{time_ago_in_words(school.created_at)} ago
+          - else
+            .text-center.py-4
+              %h4.text-muted No schools added yet
+              %p.text-muted
+                = link_to "Add the first one!", new_school_path, class: "btn btn-primary"
 
-  .dashboard-section
-    %h2 Recent Matches
-    - if @recent_matches.any?
-      .match-list
-        - @recent_matches.each do |match|
-          .match-card
-            %h4= link_to match.school.name, match.school
-            %p Found: "#{match.phrase}"
-            %p
-              %small= time_ago_in_words(match.found_at) + " ago"
-            - if match.url.present?
-              %p= link_to "View Source", match.url, target: "_blank", class: "btn btn-sm"
-    - else
-      %p No matches found yet. The system will automatically check school websites for open house announcements.
+    .col-lg-6.mb-4
+      .card.h-100
+        .card-header.bg-success.text-white
+          %h3.card-title.mb-0 Recent Matches
+        .card-body
+          - if @recent_matches.any?
+            - @recent_matches.each do |match|
+              .card.mb-2.border-start.border-success.border-4
+                .card-body.py-2
+                  %h6.card-title.text-success
+                    = link_to match.school.name, match.school, class: "text-decoration-none"
+                  %p.card-text.small Found: "#{match.phrase}"
+                  %p.card-text.small.text-muted= time_ago_in_words(match.found_at) + " ago"
+                  - if match.url.present?
+                    = link_to "View Source", match.url, target: "_blank", class: "btn btn-outline-success btn-sm"
+          - else
+            .text-center.py-4
+              %h4.text-muted No matches found yet
+              %p.text-muted The system will automatically check school websites for open house announcements.

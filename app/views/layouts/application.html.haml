@@ -17,25 +17,39 @@
     = javascript_importmap_tags
 
   %body
-    %nav.navbar
-      .nav-container
-        = link_to "School Open House Tracker", root_path, class: "nav-brand"
+    %nav.navbar.navbar-expand-lg.navbar-light.bg-white.border-bottom
+      .container
+        = link_to "School Open House Tracker", root_path, class: "navbar-brand fw-bold text-primary"
         
-        .nav-links
-          = link_to "Schools", schools_path
+        %button.navbar-toggler{type: "button", "data-bs-toggle": "collapse", "data-bs-target": "#navbarNav"}
+          %span.navbar-toggler-icon
+        
+        #navbarNav.collapse.navbar-collapse
+          %ul.navbar-nav.me-auto
+            %li.nav-item
+              = link_to "Schools", schools_path, class: "nav-link"
           
-          - if logged_in?
-            = link_to "Profile", user_path(current_user)
-            = link_to "Logout", logout_path, method: :delete
-          - else
-            = link_to "Login", login_path
-            = link_to "Sign Up", signup_path
+          %ul.navbar-nav
+            - if logged_in?
+              %li.nav-item
+                = link_to "Profile", user_path(current_user), class: "nav-link"
+              %li.nav-item
+                = link_to "Logout", logout_path, method: :delete, class: "nav-link"
+            - else
+              %li.nav-item
+                = link_to "Login", login_path, class: "nav-link"
+              %li.nav-item
+                = link_to "Sign Up", signup_path, class: "nav-link"
 
-    %main.main-content
+    .container-fluid.py-4
       - if notice
-        .alert.alert-success= notice
+        .alert.alert-success.alert-dismissible.fade.show{role: "alert"}
+          = notice
+          %button.btn-close{type: "button", "data-bs-dismiss": "alert"}
       
       - if alert
-        .alert.alert-danger= alert
+        .alert.alert-danger.alert-dismissible.fade.show{role: "alert"}
+          = alert
+          %button.btn-close{type: "button", "data-bs-dismiss": "alert"}
 
       = yield

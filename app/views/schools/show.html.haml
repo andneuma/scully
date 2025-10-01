@@ -1,66 +1,82 @@
-.page-header
-  %h1= @school.name
-  .page-actions
-    = link_to "← Back to Schools", schools_path
-    - if logged_in?
-      = link_to "Edit", edit_school_path(@school), class: "btn btn-secondary"
-      - if current_user.subscribed_to?(@school)
-        = link_to "Unsubscribe", unsubscribe_school_path(@school), method: :delete, class: "btn btn-secondary"
-      - else
-        = link_to "Subscribe to Notifications", subscribe_school_path(@school), method: :post, class: "btn btn-primary"
-
-.school-details
-  .school-info
-    %h3 School Information
-    %p
-      %strong Address:
-      %br
-      = simple_format(@school.address)
-    %p
-      %strong Website:
-      %br
-      = link_to @school.website, @school.website, target: "_blank"
-    
-    - if @school.last_checked
-      %p
-        %strong Last Checked:
-        = time_ago_in_words(@school.last_checked) + " ago"
-    - else
-      %p
-        %strong Status:
-        Not yet checked for open house events
-
-  .recent-matches
-    %h3 Recent Open House Matches
-    - if @recent_matches.any?
-      .match-list
-        - @recent_matches.each do |match|
-          .match-item
-            %h4 Found: "#{match.phrase}"
-            %p
-              %strong When:
-              = match.found_at.strftime("%B %d, %Y at %I:%M %p")
-            - if match.url.present?
-              %p= link_to "View Source Page", match.url, target: "_blank", class: "btn btn-sm"
-            - if match.notified?
-              %p
-                %small.text-muted ✓ Subscribers notified
+.container
+  .row.mb-4
+    .col
+      .d-flex.justify-content-between.align-items-center
+        %h1.mb-0= @school.name
+        .d-flex.gap-2
+          = link_to "← Back to Schools", schools_path, class: "btn btn-outline-secondary"
+          - if logged_in?
+            = link_to "Edit", edit_school_path(@school), class: "btn btn-outline-secondary"
+            - if current_user.subscribed_to?(@school)
+              = link_to "Unsubscribe", unsubscribe_school_path(@school), method: :delete, class: "btn btn-outline-danger"
             - else
-              %p
-                %small.text-warning ⏳ Notification pending
-    - else
-      %p No open house events found yet. The system will automatically check this school's website periodically.
+              = link_to "Subscribe to Notifications", subscribe_school_path(@school), method: :post, class: "btn btn-primary"
 
-  .subscription-info
-    %h3 Notifications
-    - if logged_in?
-      - if current_user.subscribed_to?(@school)
-        %p.alert.alert-success ✓ You are subscribed to notifications for this school.
-      - else
-        %p Subscribe to get notified when new open house events are found for this school.
-    - else
-      %p
-        = link_to "Sign up", signup_path
-        or
-        = link_to "log in", login_path
-        to subscribe to notifications.
+  .row
+    .col-lg-4.mb-4
+      .card
+        .card-header.bg-primary.text-white
+          %h3.card-title.mb-0 School Information
+        .card-body
+          %p
+            %strong Address:
+            %br
+            = simple_format(@school.address)
+          %p
+            %strong Website:
+            %br
+            = link_to @school.website, @school.website, target: "_blank", class: "text-decoration-none"
+          
+          - if @school.last_checked
+            %p
+              %strong Last Checked:
+              = time_ago_in_words(@school.last_checked) + " ago"
+          - else
+            %p
+              %strong Status:
+              Not yet checked for open house events
+
+    .col-lg-8.mb-4
+      .card
+        .card-header.bg-success.text-white
+          %h3.card-title.mb-0 Recent Open House Matches
+        .card-body
+          - if @recent_matches.any?
+            - @recent_matches.each do |match|
+              .card.mb-2.border-start.border-success.border-4
+                .card-body.py-2
+                  %h6.card-title.text-success Found: "#{match.phrase}"
+                  %p.card-text.small
+                    %strong When:
+                    = match.found_at.strftime("%B %d, %Y at %I:%M %p")
+                  - if match.url.present?
+                    %p= link_to "View Source Page", match.url, target: "_blank", class: "btn btn-outline-success btn-sm"
+                  - if match.notified?
+                    %p
+                      %small.text-muted ✓ Subscribers notified
+                  - else
+                    %p
+                      %small.text-warning ⏳ Notification pending
+          - else
+            .text-center.py-4
+              %h4.text-muted No open house events found yet
+              %p.text-muted The system will automatically check this school's website periodically.
+
+  .row
+    .col-12
+      .card
+        .card-header.bg-info.text-white
+          %h3.card-title.mb-0 Notifications
+        .card-body
+          - if logged_in?
+            - if current_user.subscribed_to?(@school)
+              .alert.alert-success
+                ✓ You are subscribed to notifications for this school.
+            - else
+              %p Subscribe to get notified when new open house events are found for this school.
+          - else
+            %p
+              = link_to "Sign up", signup_path
+              or
+              = link_to "log in", login_path
+              to subscribe to notifications.

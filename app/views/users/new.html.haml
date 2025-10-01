@@ -1,37 +1,41 @@
-.auth-container
-  %h1 Sign Up
+.container
+  .row.justify-content-center
+    .col-md-6.col-lg-4
+      .card
+        .card-header.bg-success.text-white.text-center
+          %h1.h3.mb-0 Sign Up
+        .card-body
+          = form_with model: @user, local: true do |form|
+            - if @user.errors.any?
+              .alert.alert-danger
+                %h4
+                  = pluralize(@user.errors.count, "error")
+                  prohibited this account from being created:
+                %ul.mb-0
+                  - @user.errors.full_messages.each do |message|
+                    %li= message
 
-  = form_with model: @user, local: true, class: "form" do |form|
-    - if @user.errors.any?
-      .alert.alert-danger
-        %h4
-          = pluralize(@user.errors.count, "error")
-          prohibited this account from being created:
-        %ul
-          - @user.errors.full_messages.each do |message|
-            %li= message
+            .mb-3
+              = form.label :name, class: "form-label"
+              = form.text_field :name, class: "form-control", placeholder: "Your full name"
 
-    .form-group
-      = form.label :name, class: "form-label"
-      = form.text_field :name, class: "form-control", placeholder: "Your full name"
+            .mb-3
+              = form.label :email, class: "form-label"
+              = form.email_field :email, class: "form-control", placeholder: "your@email.com"
 
-    .form-group
-      = form.label :email, class: "form-label"
-      = form.email_field :email, class: "form-control", placeholder: "your@email.com"
+            .mb-3
+              = form.label :password, class: "form-label"
+              = form.password_field :password, class: "form-control"
+              .form-text Minimum 6 characters
 
-    .form-group
-      = form.label :password, class: "form-label"
-      = form.password_field :password, class: "form-control"
-      %small.form-text Minimum 6 characters
+            .mb-3
+              = form.label :password_confirmation, "Confirm Password", class: "form-label"
+              = form.password_field :password_confirmation, class: "form-control"
 
-    .form-group
-      = form.label :password_confirmation, "Confirm Password", class: "form-label"
-      = form.password_field :password_confirmation, class: "form-control"
+            .d-grid
+              = form.submit "Sign Up", class: "btn btn-success"
 
-    .form-actions
-      = form.submit "Sign Up", class: "btn btn-primary"
-
-  .auth-links
-    %p
-      Already have an account?
-      = link_to "Log in", login_path
+        .card-footer.text-center
+          %p.mb-0
+            Already have an account?
+            = link_to "Log in", login_path, class: "text-decoration-none"

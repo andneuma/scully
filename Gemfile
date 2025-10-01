@@ -35,6 +35,11 @@ gem "bcrypt", "~> 3.1.7"
 # HAML for cleaner templates
 gem "haml-rails"
 
+# Bootstrap 5 for styling
+gem "bootstrap", "~> 5.3"
+gem "dartsass-rails", "~> 0.5"
+gem "sassc-rails", "~> 2.1"
+
 group :development, :test do
   # Static analysis for security vulnerabilities [https://brakemanscanner.org/]
   gem "brakeman", require: false
