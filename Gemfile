@@ -43,6 +43,11 @@ gem "sassc-rails", "~> 2.1"
 # Font Awesome for icons
 gem "font-awesome-sass", "~> 6.0"
 
+# Web scraping and parsing (nokogiri already included above)
+
+# AI integration for intelligent parsing
+gem "openai", "~> 0.28"
+
 group :development, :test do
   # Static analysis for security vulnerabilities [https://brakemanscanner.org/]
   gem "brakeman", require: false
