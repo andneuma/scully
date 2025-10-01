@@ -4,7 +4,7 @@ class School < ApplicationRecord
   has_many :users, through: :subscriptions
 
   validates :name, presence: true
-  validates :website, presence: true, format: { with: URI::DEFAULT_PARSER.make_regexp(%w[http https]) }
+  validates :website, presence: true, format: { with: URI::RFC2396_PARSER.make_regexp(%w[http https]) }
   validates :address, presence: true
 
   def recent_matches
