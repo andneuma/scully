@@ -40,6 +40,9 @@ gem "bootstrap", "~> 5.3"
 gem "dartsass-rails", "~> 0.5"
 gem "sassc-rails", "~> 2.1"
 
+# Font Awesome for icons
+gem "font-awesome-sass", "~> 6.0"
+
 group :development, :test do
   # Static analysis for security vulnerabilities [https://brakemanscanner.org/]
   gem "brakeman", require: false

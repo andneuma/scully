@@ -4,7 +4,9 @@
       .d-flex.justify-content-between.align-items-center
         %h1.mb-0 Schools
         - if logged_in?
-          = link_to "Add New School", new_school_path, class: "btn btn-primary"
+          = link_to new_school_path, class: "btn btn-primary" do
+            %i.fas.fa-plus-circle.me-2
+            Add New School
 
 - if @schools.any?
   .container
@@ -56,7 +58,9 @@
             %h2.card-title.text-muted No schools added yet
             %p.card-text Be the first to add a school to track open house events!
             - if logged_in?
-              = link_to "Add First School", new_school_path, class: "btn btn-primary"
+              = link_to new_school_path, class: "btn btn-primary" do
+                %i.fas.fa-plus-circle.me-2
+                Add First School
             - else
               %p
                 = link_to "Sign up", signup_path

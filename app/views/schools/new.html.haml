@@ -3,7 +3,9 @@
     .col-md-8.col-lg-6
       .d-flex.justify-content-between.align-items-center.mb-4
         %h1.mb-0 Add New School
-        = link_to "← Back to Schools", schools_path, class: "btn btn-outline-secondary"
+        = link_to schools_path, class: "btn btn-outline-secondary" do
+          %i.fas.fa-arrow-left.me-2
+          Back to Schools
 
       .card
         .card-header.text-white{style: "background-color: #239BA7;"}

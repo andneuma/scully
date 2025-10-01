@@ -8,6 +8,11 @@ $light: #ECECBB;
 
 @import "bootstrap";
 
+// Font Awesome configuration
+$fa-font-path: "font-awesome";
+
+@import "font-awesome";
+
 // Custom color palette
 :root {
   --primary-mint: #7ADAA5;

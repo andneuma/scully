@@ -4,9 +4,13 @@
       .d-flex.justify-content-between.align-items-center
         %h1.mb-0= @school.name
         .d-flex.gap-2
-          = link_to "← Back to Schools", schools_path, class: "btn btn-outline-secondary"
+          = link_to schools_path, class: "btn", style: "background-color: #f8f9fa; color: #495057; border: 1px solid #dee2e6;" do
+            %i.fas.fa-arrow-left.me-2
+            Back to Schools
           - if logged_in?
-            = link_to "Edit", edit_school_path(@school), class: "btn btn-outline-secondary"
+            = link_to edit_school_path(@school), class: "btn", style: "background-color: #f8f9fa; color: #495057; border: 1px solid #dee2e6;" do
+              %i.fas.fa-pencil.me-2
+              Edit
             - if current_user.subscribed_to?(@school)
               = link_to "Unsubscribe", unsubscribe_school_path(@school), method: :delete, class: "btn btn-outline-danger"
             - else

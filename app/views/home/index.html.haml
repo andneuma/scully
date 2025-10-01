@@ -30,7 +30,9 @@
             .text-center.py-4
               %h4.text-muted No schools added yet
               %p.text-muted
-                = link_to "Add the first one!", new_school_path, class: "btn btn-primary"
+                = link_to new_school_path, class: "btn btn-primary" do
+                  %i.fas.fa-plus-circle.me-2
+                  Add the first one!
 
     .col-lg-6.mb-4
       .card.h-100
