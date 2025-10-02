@@ -12,6 +12,7 @@ $ultra-violet-2: #5b618a;
 $powder-blue: #9eadc8;
 $light-green: #b9e28c;
 $pear: #d6d84f;
+$crimson-red: #8b4a6b;  // A muted red that fits the ultra-violet palette
 
 // Add custom colors to Bootstrap theme colors BEFORE importing Bootstrap
 $theme-colors: (
@@ -19,7 +20,8 @@ $theme-colors: (
   "ultra-violet-2": $ultra-violet-2,
   "powder-blue": $powder-blue,
   "light-green": $light-green,
-  "pear": $pear
+  "pear": $pear,
+  "crimson-red": $crimson-red
 );
 
 @import "bootstrap";
@@ -261,3 +263,55 @@ body {
 /* Navbar spacing fixes - using Bootstrap utility classes in views */
 
 /* School cards layout improvements - using Bootstrap utility classes in views */
+
+/* Form button styling fixes - all buttons should darken on hover with white text */
+.btn.bg-crimson-red {
+  background-color: $crimson-red !important;
+  border: none !important;
+  color: white !important;
+  
+  &:hover {
+    background-color: darken($crimson-red, 15%) !important;
+    color: white !important;
+  }
+  
+  &:focus {
+    background-color: darken($crimson-red, 15%) !important;
+    color: white !important;
+    box-shadow: 0 0 0 0.2rem rgba(139, 74, 107, 0.25) !important;
+  }
+}
+
+.btn.bg-powder-blue {
+  background-color: $powder-blue !important;
+  border: none !important;
+  color: white !important;
+  
+  &:hover {
+    background-color: darken($powder-blue, 15%) !important;
+    color: white !important;
+  }
+  
+  &:focus {
+    background-color: darken($powder-blue, 15%) !important;
+    color: white !important;
+    box-shadow: 0 0 0 0.2rem rgba(158, 173, 200, 0.25) !important;
+  }
+}
+
+.btn.btn-outline-secondary {
+  background-color: #6c757d !important;
+  border: none !important;
+  color: white !important;
+  
+  &:hover {
+    background-color: darken(#6c757d, 15%) !important;
+    color: white !important;
+  }
+  
+  &:focus {
+    background-color: darken(#6c757d, 15%) !important;
+    color: white !important;
+    box-shadow: 0 0 0 0.2rem rgba(108, 117, 125, 0.25) !important;
+  }
+}

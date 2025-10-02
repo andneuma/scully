@@ -45,7 +45,7 @@
         .form-text= t('schools.tags_help')
 
       .d-flex.gap-2.justify-content-end
-        = form.submit submit_text, class: "btn btn-primary"
-        = link_to cancel_text, cancel_path, class: "btn btn-secondary"
+        = form.submit submit_text, class: "btn bg-powder-blue text-white"
+        = link_to cancel_text, cancel_path, class: "btn btn-outline-secondary"
         - if show_delete
-          = link_to t('schools.delete_school'), school, method: :delete, confirm: t('schools.delete_confirmation'), class: "btn btn-danger", data: { "turbo-method": :delete }
+          = link_to t('schools.delete_school'), school, method: :delete, confirm: t('schools.delete_confirmation'), class: "btn bg-crimson-red text-white", data: { "turbo-method": :delete }

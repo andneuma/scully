@@ -4,7 +4,7 @@
       .d-flex.justify-content-between.align-items-center
         %h1.mb-0= t('schools.title')
         - if logged_in?
-          = link_to new_school_path, class: "btn btn-primary" do
+          = link_to new_school_path, class: "btn bg-powder-blue text-white" do
             %i.fas.fa-plus-circle.me-2
             = t('schools.new_school')
 
@@ -22,7 +22,7 @@
             %h2.card-title.text-muted= t('schools.no_schools')
             %p.card-text= t('schools.be_first_to_add')
             - if logged_in?
-              = link_to new_school_path, class: "btn btn-primary" do
+              = link_to new_school_path, class: "btn bg-powder-blue text-white" do
                 %i.fas.fa-plus-circle.me-2
                 = t('schools.add_first_school')
             - else

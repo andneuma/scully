@@ -2,7 +2,7 @@
   .card.h-100
     .card-body
       .d-flex.justify-content-between.align-items-center.mb-3
-        %h5.card-title.mb-0
+        %h5.card-title.mb-4
           = link_to school.name, school, class: "text-decoration-none"
         - if logged_in?
           - if current_user.subscribed_to?(school)
