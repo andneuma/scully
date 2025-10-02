@@ -4,53 +4,8 @@
       = link_to schools_path, class: "btn btn-light mb-3" do
         %i.fas.fa-arrow-left.me-2
         = t('navigation.back')
-      %h1.mb-0= @school.name
-
-  .row
-    .col-lg-8.mb-4
-      .card
-        .card-header.bg-ultra-violet.text-white
-          %h3.card-title.mb-0= t('schools.school_details')
-        .card-body
-          %p
-            %strong= "#{t('schools.address')}:"
-            %br
-            = simple_format(@school.address)
-          %p
-            %strong= "#{t('schools.website')}:"
-            %br
-            = link_to @school.website, @school.website, target: "_blank", class: "text-decoration-none"
-          
-          - if @school.school_type
-            %p
-              %strong= "#{t('schools.school_type')}:"
-              %br
-              = @school.school_type.name
-              - if @school.school_type.federal?
-                %span.badge.bg-powder-blue.ms-2= t('schools.school_types.federal')
-          - else
-            %p
-              %strong= "#{t('schools.school_type')}:"
-              %br
-              %span.text-muted= t('schools.not_assigned')
-          
-          - if @school.tags.any?
-            %p
-              %strong= "#{t('schools.tags')}:"
-              %br
-              - @school.tags.each do |tag|
-                %span.badge.bg-secondary.me-1.mb-1= tag.name
-          
-          - if @school.open_school_date
-            %p
-              %strong= "#{t('schools.open_school_date')}:"
-              = @school.open_school_date
-          - else
-            %p
-              %strong= "#{t('schools.open_school_date')}:"
-              %span.text-muted= t('schools.open_date_not_specified')
-
-    .col-lg-4.mb-4
+      %h1.mb-4= @school.name
+      
       - if logged_in?
         .d-flex.gap-2.mb-3
           = link_to edit_school_path(@school), class: "btn bg-powder-blue text-white" do
@@ -64,16 +19,52 @@
             = button_to subscribe_school_path(@school), method: :post, class: "btn bg-powder-blue text-white", data: { "turbo-method": :post, "confirm": t('schools.confirm_subscribe', school_name: @school.name) } do
               %i.far.fa-star.me-2
               = t('navigation.subscribe')
-      
-      .card.mb-4
-        .card-header.bg-powder-blue.text-white
-          %h3.card-title.mb-0= t('schools.website_dates')
+
+  .row
+    .col-lg-10.mb-4
+      .card
+        .card-header.bg-ultra-violet.text-white
+          %h3.card-title.mb-0= t('schools.school_details')
         .card-body
-          - if @school.website_dates.present?
-            %p
-              %strong= t('schools.scraped_information')
-              %br
-              = simple_format(@school.website_dates)
-          - else
-            %p.text-muted= t('schools.no_website_dates')
-            %p.small.text-muted= t('schools.website_dates_explanation')
+          .row
+            .col-md-6
+              %p
+                %strong= "#{t('schools.address')}:"
+                %br
+                = simple_format(@school.address)
+              %p
+                %strong= "#{t('schools.website')}:"
+                %br
+                = link_to @school.website, @school.website, target: "_blank", class: "text-decoration-none"
+              
+              - if @school.school_type
+                %p
+                  %strong= "#{t('schools.school_type')}:"
+                  %br
+                  = @school.school_type.name
+                  - if @school.school_type.federal?
+                    %span.badge.bg-powder-blue.ms-2= t('schools.school_types.federal')
+              - else
+                %p
+                  %strong= "#{t('schools.school_type')}:"
+                  %br
+                  %span.text-muted= t('schools.not_assigned')
+              
+              - if @school.tags.any?
+                %p
+                  %strong= "#{t('schools.tags')}:"
+                  %br
+                  - @school.tags.each do |tag|
+                    %span.badge.bg-secondary.me-1.mb-1= tag.name
+              
+              - if @school.open_school_date
+                %p
+                  %strong= "#{t('schools.open_school_date')}:"
+                  = @school.open_school_date
+              - else
+                %p
+                  %strong= "#{t('schools.open_school_date')}:"
+                  %span.text-muted= t('schools.open_date_not_specified')
+            
+            .col-md-6
+              = render 'map', school: @school

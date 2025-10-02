@@ -1,0 +1,32 @@
+- if school.coordinates_present?
+  #school-map{data: {latitude: school.latitude, longitude: school.longitude, school_name: school.name}, style: "height: 300px; width: 100%;"}
+- else
+  .text-center.py-4
+    %i.fas.fa-map-marker-alt.fa-2x.text-muted.mb-2
+    %p.text-muted.mb-1= t('schools.no_coordinates_available')
+    %p.small.text-muted= t('schools.coordinates_explanation')
+
+:javascript
+  document.addEventListener('DOMContentLoaded', function() {
+    const mapElement = document.getElementById('school-map');
+    if (mapElement) {
+      const latitude = parseFloat(mapElement.dataset.latitude);
+      const longitude = parseFloat(mapElement.dataset.longitude);
+      const schoolName = mapElement.dataset.schoolName;
+      
+      // Initialize the map
+      const map = L.map('school-map').setView([latitude, longitude], 15);
+      
+      // Add OpenStreetMap tiles
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        maxZoom: 19
+      }).addTo(map);
+      
+      // Add a marker for the school
+      const schoolMarker = L.marker([latitude, longitude]).addTo(map);
+      
+      // Add popup with school name
+      schoolMarker.bindPopup(schoolName).openPopup();
+    }
+  });
