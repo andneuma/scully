@@ -1,6 +1,10 @@
 require 'rails_helper'
 
 RSpec.describe 'I18n functionality' do
+  before do
+    I18n.locale = :de
+  end
+
   describe 'default locale' do
     it 'uses German as default locale' do
       expect(I18n.default_locale).to eq(:de)

@@ -18,6 +18,9 @@ Rails.application.routes.draw do
 
   # Tag autocomplete
   get '/tags/autocomplete', to: 'tags#autocomplete'
+  
+  # Language switching
+  get '/locale', to: 'locales#update'
 
   # Authentication routes
   get '/login', to: 'sessions#new'

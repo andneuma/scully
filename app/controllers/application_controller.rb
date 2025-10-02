@@ -3,8 +3,13 @@ class ApplicationController < ActionController::Base
   allow_browser versions: :modern
 
   before_action :current_user
+  before_action :set_locale
 
   private
+
+  def set_locale
+    I18n.locale = session[:locale] || I18n.default_locale
+  end
 
   def current_user
     @current_user ||= User.find(session[:user_id]) if session[:user_id]

@@ -142,6 +142,7 @@ en:
     access_denied: "Access denied"
     something_went_wrong: "Something went wrong"
     try_again: "Please try again"
+    invalid_language: "Invalid language selected"
   
   # Date and time
   date:
@@ -244,3 +245,10 @@ en:
     to: "to"
     entries: "entries"
     or: "or"
+  
+  # Language selector
+  language:
+    select: "Select Language"
+    german: "Deutsch"
+    english: "English"
+    current: "Current Language"

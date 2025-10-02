@@ -142,6 +142,7 @@ de:
     access_denied: "Zugriff verweigert"
     something_went_wrong: "Etwas ist schiefgelaufen"
     try_again: "Bitte versuchen Sie es erneut"
+    invalid_language: "Ungültige Sprache ausgewählt"
   
   # Date and time
   date:
@@ -244,3 +245,10 @@ de:
     to: "bis"
     entries: "Einträge"
     or: "oder"
+  
+  # Language selector
+  language:
+    select: "Sprache wählen"
+    german: "Deutsch"
+    english: "English"
+    current: "Aktuelle Sprache"
