@@ -1,6 +1,23 @@
 de:
   # Application-wide translations
   app_name: "Schul-Tracker"
+
+  # Home page translations
+  home:
+    title: "Schul-Tracker für Tag der offenen Tür"
+    description: "Verfolgen Sie \"Tag der offenen Tür\"-Events an Schulen und erhalten Sie Benachrichtigungen über neue Ankündigungen."
+    browse_schools: "Schulen durchsuchen"
+    sign_up_notifications: "Für Benachrichtigungen anmelden"
+    recent_schools: "Aktuelle Schulen"
+    recent_matches: "Aktuelle Übereinstimmungen"
+    added_ago: "Vor %{time} hinzugefügt"
+    no_schools_yet: "Noch keine Schulen hinzugefügt"
+    add_first_school: "Erste hinzufügen!"
+    found_phrase: "Gefunden: \"%{phrase}\""
+    found_ago: "vor %{time}"
+    view_source: "Quelle anzeigen"
+    no_matches_yet: "Noch keine Übereinstimmungen gefunden"
+    automatic_checking: "Das System wird automatisch Schulwebsites auf Tag der offenen Tür-Ankündigungen überprüfen."
   
   # Navigation and common elements
   navigation:

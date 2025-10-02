@@ -1,6 +1,23 @@
 en:
   # Application-wide translations
   app_name: "School Tracker"
+
+  # Home page translations
+  home:
+    title: "School Open House Tracker"
+    description: "Track \"Tag der offenen Tür\" events at schools and get notified when new ones are announced."
+    browse_schools: "Browse Schools"
+    sign_up_notifications: "Sign Up for Notifications"
+    recent_schools: "Recent Schools"
+    recent_matches: "Recent Matches"
+    added_ago: "Added %{time} ago"
+    no_schools_yet: "No schools added yet"
+    add_first_school: "Add the first one!"
+    found_phrase: "Found: \"%{phrase}\""
+    found_ago: "%{time} ago"
+    view_source: "View Source"
+    no_matches_yet: "No matches found yet"
+    automatic_checking: "The system will automatically check school websites for open house announcements."
   
   # Navigation and common elements
   navigation:

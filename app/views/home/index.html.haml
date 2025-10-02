@@ -2,19 +2,19 @@
   .row.justify-content-center
     .col-lg-10
       .jumbotron.text-white.text-center.py-5.mb-5.rounded{style: "background-color: #239BA7;"}
-        %h1.display-4.fw-bold School Open House Tracker
-        %p.lead Track "Tag der offenen Tür" events at schools and get notified when new ones are announced.
+        %h1.display-4.fw-bold= t('home.title')
+        %p.lead= t('home.description')
         .d-flex.justify-content-center.gap-3.mt-4
-          = link_to "Browse Schools", schools_path, class: "btn btn-warning btn-lg text-dark fw-bold"
+          = link_to t('home.browse_schools'), schools_path, class: "btn btn-warning btn-lg text-dark fw-bold"
           - unless logged_in?
-            = link_to "Sign Up for Notifications", signup_path, class: "btn btn-warning btn-lg text-dark fw-bold"
+            = link_to t('home.sign_up_notifications'), signup_path, class: "btn btn-warning btn-lg text-dark fw-bold"
 
 .container
   .row
     .col-lg-6.mb-4
       .card.h-100
         .card-header.text-white{style: "background-color: #239BA7;"}
-          %h3.card-title.mb-0 Recent Schools
+          %h3.card-title.mb-0= t('home.recent_schools')
         .card-body
           - if @recent_schools.any?
             - @recent_schools.each do |school|
@@ -25,19 +25,19 @@
                   %p.card-text.text-muted= school.address
                   %p.card-text
                     %small.text-muted
-                      Added #{time_ago_in_words(school.created_at)} ago
+                      = t('home.added_ago', time: time_ago_in_words(school.created_at))
           - else
             .text-center.py-4
-              %h4.text-muted No schools added yet
+              %h4.text-muted= t('home.no_schools_yet')
               %p.text-muted
                 = link_to new_school_path, class: "btn btn-primary" do
                   %i.fas.fa-plus-circle.me-2
-                  Add the first one!
+                  = t('home.add_first_school')
 
     .col-lg-6.mb-4
       .card.h-100
         .card-header.text-white{style: "background-color: #7ADAA5;"}
-          %h3.card-title.mb-0 Recent Matches
+          %h3.card-title.mb-0= t('home.recent_matches')
         .card-body
           - if @recent_matches.any?
             - @recent_matches.each do |match|
@@ -45,11 +45,11 @@
                 .card-body.py-2
                   %h6.card-title.text-success
                     = link_to match.school.name, match.school, class: "text-decoration-none"
-                  %p.card-text.small Found: "#{match.phrase}"
-                  %p.card-text.small.text-muted= time_ago_in_words(match.found_at) + " ago"
+                  %p.card-text.small= t('home.found_phrase', phrase: match.phrase)
+                  %p.card-text.small.text-muted= t('home.found_ago', time: time_ago_in_words(match.found_at))
                   - if match.url.present?
-                    = link_to "View Source", match.url, target: "_blank", class: "btn btn-outline-success btn-sm"
+                    = link_to t('home.view_source'), match.url, target: "_blank", class: "btn btn-outline-success btn-sm"
           - else
             .text-center.py-4
-              %h4.text-muted No matches found yet
-              %p.text-muted The system will automatically check school websites for open house announcements.
+              %h4.text-muted= t('home.no_matches_yet')
+              %p.text-muted= t('home.automatic_checking')
