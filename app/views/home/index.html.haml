@@ -1,7 +1,7 @@
 .container
   .row.justify-content-center
     .col-lg-10
-      .jumbotron.text-white.text-center.py-5.mb-5.rounded{style: "background-color: #239BA7;"}
+      .jumbotron.text-white.text-center.py-5.mb-5.rounded{style: "background-color: #5b507a;"}
         %h1.display-4.fw-bold= t('home.title')
         %p.lead= t('home.description')
         .d-flex.justify-content-center.gap-3.mt-4
@@ -13,7 +13,7 @@
   .row
     .col-lg-6.mb-4
       .card.h-100
-        .card-header.text-white{style: "background-color: #239BA7;"}
+        .card-header.text-white{style: "background-color: #5b507a;"}
           %h3.card-title.mb-0= t('home.recent_schools')
         .card-body
           - if @recent_schools.any?
@@ -36,7 +36,7 @@
 
     .col-lg-6.mb-4
       .card.h-100
-        .card-header.text-white{style: "background-color: #7ADAA5;"}
+        .card-header.text-white{style: "background-color: #b9e28c; color: #2c3e50;"}
           %h3.card-title.mb-0= t('home.recent_matches')
         .card-body
           - if @recent_matches.any?

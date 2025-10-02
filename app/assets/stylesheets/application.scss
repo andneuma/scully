@@ -1,10 +1,10 @@
-// Custom Bootstrap theme
-$primary: #239BA7;
-$secondary: #7ADAA5;
-$success: #7ADAA5;
-$info: #239BA7;
-$warning: #E1AA36;
-$light: #ECECBB;
+// Custom Bootstrap theme - Ultra Violet Palette
+$primary: #5b507a;        // ultra-violet
+$secondary: #5b618a;       // ultra-violet-2
+$success: #b9e28c;         // light-green
+$info: #9eadc8;           // powder-blue
+$warning: #d6d84f;         // pear
+$light: #f8f9fa;           // clean light gray
 
 @import "bootstrap";
 
@@ -13,42 +13,43 @@ $fa-font-path: "font-awesome";
 
 @import "font-awesome";
 
-// Custom color palette
+// Custom color palette - Ultra Violet Palette
 :root {
-  --primary-mint: #7ADAA5;
-  --primary-teal: #239BA7;
-  --primary-cream: #ECECBB;
-  --primary-orange: #E1AA36;
+  --ultra-violet: #5b507a;
+  --ultra-violet-2: #5b618a;
+  --powder-blue: #9eadc8;
+  --light-green: #b9e28c;
+  --pear: #d6d84f;
   
   // Bootstrap color overrides
-  --bs-primary: #239BA7;
-  --bs-secondary: #7ADAA5;
-  --bs-success: #7ADAA5;
-  --bs-info: #239BA7;
-  --bs-warning: #E1AA36;
-  --bs-light: #ECECBB;
+  --bs-primary: #5b507a;
+  --bs-secondary: #5b618a;
+  --bs-success: #b9e28c;
+  --bs-info: #9eadc8;
+  --bs-warning: #d6d84f;
+  --bs-light: #f8f9fa;
 }
 
-// Custom styles for the color palette
+// Custom styles for the Ultra Violet palette
 .btn-primary {
-  background-color: #239BA7;
+  background-color: #5b507a;
   border: none;
   color: white;
   font-weight: 600;
   
   &:hover {
-    background-color: #1e8a94;
+    background-color: #4a4263;
   }
 }
 
 .btn-warning {
-  background-color: #E1AA36;
+  background-color: #d6d84f;
   border: none;
   color: #2c3e50;
   font-weight: 600;
   
   &:hover {
-    background-color: #d19a2e;
+    background-color: #c9cb3e;
   }
 }
 
@@ -57,7 +58,7 @@ $fa-font-path: "font-awesome";
 }
 
 .alert-success {
-  background-color: #7ADAA5;
+  background-color: #b9e28c;
   border: none;
   color: #2c3e50;
   font-weight: 500;
