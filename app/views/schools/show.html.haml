@@ -6,116 +6,116 @@
         .d-flex.gap-2
           = link_to schools_path, class: "btn", style: "background-color: #f8f9fa; color: #495057; border: 1px solid #dee2e6;" do
             %i.fas.fa-arrow-left.me-2
-            Back to Schools
+            = t('navigation.back')
           - if logged_in?
             = link_to edit_school_path(@school), class: "btn", style: "background-color: #f8f9fa; color: #495057; border: 1px solid #dee2e6;" do
               %i.fas.fa-pencil.me-2
-              Edit
+              = t('navigation.edit')
             - if current_user.subscribed_to?(@school)
-              = link_to "Unsubscribe", unsubscribe_school_path(@school), method: :delete, class: "btn btn-outline-danger", data: { "turbo-method": :delete }
+              = link_to t('navigation.unsubscribe'), unsubscribe_school_path(@school), method: :delete, class: "btn btn-outline-danger", data: { "turbo-method": :delete }
             - else
               = link_to subscribe_school_path(@school), method: :post, class: "btn btn-primary" do
                 %i.fas.fa-bell.me-2
-                Subscribe
+                = t('navigation.subscribe')
 
   .row
     .col-lg-8.mb-4
       .card
         .card-header.bg-primary.text-white
-          %h3.card-title.mb-0 School Information
+          %h3.card-title.mb-0= t('schools.school_details')
         .card-body
           %p
-            %strong Address:
+            %strong= "#{t('schools.address')}:"
             %br
             = simple_format(@school.address)
           %p
-            %strong Website:
+            %strong= "#{t('schools.website')}:"
             %br
             = link_to @school.website, @school.website, target: "_blank", class: "text-decoration-none"
           
           - if @school.school_type
             %p
-              %strong School Type:
+              %strong= "#{t('schools.school_type')}:"
               %br
               = @school.school_type.name
               - if @school.school_type.federal?
-                %span.badge.bg-info.ms-2 Federal
+                %span.badge.bg-info.ms-2= t('schools.school_types.federal')
           - else
             %p
-              %strong School Type:
+              %strong= "#{t('schools.school_type')}:"
               %br
-              %span.text-muted Not assigned
+              %span.text-muted= t('schools.not_assigned')
           
           - if @school.tags.any?
             %p
-              %strong Tags:
+              %strong= "#{t('schools.tags')}:"
               %br
               - @school.tags.each do |tag|
                 %span.badge.bg-secondary.me-1.mb-1= tag.name
           
           - if @school.open_school_date
             %p
-              %strong Open School Date:
+              %strong= "#{t('schools.open_school_date')}:"
               = @school.open_school_date
           - else
             %p
-              %strong Open School Date:
-              %span.text-muted Not specified
+              %strong= "#{t('schools.open_school_date')}:"
+              %span.text-muted= t('schools.open_date_not_specified')
 
     .col-lg-4.mb-4
       .card.mb-4
         .card-header.bg-info.text-white
-          %h3.card-title.mb-0 Website Scraped Dates
+          %h3.card-title.mb-0= t('schools.website_dates')
         .card-body
           - if @school.website_dates.present?
             %p
-              %strong Scraped Information:
+              %strong= t('schools.scraped_information')
               %br
               = simple_format(@school.website_dates)
           - else
-            %p.text-muted No website date information available yet.
-            %p.small.text-muted This field will be populated by the cycling job when scraping the website.
+            %p.text-muted= t('schools.no_website_dates')
+            %p.small.text-muted= t('schools.website_dates_explanation')
 
       .card
         .card-header.bg-success.text-white
-          %h3.card-title.mb-0 Recent Open House Matches
+          %h3.card-title.mb-0= t('schools.recent_matches')
         .card-body
           - if @recent_matches.any?
             - @recent_matches.each do |match|
               .card.mb-2.border-start.border-success.border-4
                 .card-body.py-2
-                  %h6.card-title.text-success Found: "#{match.phrase}"
+                  %h6.card-title.text-success= "#{t('schools.found')}: \"#{match.phrase}\""
                   %p.card-text.small
-                    %strong When:
+                    %strong= "#{t('schools.when')}:"
                     = match.found_at.strftime("%B %d, %Y at %I:%M %p")
                   - if match.url.present?
-                    %p= link_to "View Source Page", match.url, target: "_blank", class: "btn btn-outline-success btn-sm"
+                    %p= link_to t('schools.view_source'), match.url, target: "_blank", class: "btn btn-outline-success btn-sm"
                   - if match.notified?
                     %p
-                      %small.text-muted ✓ Subscribers notified
+                      %small.text-muted ✓= t('schools.subscribers_notified')
                   - else
                     %p
-                      %small.text-warning ⏳ Notification pending
+                      %small.text-warning ⏳= t('schools.notification_pending')
           - else
             .text-center.py-4
-              %h4.text-muted No open house events found yet
-              %p.text-muted The system will automatically check this school's website periodically.
+              %h4.text-muted= t('schools.no_events_found')
+              %p.text-muted= t('schools.automatic_checking')
 
   .row
     .col-12
       .card
         .card-header.bg-info.text-white
-          %h3.card-title.mb-0 Notifications
+          %h3.card-title.mb-0= t('schools.notifications')
         .card-body
           - if logged_in?
             - if current_user.subscribed_to?(@school)
               .alert.alert-success
-                ✓ You are subscribed to notifications for this school.
+                ✓= t('schools.subscribed_to_notifications')
             - else
-              %p Subscribe to get notified when new open house events are found for this school.
+              %p= t('schools.subscribe_for_notifications')
           - else
             %p
-              = link_to "Sign up", signup_path
-              or
-              = link_to "log in", login_path
-              to subscribe to notifications.
+              = link_to t('users.register'), signup_path
+              = t('common.or')
+              = link_to t('sessions.login'), login_path
+              = t('schools.to_subscribe')

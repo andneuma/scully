@@ -1,31 +1,246 @@
-# Files in the config/locales directory are used for internationalization and
-# are automatically loaded by Rails. If you want to use locales other than
-# English, add the necessary files in this directory.
-#
-# To use the locales, use `I18n.t`:
-#
-#     I18n.t "hello"
-#
-# In views, this is aliased to just `t`:
-#
-#     <%= t("hello") %>
-#
-# To use a different locale, set it with `I18n.locale`:
-#
-#     I18n.locale = :es
-#
-# This would use the information in config/locales/es.yml.
-#
-# To learn more about the API, please read the Rails Internationalization guide
-# at https://guides.rubyonrails.org/i18n.html.
-#
-# Be aware that YAML interprets the following case-insensitive strings as
-# booleans: `true`, `false`, `on`, `off`, `yes`, `no`. Therefore, these strings
-# must be quoted to be interpreted as strings. For example:
-#
-#     en:
-#       "yes": yup
-#       enabled: "ON"
-
 en:
-  hello: "Hello world"
+  # Application-wide translations
+  app_name: "School Tracker"
+  
+  # Navigation and common elements
+  navigation:
+    home: "Home"
+    schools: "Schools"
+    login: "Login"
+    logout: "Logout"
+    register: "Register"
+    profile: "Profile"
+    back: "Back"
+    edit: "Edit"
+    delete: "Delete"
+    save: "Save"
+    cancel: "Cancel"
+    create: "Create"
+    update: "Update"
+    show: "Show"
+    new: "New"
+    search: "Search"
+    filter: "Filter"
+    subscribe: "Subscribe"
+    unsubscribe: "Unsubscribe"
+  
+  # School related translations
+  schools:
+    title: "Schools"
+    new_school: "New School"
+    edit_school: "Edit School"
+    school_details: "School Details"
+    name: "Name"
+    address: "Address"
+    website: "Website"
+    school_type: "School Type"
+    open_school_date: "Open House Date"
+    website_dates: "Website Dates"
+    tags: "Tags"
+    tag_names: "Tag Names"
+    no_schools: "No schools found"
+    subscribe_to_updates: "Subscribe to Updates"
+    subscribed: "Subscribed"
+    not_subscribed: "Not Subscribed"
+    last_checked: "Last Checked"
+    extract_date: "Extract Date"
+    not_assigned: "Not assigned"
+    open_date_not_specified: "Open date not specified"
+    be_first_to_add: "Be the first to add a school to track open house events!"
+    add_first_school: "Add First School"
+    to_add_schools: "to add schools."
+    scraped_information: "Scraped Information"
+    no_website_dates: "No website date information available yet."
+    website_dates_explanation: "This field will be populated by the cycling job when scraping the website."
+    recent_matches: "Recent Open House Matches"
+    found: "Found"
+    when: "When"
+    view_source: "View Source Page"
+    subscribers_notified: "Subscribers notified"
+    notification_pending: "Notification pending"
+    no_events_found: "No open house events found yet"
+    automatic_checking: "The system will automatically check this school's website periodically."
+    notifications: "Notifications"
+    subscribed_to_notifications: "You are subscribed to notifications for this school."
+    subscribe_for_notifications: "Subscribe to get notified when new open house events are found for this school."
+    to_subscribe: "to subscribe to notifications."
+    
+    # School types
+    school_types:
+      primary: "Primary School"
+      secondary: "Secondary School"
+      gymnasium: "Gymnasium"
+      comprehensive: "Comprehensive School"
+      special: "Special Needs School"
+      federal: "Federal"
+  
+  # User related translations
+  users:
+    title: "Users"
+    new_user: "New User"
+    edit_user: "Edit User"
+    user_details: "User Details"
+    email: "Email"
+    password: "Password"
+    password_confirmation: "Password Confirmation"
+    name: "Name"
+    login: "Login"
+    logout: "Logout"
+    register: "Register"
+    profile: "Profile"
+    my_subscriptions: "My Subscriptions"
+    subscribed_schools: "Subscribed Schools"
+  
+  # Sessions
+  sessions:
+    login: "Login"
+    logout: "Logout"
+    email: "Email"
+    password: "Password"
+    remember_me: "Remember me"
+    forgot_password: "Forgot password?"
+    login_successful: "Successfully logged in"
+    logout_successful: "Successfully logged out"
+    invalid_credentials: "Invalid credentials"
+  
+  # Tags
+  tags:
+    title: "Tags"
+    new_tag: "New Tag"
+    edit_tag: "Edit Tag"
+    tag_name: "Tag Name"
+    no_tags: "No tags found"
+  
+  # Matches and notifications
+  matches:
+    title: "Matches"
+    new_matches: "New Matches"
+    no_matches: "No matches found"
+    match_found: "Match found"
+    notification_sent: "Notification sent"
+  
+  # Forms and validation messages
+  forms:
+    required: "This field is required"
+    invalid_format: "Invalid format"
+    too_short: "Too short"
+    too_long: "Too long"
+    invalid_email: "Invalid email address"
+    passwords_dont_match: "Passwords don't match"
+    date_format: "Date must be in YYYY-MM-DD format"
+  
+  # Success and error messages
+  messages:
+    success: "Success"
+    error: "Error"
+    warning: "Warning"
+    info: "Information"
+    created: "Successfully created"
+    updated: "Successfully updated"
+    deleted: "Successfully deleted"
+    not_found: "Not found"
+    access_denied: "Access denied"
+    something_went_wrong: "Something went wrong"
+    try_again: "Please try again"
+  
+  # Date and time
+  date:
+    formats:
+      default: "%m/%d/%Y"
+      short: "%m/%d/%y"
+      long: "%B %d, %Y"
+    day_names: 
+      - Sunday
+      - Monday
+      - Tuesday
+      - Wednesday
+      - Thursday
+      - Friday
+      - Saturday
+    abbr_day_names: 
+      - Sun
+      - Mon
+      - Tue
+      - Wed
+      - Thu
+      - Fri
+      - Sat
+    month_names: 
+      - ~
+      - January
+      - February
+      - March
+      - April
+      - May
+      - June
+      - July
+      - August
+      - September
+      - October
+      - November
+      - December
+    abbr_month_names: 
+      - ~
+      - Jan
+      - Feb
+      - Mar
+      - Apr
+      - May
+      - Jun
+      - Jul
+      - Aug
+      - Sep
+      - Oct
+      - Nov
+      - Dec
+    order: 
+      - :month
+      - :day
+      - :year
+  
+  # Time
+  time:
+    formats:
+      default: "%m/%d/%Y %I:%M %p"
+      short: "%m/%d/%y %I:%M %p"
+      long: "%B %d, %Y at %I:%M %p"
+    am: "AM"
+    pm: "PM"
+  
+  # Common words
+  common:
+    "yes": "Yes"
+    "no": "No"
+    ok: "OK"
+    close: "Close"
+    open: "Open"
+    loading: "Loading..."
+    please_wait: "Please wait..."
+    all: "All"
+    none: "None"
+    select: "Select"
+    clear: "Clear"
+    reset: "Reset"
+    submit: "Submit"
+    confirm: "Confirm"
+    cancel: "Cancel"
+    delete: "Delete"
+    edit: "Edit"
+    view: "View"
+    create: "Create"
+    update: "Update"
+    save: "Save"
+    back: "Back"
+    next: "Next"
+    previous: "Previous"
+    first: "First"
+    last: "Last"
+    page: "Page"
+    of: "of"
+    total: "Total"
+    results: "Results"
+    per_page: "per page"
+    showing: "Showing"
+    to: "to"
+    entries: "entries"
+    or: "or"

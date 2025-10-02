@@ -44,5 +44,10 @@ module SchoolOpenHouseTracker
     
     # Fix timezone deprecation warning for Rails 8.1 compatibility
     config.active_support.to_time_preserves_timezone = :zone
+    
+    # Internationalization configuration
+    config.i18n.default_locale = :de
+    config.i18n.available_locales = [:de, :en]
+    config.i18n.fallbacks = { de: :en, en: :de }
   end
 end

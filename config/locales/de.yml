@@ -1,0 +1,246 @@
+de:
+  # Application-wide translations
+  app_name: "Schul-Tracker"
+  
+  # Navigation and common elements
+  navigation:
+    home: "Startseite"
+    schools: "Schulen"
+    login: "Anmelden"
+    logout: "Abmelden"
+    register: "Registrieren"
+    profile: "Profil"
+    back: "Zurück"
+    edit: "Bearbeiten"
+    delete: "Löschen"
+    save: "Speichern"
+    cancel: "Abbrechen"
+    create: "Erstellen"
+    update: "Aktualisieren"
+    show: "Anzeigen"
+    new: "Neu"
+    search: "Suchen"
+    filter: "Filtern"
+    subscribe: "Abonnieren"
+    unsubscribe: "Abonnement beenden"
+  
+  # School related translations
+  schools:
+    title: "Schulen"
+    new_school: "Neue Schule"
+    edit_school: "Schule bearbeiten"
+    school_details: "Schuldetails"
+    name: "Name"
+    address: "Adresse"
+    website: "Website"
+    school_type: "Schultyp"
+    open_school_date: "Tag der offenen Tür"
+    website_dates: "Website-Termine"
+    tags: "Tags"
+    tag_names: "Tag-Namen"
+    no_schools: "Keine Schulen gefunden"
+    subscribe_to_updates: "Updates abonnieren"
+    subscribed: "Abonniert"
+    not_subscribed: "Nicht abonniert"
+    last_checked: "Zuletzt geprüft"
+    extract_date: "Datum extrahieren"
+    not_assigned: "Nicht zugewiesen"
+    open_date_not_specified: "Öffnungstermin nicht angegeben"
+    be_first_to_add: "Seien Sie der Erste, der eine Schule hinzufügt, um Tag der offenen Tür-Events zu verfolgen!"
+    add_first_school: "Erste Schule hinzufügen"
+    to_add_schools: "um Schulen hinzuzufügen."
+    scraped_information: "Gescrapte Informationen"
+    no_website_dates: "Noch keine Website-Termininformationen verfügbar."
+    website_dates_explanation: "Dieses Feld wird durch den zyklischen Job beim Scraping der Website gefüllt."
+    recent_matches: "Aktuelle Tag der offenen Tür-Übereinstimmungen"
+    found: "Gefunden"
+    when: "Wann"
+    view_source: "Quellseite anzeigen"
+    subscribers_notified: "Abonnenten benachrichtigt"
+    notification_pending: "Benachrichtigung ausstehend"
+    no_events_found: "Noch keine Tag der offenen Tür-Events gefunden"
+    automatic_checking: "Das System wird die Website dieser Schule automatisch periodisch überprüfen."
+    notifications: "Benachrichtigungen"
+    subscribed_to_notifications: "Sie sind für Benachrichtigungen zu dieser Schule angemeldet."
+    subscribe_for_notifications: "Abonnieren Sie, um benachrichtigt zu werden, wenn neue Tag der offenen Tür-Events für diese Schule gefunden werden."
+    to_subscribe: "um Benachrichtigungen zu abonnieren."
+    
+    # School types
+    school_types:
+      primary: "Grundschule"
+      secondary: "Sekundarschule"
+      gymnasium: "Gymnasium"
+      comprehensive: "Gesamtschule"
+      special: "Förderschule"
+      federal: "Bundesland"
+  
+  # User related translations
+  users:
+    title: "Benutzer"
+    new_user: "Neuer Benutzer"
+    edit_user: "Benutzer bearbeiten"
+    user_details: "Benutzerdetails"
+    email: "E-Mail"
+    password: "Passwort"
+    password_confirmation: "Passwort bestätigen"
+    name: "Name"
+    login: "Anmelden"
+    logout: "Abmelden"
+    register: "Registrieren"
+    profile: "Profil"
+    my_subscriptions: "Meine Abonnements"
+    subscribed_schools: "Abonnierte Schulen"
+  
+  # Sessions
+  sessions:
+    login: "Anmelden"
+    logout: "Abmelden"
+    email: "E-Mail"
+    password: "Passwort"
+    remember_me: "Angemeldet bleiben"
+    forgot_password: "Passwort vergessen?"
+    login_successful: "Erfolgreich angemeldet"
+    logout_successful: "Erfolgreich abgemeldet"
+    invalid_credentials: "Ungültige Anmeldedaten"
+  
+  # Tags
+  tags:
+    title: "Tags"
+    new_tag: "Neuer Tag"
+    edit_tag: "Tag bearbeiten"
+    tag_name: "Tag-Name"
+    no_tags: "Keine Tags gefunden"
+  
+  # Matches and notifications
+  matches:
+    title: "Übereinstimmungen"
+    new_matches: "Neue Übereinstimmungen"
+    no_matches: "Keine Übereinstimmungen gefunden"
+    match_found: "Übereinstimmung gefunden"
+    notification_sent: "Benachrichtigung gesendet"
+  
+  # Forms and validation messages
+  forms:
+    required: "Dieses Feld ist erforderlich"
+    invalid_format: "Ungültiges Format"
+    too_short: "Zu kurz"
+    too_long: "Zu lang"
+    invalid_email: "Ungültige E-Mail-Adresse"
+    passwords_dont_match: "Passwörter stimmen nicht überein"
+    date_format: "Datum muss im Format YYYY-MM-DD sein"
+  
+  # Success and error messages
+  messages:
+    success: "Erfolgreich"
+    error: "Fehler"
+    warning: "Warnung"
+    info: "Information"
+    created: "Erfolgreich erstellt"
+    updated: "Erfolgreich aktualisiert"
+    deleted: "Erfolgreich gelöscht"
+    not_found: "Nicht gefunden"
+    access_denied: "Zugriff verweigert"
+    something_went_wrong: "Etwas ist schiefgelaufen"
+    try_again: "Bitte versuchen Sie es erneut"
+  
+  # Date and time
+  date:
+    formats:
+      default: "%d.%m.%Y"
+      short: "%d.%m.%y"
+      long: "%d. %B %Y"
+    day_names: 
+      - Sonntag
+      - Montag
+      - Dienstag
+      - Mittwoch
+      - Donnerstag
+      - Freitag
+      - Samstag
+    abbr_day_names: 
+      - So
+      - Mo
+      - Di
+      - Mi
+      - Do
+      - Fr
+      - Sa
+    month_names: 
+      - ~
+      - Januar
+      - Februar
+      - März
+      - April
+      - Mai
+      - Juni
+      - Juli
+      - August
+      - September
+      - Oktober
+      - November
+      - Dezember
+    abbr_month_names: 
+      - ~
+      - Jan
+      - Feb
+      - Mär
+      - Apr
+      - Mai
+      - Jun
+      - Jul
+      - Aug
+      - Sep
+      - Okt
+      - Nov
+      - Dez
+    order: 
+      - :day
+      - :month
+      - :year
+  
+  # Time
+  time:
+    formats:
+      default: "%d.%m.%Y %H:%M"
+      short: "%d.%m.%y %H:%M"
+      long: "%d. %B %Y um %H:%M Uhr"
+    am: ""
+    pm: ""
+  
+  # Common words
+  common:
+    "yes": "Ja"
+    "no": "Nein"
+    ok: "OK"
+    close: "Schließen"
+    open: "Öffnen"
+    loading: "Lädt..."
+    please_wait: "Bitte warten..."
+    all: "Alle"
+    none: "Keine"
+    select: "Auswählen"
+    clear: "Löschen"
+    reset: "Zurücksetzen"
+    submit: "Absenden"
+    confirm: "Bestätigen"
+    cancel: "Abbrechen"
+    delete: "Löschen"
+    edit: "Bearbeiten"
+    view: "Anzeigen"
+    create: "Erstellen"
+    update: "Aktualisieren"
+    save: "Speichern"
+    back: "Zurück"
+    next: "Weiter"
+    previous: "Zurück"
+    first: "Erste"
+    last: "Letzte"
+    page: "Seite"
+    of: "von"
+    total: "Gesamt"
+    results: "Ergebnisse"
+    per_page: "pro Seite"
+    showing: "Zeige"
+    to: "bis"
+    entries: "Einträge"
+    or: "oder"
