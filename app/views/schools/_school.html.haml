@@ -1,14 +1,15 @@
 .col-lg-4.col-md-6.mb-4
   .card.h-100
-    .card-body
-      .d-flex.justify-content-between.align-items-start.mb-3
-        %h5.card-title.mb-0
-          = link_to school.name, school, class: "text-decoration-none"
+    = link_to school, class: "card-header bg-ultra-violet text-white text-decoration-none d-block" do
+      .d-flex.justify-content-between.align-items-start
+        %h5.card-title.mb-0.text-white
+          = school.name
         - if logged_in?
           - if current_user.subscribed_to?(school)
             %i.fas.fa-star.text-warning.fs-5{title: t('navigation.subscribed')}
           - else
-            %i.far.fa-star.text-muted.fs-5{title: t('navigation.not_subscribed')}
+            %i.far.fa-star.text-white.fs-5{title: t('navigation.not_subscribed')}
+    .card-body
       
       .mb-3
         %p.card-text.text-muted
