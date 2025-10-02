@@ -47,12 +47,13 @@ en:
     new_school: "New School"
     edit_school: "Edit School"
     school_details: "School Details"
+    school_information: "School Information"
     name: "Name"
     address: "Address"
     website: "Website"
     school_type: "School Type"
     open_school_date: "Open House Date"
-    website_dates: "Website Dates"
+    website_dates: "Scraping URLs"
     tags: "Tags"
     tag_names: "Tag Names"
     no_schools: "No schools found"
@@ -67,8 +68,8 @@ en:
     add_first_school: "Add First School"
     to_add_schools: "to add schools."
     scraped_information: "Scraped Information"
-    no_website_dates: "No website date information available yet."
-    website_dates_explanation: "This field will be populated by the cycling job when scraping the website."
+    no_website_dates: "No scraping URLs configured yet."
+    website_dates_explanation: "This field contains the URLs that will be scraped for open house date information."
     recent_matches: "Recent Open House Matches"
     found: "Found"
     when: "When"
@@ -81,6 +82,22 @@ en:
     subscribed_to_notifications: "You are subscribed to notifications for this school."
     subscribe_for_notifications: "Subscribe to get notified when new open house events are found for this school."
     to_subscribe: "to subscribe to notifications."
+    
+    # Form fields
+    name_placeholder: "e.g., Gymnasium Musterstadt"
+    address_placeholder: "Full address of the school"
+    website_placeholder: "https://www.school-website.de"
+    website_help: "The website will be checked for open house announcements"
+    open_school_date_help: "Enter the date when the school opens (YYYY-MM-DD format)"
+    website_dates_placeholder: "https://school.com/events, https://school.com/calendar"
+    website_dates_help: "Enter URLs (comma-separated) that should be scraped for open house date information"
+    tags_placeholder: "Enter tags separated by commas (e.g., gymnasium, public, bilingual)"
+    tags_help: "Start typing to see existing tags, or enter new ones"
+    select_school_type: "Select school type"
+    add_school: "Add School"
+    update_school: "Update School"
+    delete_school: "Delete School"
+    delete_confirmation: "Are you sure? This will delete all associated matches and subscriptions."
     
     # School types
     school_types:
@@ -145,6 +162,8 @@ en:
     invalid_email: "Invalid email address"
     passwords_dont_match: "Passwords don't match"
     date_format: "Date must be in YYYY-MM-DD format"
+    error: "error"
+    prohibited_save: "prohibited this school from being saved:"
   
   # Success and error messages
   messages:

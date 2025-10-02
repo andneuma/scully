@@ -47,12 +47,13 @@ de:
     new_school: "Neue Schule"
     edit_school: "Schule bearbeiten"
     school_details: "Schuldetails"
+    school_information: "Schulinformationen"
     name: "Name"
     address: "Adresse"
     website: "Website"
     school_type: "Schultyp"
     open_school_date: "Tag der offenen Tür"
-    website_dates: "Website-Termine"
+    website_dates: "Scraping-URLs"
     tags: "Tags"
     tag_names: "Tag-Namen"
     no_schools: "Keine Schulen gefunden"
@@ -67,8 +68,8 @@ de:
     add_first_school: "Erste Schule hinzufügen"
     to_add_schools: "um Schulen hinzuzufügen."
     scraped_information: "Gescrapte Informationen"
-    no_website_dates: "Noch keine Website-Termininformationen verfügbar."
-    website_dates_explanation: "Dieses Feld wird durch den zyklischen Job beim Scraping der Website gefüllt."
+    no_website_dates: "Noch keine Scraping-URLs konfiguriert."
+    website_dates_explanation: "Dieses Feld enthält die URLs, die für Tag der offenen Tür-Datumsinformationen gescrapt werden."
     recent_matches: "Aktuelle Tag der offenen Tür-Übereinstimmungen"
     found: "Gefunden"
     when: "Wann"
@@ -81,6 +82,22 @@ de:
     subscribed_to_notifications: "Sie sind für Benachrichtigungen zu dieser Schule angemeldet."
     subscribe_for_notifications: "Abonnieren Sie, um benachrichtigt zu werden, wenn neue Tag der offenen Tür-Events für diese Schule gefunden werden."
     to_subscribe: "um Benachrichtigungen zu abonnieren."
+    
+    # Form fields
+    name_placeholder: "z.B., Gymnasium Musterstadt"
+    address_placeholder: "Vollständige Adresse der Schule"
+    website_placeholder: "https://www.schule-website.de"
+    website_help: "Die Website wird auf Tag der offenen Tür-Ankündigungen überprüft"
+    open_school_date_help: "Geben Sie das Datum ein, an dem die Schule öffnet (JJJJ-MM-TT Format)"
+    website_dates_placeholder: "https://schule.de/events, https://schule.de/kalender"
+    website_dates_help: "Geben Sie URLs ein (durch Kommas getrennt), die für Tag der offenen Tür-Datumsinformationen gescrapt werden sollen"
+    tags_placeholder: "Tags durch Kommas getrennt eingeben (z.B., gymnasium, öffentlich, zweisprachig)"
+    tags_help: "Beginnen Sie zu tippen, um vorhandene Tags zu sehen, oder geben Sie neue ein"
+    select_school_type: "Schultyp auswählen"
+    add_school: "Schule hinzufügen"
+    update_school: "Schule aktualisieren"
+    delete_school: "Schule löschen"
+    delete_confirmation: "Sind Sie sicher? Dies wird alle zugehörigen Übereinstimmungen und Abonnements löschen."
     
     # School types
     school_types:
@@ -145,6 +162,8 @@ de:
     invalid_email: "Ungültige E-Mail-Adresse"
     passwords_dont_match: "Passwörter stimmen nicht überein"
     date_format: "Datum muss im Format YYYY-MM-DD sein"
+    error: "Fehler"
+    prohibited_save: "verhinderte das Speichern dieser Schule:"
   
   # Success and error messages
   messages:

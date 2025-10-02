@@ -2,57 +2,58 @@
   .row.justify-content-center
     .col-md-8.col-lg-6
       .d-flex.justify-content-between.align-items-center.mb-4
-        %h1.mb-0 Add New School
+        %h1.mb-0= t('schools.new_school')
         = link_to schools_path, class: "btn", style: "background-color: #f8f9fa; color: #495057; border: 1px solid #dee2e6;" do
           %i.fas.fa-arrow-left.me-2
-          Back to Schools
+          = t('navigation.back')
+          = t('navigation.schools')
 
       .card
         .card-header.text-white{style: "background-color: #239BA7;"}
-          %h3.card-title.mb-0.text-center School Information
+          %h3.card-title.mb-0.text-center= t('schools.school_information')
         .card-body
           = form_with model: @school, local: true do |form|
             - if @school.errors.any?
               .alert.alert-danger
                 %h4
-                  = pluralize(@school.errors.count, "error")
-                  prohibited this school from being saved:
+                  = pluralize(@school.errors.count, t('forms.error'))
+                  = t('forms.prohibited_save')
                 %ul.mb-0
                   - @school.errors.full_messages.each do |message|
                     %li= message
 
             .mb-3
-              = form.label :name, class: "form-label"
-              = form.text_field :name, class: "form-control", placeholder: "e.g., Gymnasium Musterstadt"
+              = form.label :name, t('schools.name'), class: "form-label"
+              = form.text_field :name, class: "form-control", placeholder: t('schools.name_placeholder')
 
             .mb-3
-              = form.label :school_type_id, "School Type", class: "form-label"
-              = form.select :school_type_id, options_from_collection_for_select(@school_types, :id, :name), { prompt: "Select school type" }, { class: "form-select" }
+              = form.label :school_type_id, t('schools.school_type'), class: "form-label"
+              = form.select :school_type_id, options_from_collection_for_select(@school_types, :id, :name), { prompt: t('schools.select_school_type') }, { class: "form-select" }
 
             .mb-3
-              = form.label :address, class: "form-label"
-              = form.text_area :address, class: "form-control", rows: 3, placeholder: "Full address of the school"
+              = form.label :address, t('schools.address'), class: "form-label"
+              = form.text_area :address, class: "form-control", rows: 3, placeholder: t('schools.address_placeholder')
 
             .mb-3
-              = form.label :website, class: "form-label"
-              = form.url_field :website, class: "form-control", placeholder: "https://www.school-website.de"
-              .form-text The website will be checked for open house announcements
+              = form.label :website, t('schools.website'), class: "form-label"
+              = form.url_field :website, class: "form-control", placeholder: t('schools.website_placeholder')
+              .form-text= t('schools.website_help')
 
             .mb-3
-              = form.label :open_school_date, "Open School Date", class: "form-label"
+              = form.label :open_school_date, t('schools.open_school_date'), class: "form-label"
               = form.date_field :open_school_date, class: "form-control"
-              .form-text Enter the date when the school opens (YYYY-MM-DD format)
+              .form-text= t('schools.open_school_date_help')
 
             .mb-3
-              = form.label :website_dates, "Website Dates", class: "form-label"
-              = form.text_area :website_dates, class: "form-control", rows: 3, placeholder: "Additional date information from website scraping"
-              .form-text This field will be populated by the cycling job when scraping the website
+              = form.label :website_dates, t('schools.website_dates'), class: "form-label"
+              = form.text_area :website_dates, class: "form-control", rows: 3, placeholder: t('schools.website_dates_placeholder')
+              .form-text= t('schools.website_dates_help')
 
             .mb-3
-              = form.label :tag_names, "Tags", class: "form-label"
-              = form.text_field :tag_names, class: "form-control", placeholder: "Enter tags separated by commas (e.g., gymnasium, public, bilingual)", id: "tag-input"
-              .form-text Start typing to see existing tags, or enter new ones
+              = form.label :tag_names, t('schools.tags'), class: "form-label"
+              = form.text_field :tag_names, class: "form-control", placeholder: t('schools.tags_placeholder'), id: "tag-input"
+              .form-text= t('schools.tags_help')
 
             .d-flex.gap-2.justify-content-end
-              = form.submit "Add School", class: "btn btn-primary"
-              = link_to "Cancel", schools_path, class: "btn btn-secondary"
+              = form.submit t('schools.add_school'), class: "btn btn-primary"
+              = link_to t('navigation.cancel'), schools_path, class: "btn btn-secondary"
