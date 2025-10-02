@@ -1,0 +1,51 @@
+.card
+  .card-header.text-white.bg-ultra-violet
+    %h3.card-title.mb-0.text-center= t('schools.school_information')
+  .card-body
+    = form_with model: school, local: true do |form|
+      - if school.errors.any?
+        .alert.alert-danger
+          %h4
+            = pluralize(school.errors.count, t('forms.error'))
+            = t('forms.prohibited_save')
+          %ul.mb-0
+            - school.errors.full_messages.each do |message|
+              %li= message
+
+      .mb-3
+        = form.label :name, t('schools.name'), class: "form-label"
+        = form.text_field :name, class: "form-control", placeholder: t('schools.name_placeholder')
+
+      .mb-3
+        = form.label :school_type_id, t('schools.school_type'), class: "form-label"
+        = form.select :school_type_id, options_from_collection_for_select(school_types, :id, :name, school.school_type&.id), { prompt: t('schools.select_school_type') }, { class: "form-select" }
+
+      .mb-3
+        = form.label :address, t('schools.address'), class: "form-label"
+        = form.text_area :address, class: "form-control", rows: 3, placeholder: t('schools.address_placeholder')
+
+      .mb-3
+        = form.label :website, t('schools.website'), class: "form-label"
+        = form.url_field :website, class: "form-control", placeholder: t('schools.website_placeholder')
+        .form-text= t('schools.website_help')
+
+      .mb-3
+        = form.label :open_school_date, t('schools.open_school_date'), class: "form-label"
+        = form.date_field :open_school_date, class: "form-control"
+        .form-text= t('schools.open_school_date_help')
+
+      .mb-3
+        = form.label :website_dates, t('schools.website_dates'), class: "form-label"
+        = form.text_area :website_dates, class: "form-control", rows: 3, placeholder: t('schools.website_dates_placeholder')
+        .form-text= t('schools.website_dates_help')
+
+      .mb-3
+        = form.label :tag_names, t('schools.tags'), class: "form-label"
+        = form.text_field :tag_names, class: "form-control", placeholder: t('schools.tags_placeholder'), id: "tag-input", value: (school.persisted? ? school.tag_names.join(", ") : nil)
+        .form-text= t('schools.tags_help')
+
+      .d-flex.gap-2.justify-content-end
+        = form.submit submit_text, class: "btn btn-primary"
+        = link_to cancel_text, cancel_path, class: "btn btn-secondary"
+        - if show_delete
+          = link_to t('schools.delete_school'), school, method: :delete, confirm: t('schools.delete_confirmation'), class: "btn btn-danger", data: { "turbo-method": :delete }
