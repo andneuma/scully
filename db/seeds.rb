@@ -2,65 +2,78 @@
 # development, test). The code here should be idempotent so that it can be executed at any point in every environment.
 # The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
 
-# Create sample schools
+# Clear existing data for fresh seeding
+puts "Clearing existing data..."
+Match.destroy_all
+Subscription.destroy_all
+School.destroy_all
+User.destroy_all
+SchoolType.destroy_all
+Tag.destroy_all
+SchoolTag.destroy_all
+
+puts "Creating fresh seed data..."
+
+# Create real schools based on actual Berlin schools
 schools_data = [
   {
-    name: "Gymnasium Musterstadt",
-    address: "Musterstraße 123\n12345 Musterstadt",
-    website: "https://www.gymnasium-musterstadt.de",
-    open_school_date: "2025-09-01",
-    website_dates: "Tag der offenen Tür: 15. März 2025\nInformationstag: 20. März 2025\nAnmeldung: 1. April - 15. April 2025"
-  },
-  {
-    name: "Realschule Beispielort",
-    address: "Beispielweg 456\n54321 Beispielort",
-    website: "https://www.realschule-beispielort.de",
-    open_school_date: "2025-08-15",
-    website_dates: "Schnuppertag: 10. Februar 2025\nElterninfo: 12. Februar 2025\nBesichtigung: 14. Februar 2025"
-  },
-  {
-    name: "Grundschule Testdorf",
-    address: "Testplatz 789\n98765 Testdorf",
-    website: "https://www.grundschule-testdorf.de",
+    name: "Schule auf dem lichten Berg",
+    address: "Atzpodienstr. 19\n10365 Berlin",
+    website: "https://www.gs-lichtenberg-berlin.de/",
     open_school_date: nil,
-    website_dates: nil
+    website_dates: "https://www.gs-lichtenberg-berlin.de/termine/"
+  },
+  {
+    name: "Heinrich-Hertz-Gymnasium",
+    address: "Rigaer Straße 81-82\n10247 Berlin",
+    website: "https://hhgym.de/",
+    open_school_date: nil,
+    website_dates: "https://hhgym.de/category/aus-der-schulleitung/"
+  },
+  {
+    name: "Grundschule am Campus Hedwig",
+    address: "Campus Hedwig\nBerlin",
+    website: "https://sozdia.de/taetigkeitsbereiche/schule/grundschule-am-campus-hedwig/ueber-uns",
+    open_school_date: nil,
+    website_dates: "https://sozdia.de/taetigkeitsbereiche/schule/grundschule-am-campus-hedwig/termine"
+  },
+  {
+    name: "Ellen-Key-Schule",
+    address: "Berlin",
+    website: "https://ellen-key-schule.de/",
+    open_school_date: nil,
+    website_dates: "https://ellen-key-schule.de/tag-der-offenen-tur/"
   }
 ]
 
 schools_data.each do |school_data|
-  school = School.find_or_create_by!(name: school_data[:name]) do |s|
-    s.address = school_data[:address]
-    s.website = school_data[:website]
-    s.open_school_date = school_data[:open_school_date]
-    s.website_dates = school_data[:website_dates]
-  end
+  school = School.create!(
+    name: school_data[:name],
+    address: school_data[:address],
+    website: school_data[:website],
+    open_school_date: school_data[:open_school_date],
+    website_dates: school_data[:website_dates]
+  )
   
-  # Update existing schools with new fields if they don't have them
-  if school.open_school_date.blank? && school_data[:open_school_date].present?
-    school.update!(open_school_date: school_data[:open_school_date])
-  end
-  if school.website_dates.blank? && school_data[:website_dates].present?
-    school.update!(website_dates: school_data[:website_dates])
-  end
-  
-  puts "Created/found school: #{school.name}"
+  puts "Created school: #{school.name}"
 end
 
-# Create a sample user
-sample_user = User.find_or_create_by!(email: "test@example.com") do |u|
-  u.name = "Test User"
-  u.password = "password123"
-  u.password_confirmation = "password123"
-end
-puts "Created/found user: #{sample_user.email}"
+# Create sample users
+sample_user = User.create!(
+  email: "test@example.com",
+  name: "Test User",
+  password: "password123",
+  password_confirmation: "password123"
+)
+puts "Created user: #{sample_user.email}"
 
-# Create default user
-default_user = User.find_or_create_by!(email: "user@test.com") do |u|
-  u.name = "Default User"
-  u.password = "secret123"
-  u.password_confirmation = "secret123"
-end
-puts "Created/found default user: #{default_user.email}"
+default_user = User.create!(
+  email: "user@test.com",
+  name: "Default User",
+  password: "secret123",
+  password_confirmation: "secret123"
+)
+puts "Created user: #{default_user.email}"
 
 # Subscribe the user to the first school
 first_school = School.first
@@ -70,29 +83,27 @@ if first_school && !sample_user.subscribed_to?(first_school)
 end
 
 # Create some sample matches
-if Match.count == 0
-  sample_matches = [
-    {
-      school: School.first,
-      phrase: "Tag der offenen Tür",
-      found_at: 2.days.ago,
-      url: School.first&.website,
-      notified: true
-    },
-    {
-      school: School.second,
-      phrase: "Informationstag",
-      found_at: 1.day.ago,
-      url: School.second&.website,
-      notified: false
-    }
-  ]
+sample_matches = [
+  {
+    school: School.first,
+    phrase: "Tag der offenen Tür",
+    found_at: 2.days.ago,
+    url: School.first&.website,
+    notified: true
+  },
+  {
+    school: School.second,
+    phrase: "Informationstag",
+    found_at: 1.day.ago,
+    url: School.second&.website,
+    notified: false
+  }
+]
 
-  sample_matches.each do |match_data|
-    if match_data[:school]
-      match = Match.create!(match_data)
-      puts "Created match: #{match.phrase} for #{match.school.name}"
-    end
+sample_matches.each do |match_data|
+  if match_data[:school]
+    match = Match.create!(match_data)
+    puts "Created match: #{match.phrase} for #{match.school.name}"
   end
 end
 
@@ -109,11 +120,12 @@ school_types = [
 ]
 
 school_types.each do |type_attrs|
-  school_type = SchoolType.find_or_create_by(name: type_attrs[:name]) do |st|
-    st.text = type_attrs[:text]
-    st.federal = type_attrs[:federal]
-  end
-  puts "Created/found school type: #{school_type.name}"
+  school_type = SchoolType.create!(
+    name: type_attrs[:name],
+    text: type_attrs[:text],
+    federal: type_attrs[:federal]
+  )
+  puts "Created school type: #{school_type.name}"
 end
 
 puts "\nSeed data created successfully!"
