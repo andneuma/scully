@@ -26,6 +26,9 @@
         .card-header.bg-ultra-violet.text-white
           %h3.card-title.mb-0= t('schools.school_details')
         .card-body
+          - if @school.school_type
+            .mb-3
+              %span.badge.rounded-pill{style: "background-color: #8a7ba0; color: white;"}= @school.school_type.name
           .row
             .col-md-6
               %p
@@ -37,18 +40,6 @@
                 %br
                 = link_to @school.website, @school.website, target: "_blank", class: "text-decoration-none"
               
-              - if @school.school_type
-                %p
-                  %strong= "#{t('schools.school_type')}:"
-                  %br
-                  = @school.school_type.name
-                  - if @school.school_type.federal?
-                    %span.badge.bg-powder-blue.ms-2= t('schools.school_types.federal')
-              - else
-                %p
-                  %strong= "#{t('schools.school_type')}:"
-                  %br
-                  %span.text-muted= t('schools.not_assigned')
               
               - if @school.tags.any?
                 %p

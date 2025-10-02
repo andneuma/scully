@@ -10,6 +10,9 @@
           - else
             %i.far.fa-star.text-white.fs-5{title: t('navigation.not_subscribed')}
     .card-body
+      - if school.school_type
+        .mb-3
+          %span.badge.rounded-pill{style: "background-color: #8a7ba0; color: white;"}= school.school_type.name
       
       .mb-3
         %p.card-text.text-muted
@@ -41,13 +44,3 @@
               %span.badge.bg-secondary.me-1.mb-1= tag.name
       
       .mt-auto
-        - if school.school_type
-          %p.card-text.mb-2
-            %strong= "#{t('schools.school_type')}:"
-            = school.school_type.name
-            - if school.school_type.federal?
-              %span.badge.bg-powder-blue.ms-1= t('schools.school_types.federal')
-        - else
-          %p.card-text.mb-2
-            %strong= "#{t('schools.school_type')}:"
-            %span.text-muted= t('schools.not_assigned')
