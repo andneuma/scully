@@ -32,8 +32,8 @@
             %li.nav-item
               = link_to t('navigation.schools'), schools_path, class: "nav-link text-white"
           
-          %ul.navbar-nav
-            %li.nav-item.dropdown
+          %ul.navbar-nav.d-flex.align-items-center
+            %li.nav-item.dropdown.me-3
               %a.nav-link.dropdown-toggle.text-white{href: "#", role: "button", "data-bs-toggle": "dropdown", "aria-expanded": "false"}
                 %i.fas.fa-globe.me-1
                 = t('language.select')
@@ -44,15 +44,23 @@
                   = link_to t('language.english'), locale_path(locale: 'en'), class: "dropdown-item #{'active' if I18n.locale == :en}"
             
             - if logged_in?
+              %li.nav-item.me-3
+                = link_to user_path(current_user), class: "nav-link text-white" do
+                  %i.fas.fa-user.me-1
+                  = t('navigation.profile')
               %li.nav-item
-                = link_to t('navigation.profile'), user_path(current_user), class: "nav-link text-white"
-              %li.nav-item
-                = button_to t('navigation.logout'), logout_path, method: :delete, class: "btn btn-link nav-link text-white p-0 border-0 bg-transparent", style: "text-decoration: none;"
+                = button_to logout_path, method: :delete, class: "btn btn-link nav-link text-white p-0 border-0 bg-transparent", style: "text-decoration: none;" do
+                  %i.fas.fa-sign-out-alt.me-1
+                  = t('navigation.logout')
             - else
+              %li.nav-item.me-3
+                = link_to login_path, class: "nav-link text-white" do
+                  %i.fas.fa-sign-in-alt.me-1
+                  = t('navigation.login')
               %li.nav-item
-                = link_to t('navigation.login'), login_path, class: "nav-link text-white"
-              %li.nav-item
-                = link_to t('navigation.register'), signup_path, class: "nav-link text-white"
+                = link_to signup_path, class: "nav-link text-white" do
+                  %i.fas.fa-user-plus.me-1
+                  = t('navigation.register')
 
     .container-fluid{style: "background-color: #ECECBB; min-height: calc(100vh - 60px); margin-top: 0; padding: 0;"}
       - if notice

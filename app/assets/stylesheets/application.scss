@@ -628,3 +628,43 @@ body {
   from { opacity: 1; }
   to { opacity: 0; }
 }
+
+/* Navbar spacing fixes */
+.navbar-nav {
+  .nav-item {
+    margin-right: 0.75rem;
+    
+    &:last-child {
+      margin-right: 0;
+    }
+  }
+  
+  .dropdown {
+    margin-right: 1rem;
+  }
+}
+
+/* Better alignment for navbar items */
+.navbar-nav.d-flex {
+  gap: 0.5rem;
+  align-items: center;
+}
+
+/* Language dropdown spacing */
+.nav-item.dropdown {
+  .nav-link {
+    padding: 0.5rem 0.75rem;
+  }
+}
+
+/* Profile and logout button spacing */
+.nav-item:not(.dropdown) {
+  .nav-link {
+    padding: 0.5rem 0.75rem;
+    margin: 0 0.25rem;
+    
+    i {
+      margin-right: 0.25rem;
+    }
+  }
+}
