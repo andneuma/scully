@@ -13,10 +13,19 @@ class School < ApplicationRecord
     with: /\A\d{4}-\d{2}-\d{2}\z/, 
     message: "must be in YYYY-MM-DD format" 
   }, allow_blank: true
+  
+  validates :latitude, :longitude, numericality: { 
+    greater_than_or_equal_to: -90, 
+    less_than_or_equal_to: 90 
+  }, allow_blank: true
 
   scope :no_upcoming_date, -> { 
     where('open_school_date IS NULL OR open_school_date < ?', Date.current.strftime('%Y-%m-%d')) 
   }
+  
+  # Geocoding callbacks
+  after_save :geocode_address, if: :saved_change_to_address?
+  after_create :geocode_address, if: :address_present?
 
   def recent_matches
     matches.where('found_at > ?', 1.week.ago).order(found_at: :desc)
@@ -44,5 +53,39 @@ class School < ApplicationRecord
     return nil if open_school_date.present? && extracted_date <= Date.parse(open_school_date)
 
     update!(open_school_date: extracted_date)
+  end
+  
+  # Geocoding methods
+  def geocode_address
+    return unless address.present?
+    
+    Rails.logger.info "Geocoding address for school #{id}: #{address}"
+    
+    result = GeocoderService.geocode(address)
+    
+    if result
+      update_columns(
+        latitude: result[:latitude],
+        longitude: result[:longitude]
+      )
+      Rails.logger.info "Successfully geocoded school #{id}: #{result[:latitude]}, #{result[:longitude]}"
+    else
+      Rails.logger.warn "Failed to geocode address for school #{id}: #{address}"
+    end
+  rescue => e
+    Rails.logger.error "Geocoding error for school #{id}: #{e.message}"
+  end
+  
+  def address_present?
+    address.present?
+  end
+  
+  def coordinates_present?
+    latitude.present? && longitude.present?
+  end
+  
+  def coordinates
+    return nil unless coordinates_present?
+    { latitude: latitude, longitude: longitude }
   end
 end
