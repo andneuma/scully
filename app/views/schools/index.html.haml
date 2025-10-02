@@ -17,38 +17,55 @@
             .card-body
               %h5.card-title
                 = link_to school.name, school, class: "text-decoration-none"
-              %p.card-text.text-muted= school.address
-              %p.card-text
-                = link_to school.website, school.website, target: "_blank", class: "text-decoration-none"
-              - if school.school_type
+              
+              .mb-3
+                %p.card-text.text-muted
+                  %i.fas.fa-home.me-2
+                  = school.address
+              
+              .mb-3
                 %p.card-text
-                  %strong= "#{t('schools.school_type')}:"
-                  = school.school_type.name
-                  - if school.school_type.federal?
-                    %span.badge.bg-info.ms-1= t('schools.school_types.federal')
+                  = link_to school.website, target: "_blank", class: "text-decoration-none" do
+                    %i.fas.fa-globe.me-2
+                    = school.website
+              
+              - if school.open_school_date
+                .mb-3
+                  %p.card-text
+                    %i.fas.fa-clock.me-2
+                    %strong= "#{t('schools.open_school_date')}:"
+                    = school.open_school_date
               - else
-                %p.card-text
-                  %strong= "#{t('schools.school_type')}:"
-                  %span.text-muted= t('schools.not_assigned')
+                .mb-3
+                  %p.card-text.text-muted
+                    %i.fas.fa-clock.me-2
+                    = t('schools.open_date_not_specified')
               
               - if school.tags.any?
-                %p.card-text
-                  - school.tags.each do |tag|
-                    %span.badge.bg-secondary.me-1.mb-1= tag.name
+                .mb-3
+                  %p.card-text
+                    - school.tags.each do |tag|
+                      %span.badge.bg-secondary.me-1.mb-1= tag.name
               
-              %p.card-text
-                %small.text-muted
-                  - if school.open_school_date
-                    = "#{t('schools.open_school_date')}: #{school.open_school_date}"
-                  - else
-                    = t('schools.open_date_not_specified')
-              .d-flex.gap-2.mt-3
-                = link_to t('common.view'), school, class: "btn btn-outline-primary btn-sm"
+              .mt-auto
+                - if school.school_type
+                  %p.card-text.mb-2
+                    %strong= "#{t('schools.school_type')}:"
+                    = school.school_type.name
+                    - if school.school_type.federal?
+                      %span.badge.bg-powder-blue.ms-1= t('schools.school_types.federal')
+                - else
+                  %p.card-text.mb-2
+                    %strong= "#{t('schools.school_type')}:"
+                    %span.text-muted= t('schools.not_assigned')
+                
                 - if logged_in?
                   - if current_user.subscribed_to?(school)
                     = link_to t('navigation.unsubscribe'), unsubscribe_school_path(school), method: :delete, class: "btn btn-outline-danger btn-sm", data: { "turbo-method": :delete }
                   - else
-                    = link_to t('navigation.subscribe'), subscribe_school_path(school), method: :post, class: "btn btn-primary btn-sm"
+                    = link_to subscribe_school_path(school), method: :post, class: "btn btn-primary btn-sm" do
+                      %i.fas.fa-bell.me-1
+                      = t('navigation.subscribe')
 - else
   .container
     .row.justify-content-center

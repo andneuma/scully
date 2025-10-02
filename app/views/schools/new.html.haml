@@ -3,13 +3,13 @@
     .col-md-8.col-lg-6
       .d-flex.justify-content-between.align-items-center.mb-4
         %h1.mb-0= t('schools.new_school')
-        = link_to schools_path, class: "btn", style: "background-color: #f8f9fa; color: #495057; border: 1px solid #dee2e6;" do
+        = link_to schools_path, class: "btn btn-light" do
           %i.fas.fa-arrow-left.me-2
           = t('navigation.back')
           = t('navigation.schools')
 
       .card
-        .card-header.text-white{style: "background-color: #5b507a;"}
+        .card-header.text-white.bg-ultra-violet
           %h3.card-title.mb-0.text-center= t('schools.school_information')
         .card-body
           = form_with model: @school, local: true do |form|
