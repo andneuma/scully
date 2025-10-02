@@ -31,6 +31,8 @@ en:
     edit: "Edit"
     delete: "Delete"
     save: "Save"
+    subscribed: "Subscribed"
+    not_subscribed: "Not subscribed"
     cancel: "Cancel"
     create: "Create"
     update: "Update"

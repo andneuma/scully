@@ -46,7 +46,7 @@ class SchoolsController < ApplicationController
   def subscribe
     if logged_in?
       current_user.subscribe_to(@school)
-      redirect_to schools_path, notice: 'Successfully subscribed to notifications for this school.'
+      redirect_to @school, notice: 'Successfully subscribed to notifications for this school.'
     else
       redirect_to login_path, alert: 'Please log in to subscribe to notifications.'
     end
@@ -55,7 +55,7 @@ class SchoolsController < ApplicationController
   def unsubscribe
     if logged_in?
       current_user.unsubscribe_from(@school)
-      redirect_to schools_path, notice: 'Successfully unsubscribed from notifications for this school.'
+      redirect_to @school, notice: 'Successfully unsubscribed from notifications for this school.'
     else
       redirect_to login_path
     end

@@ -1,16 +1,14 @@
 .col-lg-4.col-md-6.mb-4
   .card.h-100
     .card-body
-      .d-flex.justify-content-between.align-items-center.mb-3
-        %h5.card-title.mb-4
+      .d-flex.justify-content-between.align-items-start.mb-3
+        %h5.card-title.mb-0
           = link_to school.name, school, class: "text-decoration-none"
         - if logged_in?
           - if current_user.subscribed_to?(school)
-            = button_to unsubscribe_school_path(school), method: :delete, class: "btn btn-link text-warning p-0 border-0 bg-transparent", data: { "turbo-method": :delete, "confirm": t('schools.confirm_unsubscribe', school_name: school.name) }, title: t('navigation.unsubscribe') do
-              %i.fas.fa-star
+            %i.fas.fa-star.text-warning.fs-5{title: t('navigation.subscribed')}
           - else
-            = button_to subscribe_school_path(school), method: :post, class: "btn btn-link text-muted p-0 border-0 bg-transparent", data: { "turbo-method": :post, "confirm": t('schools.confirm_subscribe', school_name: school.name) }, title: t('navigation.subscribe') do
-              %i.far.fa-star
+            %i.far.fa-star.text-muted.fs-5{title: t('navigation.not_subscribed')}
       
       .mb-3
         %p.card-text.text-muted
