@@ -14,6 +14,27 @@ SchoolTag.destroy_all
 
 puts "Creating fresh seed data..."
 
+# Create default school types first
+school_types = [
+  { name: "Grundschule (staatlich)", text: "State primary school covering grades 1-4", federal: false },
+  { name: "freie Grundschule", text: "Private primary school covering grades 1-4", federal: false },
+  { name: "freie Schule mit Oberstufe", text: "Private school with upper secondary level", federal: false },
+  { name: "Gymnasium", text: "Academic secondary school leading to Abitur", federal: false },
+  { name: "Integrierte Sekundarstufe (ISS)", text: "Integrated secondary school combining different tracks", federal: false },
+  { name: "Gemeinschaftsschule", text: "Community school with mixed-age learning", federal: false },
+  { name: "Berufliches Gymnasium/Oberstufenzentrum (OSZ)", text: "Vocational upper secondary school", federal: false },
+  { name: "Sonderpädagogische Schule", text: "Special needs school for students with disabilities", federal: false }
+]
+
+school_types.each do |type_attrs|
+  school_type = SchoolType.create!(
+    name: type_attrs[:name],
+    text: type_attrs[:text],
+    federal: type_attrs[:federal]
+  )
+  puts "Created school type: #{school_type.name}"
+end
+
 # Create real schools based on actual Berlin schools
 schools_data = [
   {
@@ -21,41 +42,59 @@ schools_data = [
     address: "Atzpodienstr. 19\n10365 Berlin",
     website: "https://www.gs-lichtenberg-berlin.de/",
     open_school_date: nil,
-    website_dates: "https://www.gs-lichtenberg-berlin.de/termine/"
+    website_dates: "https://www.gs-lichtenberg-berlin.de/termine/",
+    latitude: 52.516927,
+    longitude: 13.495034,
+    school_type: "Grundschule (staatlich)"
   },
   {
     name: "Heinrich-Hertz-Gymnasium",
     address: "Rigaer Straße 81-82\n10247 Berlin",
     website: "https://hhgym.de/",
     open_school_date: nil,
-    website_dates: "https://hhgym.de/category/aus-der-schulleitung/"
+    website_dates: "https://hhgym.de/category/aus-der-schulleitung/",
+    latitude: 52.517233,
+    longitude: 13.462967,
+    school_type: "Gymnasium"
   },
   {
     name: "Grundschule am Campus Hedwig",
     address: "Campus Hedwig\nBerlin",
     website: "https://sozdia.de/taetigkeitsbereiche/schule/grundschule-am-campus-hedwig/ueber-uns",
     open_school_date: nil,
-    website_dates: "https://sozdia.de/taetigkeitsbereiche/schule/grundschule-am-campus-hedwig/termine"
+    website_dates: "https://sozdia.de/taetigkeitsbereiche/schule/grundschule-am-campus-hedwig/termine",
+    latitude: 52.549039,
+    longitude: 13.495277,
+    school_type: "Grundschule (staatlich)"
   },
   {
     name: "Ellen-Key-Schule",
     address: "Berlin",
     website: "https://ellen-key-schule.de/",
     open_school_date: nil,
-    website_dates: "https://ellen-key-schule.de/tag-der-offenen-tur/"
+    website_dates: "https://ellen-key-schule.de/tag-der-offenen-tur/",
+    latitude: 52.517389,
+    longitude: 13.395131,
+    school_type: "Grundschule (staatlich)"
   }
 ]
 
 schools_data.each do |school_data|
+  # Find the school type
+  school_type = SchoolType.find_by(name: school_data[:school_type])
+  
   school = School.create!(
     name: school_data[:name],
     address: school_data[:address],
     website: school_data[:website],
     open_school_date: school_data[:open_school_date],
-    website_dates: school_data[:website_dates]
+    website_dates: school_data[:website_dates],
+    latitude: school_data[:latitude],
+    longitude: school_data[:longitude],
+    school_type: school_type
   )
   
-  puts "Created school: #{school.name}"
+  puts "Created school: #{school.name} (#{school.latitude}, #{school.longitude}) - #{school.school_type&.name || 'No school type'}"
 end
 
 # Create sample users
@@ -107,26 +146,6 @@ sample_matches.each do |match_data|
   end
 end
 
-# Create default school types
-school_types = [
-  { name: "Grundschule (staatlich)", text: "State primary school covering grades 1-4", federal: false },
-  { name: "freie Grundschule", text: "Private primary school covering grades 1-4", federal: false },
-  { name: "freie Schule mit Oberstufe", text: "Private school with upper secondary level", federal: false },
-  { name: "Gymnasium", text: "Academic secondary school leading to Abitur", federal: false },
-  { name: "Integrierte Sekundarstufe (ISS)", text: "Integrated secondary school combining different tracks", federal: false },
-  { name: "Gemeinschaftsschule", text: "Community school with mixed-age learning", federal: false },
-  { name: "Berufliches Gymnasium/Oberstufenzentrum (OSZ)", text: "Vocational upper secondary school", federal: false },
-  { name: "Sonderpädagogische Schule", text: "Special needs school for students with disabilities", federal: false }
-]
-
-school_types.each do |type_attrs|
-  school_type = SchoolType.create!(
-    name: type_attrs[:name],
-    text: type_attrs[:text],
-    federal: type_attrs[:federal]
-  )
-  puts "Created school type: #{school_type.name}"
-end
 
 puts "\nSeed data created successfully!"
 puts "Sample login: test@example.com / password123"
