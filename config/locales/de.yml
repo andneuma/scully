@@ -72,6 +72,8 @@ de:
     website_dates_explanation: "Dieses Feld enthält die URLs, die für Tag der offenen Tür-Datumsinformationen gescrapt werden."
     recent_matches: "Aktuelle Tag der offenen Tür-Übereinstimmungen"
     found: "Gefunden"
+    confirm_subscribe: "Möchten Sie Benachrichtigungen für \"%{school_name}\" abonnieren?"
+    confirm_unsubscribe: "Möchten Sie Benachrichtigungen für \"%{school_name}\" abbestellen?"
     when: "Wann"
     view_source: "Quellseite anzeigen"
     subscribers_notified: "Abonnenten benachrichtigt"

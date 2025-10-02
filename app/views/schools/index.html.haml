@@ -12,7 +12,7 @@
   .container
     .row
       - @schools.each do |school|
-        = render 'school_card', school: school
+        = render 'school', school: school
 - else
   .container
     .row.justify-content-center

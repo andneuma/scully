@@ -72,6 +72,8 @@ en:
     website_dates_explanation: "This field contains the URLs that will be scraped for open house date information."
     recent_matches: "Recent Open House Matches"
     found: "Found"
+    confirm_subscribe: "Do you want to subscribe to notifications for \"%{school_name}\"?"
+    confirm_unsubscribe: "Do you want to unsubscribe from notifications for \"%{school_name}\"?"
     when: "When"
     view_source: "View Source Page"
     subscribers_notified: "Subscribers notified"
