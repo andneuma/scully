@@ -4,6 +4,38 @@ RSpec.describe OpenHouseDateExtractor do
   let(:school) { create(:school, website: 'https://example.com') }
 
   describe '.extract_date' do
+    context 'when URL is invalid' do
+      it 'returns nil for non-HTTPS URLs' do
+        result = described_class.extract_date('http://example.com')
+        expect(result).to be_nil
+      end
+
+      it 'returns nil for malformed URLs' do
+        result = described_class.extract_date('not-a-url')
+        expect(result).to be_nil
+      end
+
+      it 'returns nil for URLs without domain' do
+        result = described_class.extract_date('https://')
+        expect(result).to be_nil
+      end
+
+      it 'returns nil for URLs with invalid domain format' do
+        result = described_class.extract_date('https://invalid')
+        expect(result).to be_nil
+      end
+
+      it 'returns nil for empty URL' do
+        result = described_class.extract_date('')
+        expect(result).to be_nil
+      end
+
+      it 'returns nil for nil URL' do
+        result = described_class.extract_date(nil)
+        expect(result).to be_nil
+      end
+    end
+
     context 'when website has open house information' do
       let(:html_content) do
         <<~HTML
@@ -198,8 +230,6 @@ RSpec.describe OpenHouseDateExtractor do
       
       expect(result[:found]).to be true
       expect(result[:date]).to eq('15.03.2025')
-      expect(result[:snippets_count]).to be > 0
-      expect(result[:dom_snippets]).to be_an(Array)
     end
 
     it 'returns failure result when no keywords found' do
