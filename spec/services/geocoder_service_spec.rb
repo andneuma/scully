@@ -1,6 +1,10 @@
 require 'rails_helper'
 
 RSpec.describe GeocoderService do
+  before(:all) do
+    # Disable the global WebMock stub that interferes with these tests
+    WebMock.reset!
+  end
   describe '.geocode' do
     let(:valid_address) { 'Atzpodienstraße 19, 10365 Berlin, Deutschland' }
     let(:mock_response) do

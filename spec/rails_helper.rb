@@ -9,18 +9,21 @@ require 'rspec/rails'
 require 'webmock/rspec'
 
 # Stub GeocoderService for all tests to prevent real HTTP requests
+# (except for GeocoderService specs which need to test the actual service)
 RSpec.configure do |config|
-  config.before(:each) do
-    allow(GeocoderService).to receive(:geocode).and_return({
-      latitude: 52.5169271,
-      longitude: 13.4950339,
-      address: 'Test Address, Berlin, Deutschland',
-      postal_code: '10115',
-      district: 'Mitte',
-      street: '1 Unter den Linden',
-      city: 'Berlin',
-      country: 'Deutschland'
-    })
+  config.before(:each) do |example|
+    unless example.metadata[:file_path].include?('geocoder_service_spec.rb')
+      allow(GeocoderService).to receive(:geocode).and_return({
+        latitude: 52.5169271,
+        longitude: 13.4950339,
+        address: 'Test Address, Berlin, Deutschland',
+        postal_code: '10115',
+        district: 'Mitte',
+        street: '1 Unter den Linden',
+        city: 'Berlin',
+        country: 'Deutschland'
+      })
+    end
   end
 end
 
@@ -37,7 +40,7 @@ end
 # directory. Alternatively, in the individual `*_spec.rb` files, manually
 # require only the support files necessary.
 #
-# Rails.root.glob('spec/support/**/*.rb').sort_by(&:to_s).each { |f| require f }
+Rails.root.glob('spec/support/**/*.rb').sort_by(&:to_s).each { |f| require f }
 
 # Checks for pending migrations and applies them before tests are run.
 # If you are not using ActiveRecord, you can remove these lines.

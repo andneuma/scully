@@ -1,6 +1,9 @@
 require 'rails_helper'
 
 RSpec.describe 'schools/my_schools', type: :view do
+  # Include helper methods
+  include ApplicationHelper
+  
   let(:user) { create(:user) }
   let!(:subscribed_school1) { create(:school, name: 'Subscribed School 1') }
   let!(:subscribed_school2) { create(:school, name: 'Subscribed School 2') }
@@ -26,9 +29,9 @@ RSpec.describe 'schools/my_schools', type: :view do
   context 'when user has subscribed schools' do
     before do
       @schools = [subscribed_school1, subscribed_school2]
-      # Mock the helper methods
-      allow(view).to receive(:logged_in?).and_return(true)
-      allow(view).to receive(:current_user).and_return(user)
+      # Set instance variables for helper methods
+      @logged_in = true
+      @current_user = user
       render
     end
 
@@ -71,9 +74,9 @@ RSpec.describe 'schools/my_schools', type: :view do
   context 'when user has no subscribed schools' do
     before do
       @schools = []
-      # Mock the helper methods
-      allow(view).to receive(:logged_in?).and_return(true)
-      allow(view).to receive(:current_user).and_return(user)
+      # Set instance variables for helper methods
+      @logged_in = true
+      @current_user = user
       render
     end
 
@@ -104,9 +107,9 @@ RSpec.describe 'schools/my_schools', type: :view do
       params[:search] = 'School 1'
       params[:sort] = 'name_asc'
       params[:school_type_id] = '1'
-      # Mock the helper methods
-      allow(view).to receive(:logged_in?).and_return(true)
-      allow(view).to receive(:current_user).and_return(user)
+      # Set instance variables for helper methods
+      @logged_in = true
+      @current_user = user
       render
     end
 

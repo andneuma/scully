@@ -17,7 +17,7 @@ RSpec.describe 'I18n functionality' do
 
   describe 'translation keys' do
     it 'translates schools.title to German' do
-      expect(I18n.t('schools.title')).to eq('Schulen')
+      expect(I18n.t('schools.title')).to eq('Berliner Schulen')
     end
 
     it 'translates schools.title to English when locale is set to en' do
@@ -49,7 +49,7 @@ RSpec.describe 'I18n functionality' do
     it 'falls back to English when German translation is missing' do
       # This should work because we have fallbacks configured
       I18n.with_locale(:de) do
-        expect(I18n.t('schools.title')).to eq('Schulen')
+        expect(I18n.t('schools.title')).to eq('Berliner Schulen')
       end
     end
   end

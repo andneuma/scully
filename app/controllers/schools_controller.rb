@@ -1,7 +1,6 @@
 class SchoolsController < ApplicationController
   before_action :set_school, only: [:show, :edit, :update, :destroy, :subscribe, :unsubscribe]
   before_action :require_login, except: [:index, :show]
-  before_action :require_login, only: [:my_schools]
 
   def index
     @schools = School.all

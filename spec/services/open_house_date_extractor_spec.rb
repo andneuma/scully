@@ -219,6 +219,26 @@ RSpec.describe OpenHouseDateExtractor do
       stub_request(:get, school.website)
         .to_return(status: 200, body: html_content, headers: { 'Content-Type' => 'text/html' })
       
+      # Stub the geocoding API to prevent interference
+      stub_request(:get, /nominatim\.openstreetmap\.org/)
+        .to_return(
+          status: 200,
+          body: [{
+            'lat' => '52.5169271',
+            'lon' => '13.4950339',
+            'display_name' => 'Test Address, Berlin, Deutschland',
+            'address' => {
+              'postcode' => '10115',
+              'suburb' => 'Mitte',
+              'house_number' => '1',
+              'road' => 'Unter den Linden',
+              'city' => 'Berlin',
+              'country' => 'Deutschland'
+            }
+          }].to_json,
+          headers: { 'Content-Type' => 'application/json' }
+        )
+      
       allow(AiService).to receive(:extract_open_house_dates).and_return('15.03.2025')
     end
 

@@ -1,7 +1,11 @@
 .container
   .row.mb-4
     .col
-      %h1.mb-0= t('schools.my_schools')
+      .d-flex.justify-content-between.align-items-center
+        %h1.mb-0= t('schools.my_schools')
+        = link_to schools_path, class: "btn btn-outline-secondary" do
+          %i.fas.fa-arrow-left.me-1
+          = t('schools.back_to_all_schools')
 
   .row.mb-4
     .col

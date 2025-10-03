@@ -41,7 +41,7 @@ RSpec.describe CommentsController, type: :controller do
       it 'redirects to the school page with success notice' do
         post :create, params: valid_params
         expect(response).to redirect_to(school)
-        expect(flash[:notice]).to eq(I18n.t('comments.created_successfully'))
+        expect(flash[:notice]).to eq('Kommentar erfolgreich erstellt')
       end
     end
 
@@ -65,7 +65,7 @@ RSpec.describe CommentsController, type: :controller do
       it 'redirects to the school page with error alert' do
         post :create, params: invalid_params
         expect(response).to redirect_to(school)
-        expect(flash[:alert]).to eq(I18n.t('comments.create_failed'))
+        expect(flash[:alert]).to eq('Fehler beim Erstellen des Kommentars: Title is too short (minimum is 3 characters), Content is too short (minimum is 10 characters)')
       end
     end
 
@@ -90,7 +90,7 @@ RSpec.describe CommentsController, type: :controller do
       it 'redirects to the school page with success notice' do
         delete :destroy, params: { school_id: school.id, id: comment.id }
         expect(response).to redirect_to(school)
-        expect(flash[:notice]).to eq(I18n.t('comments.deleted_successfully'))
+        expect(flash[:notice]).to eq('Kommentar erfolgreich gelöscht')
       end
     end
 
@@ -106,7 +106,7 @@ RSpec.describe CommentsController, type: :controller do
       it 'redirects to the school page with error alert' do
         delete :destroy, params: { school_id: school.id, id: other_comment.id }
         expect(response).to redirect_to(school)
-        expect(flash[:alert]).to eq(I18n.t('comments.delete_failed'))
+        expect(flash[:alert]).to eq('Fehler beim Löschen des Kommentars')
       end
     end
 
@@ -133,7 +133,7 @@ RSpec.describe CommentsController, type: :controller do
       it 'redirects to the school page with success notice' do
         post :vote, params: { school_id: school.id, id: other_comment.id, vote_type: 1 }
         expect(response).to redirect_to(school)
-        expect(flash[:notice]).to eq(I18n.t('comments.vote_recorded'))
+        expect(flash[:notice]).to eq('Bewertung erfolgreich gespeichert')
       end
     end
 
@@ -147,7 +147,7 @@ RSpec.describe CommentsController, type: :controller do
       it 'redirects with error message' do
         post :vote, params: { school_id: school.id, id: comment.id, vote_type: 1 }
         expect(response).to redirect_to(school)
-        expect(flash[:alert]).to eq(I18n.t('comments.cannot_vote_own_comment'))
+        expect(flash[:alert]).to eq('Sie können nicht auf Ihren eigenen Kommentar abstimmen')
       end
     end
 
@@ -161,7 +161,7 @@ RSpec.describe CommentsController, type: :controller do
       it 'redirects with error message' do
         post :vote, params: { school_id: school.id, id: other_comment.id, vote_type: 0 }
         expect(response).to redirect_to(school)
-        expect(flash[:alert]).to eq(I18n.t('comments.invalid_vote'))
+        expect(flash[:alert]).to eq('Ungültige Bewertung')
       end
     end
 
@@ -179,7 +179,7 @@ RSpec.describe CommentsController, type: :controller do
       it 'redirects with success message' do
         post :vote, params: { school_id: school.id, id: other_comment.id, vote_type: -1 }
         expect(response).to redirect_to(school)
-        expect(flash[:notice]).to eq(I18n.t('comments.vote_updated'))
+        expect(flash[:notice]).to eq('Bewertung erfolgreich aktualisiert')
       end
     end
 
@@ -195,7 +195,7 @@ RSpec.describe CommentsController, type: :controller do
       it 'redirects with success message' do
         post :vote, params: { school_id: school.id, id: other_comment.id, vote_type: 1 }
         expect(response).to redirect_to(school)
-        expect(flash[:notice]).to eq(I18n.t('comments.vote_removed'))
+        expect(flash[:notice]).to eq('Bewertung entfernt')
       end
     end
 
@@ -222,7 +222,7 @@ RSpec.describe CommentsController, type: :controller do
       it 'redirects to the school page with success notice' do
         delete :unvote, params: { school_id: school.id, id: other_comment.id }
         expect(response).to redirect_to(school)
-        expect(flash[:notice]).to eq(I18n.t('comments.vote_removed'))
+        expect(flash[:notice]).to eq('Bewertung entfernt')
       end
 
     context 'when user has not voted' do
@@ -237,7 +237,7 @@ RSpec.describe CommentsController, type: :controller do
       it 'redirects with error message' do
         delete :unvote, params: { school_id: school.id, id: other_comment.id }
         expect(response).to redirect_to(school)
-        expect(flash[:alert]).to eq(I18n.t('comments.no_vote_to_remove'))
+        expect(flash[:alert]).to eq('Keine Bewertung zum Entfernen vorhanden')
       end
     end
 

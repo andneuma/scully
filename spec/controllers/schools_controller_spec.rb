@@ -144,6 +144,8 @@ RSpec.describe SchoolsController, type: :controller do
     end
 
     context 'when user is not logged in' do
+      before { session[:user_id] = nil }
+      
       it 'redirects to login page' do
         get :new
         expect(response).to redirect_to(login_path)
@@ -199,6 +201,8 @@ RSpec.describe SchoolsController, type: :controller do
     end
 
     context 'when user is not logged in' do
+      before { session[:user_id] = nil }
+      
       it 'redirects to login page' do
         post :create, params: { school: { name: 'Test' } }
         expect(response).to redirect_to(login_path)
@@ -217,6 +221,8 @@ RSpec.describe SchoolsController, type: :controller do
     end
 
     context 'when user is not logged in' do
+      before { session[:user_id] = nil }
+      
       it 'redirects to login page' do
         get :edit, params: { id: school.id }
         expect(response).to redirect_to(login_path)
@@ -267,6 +273,8 @@ RSpec.describe SchoolsController, type: :controller do
     end
 
     context 'when user is not logged in' do
+      before { session[:user_id] = nil }
+      
       it 'redirects to login page' do
         patch :update, params: { id: school.id, school: { name: 'Test' } }
         expect(response).to redirect_to(login_path)
@@ -292,6 +300,8 @@ RSpec.describe SchoolsController, type: :controller do
     end
 
     context 'when user is not logged in' do
+      before { session[:user_id] = nil }
+      
       it 'redirects to login page' do
         delete :destroy, params: { id: school.id }
         expect(response).to redirect_to(login_path)
@@ -316,6 +326,8 @@ RSpec.describe SchoolsController, type: :controller do
     end
 
     context 'when user is not logged in' do
+      before { session[:user_id] = nil }
+      
       it 'redirects to login page' do
         post :subscribe, params: { id: school.id }
         expect(response).to redirect_to(login_path)
@@ -343,6 +355,8 @@ RSpec.describe SchoolsController, type: :controller do
     end
 
     context 'when user is not logged in' do
+      before { session[:user_id] = nil }
+      
       it 'redirects to login page' do
         delete :unsubscribe, params: { id: school.id }
         expect(response).to redirect_to(login_path)
@@ -363,6 +377,8 @@ RSpec.describe SchoolsController, type: :controller do
     end
 
     context 'when user is not logged in' do
+      before { session[:user_id] = nil }
+      
       it 'redirects to login page' do
         get :my_schools
         expect(response).to redirect_to(login_path)
