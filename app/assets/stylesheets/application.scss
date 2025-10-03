@@ -29,6 +29,11 @@ $theme-colors: (
 
 @import "bootstrap";
 
+// Custom utility classes for school type badges
+.bg-ultra-violet-light {
+  background-color: $ultra-violet-light !important;
+}
+
 // Font Awesome configuration
 $fa-font-path: "font-awesome";
 
