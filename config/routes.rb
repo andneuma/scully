@@ -7,6 +7,12 @@ Rails.application.routes.draw do
       post :subscribe
       delete :unsubscribe
     end
+    resources :comments, only: [:create, :destroy] do
+      member do
+        post :vote
+        delete :unvote
+      end
+    end
   end
 
   # School type management

@@ -4,6 +4,7 @@ class School < ApplicationRecord
   has_many :users, through: :subscriptions
   has_many :school_tags, dependent: :destroy
   has_many :tags, through: :school_tags
+  has_many :comments, dependent: :destroy
   belongs_to :school_type, optional: true
   has_rich_text :description
 

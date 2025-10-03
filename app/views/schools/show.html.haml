@@ -84,4 +84,60 @@
         .card-header.bg-ultra-violet.text-white
           %h3.card-title.mb-0= t('schools.comments')
         .card-body
-          .text-muted.fst-italic= t('schools.no_comments_yet')
+          - if @school.comments.top_level.any?
+            - @school.comments.top_level.recent.each do |comment|
+              .comment.mb-3.pb-3.border-bottom
+                .comment-header.d-flex.justify-content-between.align-items-start.mb-2
+                  .comment-author
+                    %strong= comment.user.name
+                    %small.text-muted.ms-1= t('schools.comment_by') + " " + comment.created_at.strftime("%d.%m.%Y %H:%M")
+                  - if logged_in? && current_user == comment.user
+                    = link_to school_comment_path(@school, comment), method: :delete, 
+                        class: "btn btn-sm btn-outline-danger", 
+                        data: { confirm: t('schools.delete_comment') } do
+                      %i.fas.fa-trash
+                
+                .comment-content
+                  %h6.mb-2= comment.title
+                  %p.mb-2= comment.content
+                  
+                  .comment-actions.d-flex.align-items-center.gap-2
+                    - if logged_in?
+                      - if comment.can_be_voted_by?(current_user)
+                        = link_to school_comment_vote_path(@school, comment, vote_type: 1), 
+                            method: :post, class: "btn btn-sm btn-outline-success" do
+                          %i.fas.fa-thumbs-up.me-1
+                          = t('schools.thumbs_up')
+                        = link_to school_comment_vote_path(@school, comment, vote_type: -1), 
+                            method: :post, class: "btn btn-sm btn-outline-danger" do
+                          %i.fas.fa-thumbs-down.me-1
+                          = t('schools.thumbs_down')
+                      - elsif comment.voted_by?(current_user)
+                        = link_to school_comment_unvote_path(@school, comment), 
+                            method: :delete, class: "btn btn-sm btn-outline-secondary" do
+                          %i.fas.fa-times.me-1
+                          = t('schools.remove_vote')
+                    
+                    .vote-counts.d-flex.gap-2
+                      %span.badge.bg-success= comment.thumbs_up_count
+                      %span.badge.bg-danger= comment.thumbs_down_count
+                      %span.badge.bg-primary= comment.net_score
+                    
+                    - if logged_in?
+                      = link_to "#", class: "btn btn-sm btn-outline-primary reply-btn" do
+                        %i.fas.fa-reply.me-1
+                        = t('schools.reply')
+          - else
+            .text-muted.fst-italic= t('schools.no_comments_yet')
+          
+          - if logged_in?
+            .mt-4
+              %h5= t('schools.add_comment')
+              = form_with model: [@school, @school.comments.build], local: true, class: "comment-form" do |form|
+                .mb-3
+                  = form.label :title, t('schools.comment_title'), class: "form-label"
+                  = form.text_field :title, class: "form-control", required: true
+                .mb-3
+                  = form.label :content, t('schools.comment_content'), class: "form-label"
+                  = form.text_area :content, class: "form-control", rows: 3, required: true
+                = form.submit t('schools.submit_comment'), class: "btn bg-powder-blue text-white"
