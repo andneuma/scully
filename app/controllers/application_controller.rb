@@ -20,10 +20,8 @@ class ApplicationController < ActionController::Base
   end
 
   def require_login
-    puts "require_login called - logged_in?: #{logged_in?}, current_user: #{current_user.inspect}"
     unless logged_in?
       flash[:alert] = "You must be logged in to access this page."
-      puts "Redirecting to login_path: #{login_path}"
       redirect_to login_path
     end
   end

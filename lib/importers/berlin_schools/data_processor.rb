@@ -16,6 +16,9 @@ module Importers
         # Build full address for geocoding
         full_address = "#{data[:street]}, #{address_parts[:postal_code]} #{address_parts[:city]}, Deutschland"
         
+        # Handle school type
+        school_type = find_or_create_school_type(data[:school_type_data])
+        
         school.assign_attributes(
           telephone: data[:telephone],
           email: data[:email],
@@ -28,7 +31,8 @@ module Importers
           address: full_address, # This will trigger geocoding
           information: data[:information],
           students_stats: data[:students_stats],
-          students_count: data[:students_count]
+          students_count: data[:students_count],
+          school_type: school_type
         )
         
         if school.new_record?
@@ -72,10 +76,29 @@ module Importers
         end
       end
       
-      def parse_school_type(school_type_string)
-        return [] if school_type_string.blank?
+      def find_or_create_school_type(school_type_data)
+        return nil if school_type_data.blank?
         
-        school_type_string.split(',').map(&:strip)
+        # Find existing school type by name
+        school_type = SchoolType.find_by(name: school_type_data[:name])
+        
+        if school_type
+          # Update federal status if it has changed
+          if school_type.federal != school_type_data[:federal]
+            school_type.update!(federal: school_type_data[:federal])
+            puts "Updated school type '#{school_type.name}' federal status to #{school_type_data[:federal]}"
+          end
+        else
+          # Create new school type
+          school_type = SchoolType.create!(
+            name: school_type_data[:name],
+            text: "Imported from berlin.de",
+            federal: school_type_data[:federal]
+          )
+          puts "Created new school type: '#{school_type.name}' (federal: #{school_type.federal})"
+        end
+        
+        school_type
       end
     end
   end

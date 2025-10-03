@@ -20,7 +20,7 @@ module Importers
           website: extract_href(general_div, '#ContentPlaceHolderMenuListe_HLinkWeb'),
           street: extract_text(general_div, '#ContentPlaceHolderMenuListe_lblStrasse'),
           city: extract_text(general_div, '#ContentPlaceHolderMenuListe_lblOrt'),
-          school_type: extract_school_type(general_div),
+          school_type_data: extract_school_type(general_div),
           information: build_description(general_div, url)
         }
       end
@@ -38,11 +38,27 @@ module Importers
       end
       
       def extract_school_type(element)
-        types = []
-        types << 'Zweiter Bildungsweg' if element.at('#ContentPlaceHolderMenuListe_chkZweiterBildungsweg')&.[]('checked')
-        types << 'Grundschulteil' if element.at('#ContentPlaceHolderMenuListe_chkGrundschulteil')&.[]('checked')
-        types << 'Gymnasiale Oberstufe' if element.at('#ContentPlaceHolderMenuListe_chkGymnasialeOberstufe')&.[]('checked')
-        types.join(', ')
+        # Extract from the new school type element
+        school_type_text = extract_text(element, '#ContentPlaceHolderMenuListe_lblSchulart')
+        return nil if school_type_text.blank?
+        
+        # Parse the school type and federal status
+        # Format: "Grundschule ( öffentlich )" or "Gymnasium ( privat )"
+        if school_type_text.match(/^(.+?)\s*\(\s*(.+?)\s*\)\s*$/)
+          school_type_name = $1.strip
+          federal_status = $2.strip.downcase
+          
+          {
+            name: school_type_name,
+            federal: federal_status == 'öffentlich' || federal_status == 'staatlich'
+          }
+        else
+          # Fallback: just the school type name without federal info
+          {
+            name: school_type_text.strip,
+            federal: false
+          }
+        end
       end
       
       def build_description(element, source_url)

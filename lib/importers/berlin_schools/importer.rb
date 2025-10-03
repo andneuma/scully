@@ -16,7 +16,14 @@ module Importers
         @csv_path = Rails.root.join('supplementary', 'berlin_schools.csv')
         @use_capybara = options[:use_capybara] || false
         @test_mode = options[:test_mode] || false
-        @test_school = options[:test_school] || 'Heinrich-Hertz-Gymnasium'
+        @test_schools = options[:test_schools] || [
+          'Heinrich-Hertz-Gymnasium',
+          'Jüdisches Gymnasium Moses Mendelssohn',
+          'Max-Planck-Gymnasium',
+          'City-Grundschule',
+          'GutsMuths-Grundschule'
+        ]
+        @test_limit = options[:test_limit] || 5
         
         if @use_capybara
           if defined?(CapybaraScraper)
@@ -38,12 +45,14 @@ module Importers
         puts "=" * 50
         
         current = 0
+        processed_count = 0
         CSV.foreach(@csv_path, headers: true, col_sep: ';') do |row|
           school_name = row['name_of_school']
           
-          # In test mode, only process the specified school
+          # In test mode, only process the specified schools up to the limit
           if @test_mode
-            next unless school_name == @test_school
+            next unless @test_schools.include?(school_name)
+            break if processed_count >= @test_limit
           end
           
           print "[#{current + 1}/#{total_schools}] Processing: #{school_name}... "
@@ -52,6 +61,7 @@ module Importers
             school_data = @scraper.scrape_school_data(row['link'])
             @data_processor.process_school(school_name, school_data, row)
             puts "✓"
+            processed_count += 1
             sleep(0.5) # Rate limiting protection
           rescue => e
             puts "✗ (#{e.message})"
