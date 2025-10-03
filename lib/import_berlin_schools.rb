@@ -58,7 +58,7 @@ class BerlinSchoolImporter
       street: extract_text(general_div, '#ContentPlaceHolderMenuListe_lblStrasse'),
       city: extract_text(general_div, '#ContentPlaceHolderMenuListe_lblOrt'),
       school_type: extract_school_type(general_div),
-      information: build_description(general_div)
+      information: build_description(general_div, url)
     }
   end
 
@@ -80,7 +80,7 @@ class BerlinSchoolImporter
     types.join(', ')
   end
 
-  def build_description(element)
+  def build_description(element, source_url)
     html_sections = []
     
     # Sprachen
@@ -122,6 +122,9 @@ class BerlinSchoolImporter
     if bemerkungen = extract_text(element, "#ContentPlaceHolderMenuListe_lblBemerkungenSchulzweig")
       html_sections << "<h4>Besonderheiten</h4><p>#{bemerkungen}</p>"
     end
+    
+    # Add source citation at the bottom
+    html_sections << "<p class=\"mt-5\"><em>Quelle: <a href=\"#{source_url}\" target=\"_blank\">#{source_url}</a></em></p>"
     
     html_sections.join('')
   end
