@@ -1,7 +1,8 @@
 // School search functionality
 document.addEventListener('DOMContentLoaded', function() {
   const searchInput = document.getElementById('school-search-input');
-  const searchForm = document.getElementById('school-search-form');
+  const searchForm = document.getElementById('search-form');
+  const filterForm = document.getElementById('filter-form');
   let searchTimeout;
 
   if (searchInput && searchForm) {
@@ -53,5 +54,41 @@ document.addEventListener('DOMContentLoaded', function() {
         console.error('Search error:', error);
       });
     }
+  }
+
+  // Add event listener for the filter form
+  if (filterForm) {
+    filterForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const formData = new FormData(filterForm);
+      const params = new URLSearchParams(formData);
+      
+      const newUrl = `${filterForm.action}?${params}`;
+      window.history.pushState({}, '', newUrl);
+      
+      fetch(newUrl, {
+        method: 'GET',
+        headers: {
+          'Accept': 'text/html',
+          'X-Requested-With': 'XMLHttpRequest'
+        }
+      })
+      .then(response => response.text())
+      .then(html => {
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(html, 'text/html');
+        const newSchoolsContainer = doc.querySelector('.schools-container');
+        
+        if (newSchoolsContainer) {
+          const currentSchoolsContainer = document.querySelector('.schools-container');
+          if (currentSchoolsContainer) {
+            currentSchoolsContainer.innerHTML = newSchoolsContainer.innerHTML;
+          }
+        }
+      })
+      .catch(error => {
+        console.error('Filter error:', error);
+      });
+    });
   }
 });

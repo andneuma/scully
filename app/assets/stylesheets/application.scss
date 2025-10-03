@@ -85,10 +85,8 @@ $fa-font-path: "font-awesome";
 
 // Filter panel styling
 .filter-panel {
-  .card-header {
-    background-color: $ultra-violet !important;
-    border-color: $ultra-violet;
-  }
+  border: 1px solid lighten($ultra-violet, 20%);
+  background-color: lighten($ultra-violet, 45%);
   
   .form-check-input:checked {
     background-color: $ultra-violet;
@@ -98,6 +96,16 @@ $fa-font-path: "font-awesome";
   .form-select:focus {
     border-color: $ultra-violet;
     box-shadow: 0 0 0 0.2rem rgba(91, 80, 122, 0.25);
+  }
+  
+  .form-check-label {
+    font-weight: 500;
+    color: $ultra-violet;
+  }
+  
+  .form-label {
+    font-weight: 500;
+    color: $ultra-violet;
   }
 }
 
