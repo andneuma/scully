@@ -23,8 +23,12 @@ document.addEventListener('DOMContentLoaded', function() {
       const formData = new FormData(searchForm);
       const params = new URLSearchParams(formData);
       
+      // Update URL to maintain state
+      const newUrl = `${searchForm.action}?${params}`;
+      window.history.pushState({}, '', newUrl);
+      
       // Make AJAX request to server
-      fetch(`${searchForm.action}?${params}`, {
+      fetch(newUrl, {
         method: 'GET',
         headers: {
           'Accept': 'text/html',

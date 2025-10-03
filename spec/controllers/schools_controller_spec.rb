@@ -3,6 +3,15 @@ require 'rails_helper'
 RSpec.describe SchoolsController, type: :controller do
   let(:user) { create(:user) }
   let(:school) { create(:school) }
+  
+  # Mock geocoding service to prevent real HTTP requests
+  before do
+    allow(GeocoderService).to receive(:geocode).and_return({
+      latitude: 52.5200,
+      longitude: 13.4050,
+      address: 'Mock Address, Berlin, Germany'
+    })
+  end
 
   describe 'GET #index' do
     it 'returns a successful response' do
@@ -15,6 +24,89 @@ RSpec.describe SchoolsController, type: :controller do
       school2 = create(:school)
       get :index
       expect(assigns(:schools)).to match_array([school1, school2])
+    end
+
+    describe 'search functionality' do
+      let!(:school1) { create(:school, name: 'Grundschule Berlin') }
+      let!(:school2) { create(:school, name: 'Gymnasium München') }
+      let!(:school3) { create(:school, name: 'Grundschule Hamburg') }
+
+      it 'filters schools by search term' do
+        get :index, params: { search: 'Grundschule' }
+        expect(assigns(:schools)).to match_array([school1, school3])
+      end
+
+      it 'performs case-insensitive search' do
+        get :index, params: { search: 'grundschule' }
+        expect(assigns(:schools)).to match_array([school1, school3])
+      end
+
+      it 'returns empty results for non-matching search' do
+        get :index, params: { search: 'NonExistent' }
+        expect(assigns(:schools)).to be_empty
+      end
+
+      it 'returns all schools when search is empty' do
+        get :index, params: { search: '' }
+        expect(assigns(:schools)).to match_array([school1, school2, school3])
+      end
+    end
+
+    describe 'sorting functionality' do
+      let!(:school1) { create(:school, name: 'Alpha School', created_at: 3.days.ago) }
+      let!(:school2) { create(:school, name: 'Beta School', created_at: 1.day.ago) }
+      let!(:school3) { create(:school, name: 'Gamma School', created_at: 2.days.ago) }
+
+      it 'sorts by name ascending' do
+        get :index, params: { sort: 'name_asc' }
+        expect(assigns(:schools)).to eq([school1, school2, school3])
+      end
+
+      it 'sorts by name descending' do
+        get :index, params: { sort: 'name_desc' }
+        expect(assigns(:schools)).to eq([school3, school2, school1])
+      end
+
+      it 'sorts by creation date ascending' do
+        get :index, params: { sort: 'created_asc' }
+        expect(assigns(:schools)).to eq([school1, school3, school2])
+      end
+
+      it 'sorts by creation date descending' do
+        get :index, params: { sort: 'created_desc' }
+        expect(assigns(:schools)).to eq([school2, school3, school1])
+      end
+
+      it 'defaults to name ascending when no sort specified' do
+        get :index
+        expect(assigns(:schools)).to eq([school1, school2, school3])
+      end
+    end
+
+    describe 'combined search and sorting' do
+      let!(:school1) { create(:school, name: 'Alpha Grundschule', created_at: 3.days.ago) }
+      let!(:school2) { create(:school, name: 'Beta Gymnasium', created_at: 1.day.ago) }
+      let!(:school3) { create(:school, name: 'Gamma Grundschule', created_at: 2.days.ago) }
+
+      it 'filters by search then sorts by name' do
+        get :index, params: { search: 'Grundschule', sort: 'name_asc' }
+        expect(assigns(:schools)).to eq([school1, school3])
+      end
+
+      it 'filters by search then sorts by creation date' do
+        get :index, params: { search: 'Grundschule', sort: 'created_desc' }
+        expect(assigns(:schools)).to eq([school3, school1])
+      end
+
+      it 'sorts by name then filters by search' do
+        get :index, params: { sort: 'name_asc', search: 'Grundschule' }
+        expect(assigns(:schools)).to eq([school1, school3])
+      end
+
+      it 'maintains both search and sort parameters' do
+        get :index, params: { search: 'Grundschule', sort: 'name_desc' }
+        expect(assigns(:schools)).to eq([school3, school1])
+      end
     end
   end
 
