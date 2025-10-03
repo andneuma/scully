@@ -22,7 +22,7 @@ end
 
 # Execute the seed functions in order
 create_school_types
-create_schools
+# create_schools
 create_users
 create_matches
 create_comments
