@@ -86,8 +86,8 @@ schools_data = [
     website_dates: "https://ellen-key-schule.de/tag-der-offenen-tur/",
     latitude: 52.517389,
     longitude: 13.395131,
-    school_type: "Grundschule (staatlich)",
-    description: "<h3>Die Ellen-Key-Schule</h3><p>Die <strong>Ellen-Key-Schule</strong> ist eine lebendige Grundschule in Friedrichshain, die nach der schwedischen Pädagogin Ellen Key benannt ist. Wir schaffen eine <em>liebevolle und fördernde</em> Lernumgebung für alle Kinder.</p><h4>Unsere Besonderheiten:</h4><ul><li>Montessori-inspirierte Pädagogik</li><li>Kreative Werkstätten und Ateliers</li><li>Garten und Naturerfahrung</li><li>Inklusive Bildung für alle</li><li>Elternpartizipation und Gemeinschaft</li></ul><p>Wir fördern die <strong>Selbstständigkeit</strong> und das <strong>soziale Miteinander</strong> unserer Schülerinnen und Schüler in einer offenen und wertschätzenden Atmosphäre.</p>"
+    school_type: "Integrierte Sekundarstufe (ISS)",
+    description: "<h3>Die Ellen-Key-Schule</h3><p>Die <strong>Ellen-Key-Schule</strong> ist eine lebendige Integrierte Sekundarschule in Friedrichshain, die nach der schwedischen Pädagogin Ellen Key benannt ist. Wir schaffen eine <em>liebevolle und fördernde</em> Lernumgebung für alle Jugendlichen.</p><h4>Unsere Besonderheiten:</h4><ul><li>Montessori-inspirierte Pädagogik</li><li>Kreative Werkstätten und Ateliers</li><li>Garten und Naturerfahrung</li><li>Inklusive Bildung für alle</li><li>Elternpartizipation und Gemeinschaft</li><li>Ganztagsbetreuung und individuelle Förderung</li></ul><p>Wir fördern die <strong>Selbstständigkeit</strong> und das <strong>soziale Miteinander</strong> unserer Schülerinnen und Schüler in einer offenen und wertschätzenden Atmosphäre.</p>"
   }
 ]
 

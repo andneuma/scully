@@ -42,11 +42,6 @@
                       { class: "form-select form-select-sm", style: "width: 200px;", onchange: "this.form.submit();" }
             
             .col-auto
-              = link_to schools_path, class: "btn btn-outline-secondary btn-sm" do
-                %i.fas.fa-times.me-1
-                = t('schools.clear_filters')
-            
-            .col-auto
               = form_with url: schools_path, method: :get, local: true, id: "search-form" do |form|
                 = form.hidden_field :sort, value: params[:sort] if params[:sort].present?
                 = form.hidden_field :subscribed_only, value: params[:subscribed_only] if params[:subscribed_only].present?
