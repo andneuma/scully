@@ -55,27 +55,6 @@ $fa-font-path: "font-awesome";
 @import "font-awesome";
 
 // Custom styles for the Ultra Violet palette
-.btn-primary {
-  background-color: #5b507a;
-  border: none;
-  color: white;
-  font-weight: 600;
-  
-  &:hover {
-    background-color: #4a4263;
-  }
-}
-
-.btn-warning {
-  background-color: #d6d84f;
-  border: none;
-  color: #2c3e50;
-  font-weight: 600;
-  
-  &:hover {
-    background-color: #c9cb3e;
-  }
-}
 
 .navbar-brand {
   font-size: 1.5rem;
