@@ -67,18 +67,17 @@
             
             .d-flex.align-items-center.gap-3
               - if logged_in?
-                .form-check
-                  = form_with url: schools_path, method: :get, local: true, id: "filter-form" do |form|
-                    = form.hidden_field :search, value: params[:search] if params[:search].present?
-                    = form.hidden_field :sort, value: params[:sort] if params[:sort].present?
-                    = form.hidden_field :school_type_id, value: params[:school_type_id] if params[:school_type_id].present?
-                    
-                    = form.check_box :subscribed_only, 
-                        { checked: params[:subscribed_only] == '1', class: "form-check-input", onchange: "this.form.submit();" }, 
-                        '1', '0'
-                    = form.label :subscribed_only, class: "form-check-label" do
-                      %i.fas.fa-star.me-1
-                      = t('schools.show_only_favorites')
+                = form_with url: schools_path, method: :get, local: true, id: "filter-form" do |form|
+                  = form.hidden_field :search, value: params[:search] if params[:search].present?
+                  = form.hidden_field :sort, value: params[:sort] if params[:sort].present?
+                  = form.hidden_field :school_type_id, value: params[:school_type_id] if params[:school_type_id].present?
+                  
+                  = form.check_box :subscribed_only, 
+                      { checked: params[:subscribed_only] == '1', class: "form-check-input", onchange: "this.form.submit();" }, 
+                      '1', '0'
+                  = form.label :subscribed_only, class: "form-check-label mb-0" do
+                    %i.fas.fa-star.me-1
+                    = t('schools.show_only_favorites')
               
               = form_with url: schools_path, method: :get, local: true, id: "school-type-form" do |form|
                 = form.hidden_field :search, value: params[:search] if params[:search].present?
@@ -94,12 +93,10 @@
                       { prompt: t('schools.all_school_types') },
                       { class: "form-select form-select-sm", style: "width: 200px;", onchange: "this.form.submit();" }
 
-  .schools-container
   - if @schools.any?
-    .container
-      .row
-        - @schools.each do |school|
-          = render 'school', school: school
+    .row.schools-container
+      - @schools.each do |school|
+        = render 'school', school: school
   - else
     .container
       .row.justify-content-center

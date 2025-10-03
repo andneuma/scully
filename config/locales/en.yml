@@ -46,6 +46,11 @@ en:
   # School related translations
   schools:
     title: "Schools"
+    my_schools: "My Schools"
+    back_to_all_schools: "Back to All Schools"
+    no_subscribed_schools: "No subscribed schools yet"
+    no_subscribed_schools_description: "You haven't subscribed to any schools yet. Discover schools and add interesting ones to your favorites!"
+    browse_all_schools: "Browse All Schools"
     new_school: "New School"
     edit_school: "Edit School"
     school_details: "School Details"

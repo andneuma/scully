@@ -37,6 +37,10 @@ RSpec.describe 'Routes', type: :routing do
     it 'routes to schools#unsubscribe' do
       expect(delete: '/schools/1/unsubscribe').to route_to('schools#unsubscribe', id: '1')
     end
+
+    it 'routes to schools#my_schools' do
+      expect(get: '/my_schools').to route_to('schools#my_schools')
+    end
   end
 
   describe 'session routes' do

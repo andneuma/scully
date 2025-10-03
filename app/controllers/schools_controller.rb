@@ -1,6 +1,7 @@
 class SchoolsController < ApplicationController
   before_action :set_school, only: [:show, :edit, :update, :destroy, :subscribe, :unsubscribe]
   before_action :require_login, except: [:index, :show]
+  before_action :require_login, only: [:my_schools]
 
   def index
     @schools = School.all
@@ -13,6 +14,40 @@ class SchoolsController < ApplicationController
     # Filter by subscribed schools if user is logged in
     if params[:subscribed_only] == '1' && logged_in?
       @schools = @schools.joins(:subscriptions).where(subscriptions: { user_id: current_user.id })
+    end
+    
+    # Filter by school type if provided
+    if params[:school_type_id].present?
+      @schools = @schools.where(school_type_id: params[:school_type_id])
+    end
+    
+    # Apply sorting
+    case params[:sort]
+    when 'name_asc'
+      @schools = @schools.order(:name)
+    when 'name_desc'
+      @schools = @schools.order(name: :desc)
+    when 'date_asc'
+      @schools = @schools.order(:open_school_date)
+    when 'date_desc'
+      @schools = @schools.order(open_school_date: :desc)
+    when 'created_desc'
+      @schools = @schools.order(created_at: :desc)
+    when 'created_asc'
+      @schools = @schools.order(:created_at)
+    else
+      # Default sorting
+      @schools = @schools.order(:name)
+    end
+  end
+
+  def my_schools
+    # Only show subscribed schools for the current user
+    @schools = current_user.schools
+    
+    # Filter by search term if provided
+    if params[:search].present?
+      @schools = @schools.where("name LIKE ? COLLATE NOCASE", "%#{params[:search]}%")
     end
     
     # Filter by school type if provided

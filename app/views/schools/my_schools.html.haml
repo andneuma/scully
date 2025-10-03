@@ -1,0 +1,90 @@
+.container
+  .row.mb-4
+    .col
+      %h1.mb-0= t('schools.my_schools')
+
+  .row.mb-4
+    .col
+      .card.filter-panel
+        .card-body.py-3
+          .d-flex.justify-content-between.align-items-center
+            .d-flex.align-items-center.gap-3
+              .dropdown
+                %button.btn.btn-outline-secondary.btn-sm.dropdown-toggle{type: "button", "data-bs-toggle": "dropdown", "aria-expanded": "false"}
+                  %i.fas.fa-sort.me-1
+                  = t('schools.sort_by')
+                %ul.dropdown-menu
+                  %li
+                    = link_to my_schools_path(sort: "name_asc", search: params[:search], school_type_id: params[:school_type_id]), class: "dropdown-item #{'active' if params[:sort] == 'name_asc'}" do
+                      %i.fas.fa-sort-alpha-down.me-2
+                      = t('schools.sort_by_name_asc')
+                  %li
+                    = link_to my_schools_path(sort: "name_desc", search: params[:search], school_type_id: params[:school_type_id]), class: "dropdown-item #{'active' if params[:sort] == 'name_desc'}" do
+                      %i.fas.fa-sort-alpha-up.me-2
+                      = t('schools.sort_by_name_desc')
+                  %li
+                    %hr.dropdown-divider
+                  %li
+                    = link_to my_schools_path(sort: "date_asc", search: params[:search], school_type_id: params[:school_type_id]), class: "dropdown-item #{'active' if params[:sort] == 'date_asc'}" do
+                      %i.fas.fa-calendar-alt.me-2
+                      = t('schools.sort_by_date_asc')
+                  %li
+                    = link_to my_schools_path(sort: "date_desc", search: params[:search], school_type_id: params[:school_type_id]), class: "dropdown-item #{'active' if params[:sort] == 'date_desc'}" do
+                      %i.fas.fa-calendar-alt.me-2
+                      = t('schools.sort_by_date_desc')
+                  %li
+                    %hr.dropdown-divider
+                  %li
+                    = link_to my_schools_path(sort: "created_desc", search: params[:search], school_type_id: params[:school_type_id]), class: "dropdown-item #{'active' if params[:sort] == 'created_desc'}" do
+                      %i.fas.fa-clock.me-2
+                      = t('schools.sort_by_newest')
+                  %li
+                    = link_to my_schools_path(sort: "created_asc", search: params[:search], school_type_id: params[:school_type_id]), class: "dropdown-item #{'active' if params[:sort] == 'created_asc'}" do
+                      %i.fas.fa-clock.me-2
+                      = t('schools.sort_by_oldest')
+              
+              = form_with url: my_schools_path, method: :get, local: true, id: "search-form" do |form|
+                = form.hidden_field :sort, value: params[:sort] if params[:sort].present?
+                = form.hidden_field :school_type_id, value: params[:school_type_id] if params[:school_type_id].present?
+                
+                .input-group{style: "width: 250px;"}
+                  = form.text_field :search, 
+                      value: params[:search], 
+                      placeholder: "Name der Schule",
+                      class: "form-control form-control-sm",
+                      id: "school-search-input"
+                  - if params[:search].present?
+                    = link_to my_schools_path(sort: params[:sort], school_type_id: params[:school_type_id]), class: "btn btn-outline-secondary btn-sm", title: t('schools.clear_search') do
+                      %i.fas.fa-times
+                  - else
+                    = form.submit t('schools.search'), class: "btn bg-powder-blue text-white btn-sm"
+            
+            .d-flex.align-items-center.gap-3
+              = form_with url: my_schools_path, method: :get, local: true, id: "school-type-form" do |form|
+                = form.hidden_field :search, value: params[:search] if params[:search].present?
+                = form.hidden_field :sort, value: params[:sort] if params[:sort].present?
+                
+                .d-flex.align-items-center.gap-2
+                  = form.label :school_type_id, class: "form-label mb-0" do
+                    %i.fas.fa-graduation-cap.me-1
+                    = t('schools.school_type')
+                  = form.select :school_type_id, 
+                      options_from_collection_for_select(SchoolType.all, :id, :name, params[:school_type_id]),
+                      { prompt: t('schools.all_school_types') },
+                      { class: "form-select form-select-sm", style: "width: 200px;", onchange: "this.form.submit();" }
+
+  - if @schools.any?
+    .row.schools-container
+      - @schools.each do |school|
+        = render 'school', school: school
+  - else
+    .row
+      .col
+        .card
+          .card-body.text-center.py-5
+            %i.fas.fa-star.fa-3x.text-muted.mb-3
+            %h4.text-muted= t('schools.no_subscribed_schools')
+            %p.text-muted= t('schools.no_subscribed_schools_description')
+            = link_to schools_path, class: "btn bg-powder-blue text-white mt-3" do
+              %i.fas.fa-search.me-2
+              = t('schools.browse_all_schools')

@@ -14,6 +14,9 @@ Rails.application.routes.draw do
       end
     end
   end
+  
+  # My schools (subscribed schools)
+  get '/my_schools', to: 'schools#my_schools'
 
   # School type management
   resources :school_types

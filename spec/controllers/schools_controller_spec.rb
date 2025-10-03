@@ -349,5 +349,173 @@ RSpec.describe SchoolsController, type: :controller do
       end
     end
   end
+
+  describe 'GET #my_schools' do
+    let(:user) { create(:user) }
+    let!(:subscribed_school1) { create(:school, name: 'Subscribed School 1') }
+    let!(:subscribed_school2) { create(:school, name: 'Subscribed School 2') }
+    let!(:unsubscribed_school) { create(:school, name: 'Unsubscribed School') }
+
+    before do
+      # Create subscriptions for the user
+      user.subscribe_to(subscribed_school1)
+      user.subscribe_to(subscribed_school2)
+    end
+
+    context 'when user is not logged in' do
+      it 'redirects to login page' do
+        get :my_schools
+        expect(response).to redirect_to(login_path)
+      end
+    end
+
+    context 'when user is logged in' do
+      before { session[:user_id] = user.id }
+
+      it 'returns a successful response' do
+        get :my_schools
+        expect(response).to be_successful
+      end
+
+      it 'assigns only subscribed schools to @schools' do
+        get :my_schools
+        expect(assigns(:schools)).to match_array([subscribed_school1, subscribed_school2])
+        expect(assigns(:schools)).not_to include(unsubscribed_school)
+      end
+
+      describe 'search functionality' do
+        it 'filters schools by name' do
+          get :my_schools, params: { search: 'School 1' }
+          expect(assigns(:schools)).to include(subscribed_school1)
+          expect(assigns(:schools)).not_to include(subscribed_school2)
+        end
+
+        it 'returns empty results for non-matching search' do
+          get :my_schools, params: { search: 'Non-existent' }
+          expect(assigns(:schools)).to be_empty
+        end
+
+        it 'performs case-insensitive search' do
+          get :my_schools, params: { search: 'school 1' }
+          expect(assigns(:schools)).to include(subscribed_school1)
+        end
+      end
+
+      describe 'school type filtering' do
+        let!(:school_type1) { create(:school_type, name: 'Grundschule') }
+        let!(:school_type2) { create(:school_type, name: 'Gymnasium') }
+        let!(:typed_school1) { create(:school, name: 'Typed School 1', school_type: school_type1) }
+        let!(:typed_school2) { create(:school, name: 'Typed School 2', school_type: school_type2) }
+
+        before do
+          user.subscribe_to(typed_school1)
+          user.subscribe_to(typed_school2)
+        end
+
+        it 'filters by school type' do
+          get :my_schools, params: { school_type_id: school_type1.id }
+          expect(assigns(:schools)).to include(typed_school1)
+          expect(assigns(:schools)).not_to include(typed_school2)
+        end
+
+        it 'shows all schools when no school type filter is applied' do
+          get :my_schools
+          expect(assigns(:schools)).to include(typed_school1, typed_school2)
+        end
+      end
+
+      describe 'sorting functionality' do
+        before do
+          subscribed_school1.update!(name: 'Alpha School')
+          subscribed_school2.update!(name: 'Beta School')
+        end
+
+        it 'sorts by name ascending by default' do
+          get :my_schools
+          schools = assigns(:schools)
+          expect(schools.first).to eq(subscribed_school1)
+          expect(schools.last).to eq(subscribed_school2)
+        end
+
+        it 'sorts by name descending when requested' do
+          get :my_schools, params: { sort: 'name_desc' }
+          schools = assigns(:schools)
+          expect(schools.first).to eq(subscribed_school2)
+          expect(schools.last).to eq(subscribed_school1)
+        end
+
+        it 'sorts by creation date descending when requested' do
+          # Use update_column to bypass callbacks and ensure timestamps are set
+          subscribed_school1.update_column(:created_at, 2.days.ago)
+          subscribed_school2.update_column(:created_at, 1.day.ago)
+          
+          get :my_schools, params: { sort: 'created_desc' }
+          schools = assigns(:schools)
+          # Check that the sorting is by created_at desc (newer first)
+          expect(schools.first.created_at).to be > schools.last.created_at
+        end
+
+        it 'sorts by creation date ascending when requested' do
+          # Use update_column to bypass callbacks and ensure timestamps are set
+          subscribed_school1.update_column(:created_at, 2.days.ago)
+          subscribed_school2.update_column(:created_at, 1.day.ago)
+          
+          get :my_schools, params: { sort: 'created_asc' }
+          schools = assigns(:schools)
+          # Check that the sorting is by created_at asc (older first)
+          expect(schools.first.created_at).to be < schools.last.created_at
+        end
+
+        it 'sorts by open school date ascending when requested' do
+          subscribed_school1.update!(open_school_date: '2024-12-01')
+          subscribed_school2.update!(open_school_date: '2024-11-01')
+          
+          get :my_schools, params: { sort: 'date_asc' }
+          schools = assigns(:schools)
+          expect(schools.first).to eq(subscribed_school2)
+          expect(schools.last).to eq(subscribed_school1)
+        end
+
+        it 'sorts by open school date descending when requested' do
+          subscribed_school1.update!(open_school_date: '2024-12-01')
+          subscribed_school2.update!(open_school_date: '2024-11-01')
+          
+          get :my_schools, params: { sort: 'date_desc' }
+          schools = assigns(:schools)
+          expect(schools.first).to eq(subscribed_school1)
+          expect(schools.last).to eq(subscribed_school2)
+        end
+      end
+
+      describe 'combined search and sorting' do
+        let!(:search_school1) { create(:school, name: 'Search Alpha') }
+        let!(:search_school2) { create(:school, name: 'Search Beta') }
+
+        before do
+          user.subscribe_to(search_school1)
+          user.subscribe_to(search_school2)
+        end
+
+        it 'applies both search and sorting' do
+          get :my_schools, params: { search: 'Search', sort: 'name_desc' }
+          schools = assigns(:schools)
+          expect(schools).to include(search_school1, search_school2)
+          expect(schools.first).to eq(search_school2) # Beta comes before Alpha in desc order
+          expect(schools.last).to eq(search_school1)
+        end
+      end
+
+      describe 'empty state' do
+        before do
+          user.subscriptions.destroy_all
+        end
+
+        it 'returns empty array when user has no subscriptions' do
+          get :my_schools
+          expect(assigns(:schools)).to be_empty
+        end
+      end
+    end
+  end
 end
 

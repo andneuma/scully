@@ -45,7 +45,12 @@ de:
   
   # School related translations
   schools:
-    title: "Schulen"
+    title: "Berliner Schulen"
+    my_schools: "Meine Schulen"
+    back_to_all_schools: "Zurück zu allen Schulen"
+    no_subscribed_schools: "Noch keine Schulen abonniert"
+    no_subscribed_schools_description: "Sie haben noch keine Schulen zu Ihren Favoriten hinzugefügt. Entdecken Sie Schulen und fügen Sie interessante hinzu!"
+    browse_all_schools: "Alle Schulen durchsuchen"
     new_school: "Neue Schule"
     edit_school: "Schule bearbeiten"
     school_details: "Schuldetails"
