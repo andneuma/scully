@@ -189,13 +189,13 @@
                                 %i.fas.fa-times
                           - if reply.net_score != 0
                             .score.badge.bg-transparent.text-muted.ms-1= reply.net_score
-          - else
-            .text-center.py-4.text-muted
-              %i.fas.fa-comments.me-2
-              = t('schools.no_comments_yet')
-          
           - if logged_in?
             .border-top.p-3
+              - if @school.comments.top_level.empty?
+                .text-center.py-3.text-muted.mb-3
+                  %i.fas.fa-comments.me-2
+                  = t('schools.no_comments_yet')
+              
               .d-flex.justify-content-center.mb-3
                 = link_to "#", class: "btn btn-sm bg-powder-blue text-white create-comment-btn", 
                     onclick: "toggleCommentForm(); return false;" do
