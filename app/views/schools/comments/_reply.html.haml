@@ -1,0 +1,33 @@
+.reply.border-start.border-2.border-light.ps-3.py-2
+  .reply-header.d-flex.align-items-center.mb-1
+    .reply-author.d-flex.align-items-center
+      .author-info
+        %strong.me-2= reply.user.name
+        %span.text-muted.me-2 •
+        %small.text-muted= reply.created_at.strftime("%d.%m.%Y %H:%M")
+    - if logged_in? && current_user == reply.user
+      .ms-auto
+        = button_to school_comment_path(school, reply), method: :delete,
+            class: "btn btn-sm btn-link text-danger",
+            data: { confirm: t('schools.delete_comment') } do
+          %i.fas.fa-trash
+
+  .reply-content.mb-2
+    %p.mb-0= reply.content
+
+  .reply-actions.d-flex.align-items-center
+    .vote-section.d-flex.align-items-center
+      - if logged_in?
+        - if reply.can_be_voted_by?(current_user)
+          = button_to vote_school_comment_path(school, reply, vote_type: 1),
+              method: :post, class: "btn btn-sm btn-link p-0 me-1 border-0 bg-transparent" do
+            %i.fas.fa-thumbs-up
+          = button_to vote_school_comment_path(school, reply, vote_type: -1),
+              method: :post, class: "btn btn-sm btn-link p-0 border-0 bg-transparent" do
+            %i.fas.fa-thumbs-down
+        - elsif reply.voted_by?(current_user)
+          = link_to unvote_school_comment_path(school, reply),
+              method: :delete, class: "btn btn-sm btn-link p-0" do
+            %i.fas.fa-times
+      - if reply.net_score != 0
+        .score.badge.bg-transparent.text-muted.ms-1= reply.net_score

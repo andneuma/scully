@@ -1,0 +1,20 @@
+.row.mb-3
+  .col
+    = link_to schools_path, class: "btn btn-light mb-3" do
+      %i.fas.fa-arrow-left.me-2
+      = t('navigation.back')
+    %h1.mb-4= school.name
+    
+    - if logged_in?
+      .d-flex.gap-2.mb-3
+        = link_to edit_school_path(school), class: "btn bg-powder-blue text-white" do
+          %i.fas.fa-pencil.me-2
+          = t('navigation.edit')
+        - if current_user.subscribed_to?(school)
+          = button_to unsubscribe_school_path(school), method: :delete, class: "btn bg-powder-blue text-white", data: { "turbo-method": :delete, "confirm": t('schools.confirm_unsubscribe', school_name: school.name) } do
+            %i.fas.fa-star.me-2
+            = t('navigation.unsubscribe')
+        - else
+          = button_to subscribe_school_path(school), method: :post, class: "btn bg-powder-blue text-white", data: { "turbo-method": :post, "confirm": t('schools.confirm_subscribe', school_name: school.name) } do
+            %i.far.fa-star.me-2
+            = t('navigation.subscribe')

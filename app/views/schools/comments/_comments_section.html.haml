@@ -1,0 +1,31 @@
+.card.mb-4
+  .card-header.bg-ultra-violet.text-white
+    %h3.card-title.mb-0= t('schools.comments')
+  .card-body.p-0
+    - if school.comments.top_level.any?
+      - school.comments.top_level.order(created_at: :desc).each do |comment|
+        = render 'schools/comments/comment', comment: comment, school: school
+    - else
+      .text-center.py-3.text-muted.mb-3
+        %i.fas.fa-comments.me-2
+        = t('schools.no_comments_yet')
+    
+    - if logged_in?
+      .border-top.p-3
+        .d-flex.justify-content-center.mb-3
+          = link_to "#", class: "btn btn-sm bg-powder-blue text-white create-comment-btn", 
+              onclick: "toggleCommentForm(); return false;" do
+            %i.fas.fa-plus.me-1
+            = t('schools.create_comment')
+        
+        .comment-form.d-none
+          %h6.mb-3= t('schools.add_comment')
+          = form_with model: [school, school.comments.build], local: true, class: "comment-form-inner" do |form|
+            .mb-3
+              = form.text_field :title, class: "form-control", placeholder: t('schools.comment_title'), required: true
+            .mb-3
+              = form.text_area :content, class: "form-control", rows: 3, placeholder: t('schools.comment_content'), required: true
+            .d-flex.justify-content-center.gap-2
+              = form.submit t('schools.submit_comment'), class: "btn btn-sm bg-powder-blue text-white"
+              = link_to t('schools.cancel'), "#", class: "btn btn-sm btn-outline-secondary cancel-comment", 
+                  onclick: "hideCommentForm(); return false;"

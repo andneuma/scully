@@ -1,0 +1,71 @@
+.comment.border-bottom
+  .comment-header.d-flex.align-items-start.py-2.px-3
+    .comment-meta.d-flex.align-items-center.flex-grow-1
+      .author-info
+        .d-flex.align-items-center.mb-1
+          %strong.me-2= comment.user.name
+          %small.text-muted= comment.created_at.strftime("%d.%m.%Y %H:%M")
+        - if comment.user.name == "Admin"
+          .badge.bg-light.text-dark.small Top 1% Commenter
+
+  .comment-content.px-3.pb-2
+    %p.mb-0= comment.content
+
+  .comment-actions.px-3.pb-2
+    .d-flex.align-items-center.justify-content-between
+      .left-actions.d-flex.align-items-center
+        .vote-section.d-flex.align-items-center
+          - if logged_in?
+            - if comment.can_be_voted_by?(current_user)
+              = button_to vote_school_comment_path(school, comment, vote_type: 1),
+                  method: :post, class: "btn btn-sm btn-link p-0 me-1 border-0 bg-transparent" do
+                %i.fas.fa-thumbs-up
+              = button_to vote_school_comment_path(school, comment, vote_type: -1),
+                  method: :post, class: "btn btn-sm btn-link p-0 border-0 bg-transparent" do
+                %i.fas.fa-thumbs-down
+            - elsif comment.voted_by?(current_user)
+              = link_to unvote_school_comment_path(school, comment),
+                  method: :delete, class: "btn btn-sm btn-link p-0" do
+                %i.fas.fa-times
+          - if comment.net_score != 0
+            .score.badge.bg-transparent.text-muted.ms-1= comment.net_score
+        
+        - if comment.replies.any?
+          - reply_text = comment.replies.count == 1 ? "1 Antwort" : "#{comment.replies.count} Antworten"
+          = link_to "#", class: "btn btn-sm btn-link toggle-replies-btn ms-0", 
+              data: { comment_id: comment.id, original_text: reply_text },
+              onclick: "toggleReplies(#{comment.id}); return false;" do
+            %i.fas.fa-plus-circle.me-1
+            %span.toggle-text= reply_text
+
+      .right-actions.d-flex.align-items-center.gap-2
+        - if logged_in?
+          = link_to "#", class: "btn btn-sm btn-link reply-btn", 
+              data: { comment_id: comment.id },
+              onclick: "toggleReplyForm(#{comment.id}); return false;" do
+            %i.fas.fa-reply.me-1
+            = t('schools.reply')
+        - if logged_in? && current_user == comment.user
+          = button_to school_comment_path(school, comment), method: :delete,
+              class: "btn btn-sm btn-link text-danger",
+              data: { confirm: t('schools.delete_comment') } do
+            %i.fas.fa-trash
+          
+  -# Reply form (hidden by default)
+  .reply-form.mt-3.mb-4.d-none{data: { comment_id: comment.id }}
+    = form_with model: [school, school.comments.build], local: true, class: "reply-form-inner" do |form|
+      = form.hidden_field :parent_id, value: comment.id
+      = form.hidden_field :title, value: "Re: #{comment.title}"
+      .mb-2
+        = form.text_area :content, class: "form-control", rows: 2, required: true, placeholder: "Ihre Antwort..."
+      .d-flex.justify-content-center.gap-2
+        = form.submit t('schools.submit_reply'), class: "btn btn-sm bg-powder-blue text-white"
+        = link_to t('schools.cancel'), "#", class: "btn btn-sm bg-powder-blue text-white cancel-reply", 
+            data: { comment_id: comment.id },
+            onclick: "hideReplyForm(#{comment.id}); return false;"
+          
+  -# Display replies (hidden by default)
+  - if comment.replies.any?
+    .replies.ms-3.mt-1.d-none{data: { comment_id: comment.id }}
+      - comment.replies.order(created_at: :asc).each do |reply|
+        = render 'schools/comments/reply', reply: reply, school: school
