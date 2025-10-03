@@ -14,17 +14,18 @@
         .card-body.py-3
           .d-flex.justify-content-between.align-items-center
             .d-flex.align-items-center.gap-3
-              .form-check
-                = form_with url: schools_path, method: :get, local: true, id: "filter-form" do |form|
-                  = form.hidden_field :search, value: params[:search] if params[:search].present?
-                  = form.hidden_field :sort, value: params[:sort] if params[:sort].present?
-                  
-                  = form.check_box :subscribed_only, 
-                      { checked: params[:subscribed_only] == '1', class: "form-check-input" }, 
-                      '1', '0'
-                  = form.label :subscribed_only, class: "form-check-label" do
-                    %i.fas.fa-star.me-1
-                    = t('schools.show_only_favorites')
+              - if logged_in?
+                .form-check
+                  = form_with url: schools_path, method: :get, local: true, id: "filter-form" do |form|
+                    = form.hidden_field :search, value: params[:search] if params[:search].present?
+                    = form.hidden_field :sort, value: params[:sort] if params[:sort].present?
+                    
+                    = form.check_box :subscribed_only, 
+                        { checked: params[:subscribed_only] == '1', class: "form-check-input", onchange: "this.form.submit();" }, 
+                        '1', '0'
+                    = form.label :subscribed_only, class: "form-check-label" do
+                      %i.fas.fa-star.me-1
+                      = t('schools.show_only_favorites')
               
               = form_with url: schools_path, method: :get, local: true, id: "school-type-form" do |form|
                 = form.hidden_field :search, value: params[:search] if params[:search].present?
