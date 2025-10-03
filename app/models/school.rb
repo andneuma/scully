@@ -5,10 +5,13 @@ class School < ApplicationRecord
   has_many :school_tags, dependent: :destroy
   has_many :tags, through: :school_tags
   belongs_to :school_type, optional: true
+  has_rich_text :description
 
   validates :name, presence: true
   validates :website, presence: true, format: { with: URI::RFC2396_PARSER.make_regexp(%w[http https]) }
   validates :address, presence: true
+  validates :email, format: { with: URI::MailTo::EMAIL_REGEXP }, allow_blank: true
+  validates :telephone, format: { with: /\A[\+]?[0-9\s\-\(\)]{7,}\z/ }, allow_blank: true
   validates :open_school_date, format: { 
     with: /\A\d{4}-\d{2}-\d{2}\z/, 
     message: "must be in YYYY-MM-DD format" 

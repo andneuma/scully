@@ -40,6 +40,17 @@
                 %br
                 = link_to @school.website, @school.website, target: "_blank", class: "text-decoration-none"
               
+              - if @school.telephone.present?
+                %p
+                  %strong= "#{t('schools.telephone')}:"
+                  %br
+                  = link_to @school.telephone, "tel:#{@school.telephone}", class: "text-decoration-none"
+              
+              - if @school.email.present?
+                %p
+                  %strong= "#{t('schools.email')}:"
+                  %br
+                  = link_to @school.email, "mailto:#{@school.email}", class: "text-decoration-none"
               
               - if @school.tags.any?
                 %p
@@ -59,3 +70,10 @@
             
             .col-md-6
               = render 'map', school: @school
+          
+          - if @school.description.present?
+            .row.mt-4
+              .col-12
+                %h5= t('schools.description')
+                .description-content
+                  = @school.description

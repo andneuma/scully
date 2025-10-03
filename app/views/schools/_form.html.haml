@@ -30,6 +30,16 @@
         .form-text= t('schools.website_help')
 
       .mb-3
+        = form.label :telephone, t('schools.telephone'), class: "form-label"
+        = form.telephone_field :telephone, class: "form-control", placeholder: t('schools.telephone_placeholder')
+        .form-text= t('schools.telephone_help')
+
+      .mb-3
+        = form.label :email, t('schools.email'), class: "form-label"
+        = form.email_field :email, class: "form-control", placeholder: t('schools.email_placeholder')
+        .form-text= t('schools.email_help')
+
+      .mb-3
         = form.label :open_school_date, t('schools.open_school_date'), class: "form-label"
         = form.date_field :open_school_date, class: "form-control"
         .form-text= t('schools.open_school_date_help')
@@ -38,6 +48,11 @@
         = form.label :website_dates, t('schools.website_dates'), class: "form-label"
         = form.text_area :website_dates, class: "form-control", rows: 3, placeholder: t('schools.website_dates_placeholder')
         .form-text= t('schools.website_dates_help')
+
+      .mb-3
+        = form.label :description, t('schools.description'), class: "form-label"
+        = form.rich_text_area :description, class: "form-control"
+        .form-text= t('schools.description_help')
 
       .mb-3
         = form.label :tag_names, t('schools.tags'), class: "form-label"

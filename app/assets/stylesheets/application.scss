@@ -109,6 +109,55 @@ $fa-font-path: "font-awesome";
   }
 }
 
+// Rich text content styling
+.description-content {
+  .trix-content {
+    font-size: 1rem;
+    line-height: 1.6;
+    
+    h1, h2, h3, h4, h5, h6 {
+      color: $ultra-violet;
+      margin-top: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    p {
+      margin-bottom: 1rem;
+    }
+    
+    ul, ol {
+      margin-bottom: 1rem;
+      padding-left: 2rem;
+    }
+    
+    blockquote {
+      border-left: 4px solid $ultra-violet;
+      padding-left: 1rem;
+      margin: 1rem 0;
+      font-style: italic;
+      color: #666;
+    }
+    
+    a {
+      color: $ultra-violet;
+      text-decoration: none;
+      
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+    
+    strong {
+      font-weight: 600;
+      color: $ultra-violet;
+    }
+    
+    em {
+      font-style: italic;
+    }
+  }
+}
+
 .dropdown-menu {
   border: 1px solid $ultra-violet;
   box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
