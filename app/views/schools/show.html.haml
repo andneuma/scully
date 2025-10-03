@@ -21,59 +21,67 @@
               = t('navigation.subscribe')
 
   .row
-    .col-lg-10.mb-4
-      .card
+    .col-lg-8
+      .card.mb-4
         .card-header.bg-ultra-violet.text-white
-          %h3.card-title.mb-0= t('schools.school_details')
+          %h3.card-title.mb-0= t('schools.description')
         .card-body
           - if @school.school_type
             .mb-3
               %span.badge.rounded-pill.bg-ultra-violet-light.text-white= @school.school_type.name
-          .row
-            .col-md-6
-              %p
-                %strong= "#{t('schools.address')}:"
-                %br
-                = simple_format(@school.address)
-              %p
-                %strong= "#{t('schools.website')}:"
-                %br
-                = link_to @school.website, @school.website, target: "_blank", class: "text-decoration-none"
-              
-              - if @school.telephone.present?
-                %p
-                  %strong= "#{t('schools.telephone')}:"
-                  %br
-                  = link_to @school.telephone, "tel:#{@school.telephone}", class: "text-decoration-none"
-              
-              - if @school.email.present?
-                %p
-                  %strong= "#{t('schools.email')}:"
-                  %br
-                  = link_to @school.email, "mailto:#{@school.email}", class: "text-decoration-none"
-              
-              - if @school.tags.any?
-                %p
-                  %strong= "#{t('schools.tags')}:"
-                  %br
-                  - @school.tags.each do |tag|
-                    %span.badge.bg-secondary.me-1.mb-1= tag.name
-              
-              - if @school.open_school_date
-                %p
-                  %strong= "#{t('schools.open_school_date')}:"
-                  = @school.open_school_date
-              - else
-                %p
-                  %strong= "#{t('schools.open_school_date')}:"
-                  %span.text-muted= t('schools.open_date_not_specified')
-            
-            .col-md-6
-              = render 'map', school: @school
-          
           - if @school.description.present?
-            .row.mt-4
-              .col-12
-                %h5= t('schools.description')
-                .description-content
-                  = @school.description
+            .description-content
+              = @school.description
+          - else
+            .text-muted.fst-italic= t('schools.no_description')
+      
+      .card.mb-4
+        .card-header.bg-ultra-violet.text-white
+          %h3.card-title.mb-0= t('schools.contact')
+        .card-body
+          = render 'map', school: @school
+          
+          .mt-3
+            %p
+              %strong= "#{t('schools.address')}:"
+              %br
+              = simple_format(@school.address)
+            %p
+              %strong= "#{t('schools.website')}:"
+              %br
+              = link_to @school.website, @school.website, target: "_blank", class: "text-decoration-none"
+            
+            - if @school.telephone.present?
+              %p
+                %strong= "#{t('schools.telephone')}:"
+                %br
+                = link_to @school.telephone, "tel:#{@school.telephone}", class: "text-decoration-none"
+            
+            - if @school.email.present?
+              %p
+                %strong= "#{t('schools.email')}:"
+                %br
+                = link_to @school.email, "mailto:#{@school.email}", class: "text-decoration-none"
+            
+            - if @school.tags.any?
+              %p
+                %strong= "#{t('schools.tags')}:"
+                %br
+                - @school.tags.each do |tag|
+                  %span.badge.bg-secondary.me-1.mb-1= tag.name
+            
+            - if @school.open_school_date
+              %p
+                %strong= "#{t('schools.open_school_date')}:"
+                = @school.open_school_date
+            - else
+              %p
+                %strong= "#{t('schools.open_school_date')}:"
+                %span.text-muted= t('schools.open_date_not_specified')
+    
+    .col-lg-4
+      .card.mb-4
+        .card-header.bg-ultra-violet.text-white
+          %h3.card-title.mb-0= t('schools.comments')
+        .card-body
+          .text-muted.fst-italic= t('schools.no_comments_yet')
