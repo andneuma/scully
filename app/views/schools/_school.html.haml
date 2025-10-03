@@ -28,13 +28,13 @@
       - if school.open_school_date
         .mb-3
           %p.card-text
-            %i.fas.fa-clock.me-2
+            %i.fas.fa-calendar.me-2
             %strong= "#{t('schools.open_school_date')}:"
             = school.open_school_date
       - else
         .mb-3
           %p.card-text.text-muted
-            %i.fas.fa-clock.me-2
+            %i.fas.fa-calendar.me-2
             = t('schools.open_date_not_specified')
       
       - if school.tags.any?
