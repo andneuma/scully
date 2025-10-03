@@ -1,0 +1,9 @@
+.card.mb-4
+  .card-header.bg-ultra-violet.text-white
+    %h3.card-title.mb-0= t('schools.student_statistics')
+  .card-body
+    - if school.students_stats.present?
+      .students-stats-content
+        = school.students_stats
+    - else
+      .text-muted.fst-italic= t('schools.no_student_stats')

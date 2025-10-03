@@ -24,7 +24,8 @@ module Importers
         
         if student_stats.any?
           puts "  ✅ Student statistics found (#{student_stats.count} grades)"
-          data[:information] = add_student_stats_to_information(data[:information], student_stats)
+          data[:students_stats] = format_student_statistics_html(student_stats)
+          data[:students_count] = calculate_total_students(student_stats)
         else
           puts "  ⚠️  No student statistics found"
         end
@@ -91,8 +92,8 @@ module Importers
         end
         
         # Add source citation
-        current_url = current_url
-        html_sections << "<p class=\"mt-5\"><em>Quelle: <a href=\"#{current_url}\" target=\"_blank\">#{current_url}</a></em></p>"
+        source_url = page.current_url
+        html_sections << "<p class=\"mt-5\"><em>Quelle: <a href=\"#{source_url}\" target=\"_blank\">#{source_url}</a></em></p>"
         
         html_sections.join('')
       end
@@ -122,8 +123,18 @@ module Importers
       
       def parse_student_statistics_table
         student_stats = {}
+        table_caption = ""
         
         table = find('#ContentPlaceHolderMenuListe_GridViewJahrgansstufen')
+        
+        # Extract table caption
+        begin
+          caption = table.find('caption')
+          table_caption = caption.text.strip if caption
+        rescue
+          # No caption found, use default
+        end
+        
         rows = table.all('tr')[1..-2] # Skip header and total row
         
         rows.each do |row|
@@ -137,6 +148,9 @@ module Importers
             student_stats[grade] = total
           end
         end
+        
+        # Store caption for later use
+        student_stats[:caption] = table_caption if table_caption.present?
         
         student_stats
       rescue => e
@@ -173,6 +187,41 @@ module Importers
         student_stats
       rescue => e
         {}
+      end
+      
+      def format_student_statistics_html(student_stats)
+        return "" unless student_stats.any?
+        
+        # Extract caption if present
+        caption = student_stats.delete(:caption)
+        
+        # Calculate total from remaining stats (excluding caption)
+        total_count = student_stats.values.sum
+        
+        # Use caption as headline if available, otherwise default
+        headline = caption.present? ? caption : "Schüler*innenzahlen nach Jahrgang"
+        
+        html = "<h4>#{headline}</h4>"
+        html += "<div class=\"student-stats-list\">"
+        student_stats.each do |grade, count|
+          html += "<div class=\"d-flex justify-content-between align-items-center py-2 border-bottom\">"
+          html += "<span class=\"fw-bold\">#{grade}</span>"
+          html += "<span class=\"text-muted\">#{count} Schüler*innen</span>"
+          html += "</div>"
+        end
+        # Add total row
+        html += "<div class=\"d-flex justify-content-between align-items-center py-2 fw-bold border-top border-2\">"
+        html += "<span>Insgesamt</span>"
+        html += "<span>#{total_count} Schüler*innen</span>"
+        html += "</div>"
+        html += "</div>"
+        html
+      end
+      
+      def calculate_total_students(student_stats)
+        return 0 unless student_stats.any?
+        
+        student_stats.values.sum
       end
       
       def add_student_stats_to_information(information, student_stats)

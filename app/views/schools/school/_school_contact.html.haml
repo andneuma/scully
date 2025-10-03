@@ -1,9 +1,13 @@
 .card.mb-4
-  .card-header.bg-ultra-violet.text-white
+  .card-header.bg-pear.text-white
     %h3.card-title.mb-0= t('schools.contact')
   .card-body
     .row
-      .col-md-6
+      .col-12
+        = render 'map', school: school
+    
+    .row.mt-4
+      .col-12
         - if school.street.present? || school.city.present? || school.district.present?
           %p
             %strong= "#{t('schools.address')}:"
@@ -57,5 +61,3 @@
             %strong= "#{t('schools.open_school_date')}:"
             %br
             %span.text-muted= t('schools.open_date_not_specified')
-      .col-md-6
-        = render 'map', school: school

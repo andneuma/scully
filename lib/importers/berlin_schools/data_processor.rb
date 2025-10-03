@@ -26,7 +26,9 @@ module Importers
           district: address_parts[:district],
           country: 'Deutschland',
           address: full_address, # This will trigger geocoding
-          information: data[:information]
+          information: data[:information],
+          students_stats: data[:students_stats],
+          students_count: data[:students_count]
         )
         
         if school.new_record?
