@@ -60,6 +60,52 @@ $fa-font-path: "font-awesome";
   font-size: 1.5rem;
 }
 
+// Search bar styling
+.input-group {
+  .form-control-sm {
+    border-radius: 0.375rem 0 0 0.375rem;
+  }
+  
+  .btn-sm {
+    border-radius: 0 0.375rem 0.375rem 0;
+  }
+}
+
+// Sorting dropdown
+.btn-outline-secondary {
+  border-color: $ultra-violet;
+  color: $ultra-violet;
+  
+  &:hover {
+    background-color: $ultra-violet;
+    border-color: $ultra-violet;
+    color: white;
+  }
+}
+
+.dropdown-menu {
+  border: 1px solid $ultra-violet;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+  
+  .dropdown-item {
+    color: $ultra-violet;
+    
+    &:hover {
+      background-color: lighten($ultra-violet, 10%);
+      color: white;
+    }
+    
+    &.active {
+      background-color: $ultra-violet;
+      color: white;
+    }
+  }
+  
+  .dropdown-divider {
+    border-color: lighten($ultra-violet, 20%);
+  }
+}
+
 .alert-success {
   background-color: #b9e28c;
   border: none;

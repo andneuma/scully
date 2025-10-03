@@ -9,6 +9,25 @@ class SchoolsController < ApplicationController
     if params[:search].present?
       @schools = @schools.where("name LIKE ? COLLATE NOCASE", "%#{params[:search]}%")
     end
+    
+    # Apply sorting
+    case params[:sort]
+    when 'name_asc'
+      @schools = @schools.order(:name)
+    when 'name_desc'
+      @schools = @schools.order(name: :desc)
+    when 'date_asc'
+      @schools = @schools.order(:open_school_date)
+    when 'date_desc'
+      @schools = @schools.order(open_school_date: :desc)
+    when 'created_desc'
+      @schools = @schools.order(created_at: :desc)
+    when 'created_asc'
+      @schools = @schools.order(:created_at)
+    else
+      # Default sorting
+      @schools = @schools.order(:name)
+    end
   end
 
   def show
