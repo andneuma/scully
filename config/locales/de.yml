@@ -89,7 +89,7 @@ de:
     sort_by_newest: "Neueste zuerst"
     sort_by_oldest: "Älteste zuerst"
     filters: "Filter"
-    show_only_favorites: "Nur Favoriten anzeigen"
+    show_only_favorites: "Nur Favoriten"
     school_type: "Schultyp"
     all_school_types: "Alle Schultypen"
     apply_filters: "Filter anwenden"

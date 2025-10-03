@@ -73,8 +73,8 @@ schools_data = [
     website_dates: "https://sozdia.de/taetigkeitsbereiche/schule/grundschule-am-campus-hedwig/termine",
     latitude: 52.549039,
     longitude: 13.495277,
-    school_type: "Grundschule (staatlich)",
-    description: "<h3>Grundschule am Campus Hedwig</h3><p>Unsere Schule ist Teil des <strong>Campus Hedwig</strong> und bietet eine innovative Lernumgebung für Grundschülerinnen und -schüler. Wir legen besonderen Wert auf <em>individuelle Förderung</em> und ganzheitliche Bildung.</p><h4>Unser pädagogisches Konzept:</h4><ul><li>Jahrgangsübergreifendes Lernen</li><li>Projektorientierter Unterricht</li><li>Digitale Medienkompetenz</li><li>Gewaltfreie Kommunikation</li><li>Umweltbildung und Nachhaltigkeit</li></ul><p>Der Campus Hedwig bietet eine <strong>einzigartige Lernatmosphäre</strong> mit modernen Räumen und einem engagierten Team aus Lehrkräften und pädagogischen Fachkräften.</p>"
+    school_type: "freie Grundschule",
+    description: "<h3>Grundschule am Campus Hedwig</h3><p>Unsere <strong>freie Grundschule</strong> ist Teil des Campus Hedwig und bietet eine innovative Lernumgebung für Grundschülerinnen und -schüler. Als private Schule legen wir besonderen Wert auf <em>individuelle Förderung</em> und ganzheitliche Bildung.</p><h4>Unser pädagogisches Konzept:</h4><ul><li>Jahrgangsübergreifendes Lernen</li><li>Projektorientierter Unterricht</li><li>Digitale Medienkompetenz</li><li>Gewaltfreie Kommunikation</li><li>Umweltbildung und Nachhaltigkeit</li><li>Alternative Lernmethoden und freie Entfaltung</li></ul><p>Der Campus Hedwig bietet eine <strong>einzigartige Lernatmosphäre</strong> mit modernen Räumen und einem engagierten Team aus Lehrkräften und pädagogischen Fachkräften.</p>"
   },
   {
     name: "Ellen-Key-Schule",
