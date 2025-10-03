@@ -8,24 +8,40 @@
             %i.fas.fa-plus-circle.me-2
             = t('schools.new_school')
 
-- if @schools.any?
-  .container
-    .row
-      - @schools.each do |school|
-        = render 'school', school: school
-- else
-  .container
-    .row.justify-content-center
-      .col-lg-6
-        .card.text-center
-          .card-body.py-5
-            %h2.card-title.text-muted= t('schools.no_schools')
-            %p.card-text= t('schools.be_first_to_add')
-            - if logged_in?
-              = link_to new_school_path, class: "btn bg-powder-blue text-white" do
-                %i.fas.fa-plus-circle.me-2
-                = t('schools.add_first_school')
-            - else
-              %p
-                = link_to t('users.register'), signup_path
-                = t('schools.to_add_schools')
+  .row.mb-4
+    .col
+      = form_with url: schools_path, method: :get, local: true, id: "school-search-form" do |form|
+        .row.align-items-end
+          .col-md-8
+            = form.text_field :search, 
+                value: params[:search], 
+                placeholder: "Name der Schule",
+                class: "form-control",
+                id: "school-search-input"
+          .col-md-4
+            = form.submit t('schools.search'), class: "btn bg-powder-blue text-white me-2"
+            - if params[:search].present?
+              = link_to t('schools.clear_search'), schools_path, class: "btn btn-outline-secondary"
+
+.schools-container
+  - if @schools.any?
+    .container
+      .row
+        - @schools.each do |school|
+          = render 'school', school: school
+  - else
+    .container
+      .row.justify-content-center
+        .col-lg-6
+          .card.text-center
+            .card-body.py-5
+              %h2.card-title.text-muted= t('schools.no_schools')
+              %p.card-text= t('schools.be_first_to_add')
+              - if logged_in?
+                = link_to new_school_path, class: "btn bg-powder-blue text-white" do
+                  %i.fas.fa-plus-circle.me-2
+                  = t('schools.add_first_school')
+              - else
+                %p
+                  = link_to t('users.register'), signup_path
+                  = t('schools.to_add_schools')

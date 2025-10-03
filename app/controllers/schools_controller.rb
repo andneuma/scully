@@ -4,6 +4,11 @@ class SchoolsController < ApplicationController
 
   def index
     @schools = School.all
+    
+    # Filter by search term if provided
+    if params[:search].present?
+      @schools = @schools.where("name LIKE ? COLLATE NOCASE", "%#{params[:search]}%")
+    end
   end
 
   def show
