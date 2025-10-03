@@ -81,14 +81,49 @@ class BerlinSchoolImporter
   end
 
   def build_description(element)
-    sections = []
+    html_sections = []
     
-    %w[Sprachen Leistungskurse Angebote Ausstattung AGs Partner Mittag].each do |section|
-      text = extract_text(element, "#ContentPlaceHolderMenuListe_lbl#{section}")
-      sections << text if text && !text.empty?
+    # Sprachen
+    if sprachen = extract_text(element, "#ContentPlaceHolderMenuListe_lblSprachen")
+      html_sections << "<h4>Sprachen</h4><p>#{sprachen}</p>"
     end
     
-    sections.join(' | ')
+    # Leistungskurse
+    if leistungskurse = extract_text(element, "#ContentPlaceHolderMenuListe_lblLeistungskurse")
+      html_sections << "<h4>Leistungskurse</h4><p>#{leistungskurse}</p>"
+    end
+    
+    # Angebote
+    if angebote = extract_text(element, "#ContentPlaceHolderMenuListe_lblAngebote")
+      html_sections << "<h4>Angebote</h4><p>#{angebote}</p>"
+    end
+    
+    # Ausstattung
+    if ausstattung = extract_text(element, "#ContentPlaceHolderMenuListe_lblAusstattung")
+      html_sections << "<h4>Ausstattung</h4><p>#{ausstattung}</p>"
+    end
+    
+    # Arbeitsgemeinschaften
+    if ags = extract_text(element, "#ContentPlaceHolderMenuListe_lblAGs")
+      html_sections << "<h4>Arbeitsgemeinschaften</h4><p>#{ags}</p>"
+    end
+    
+    # Außerschulische Partner
+    if partner = extract_text(element, "#ContentPlaceHolderMenuListe_lblPartner")
+      html_sections << "<h4>Außerschulische Partner</h4><p>#{partner}</p>"
+    end
+    
+    # Mittagessen
+    if mittag = extract_text(element, "#ContentPlaceHolderMenuListe_lblMittag")
+      html_sections << "<h4>Mittagessen</h4><p>#{mittag}</p>"
+    end
+    
+    # Bemerkungen
+    if bemerkungen = extract_text(element, "#ContentPlaceHolderMenuListe_lblBemerkungenSchulzweig")
+      html_sections << "<h4>Besonderheiten</h4><p>#{bemerkungen}</p>"
+    end
+    
+    html_sections.join('')
   end
 
   def create_or_update_school(name, data, csv_row)
