@@ -2,7 +2,7 @@
 def create_schools
   schools_data = [
     {
-      name: "Schule auf dem lichten Berg",
+      name: "Test-Schule 1",
       address: "Atzpodienstr. 19, 10365 Berlin",
       website: "https://www.gs-lichtenberg-berlin.de/",
       telephone: "+49 30 5779 1234",
@@ -17,10 +17,11 @@ def create_schools
       city: "Berlin",
       country: "Deutschland",
       school_type: "Grundschule (staatlich)",
-      description: "<h3>Über unsere Schule</h3><p>Die <strong>Schule auf dem lichten Berg</strong> ist eine staatliche Grundschule im Herzen von Lichtenberg. Wir bieten eine <em>ganztägige Betreuung</em> und fördern die individuellen Stärken unserer Schülerinnen und Schüler.</p><h4>Unsere Schwerpunkte:</h4><ul><li>Musikalische Früherziehung</li><li>Sport und Bewegung</li><li>Naturwissenschaftliche Experimente</li><li>Soziales Lernen</li></ul><p>Besuchen Sie uns am <strong>Tag der offenen Tür</strong> und lernen Sie unsere moderne Ausstattung und engagierten Lehrkräfte kennen!</p>"
+      self_portrait: "<h3>Über unsere Schule</h3><p>Die <strong>Test-Schule 1</strong> ist eine staatliche Grundschule im Herzen von Lichtenberg. Wir bieten eine <em>ganztägige Betreuung</em> und fördern die individuellen Stärken unserer Schülerinnen und Schüler.</p><h4>Unsere Schwerpunkte:</h4><ul><li>Musikalische Früherziehung</li><li>Sport und Bewegung</li><li>Naturwissenschaftliche Experimente</li><li>Soziales Lernen</li></ul><p>Besuchen Sie uns am <strong>Tag der offenen Tür</strong> und lernen Sie unsere moderne Ausstattung und engagierten Lehrkräfte kennen!</p>",
+      information: ""
     },
     {
-      name: "Heinrich-Hertz-Gymnasium",
+      name: "Test-Schule 2",
       address: "Rigaer Straße 81-82, 10247 Berlin",
       website: "https://hhgym.de/",
       telephone: "+49 30 2936 5678",
@@ -35,10 +36,11 @@ def create_schools
       city: "Berlin",
       country: "Deutschland",
       school_type: "Gymnasium",
-      description: "<h3>Willkommen am Heinrich-Hertz-Gymnasium</h3><p>Das <strong>Heinrich-Hertz-Gymnasium</strong> ist ein traditionsreiches Gymnasium in Friedrichshain mit einem modernen pädagogischen Konzept. Wir bereiten unsere Schülerinnen und Schüler optimal auf das <em>Abitur</em> vor.</p><h4>Besondere Angebote:</h4><ul><li>MINT-Schwerpunkt (Mathematik, Informatik, Naturwissenschaften, Technik)</li><li>Bilingualer Unterricht in Englisch</li><li>Musikklassen und Orchester</li><li>Sportprofil mit modernen Sportanlagen</li><li>Studien- und Berufsorientierung</li></ul><p>Unser engagiertes Kollegium fördert sowohl die <strong>akademische Exzellenz</strong> als auch die persönliche Entwicklung unserer Schülerinnen und Schüler.</p>"
+      self_portrait: "<h3>Willkommen an der Test-Schule 2</h3><p>Die <strong>Test-Schule 2</strong> ist ein traditionsreiches Gymnasium in Friedrichshain mit einem modernen pädagogischen Konzept. Wir bereiten unsere Schülerinnen und Schüler optimal auf das <em>Abitur</em> vor.</p><h4>Besondere Angebote:</h4><ul><li>MINT-Schwerpunkt (Mathematik, Informatik, Naturwissenschaften, Technik)</li><li>Bilingualer Unterricht in Englisch</li><li>Musikklassen und Orchester</li><li>Sportprofil mit modernen Sportanlagen</li><li>Studien- und Berufsorientierung</li></ul><p>Unser engagiertes Kollegium fördert sowohl die <strong>akademische Exzellenz</strong> als auch die persönliche Entwicklung unserer Schülerinnen und Schüler.</p>",
+      information: ""
     },
     {
-      name: "Grundschule am Campus Hedwig",
+      name: "Test-Schule 3",
       address: "Bornitzstraße, 10367 Berlin",
       website: "https://sozdia.de/taetigkeitsbereiche/schule/grundschule-am-campus-hedwig/ueber-uns",
       telephone: "+49 30 1234 9012",
@@ -53,10 +55,11 @@ def create_schools
       city: "Berlin",
       country: "Deutschland",
       school_type: "freie Grundschule",
-      description: "<h3>Grundschule am Campus Hedwig</h3><p>Unsere <strong>freie Grundschule</strong> ist Teil des Campus Hedwig und bietet eine innovative Lernumgebung für Grundschülerinnen und -schüler. Als private Schule legen wir besonderen Wert auf <em>individuelle Förderung</em> und ganzheitliche Bildung.</p><h4>Unser pädagogisches Konzept:</h4><ul><li>Jahrgangsübergreifendes Lernen</li><li>Projektorientierter Unterricht</li><li>Digitale Medienkompetenz</li><li>Gewaltfreie Kommunikation</li><li>Umweltbildung und Nachhaltigkeit</li><li>Alternative Lernmethoden und freie Entfaltung</li></ul><p>Der Campus Hedwig bietet eine <strong>einzigartige Lernatmosphäre</strong> mit modernen Räumen und einem engagierten Team aus Lehrkräften und pädagogischen Fachkräften.</p>"
+      self_portrait: "",
+      information: ""
     },
     {
-      name: "Ellen-Key-Schule",
+      name: "Test-Schule 4",
       address: "Rüdersdorfer Str. 20-27, 10243 Berlin",
       website: "https://ellen-key-schule.de/",
       telephone: "+49 30 3456 7890",
@@ -71,7 +74,8 @@ def create_schools
       city: "Berlin",
       country: "Deutschland",
       school_type: "Integrierte Sekundarstufe (ISS)",
-      description: "<h3>Die Ellen-Key-Schule</h3><p>Die <strong>Ellen-Key-Schule</strong> ist eine lebendige Integrierte Sekundarschule in Friedrichshain, die nach der schwedischen Pädagogin Ellen Key benannt ist. Wir schaffen eine <em>liebevolle und fördernde</em> Lernumgebung für alle Jugendlichen.</p><h4>Unsere Besonderheiten:</h4><ul><li>Montessori-inspirierte Pädagogik</li><li>Kreative Werkstätten und Ateliers</li><li>Garten und Naturerfahrung</li><li>Inklusive Bildung für alle</li><li>Elternpartizipation und Gemeinschaft</li><li>Ganztagsbetreuung und individuelle Förderung</li></ul><p>Wir fördern die <strong>Selbstständigkeit</strong> und das <strong>soziale Miteinander</strong> unserer Schülerinnen und Schüler in einer offenen und wertschätzenden Atmosphäre.</p>"
+      self_portrait: "",
+      information: ""
     }
   ]
 
@@ -97,9 +101,14 @@ def create_schools
       school_type: school_type
     )
     
-    # Add rich text description if provided
-    if school_data[:description]
-      school.description = school_data[:description]
+    # Add rich text fields if provided
+    if school_data[:self_portrait]
+      school.self_portrait = school_data[:self_portrait]
+      school.save!
+    end
+    
+    if school_data[:information]
+      school.information = school_data[:information]
       school.save!
     end
     

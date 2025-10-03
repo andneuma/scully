@@ -58,7 +58,7 @@ class BerlinSchoolImporter
       street: extract_text(general_div, '#ContentPlaceHolderMenuListe_lblStrasse'),
       city: extract_text(general_div, '#ContentPlaceHolderMenuListe_lblOrt'),
       school_type: extract_school_type(general_div),
-      description: build_description(general_div)
+      information: build_description(general_div)
     }
   end
 
@@ -110,7 +110,7 @@ class BerlinSchoolImporter
       district: address_parts[:district],
       country: 'Deutschland',
       address: full_address, # This will trigger geocoding
-      description: data[:description]
+      information: data[:information]
     )
     
     if school.new_record?

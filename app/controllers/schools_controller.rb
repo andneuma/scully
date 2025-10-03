@@ -129,6 +129,6 @@ class SchoolsController < ApplicationController
   end
 
   def school_params
-    params.require(:school).permit(:name, :address, :website, :telephone, :email, :tag_names, :school_type_id, :open_school_date, :website_dates, :description)
+    params.require(:school).permit(:name, :address, :website, :telephone, :email, :tag_names, :school_type_id, :open_school_date, :website_dates, :self_portrait, :information)
   end
 end

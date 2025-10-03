@@ -6,7 +6,8 @@ class School < ApplicationRecord
   has_many :tags, through: :school_tags
   has_many :comments, dependent: :destroy
   belongs_to :school_type, optional: true
-  has_rich_text :description
+  has_rich_text :information
+  has_rich_text :self_portrait
 
   validates :name, presence: true
   validates :website, presence: true, format: { with: URI::RFC2396_PARSER.make_regexp(%w[http https]) }

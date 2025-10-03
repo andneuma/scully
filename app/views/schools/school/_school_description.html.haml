@@ -1,12 +1,12 @@
 .card.mb-4
   .card-header.bg-ultra-violet.text-white
-    %h3.card-title.mb-0= t('schools.description')
+    %h3.card-title.mb-0= t('schools.self_portrait')
   .card-body
     - if school.school_type
       .mb-3
         %span.badge.rounded-pill.bg-ultra-violet-light.text-white= school.school_type.name
-    - if school.description.present?
-      .description-content
-        = school.description
+    - if school.self_portrait.present?
+      .self-portrait-content
+        = school.self_portrait
     - else
-      .text-muted.fst-italic= t('schools.no_description')
+      .text-muted.fst-italic= t('schools.no_self_portrait')

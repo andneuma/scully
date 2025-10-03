@@ -1,0 +1,9 @@
+.card.mb-4
+  .card-header.bg-powder-blue.text-white
+    %h3.card-title.mb-0= t('schools.information')
+  .card-body
+    - if school.information.present?
+      .information-content
+        = school.information
+    - else
+      .text-muted.fst-italic= t('schools.no_information')
