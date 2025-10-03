@@ -61,7 +61,7 @@ en:
     school_type: "School Type"
     open_school_date: "Open House Date"
     website_dates: "Scraping URLs"
-    self_portrait: "Self Portrait"
+    self_portrait: "Self Portrait of the School"
     self_portrait_help: "Detailed description of the school with formatting options"
     no_self_portrait: "No description available yet"
     information: "Information"
