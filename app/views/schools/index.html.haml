@@ -12,8 +12,8 @@
     .col
       .card.filter-panel
         .card-body.py-3
-          .row.align-items-center.gap-3
-            .col-auto
+          .d-flex.justify-content-between.align-items-center
+            .d-flex.align-items-center.gap-3
               .form-check
                 = form_with url: schools_path, method: :get, local: true, id: "filter-form" do |form|
                   = form.hidden_field :search, value: params[:search] if params[:search].present?
@@ -25,8 +25,7 @@
                   = form.label :subscribed_only, class: "form-check-label" do
                     %i.fas.fa-star.me-1
                     = t('schools.show_only_favorites')
-            
-            .col-auto
+              
               = form_with url: schools_path, method: :get, local: true, id: "school-type-form" do |form|
                 = form.hidden_field :search, value: params[:search] if params[:search].present?
                 = form.hidden_field :sort, value: params[:sort] if params[:sort].present?
@@ -41,7 +40,7 @@
                       { prompt: t('schools.all_school_types') },
                       { class: "form-select form-select-sm", style: "width: 200px;", onchange: "this.form.submit();" }
             
-            .col-auto
+            .d-flex.align-items-center.gap-3
               = form_with url: schools_path, method: :get, local: true, id: "search-form" do |form|
                 = form.hidden_field :sort, value: params[:sort] if params[:sort].present?
                 = form.hidden_field :subscribed_only, value: params[:subscribed_only] if params[:subscribed_only].present?
@@ -58,8 +57,7 @@
                       %i.fas.fa-times
                   - else
                     = form.submit t('schools.search'), class: "btn bg-powder-blue text-white btn-sm"
-            
-            .col-auto
+              
               .dropdown
                 %button.btn.btn-outline-secondary.btn-sm.dropdown-toggle{type: "button", "data-bs-toggle": "dropdown", "aria-expanded": "false"}
                   %i.fas.fa-sort.me-1
