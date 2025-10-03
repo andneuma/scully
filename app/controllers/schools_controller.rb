@@ -10,6 +10,16 @@ class SchoolsController < ApplicationController
       @schools = @schools.where("name LIKE ? COLLATE NOCASE", "%#{params[:search]}%")
     end
     
+    # Filter by subscribed schools if user is logged in
+    if params[:subscribed_only] == '1' && logged_in?
+      @schools = @schools.joins(:subscriptions).where(subscriptions: { user_id: current_user.id })
+    end
+    
+    # Filter by school type if provided
+    if params[:school_type_id].present?
+      @schools = @schools.where(school_type_id: params[:school_type_id])
+    end
+    
     # Apply sorting
     case params[:sort]
     when 'name_asc'

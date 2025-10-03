@@ -83,6 +83,24 @@ $fa-font-path: "font-awesome";
   }
 }
 
+// Filter panel styling
+.filter-panel {
+  .card-header {
+    background-color: $ultra-violet !important;
+    border-color: $ultra-violet;
+  }
+  
+  .form-check-input:checked {
+    background-color: $ultra-violet;
+    border-color: $ultra-violet;
+  }
+  
+  .form-select:focus {
+    border-color: $ultra-violet;
+    box-shadow: 0 0 0 0.2rem rgba(91, 80, 122, 0.25);
+  }
+}
+
 .dropdown-menu {
   border: 1px solid $ultra-violet;
   box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);

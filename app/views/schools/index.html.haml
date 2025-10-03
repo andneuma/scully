@@ -8,11 +8,47 @@
             %i.fas.fa-plus-circle.me-2
             = t('schools.new_school')
 
-  .row.mb-4
-    .col
-      .d-flex.justify-content-end.align-items-center.gap-3
+  .row
+    .col-lg-3.mb-4
+      .card.filter-panel
+        .card-header.bg-ultra-violet.text-white
+          %h5.card-title.mb-0
+            %i.fas.fa-filter.me-2
+            = t('schools.filters')
+        .card-body
+          = form_with url: schools_path, method: :get, local: true, id: "filter-form" do |form|
+            = form.hidden_field :search, value: params[:search] if params[:search].present?
+            = form.hidden_field :sort, value: params[:sort] if params[:sort].present?
+            
+            .mb-3
+              = form.label :subscribed_only, class: "form-label" do
+                %i.fas.fa-star.me-1
+                = t('schools.show_only_favorites')
+              = form.check_box :subscribed_only, 
+                  { checked: params[:subscribed_only] == '1' }, 
+                  '1', '0'
+            
+            .mb-3
+              = form.label :school_type_id, class: "form-label" do
+                %i.fas.fa-graduation-cap.me-1
+                = t('schools.school_type')
+              = form.select :school_type_id, 
+                  options_from_collection_for_select(SchoolType.all, :id, :name, params[:school_type_id]),
+                  { prompt: t('schools.all_school_types') },
+                  { class: "form-select" }
+            
+            .d-grid.gap-2
+              = form.submit t('schools.apply_filters'), class: "btn bg-powder-blue text-white"
+              = link_to schools_path, class: "btn btn-outline-secondary" do
+                %i.fas.fa-times.me-1
+                = t('schools.clear_filters')
+
+    .col-lg-9
+      .d-flex.justify-content-end.align-items-center.gap-3.mb-4
         = form_with url: schools_path, method: :get, local: true, id: "school-search-form", class: "d-flex align-items-center" do |form|
           = form.hidden_field :sort, value: params[:sort] if params[:sort].present?
+          = form.hidden_field :subscribed_only, value: params[:subscribed_only] if params[:subscribed_only].present?
+          = form.hidden_field :school_type_id, value: params[:school_type_id] if params[:school_type_id].present?
           .input-group{style: "width: 250px;"}
             = form.text_field :search, 
                 value: params[:search], 
@@ -31,31 +67,31 @@
             = t('schools.sort_by')
           %ul.dropdown-menu
             %li
-              = link_to schools_path(sort: "name_asc", search: params[:search]), class: "dropdown-item #{'active' if params[:sort] == 'name_asc'}" do
+              = link_to schools_path(sort: "name_asc", search: params[:search], subscribed_only: params[:subscribed_only], school_type_id: params[:school_type_id]), class: "dropdown-item #{'active' if params[:sort] == 'name_asc'}" do
                 %i.fas.fa-sort-alpha-down.me-2
                 = t('schools.sort_by_name_asc')
             %li
-              = link_to schools_path(sort: "name_desc", search: params[:search]), class: "dropdown-item #{'active' if params[:sort] == 'name_desc'}" do
+              = link_to schools_path(sort: "name_desc", search: params[:search], subscribed_only: params[:subscribed_only], school_type_id: params[:school_type_id]), class: "dropdown-item #{'active' if params[:sort] == 'name_desc'}" do
                 %i.fas.fa-sort-alpha-up.me-2
                 = t('schools.sort_by_name_desc')
             %li
               %hr.dropdown-divider
             %li
-              = link_to schools_path(sort: "date_asc", search: params[:search]), class: "dropdown-item #{'active' if params[:sort] == 'date_asc'}" do
+              = link_to schools_path(sort: "date_asc", search: params[:search], subscribed_only: params[:subscribed_only], school_type_id: params[:school_type_id]), class: "dropdown-item #{'active' if params[:sort] == 'date_asc'}" do
                 %i.fas.fa-calendar-alt.me-2
                 = t('schools.sort_by_date_asc')
             %li
-              = link_to schools_path(sort: "date_desc", search: params[:search]), class: "dropdown-item #{'active' if params[:sort] == 'date_desc'}" do
+              = link_to schools_path(sort: "date_desc", search: params[:search], subscribed_only: params[:subscribed_only], school_type_id: params[:school_type_id]), class: "dropdown-item #{'active' if params[:sort] == 'date_desc'}" do
                 %i.fas.fa-calendar-alt.me-2
                 = t('schools.sort_by_date_desc')
             %li
               %hr.dropdown-divider
             %li
-              = link_to schools_path(sort: "created_desc", search: params[:search]), class: "dropdown-item #{'active' if params[:sort] == 'created_desc'}" do
+              = link_to schools_path(sort: "created_desc", search: params[:search], subscribed_only: params[:subscribed_only], school_type_id: params[:school_type_id]), class: "dropdown-item #{'active' if params[:sort] == 'created_desc'}" do
                 %i.fas.fa-clock.me-2
                 = t('schools.sort_by_newest')
             %li
-              = link_to schools_path(sort: "created_asc", search: params[:search]), class: "dropdown-item #{'active' if params[:sort] == 'created_asc'}" do
+              = link_to schools_path(sort: "created_asc", search: params[:search], subscribed_only: params[:subscribed_only], school_type_id: params[:school_type_id]), class: "dropdown-item #{'active' if params[:sort] == 'created_asc'}" do
                 %i.fas.fa-clock.me-2
                 = t('schools.sort_by_oldest')
 
