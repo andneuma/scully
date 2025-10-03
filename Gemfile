@@ -28,6 +28,8 @@ gem "bootsnap", require: false
 # Web scraping gems
 gem "nokogiri"
 gem "httparty"
+gem "capybara"
+gem "selenium-webdriver"
 
 # User authentication (simplified without devise for now)
 gem "bcrypt", "~> 3.1.7"
