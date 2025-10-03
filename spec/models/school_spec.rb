@@ -147,6 +147,78 @@ RSpec.describe School, type: :model do
       expect(school.recent_matches.to_a).to eq([match2, match3, match1])
     end
   end
+
+  describe 'geocoding' do
+    let(:school) { create(:school, address: 'Atzpodienstraße 19, 10365 Berlin, Deutschland') }
+    
+    before do
+      allow(GeocoderService).to receive(:geocode).and_return({
+        latitude: 52.5169271,
+        longitude: 13.4950339,
+        address: 'Schule auf dem lichten Berg, 19, Atzpodienstraße, Bornitz-Viertel, Lichtenberg, Berlin, 10365, Deutschland',
+        postal_code: '10365',
+        district: 'Lichtenberg',
+        street: '19 Atzpodienstraße',
+        city: 'Berlin',
+        country: 'Deutschland'
+      })
+    end
+
+    it 'geocodes address on create' do
+      expect(GeocoderService).to receive(:geocode).with('Atzpodienstraße 19, 10365 Berlin, Deutschland')
+      school
+    end
+
+    it 'updates coordinates, address and geodata after geocoding' do
+      school.reload
+      expect(school.latitude).to be_within(0.0001).of(52.5169271)
+      expect(school.longitude).to be_within(0.0001).of(13.4950339)
+      expect(school.address).to include('Schule auf dem lichten Berg')
+      expect(school.postal_code).to eq('10365')
+      expect(school.district).to eq('Lichtenberg')
+      expect(school.street).to eq('19 Atzpodienstraße')
+      expect(school.city).to eq('Berlin')
+      expect(school.country).to eq('Deutschland')
+    end
+
+    it 'geocodes address when address changes' do
+      allow(GeocoderService).to receive(:geocode).and_return({
+        latitude: 52.5200,
+        longitude: 13.4000,
+        address: 'New Address, Berlin, Deutschland',
+        postal_code: '10115',
+        district: 'Mitte',
+        street: '1 Unter den Linden',
+        city: 'Berlin',
+        country: 'Deutschland'
+      })
+      
+      school.update!(address: 'New Address, Berlin, Deutschland')
+      school.reload
+      
+      expect(school.latitude).to eq(52.5200)
+      expect(school.longitude).to eq(13.4000)
+      expect(school.address).to eq('New Address, Berlin, Deutschland')
+      expect(school.postal_code).to eq('10115')
+      expect(school.district).to eq('Mitte')
+      expect(school.street).to eq('1 Unter den Linden')
+      expect(school.city).to eq('Berlin')
+      expect(school.country).to eq('Deutschland')
+    end
+
+    it 'handles geocoding failure gracefully' do
+      allow(GeocoderService).to receive(:geocode).and_return(nil)
+      
+      school = create(:school, address: 'Invalid Address')
+      expect(school.latitude).to be_nil
+      expect(school.longitude).to be_nil
+      expect(school.postal_code).to be_nil
+      expect(school.district).to be_nil
+      expect(school.street).to be_nil
+      expect(school.city).to be_nil
+      expect(school.country).to be_nil
+    end
+  end
 end
 
 

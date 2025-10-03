@@ -6,6 +6,23 @@ require_relative '../config/environment'
 abort("The Rails environment is running in production mode!") if Rails.env.production?
 require 'rspec/rails'
 # Add additional requires below this line. Rails is not loaded until this point!
+require 'webmock/rspec'
+
+# Stub GeocoderService for all tests to prevent real HTTP requests
+RSpec.configure do |config|
+  config.before(:each) do
+    allow(GeocoderService).to receive(:geocode).and_return({
+      latitude: 52.5169271,
+      longitude: 13.4950339,
+      address: 'Test Address, Berlin, Deutschland',
+      postal_code: '10115',
+      district: 'Mitte',
+      street: '1 Unter den Linden',
+      city: 'Berlin',
+      country: 'Deutschland'
+    })
+  end
+end
 
 # Requires supporting ruby files with custom matchers and macros, etc, in
 # spec/support/ and its subdirectories. Files matching `spec/**/*_spec.rb` are

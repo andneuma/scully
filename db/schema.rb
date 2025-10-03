@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_10_03_160203) do
+ActiveRecord::Schema[8.0].define(version: 2025_10_03_184534) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.string "name", null: false
     t.text "body"
@@ -116,6 +116,11 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_03_160203) do
     t.decimal "longitude", precision: 10, scale: 6
     t.string "telephone"
     t.string "email"
+    t.string "postal_code"
+    t.string "district"
+    t.string "street"
+    t.string "city"
+    t.string "country"
     t.index ["school_type_id"], name: "index_schools_on_school_type_id"
   end
 

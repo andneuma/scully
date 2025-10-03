@@ -71,10 +71,16 @@ class School < ApplicationRecord
       update_columns(
         latitude: result[:latitude],
         longitude: result[:longitude],
-        address: result[:address]
+        address: result[:address],
+        postal_code: result[:postal_code],
+        district: result[:district],
+        street: result[:street],
+        city: result[:city],
+        country: result[:country]
       )
       Rails.logger.info "Successfully geocoded school #{id}: #{result[:latitude]}, #{result[:longitude]}"
       Rails.logger.info "Updated address to: #{result[:address]}"
+      Rails.logger.info "Geodata: #{result[:postal_code]}, #{result[:district]}, #{result[:street]}, #{result[:city]}, #{result[:country]}"
     else
       Rails.logger.warn "Failed to geocode address for school #{id}: #{address}"
     end

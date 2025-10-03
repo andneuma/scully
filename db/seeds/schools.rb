@@ -11,6 +11,11 @@ def create_schools
       website_dates: "https://www.gs-lichtenberg-berlin.de/termine/",
       latitude: 52.516927,
       longitude: 13.495034,
+      postal_code: "10365",
+      district: "Lichtenberg",
+      street: "19 Atzpodienstr.",
+      city: "Berlin",
+      country: "Deutschland",
       school_type: "Grundschule (staatlich)",
       description: "<h3>Über unsere Schule</h3><p>Die <strong>Schule auf dem lichten Berg</strong> ist eine staatliche Grundschule im Herzen von Lichtenberg. Wir bieten eine <em>ganztägige Betreuung</em> und fördern die individuellen Stärken unserer Schülerinnen und Schüler.</p><h4>Unsere Schwerpunkte:</h4><ul><li>Musikalische Früherziehung</li><li>Sport und Bewegung</li><li>Naturwissenschaftliche Experimente</li><li>Soziales Lernen</li></ul><p>Besuchen Sie uns am <strong>Tag der offenen Tür</strong> und lernen Sie unsere moderne Ausstattung und engagierten Lehrkräfte kennen!</p>"
     },
@@ -24,6 +29,11 @@ def create_schools
       website_dates: "https://hhgym.de/category/aus-der-schulleitung/",
       latitude: 52.517233,
       longitude: 13.462967,
+      postal_code: "10247",
+      district: "Friedrichshain",
+      street: "81-82 Rigaer Straße",
+      city: "Berlin",
+      country: "Deutschland",
       school_type: "Gymnasium",
       description: "<h3>Willkommen am Heinrich-Hertz-Gymnasium</h3><p>Das <strong>Heinrich-Hertz-Gymnasium</strong> ist ein traditionsreiches Gymnasium in Friedrichshain mit einem modernen pädagogischen Konzept. Wir bereiten unsere Schülerinnen und Schüler optimal auf das <em>Abitur</em> vor.</p><h4>Besondere Angebote:</h4><ul><li>MINT-Schwerpunkt (Mathematik, Informatik, Naturwissenschaften, Technik)</li><li>Bilingualer Unterricht in Englisch</li><li>Musikklassen und Orchester</li><li>Sportprofil mit modernen Sportanlagen</li><li>Studien- und Berufsorientierung</li></ul><p>Unser engagiertes Kollegium fördert sowohl die <strong>akademische Exzellenz</strong> als auch die persönliche Entwicklung unserer Schülerinnen und Schüler.</p>"
     },
@@ -37,6 +47,11 @@ def create_schools
       website_dates: "https://sozdia.de/taetigkeitsbereiche/schule/grundschule-am-campus-hedwig/termine",
       latitude: 52.549039,
       longitude: 13.495277,
+      postal_code: "10367",
+      district: "Lichtenberg",
+      street: "Bornitzstraße",
+      city: "Berlin",
+      country: "Deutschland",
       school_type: "freie Grundschule",
       description: "<h3>Grundschule am Campus Hedwig</h3><p>Unsere <strong>freie Grundschule</strong> ist Teil des Campus Hedwig und bietet eine innovative Lernumgebung für Grundschülerinnen und -schüler. Als private Schule legen wir besonderen Wert auf <em>individuelle Förderung</em> und ganzheitliche Bildung.</p><h4>Unser pädagogisches Konzept:</h4><ul><li>Jahrgangsübergreifendes Lernen</li><li>Projektorientierter Unterricht</li><li>Digitale Medienkompetenz</li><li>Gewaltfreie Kommunikation</li><li>Umweltbildung und Nachhaltigkeit</li><li>Alternative Lernmethoden und freie Entfaltung</li></ul><p>Der Campus Hedwig bietet eine <strong>einzigartige Lernatmosphäre</strong> mit modernen Räumen und einem engagierten Team aus Lehrkräften und pädagogischen Fachkräften.</p>"
     },
@@ -50,6 +65,11 @@ def create_schools
       website_dates: "https://ellen-key-schule.de/tag-der-offenen-tur/",
       latitude: 52.517389,
       longitude: 13.395131,
+      postal_code: "10243",
+      district: "Friedrichshain",
+      street: "20-27 Rüdersdorfer Str.",
+      city: "Berlin",
+      country: "Deutschland",
       school_type: "Integrierte Sekundarstufe (ISS)",
       description: "<h3>Die Ellen-Key-Schule</h3><p>Die <strong>Ellen-Key-Schule</strong> ist eine lebendige Integrierte Sekundarschule in Friedrichshain, die nach der schwedischen Pädagogin Ellen Key benannt ist. Wir schaffen eine <em>liebevolle und fördernde</em> Lernumgebung für alle Jugendlichen.</p><h4>Unsere Besonderheiten:</h4><ul><li>Montessori-inspirierte Pädagogik</li><li>Kreative Werkstätten und Ateliers</li><li>Garten und Naturerfahrung</li><li>Inklusive Bildung für alle</li><li>Elternpartizipation und Gemeinschaft</li><li>Ganztagsbetreuung und individuelle Förderung</li></ul><p>Wir fördern die <strong>Selbstständigkeit</strong> und das <strong>soziale Miteinander</strong> unserer Schülerinnen und Schüler in einer offenen und wertschätzenden Atmosphäre.</p>"
     }
@@ -69,6 +89,11 @@ def create_schools
       website_dates: school_data[:website_dates],
       latitude: school_data[:latitude],
       longitude: school_data[:longitude],
+      postal_code: school_data[:postal_code],
+      district: school_data[:district],
+      street: school_data[:street],
+      city: school_data[:city],
+      country: school_data[:country],
       school_type: school_type
     )
     

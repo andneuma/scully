@@ -5,10 +5,30 @@
     = render 'map', school: school
     
     .mt-3
-      %p
-        %strong= "#{t('schools.address')}:"
-        %br
-        = simple_format(school.address)
+      - if school.street.present? || school.city.present? || school.district.present?
+        %p
+          %strong= "#{t('schools.address')}:"
+          %br
+          - if school.street.present?
+            = school.street
+            %br
+          - if school.postal_code.present? && school.city.present?
+            = "#{school.postal_code} #{school.city}"
+          - elsif school.city.present?
+            = school.city
+          - elsif school.postal_code.present?
+            = school.postal_code
+          %br
+          - if school.district.present?
+            = school.district
+            %br
+          - if school.country.present?
+            = school.country
+      - else
+        %p
+          %strong= "#{t('schools.address')}:"
+          %br
+          = simple_format(school.address)
       %p
         %strong= "#{t('schools.website')}:"
         %br

@@ -7,7 +7,13 @@ RSpec.describe GeocoderService do
       {
         latitude: 52.5169271,
         longitude: 13.4950339,
-        display_name: "Schule auf dem lichten Berg, 19, Atzpodienstraße, Bornitz-Viertel, Lichtenberg, Berlin, 10365, Deutschland"
+        address: "Schule auf dem lichten Berg, 19, Atzpodienstraße, Bornitz-Viertel, Lichtenberg, Berlin, 10365, Deutschland",
+        display_name: "Schule auf dem lichten Berg, 19, Atzpodienstraße, Bornitz-Viertel, Lichtenberg, Berlin, 10365, Deutschland",
+        postal_code: "10365",
+        district: "Lichtenberg",
+        street: "19 Atzpodienstraße",
+        city: "Berlin",
+        country: "Deutschland"
       }
     end
 
@@ -31,20 +37,33 @@ RSpec.describe GeocoderService do
               {
                 'lat' => '52.5169271',
                 'lon' => '13.4950339',
-                'display_name' => 'Schule auf dem lichten Berg, 19, Atzpodienstraße, Bornitz-Viertel, Lichtenberg, Berlin, 10365, Deutschland'
+                'display_name' => 'Schule auf dem lichten Berg, 19, Atzpodienstraße, Bornitz-Viertel, Lichtenberg, Berlin, 10365, Deutschland',
+                'address' => {
+                  'postcode' => '10365',
+                  'suburb' => 'Lichtenberg',
+                  'house_number' => '19',
+                  'road' => 'Atzpodienstraße',
+                  'city' => 'Berlin',
+                  'country' => 'Deutschland'
+                }
               }
             ].to_json,
             headers: { 'Content-Type' => 'application/json' }
           )
       end
 
-      it 'returns coordinates and display name' do
+      it 'returns coordinates and detailed geodata' do
         result = described_class.geocode(valid_address)
         
         expect(result).to eq(mock_response)
         expect(result[:latitude]).to eq(52.5169271)
         expect(result[:longitude]).to eq(13.4950339)
         expect(result[:display_name]).to include('Schule auf dem lichten Berg')
+        expect(result[:postal_code]).to eq('10365')
+        expect(result[:district]).to eq('Lichtenberg')
+        expect(result[:street]).to eq('19 Atzpodienstraße')
+        expect(result[:city]).to eq('Berlin')
+        expect(result[:country]).to eq('Deutschland')
       end
     end
 

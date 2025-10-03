@@ -17,7 +17,14 @@
       .mb-3
         %p.card-text.text-muted
           %i.fas.fa-home.me-2
-          = school.address
+          - if school.district.present? && school.city.present?
+            = "#{school.district}, #{school.city}"
+          - elsif school.city.present?
+            = school.city
+          - elsif school.district.present?
+            = school.district
+          - else
+            = school.address
       
       .mb-3
         %p.card-text

@@ -21,12 +21,18 @@ module GeocoderService
       
       if response.success? && response.parsed_response.is_a?(Array) && response.parsed_response.any?
         result = response.parsed_response.first
+        address_details = result['address'] || {}
         
         {
           latitude: result['lat'].to_f,
           longitude: result['lon'].to_f,
           address: result['display_name'],
-          display_name: result['display_name']
+          display_name: result['display_name'],
+          postal_code: address_details['postcode'],
+          district: address_details['suburb'] || address_details['city_district'] || address_details['county'],
+          street: [address_details['house_number'], address_details['road']].compact.join(' '),
+          city: address_details['city'] || address_details['town'] || address_details['village'],
+          country: address_details['country']
         }
       else
         nil
