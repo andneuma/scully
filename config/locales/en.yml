@@ -1,15 +1,15 @@
 en:
   # Application-wide translations
-  app_name: "School Tracker"
+  app_name: "School Info"
 
   # Home page translations
   home:
-    title: "School Open House Tracker"
-    description: "Track \"Tag der offenen Tür\" events at schools and get notified when new ones are announced."
-    browse_schools: "Browse Schools"
-    sign_up_notifications: "Sign Up for Notifications"
+    title: "Let's discover Schools Together"
+    description: "Collect and share information about schools in your region. From open house days to special programs - together we build a comprehensive school database."
+    browse_schools: "Discover Schools"
+    sign_up_notifications: "Join & Share"
     recent_schools: "Recent Schools"
-    recent_matches: "Recent Matches"
+    recent_matches: "New Findings"
     added_ago: "Added %{time} ago"
     no_schools_yet: "No schools added yet"
     add_first_school: "Add the first one!"

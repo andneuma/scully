@@ -34,6 +34,21 @@ $theme-colors: (
   background-color: $ultra-violet-light !important;
 }
 
+// Custom action button styling - use warning (yellow) color for all action buttons
+.btn-primary,
+.btn-success,
+.bg-powder-blue {
+  background-color: $warning !important;
+  border-color: $warning !important;
+  color: $dark !important;
+  
+  &:hover {
+    background-color: darken($warning, 10%) !important;
+    border-color: darken($warning, 10%) !important;
+    color: $dark !important;
+  }
+}
+
 // Font Awesome configuration
 $fa-font-path: "font-awesome";
 
