@@ -14,51 +14,6 @@
         .card-body.py-3
           .d-flex.justify-content-between.align-items-center
             .d-flex.align-items-center.gap-3
-              - if logged_in?
-                .form-check
-                  = form_with url: schools_path, method: :get, local: true, id: "filter-form" do |form|
-                    = form.hidden_field :search, value: params[:search] if params[:search].present?
-                    = form.hidden_field :sort, value: params[:sort] if params[:sort].present?
-                    
-                    = form.check_box :subscribed_only, 
-                        { checked: params[:subscribed_only] == '1', class: "form-check-input", onchange: "this.form.submit();" }, 
-                        '1', '0'
-                    = form.label :subscribed_only, class: "form-check-label" do
-                      %i.fas.fa-star.me-1
-                      = t('schools.show_only_favorites')
-              
-              = form_with url: schools_path, method: :get, local: true, id: "school-type-form" do |form|
-                = form.hidden_field :search, value: params[:search] if params[:search].present?
-                = form.hidden_field :sort, value: params[:sort] if params[:sort].present?
-                = form.hidden_field :subscribed_only, value: params[:subscribed_only] if params[:subscribed_only].present?
-                
-                .d-flex.align-items-center.gap-2
-                  = form.label :school_type_id, class: "form-label mb-0" do
-                    %i.fas.fa-graduation-cap.me-1
-                    = t('schools.school_type')
-                  = form.select :school_type_id, 
-                      options_from_collection_for_select(SchoolType.all, :id, :name, params[:school_type_id]),
-                      { prompt: t('schools.all_school_types') },
-                      { class: "form-select form-select-sm", style: "width: 200px;", onchange: "this.form.submit();" }
-            
-            .d-flex.align-items-center.gap-3
-              = form_with url: schools_path, method: :get, local: true, id: "search-form" do |form|
-                = form.hidden_field :sort, value: params[:sort] if params[:sort].present?
-                = form.hidden_field :subscribed_only, value: params[:subscribed_only] if params[:subscribed_only].present?
-                = form.hidden_field :school_type_id, value: params[:school_type_id] if params[:school_type_id].present?
-                
-                .input-group{style: "width: 250px;"}
-                  = form.text_field :search, 
-                      value: params[:search], 
-                      placeholder: "Name der Schule",
-                      class: "form-control form-control-sm",
-                      id: "school-search-input"
-                  - if params[:search].present?
-                    = link_to schools_path(sort: params[:sort], subscribed_only: params[:subscribed_only], school_type_id: params[:school_type_id]), class: "btn btn-outline-secondary btn-sm", title: t('schools.clear_search') do
-                      %i.fas.fa-times
-                  - else
-                    = form.submit t('schools.search'), class: "btn bg-powder-blue text-white btn-sm"
-              
               .dropdown
                 %button.btn.btn-outline-secondary.btn-sm.dropdown-toggle{type: "button", "data-bs-toggle": "dropdown", "aria-expanded": "false"}
                   %i.fas.fa-sort.me-1
@@ -92,6 +47,52 @@
                     = link_to schools_path(sort: "created_asc", search: params[:search], subscribed_only: params[:subscribed_only], school_type_id: params[:school_type_id]), class: "dropdown-item #{'active' if params[:sort] == 'created_asc'}" do
                       %i.fas.fa-clock.me-2
                       = t('schools.sort_by_oldest')
+              
+              = form_with url: schools_path, method: :get, local: true, id: "search-form" do |form|
+                = form.hidden_field :sort, value: params[:sort] if params[:sort].present?
+                = form.hidden_field :subscribed_only, value: params[:subscribed_only] if params[:subscribed_only].present?
+                = form.hidden_field :school_type_id, value: params[:school_type_id] if params[:school_type_id].present?
+                
+                .input-group{style: "width: 250px;"}
+                  = form.text_field :search, 
+                      value: params[:search], 
+                      placeholder: "Name der Schule",
+                      class: "form-control form-control-sm",
+                      id: "school-search-input"
+                  - if params[:search].present?
+                    = link_to schools_path(sort: params[:sort], subscribed_only: params[:subscribed_only], school_type_id: params[:school_type_id]), class: "btn btn-outline-secondary btn-sm", title: t('schools.clear_search') do
+                      %i.fas.fa-times
+                  - else
+                    = form.submit t('schools.search'), class: "btn bg-powder-blue text-white btn-sm"
+            
+            .d-flex.align-items-center.gap-3
+              - if logged_in?
+                .form-check
+                  = form_with url: schools_path, method: :get, local: true, id: "filter-form" do |form|
+                    = form.hidden_field :search, value: params[:search] if params[:search].present?
+                    = form.hidden_field :sort, value: params[:sort] if params[:sort].present?
+                    = form.hidden_field :school_type_id, value: params[:school_type_id] if params[:school_type_id].present?
+                    
+                    = form.check_box :subscribed_only, 
+                        { checked: params[:subscribed_only] == '1', class: "form-check-input", onchange: "this.form.submit();" }, 
+                        '1', '0'
+                    = form.label :subscribed_only, class: "form-check-label" do
+                      %i.fas.fa-star.me-1
+                      = t('schools.show_only_favorites')
+              
+              = form_with url: schools_path, method: :get, local: true, id: "school-type-form" do |form|
+                = form.hidden_field :search, value: params[:search] if params[:search].present?
+                = form.hidden_field :sort, value: params[:sort] if params[:sort].present?
+                = form.hidden_field :subscribed_only, value: params[:subscribed_only] if params[:subscribed_only].present?
+                
+                .d-flex.align-items-center.gap-2
+                  = form.label :school_type_id, class: "form-label mb-0" do
+                    %i.fas.fa-graduation-cap.me-1
+                    = t('schools.school_type')
+                  = form.select :school_type_id, 
+                      options_from_collection_for_select(SchoolType.all, :id, :name, params[:school_type_id]),
+                      { prompt: t('schools.all_school_types') },
+                      { class: "form-select form-select-sm", style: "width: 200px;", onchange: "this.form.submit();" }
 
   .schools-container
   - if @schools.any?
