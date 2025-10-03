@@ -25,6 +25,7 @@ module GeocoderService
         {
           latitude: result['lat'].to_f,
           longitude: result['lon'].to_f,
+          address: result['display_name'],
           display_name: result['display_name']
         }
       else
