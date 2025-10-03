@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_10_03_203941) do
+ActiveRecord::Schema[8.0].define(version: 2025_10_03_221830) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.string "name", null: false
     t.text "body"
@@ -121,6 +121,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_03_203941) do
     t.string "street"
     t.string "city"
     t.string "country"
+    t.integer "students_count"
     t.index ["school_type_id"], name: "index_schools_on_school_type_id"
   end
 

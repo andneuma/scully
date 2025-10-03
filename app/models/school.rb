@@ -8,6 +8,7 @@ class School < ApplicationRecord
   belongs_to :school_type, optional: true
   has_rich_text :information
   has_rich_text :self_portrait
+  has_rich_text :students_stats
 
   validates :name, presence: true
   validates :website, presence: true, format: { with: URI::RFC2396_PARSER.make_regexp(%w[http https]) }
@@ -22,6 +23,9 @@ class School < ApplicationRecord
   validates :latitude, :longitude, numericality: { 
     greater_than_or_equal_to: -90, 
     less_than_or_equal_to: 90 
+  }, allow_blank: true
+  validates :students_count, numericality: { 
+    greater_than_or_equal_to: 0 
   }, allow_blank: true
 
   scope :no_upcoming_date, -> { 
