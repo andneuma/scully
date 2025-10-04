@@ -1,7 +1,7 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static targets = ["form", "results", "count"]
+  static targets = ["form", "results", "mobileResults", "count"]
   static values = { 
     schools: Array,
     currentUser: Object,
@@ -126,11 +126,20 @@ export default class extends Controller {
   }
   
   updateResults(schools) {
-    // Update the schools list
+    // Update desktop table view
     if (schools.length === 0) {
       this.resultsTarget.innerHTML = this.renderNoResults()
     } else {
-      this.resultsTarget.innerHTML = this.renderSchools(schools)
+      this.resultsTarget.innerHTML = this.renderTableRows(schools)
+    }
+    
+    // Update mobile card view
+    if (this.hasMobileResultsTarget) {
+      if (schools.length === 0) {
+        this.mobileResultsTarget.innerHTML = this.renderNoResultsMobile()
+      } else {
+        this.mobileResultsTarget.innerHTML = this.renderSchools(schools)
+      }
     }
   }
   
@@ -141,6 +150,19 @@ export default class extends Controller {
   }
   
   renderNoResults() {
+    return `
+      <tr>
+        <td class="text-center" colspan="4">
+          <div class="py-4">
+            <p class="text-muted mb-3">Keine Schulen gefunden</p>
+            <a href="${this.baseUrlValue}" class="btn btn-outline-primary btn-sm">Filter zurücksetzen</a>
+          </div>
+        </td>
+      </tr>
+    `
+  }
+  
+  renderNoResultsMobile() {
     return `
       <div class="col-12">
         <div class="no-results text-center py-5">
@@ -156,6 +178,29 @@ export default class extends Controller {
         </div>
       </div>
     `
+  }
+  
+  renderTableRows(schools) {
+    return schools.map(school => {
+      const studentsCount = school.students_count || 'Nicht angegeben'
+      const district = school.district || 'Nicht angegeben'
+      const schoolType = school.school_type?.name || 'Unbekannt'
+      
+      return `
+        <tr>
+          <td>
+            <a href="/schools/${school.id}" class="text-decoration-none">
+              ${school.name}
+            </a>
+          </td>
+          <td>${studentsCount}</td>
+          <td>${district}</td>
+          <td>
+            <span class="badge bg-powder-blue">${schoolType}</span>
+          </td>
+        </tr>
+      `
+    }).join('')
   }
   
   renderSchools(schools) {

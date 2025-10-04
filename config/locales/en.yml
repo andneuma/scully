@@ -49,6 +49,13 @@ en:
     my_schools: "My Schools"
     search:
       placeholder: "Search for school..."
+    table:
+      name: "Name"
+      students: "Students"
+      district: "District"
+      type: "School Type"
+      not_available: "Not available"
+      unknown: "Unknown"
     filter:
       title: "Filter"
       search: "Search"

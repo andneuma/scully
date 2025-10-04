@@ -54,6 +54,13 @@ de:
       title: "Alle Schulen"
     search:
       placeholder: "Schule suchen..."
+    table:
+      name: "Name"
+      students: "Schüler*innen"
+      district: "Bezirk"
+      type: "Schultyp"
+      not_available: "Nicht angegeben"
+      unknown: "Unbekannt"
     filter:
       title: "Filter"
       search: "Suche"
