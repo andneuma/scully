@@ -32,7 +32,8 @@ module Importers
           information: data[:information],
           students_stats: data[:students_stats],
           students_count: data[:students_count],
-          school_type: school_type
+          school_type: school_type,
+          federal: data[:school_type_data]&.dig(:federal) || false
         )
         
         if school.new_record?
@@ -83,19 +84,14 @@ module Importers
         school_type = SchoolType.find_by(name: school_type_data[:name])
         
         if school_type
-          # Update federal status if it has changed
-          if school_type.federal != school_type_data[:federal]
-            school_type.update!(federal: school_type_data[:federal])
-            puts "Updated school type '#{school_type.name}' federal status to #{school_type_data[:federal]}"
-          end
+          puts "Using existing school type: '#{school_type.name}'"
         else
           # Create new school type
           school_type = SchoolType.create!(
             name: school_type_data[:name],
-            text: "Imported from berlin.de",
-            federal: school_type_data[:federal]
+            text: "Imported from berlin.de"
           )
-          puts "Created new school type: '#{school_type.name}' (federal: #{school_type.federal})"
+          puts "Created new school type: '#{school_type.name}'"
         end
         
         school_type

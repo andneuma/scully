@@ -17,6 +17,7 @@ def create_schools
       city: "Berlin",
       country: "Deutschland",
       school_type: "Grundschule (staatlich)",
+      federal: true,
       self_portrait: "<h3>Über unsere Schule</h3><p>Die <strong>Test-Schule 1</strong> ist eine staatliche Grundschule im Herzen von Lichtenberg. Wir bieten eine <em>ganztägige Betreuung</em> und fördern die individuellen Stärken unserer Schülerinnen und Schüler.</p><h4>Unsere Schwerpunkte:</h4><ul><li>Musikalische Früherziehung</li><li>Sport und Bewegung</li><li>Naturwissenschaftliche Experimente</li><li>Soziales Lernen</li></ul><p>Besuchen Sie uns am <strong>Tag der offenen Tür</strong> und lernen Sie unsere moderne Ausstattung und engagierten Lehrkräfte kennen!</p>",
       information: ""
     },
@@ -36,6 +37,7 @@ def create_schools
       city: "Berlin",
       country: "Deutschland",
       school_type: "Gymnasium",
+      federal: true,
       self_portrait: "<h3>Willkommen an der Test-Schule 2</h3><p>Die <strong>Test-Schule 2</strong> ist ein traditionsreiches Gymnasium in Friedrichshain mit einem modernen pädagogischen Konzept. Wir bereiten unsere Schülerinnen und Schüler optimal auf das <em>Abitur</em> vor.</p><h4>Besondere Angebote:</h4><ul><li>MINT-Schwerpunkt (Mathematik, Informatik, Naturwissenschaften, Technik)</li><li>Bilingualer Unterricht in Englisch</li><li>Musikklassen und Orchester</li><li>Sportprofil mit modernen Sportanlagen</li><li>Studien- und Berufsorientierung</li></ul><p>Unser engagiertes Kollegium fördert sowohl die <strong>akademische Exzellenz</strong> als auch die persönliche Entwicklung unserer Schülerinnen und Schüler.</p>",
       information: ""
     },
@@ -55,6 +57,7 @@ def create_schools
       city: "Berlin",
       country: "Deutschland",
       school_type: "freie Grundschule",
+      federal: false,
       self_portrait: "",
       information: ""
     },
@@ -74,6 +77,7 @@ def create_schools
       city: "Berlin",
       country: "Deutschland",
       school_type: "Integrierte Sekundarstufe (ISS)",
+      federal: true,
       self_portrait: "",
       information: ""
     }
@@ -98,7 +102,8 @@ def create_schools
       street: school_data[:street],
       city: school_data[:city],
       country: school_data[:country],
-      school_type: school_type
+      school_type: school_type,
+      federal: school_data[:federal]
     )
     
     # Add rich text fields if provided

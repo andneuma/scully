@@ -32,6 +32,9 @@ class School < ApplicationRecord
     where('open_school_date IS NULL OR open_school_date < ?', Date.current.strftime('%Y-%m-%d')) 
   }
   
+  scope :federal, -> { where(federal: true) }
+  scope :non_federal, -> { where(federal: false) }
+  
   # Geocoding callbacks
   after_save :geocode_address, if: :saved_change_to_address?
   after_create :geocode_address, if: :address_present?
