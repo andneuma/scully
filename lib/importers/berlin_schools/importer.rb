@@ -16,6 +16,8 @@ module Importers
         @csv_path = Rails.root.join('supplementary', 'berlin_schools.csv')
         @use_capybara = options[:use_capybara] || false
         @test_mode = options[:test_mode] || false
+        @random_mode = options[:random_mode] || false
+        @random_count = options[:random_count] || 5
         @test_schools = options[:test_schools] || [
           'Heinrich-Hertz-Gymnasium',
           'Jüdisches Gymnasium Moses Mendelssohn',
@@ -39,35 +41,67 @@ module Importers
       end
       
       def import
-        total_schools = CSV.read(@csv_path, headers: true, col_sep: ';').count
-        puts "Starting Berlin schools import (#{total_schools} schools)..."
-        puts "Mode: #{@use_capybara ? 'Capybara (browser)' : 'HTTP (fast)'}"
-        puts "=" * 50
-        
-        current = 0
-        processed_count = 0
-        CSV.foreach(@csv_path, headers: true, col_sep: ';') do |row|
-          school_name = row['name_of_school']
-          
-          # In test mode, only process the specified schools up to the limit
-          if @test_mode
-            next unless @test_schools.include?(school_name)
-            break if processed_count >= @test_limit
+        # For random mode, we need to read all rows into memory first
+        if @random_mode
+          all_rows = []
+          CSV.foreach(@csv_path, headers: true, col_sep: ';') do |row|
+            all_rows << row
           end
+          total_schools = all_rows.count
           
-          print "[#{current + 1}/#{total_schools}] Processing: #{school_name}... "
+          selected_rows = all_rows.sample(@random_count)
+          puts "Starting Berlin schools import (#{@random_count} random schools from #{total_schools})..."
+          puts "Mode: #{@use_capybara ? 'Capybara (browser)' : 'HTTP (fast)'}"
+          puts "=" * 50
+          puts "Selected schools:"
+          selected_rows.each { |row| puts "  - #{row['name_of_school']}" }
+          puts "=" * 50
           
-          begin
-            school_data = @scraper.scrape_school_data(row['link'])
-            @data_processor.process_school(school_name, school_data, row)
-            puts "✓"
-            processed_count += 1
-            sleep(0.5) # Rate limiting protection
-          rescue => e
-            puts "✗ (#{e.message})"
+          selected_rows.each_with_index do |row, index|
+            school_name = row['name_of_school']
+            print "[#{index + 1}/#{@random_count}] Processing: #{school_name}... "
+            
+            begin
+              school_data = @scraper.scrape_school_data(row['link'])
+              @data_processor.process_school(school_name, school_data, row)
+              puts "✓"
+              sleep(0.5) # Rate limiting protection
+            rescue => e
+              puts "✗ (#{e.message})"
+            end
           end
+        else
+          # Original logic for test_mode and normal import
+          total_schools = CSV.read(@csv_path, headers: true, col_sep: ';').count
+          puts "Starting Berlin schools import (#{total_schools} schools)..."
+          puts "Mode: #{@use_capybara ? 'Capybara (browser)' : 'HTTP (fast)'}"
+          puts "=" * 50
           
-          current += 1
+          current = 0
+          processed_count = 0
+          CSV.foreach(@csv_path, headers: true, col_sep: ';') do |row|
+            school_name = row['name_of_school']
+            
+            # In test mode, only process the specified schools up to the limit
+            if @test_mode
+              next unless @test_schools.include?(school_name)
+              break if processed_count >= @test_limit
+            end
+            
+            print "[#{current + 1}/#{total_schools}] Processing: #{school_name}... "
+            
+            begin
+              school_data = @scraper.scrape_school_data(row['link'])
+              @data_processor.process_school(school_name, school_data, row)
+              puts "✓"
+              processed_count += 1
+              sleep(0.5) # Rate limiting protection
+            rescue => e
+              puts "✗ (#{e.message})"
+            end
+            
+            current += 1
+          end
         end
         
         print_summary

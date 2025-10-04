@@ -56,6 +56,10 @@ en:
       type: "School Type"
       not_available: "Not available"
       unknown: "Unknown"
+    student_stats:
+      by_grade: "Student Numbers by Grade"
+      students: "Students"
+      total: "Total"
     filter:
       title: "Filter"
       search: "Search"

@@ -218,20 +218,29 @@ module Importers
         total_count = student_stats.values.sum
         
         # Use caption as headline if available, otherwise default
-        headline = caption.present? ? caption : "Schüler*innenzahlen nach Jahrgang"
+        # Use I18n-compatible syntax for translation
+        headline = caption.present? ? caption : "<%= t('schools.student_stats.by_grade') %>"
         
         html = "<h4>#{headline}</h4>"
         html += "<div class=\"student-stats-list\">"
         student_stats.each do |grade, count|
-          html += "<div class=\"d-flex justify-content-between align-items-center py-2 border-bottom\">"
-          html += "<span class=\"fw-bold\">#{grade}</span>"
-          html += "<span class=\"text-muted\">#{count} Schüler*innen</span>"
-          html += "</div>"
+          # Only display non-zero counts
+          if count.to_i > 0
+            html += "<div class=\"d-flex justify-content-between align-items-center py-2 border-bottom\">"
+            html += "<span class=\"fw-bold\">#{grade}</span>"
+            html += "<span class=\"text-muted\">#{count} <%= t('schools.student_stats.students') %></span>"
+            html += "</div>"
+          end
         end
-        # Add total row
+        # Add total row with I18n-compatible syntax
         html += "<div class=\"d-flex justify-content-between align-items-center py-2 fw-bold border-top border-2\">"
-        html += "<span>Insgesamt</span>"
-        html += "<span>#{total_count} Schüler*innen</span>"
+        html += "<span><%= t('schools.student_stats.total') %></span>"
+        # Display "Nicht angegeben" if total is 0
+        if total_count > 0
+          html += "<span>#{total_count} <%= t('schools.student_stats.students') %></span>"
+        else
+          html += "<span><%= t('schools.table.not_available') %></span>"
+        end
         html += "</div>"
         html += "</div>"
         html

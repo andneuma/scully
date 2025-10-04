@@ -61,6 +61,10 @@ de:
       type: "Schultyp"
       not_available: "Nicht angegeben"
       unknown: "Unbekannt"
+    student_stats:
+      by_grade: "Schüler*innenzahlen nach Jahrgang"
+      students: "Schüler*innen"
+      total: "Insgesamt"
     filter:
       title: "Filter"
       search: "Suche"

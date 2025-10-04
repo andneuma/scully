@@ -35,4 +35,21 @@ namespace :import do
     
     importer.import
   end
+  
+  desc "Import random Berlin schools with Capybara (usage: rake import:berlin_schools_random[10])"
+  task :berlin_schools_random, [:count] => :environment do |t, args|
+    require_relative '../importers/berlin_schools/importer'
+    
+    count = args[:count]&.to_i || 5
+    
+    puts "Importing #{count} random schools with Capybara..."
+    
+    importer = Importers::BerlinSchools::Importer.new(
+      use_capybara: true,
+      random_mode: true,
+      random_count: count
+    )
+    
+    importer.import
+  end
 end

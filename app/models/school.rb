@@ -85,6 +85,23 @@ class School < ApplicationRecord
     self.tags = tag_objects
   end
 
+  # Display methods for presentation
+  def display_students_count
+    if students_count.present? && students_count > 0
+      students_count
+    else
+      I18n.t('schools.table.not_available')
+    end
+  end
+
+  def display_district
+    district.presence || I18n.t('schools.table.not_available')
+  end
+
+  def display_school_type
+    school_type&.name || I18n.t('schools.table.unknown')
+  end
+
   # Extract open house date from the school's website and update if newer
   def extract_open_house_date
     extracted_date = OpenHouseDateExtractor.extract_date(website)

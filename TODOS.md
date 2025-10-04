@@ -15,3 +15,5 @@
     * Contact data
     * Description
 - [ ] Make public GET endpoint reflecting the info on berlin.de in JSON format
+- [ ] Stammdaten also available via https://www.bildungsstatistik.berlin.de/statistik/ListGen/Schuldaten.aspx
+- [ ] Stats also available via https://www.bildungsstatistik.berlin.de/statistik/ListGen/Schuldaten_SDB.aspx

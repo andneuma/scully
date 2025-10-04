@@ -182,10 +182,6 @@ export default class extends Controller {
   
   renderTableRows(schools) {
     return schools.map(school => {
-      const studentsCount = school.students_count || 'Nicht angegeben'
-      const district = school.district || 'Nicht angegeben'
-      const schoolType = school.school_type?.name || 'Unbekannt'
-      
       return `
         <tr>
           <td>
@@ -193,10 +189,10 @@ export default class extends Controller {
               ${school.name}
             </a>
           </td>
-          <td>${studentsCount}</td>
-          <td>${district}</td>
+          <td>${school.display_students_count}</td>
+          <td>${school.display_district}</td>
           <td>
-            <span class="badge bg-powder-blue">${schoolType}</span>
+            <span class="badge bg-powder-blue">${school.display_school_type}</span>
           </td>
         </tr>
       `
@@ -212,8 +208,10 @@ export default class extends Controller {
       // Format open school date
       const openDate = school.open_school_date ? new Date(school.open_school_date).toLocaleDateString('de-DE') : 'Nicht angegeben'
       
-      // Format students count
-      const studentsCount = school.students_count ? `${school.students_count} Schüler*innen` : 'Nicht angegeben'
+      // Format students count - use display method or format with students_count
+      const studentsCount = (school.students_count && school.students_count > 0) 
+        ? `${school.students_count} Schüler*innen` 
+        : school.display_students_count
       
       // Federal status badge
       const federalBadge = school.federal ? 

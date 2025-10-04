@@ -4,6 +4,6 @@
   .card-body
     - if school.students_stats.present?
       .students-stats-content
-        = school.students_stats
+        = render_student_stats(school.students_stats)
     - else
       .text-muted.fst-italic= t('schools.no_student_stats')

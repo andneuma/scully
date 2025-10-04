@@ -26,6 +26,14 @@ rails import:berlin_schools_all
 
 # All schools, Capybara mode (browser automation)
 rails import:berlin_schools_capybara
+
+# Random schools with Capybara (default: 5 schools)
+rails import:berlin_schools_random
+
+# Random schools with Capybara (custom count)
+# Note: In zsh, you need to escape brackets or quote the task name
+rails import:berlin_schools_random\[10\]
+rails "import:berlin_schools_random[25]"
 ```
 
 ### Direct Usage
@@ -45,6 +53,14 @@ importer = Importers::BerlinSchools::Importer.new(
   test_mode: false
 )
 importer.import
+
+# Random schools with Capybara
+importer = Importers::BerlinSchools::Importer.new(
+  use_capybara: true,
+  random_mode: true,
+  random_count: 15
+)
+importer.import
 ```
 
 ## Modes
@@ -58,6 +74,12 @@ importer.import
 - **Slower** - Real browser automation
 - **Powerful** - Handles JavaScript and complex interactions
 - **Complete** - Can access student statistics and other dynamic content
+
+### Random Mode
+- **Testing** - Import a random subset of schools for testing
+- **Variable size** - Specify how many schools to import (default: 5)
+- **Capybara-enabled** - Uses browser automation for complete data
+- **Preview first** - Shows selected schools before processing
 
 ## Features
 

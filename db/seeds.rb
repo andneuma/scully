@@ -22,10 +22,10 @@ end
 
 # Execute the seed functions in order
 # create_school_types
-create_schools
+# create_schools
 create_users
-create_matches
-create_comments
+# create_matches
+# create_comments
 
 puts "\nSeed data created successfully!"
 puts "Sample login: test@example.com / password123"

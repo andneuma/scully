@@ -78,10 +78,10 @@
                 %tr
                   %td
                     = link_to school.name, school_path(school), class: "text-decoration-none"
-                  %td= school.students_count || t('schools.table.not_available')
-                  %td= school.district || t('schools.table.not_available')
+                  %td= school.display_students_count
+                  %td= school.display_district
                   %td
-                    %span.badge.bg-powder-blue= school.school_type&.name || t('schools.table.unknown')
+                    %span.badge.bg-powder-blue= school.display_school_type
             - else
               %tr
                 %td.text-center{colspan: 4}
