@@ -26,6 +26,19 @@ class SchoolsController < ApplicationController
       @schools = @schools.where(school_type_id: school_type_ids)
     end
     
+    # Handle district filtering
+    district_filters = []
+    params.each do |key, value|
+      if key.start_with?('district_') && value == '1'
+        district_name = key.gsub('district_', '').humanize
+        district_filters << district_name
+      end
+    end
+    
+    if district_filters.any?
+      @schools = @schools.where(district: district_filters)
+    end
+    
     # Handle federal status filtering
     federal_filters = []
     if params[:federal_state] == '1'
@@ -64,7 +77,7 @@ class SchoolsController < ApplicationController
     
     # Pass slim school data to Stimulus for client-side filtering
     @schools_data = all_schools.as_json(
-      only: [:id, :name, :federal, :latitude, :longitude, :students_count, :open_school_date],
+      only: [:id, :name, :federal, :latitude, :longitude, :students_count, :open_school_date, :district],
       include: { 
         school_type: { only: [:id, :name] },
         subscriptions: { only: [:user_id] }

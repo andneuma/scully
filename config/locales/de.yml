@@ -58,6 +58,7 @@ de:
       title: "Filter"
       search: "Suche"
       school_type: "Schultyp"
+      district: "Bezirk"
       federal: "Trägerschaft"
       federal_options:
         state: "Staatlich"

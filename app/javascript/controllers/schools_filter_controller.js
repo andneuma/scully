@@ -86,6 +86,17 @@ export default class extends Controller {
       })
     }
     
+    // District filter (OR logic)
+    const districtFilters = Object.keys(filters).filter(key => key.startsWith('district_') && filters[key] === '1')
+    if (districtFilters.length > 0) {
+      schools = schools.filter(school => {
+        return districtFilters.some(filter => {
+          const districtName = filter.replace('district_', '').replace(/-/g, ' ')
+          return school.district && school.district.toLowerCase() === districtName.toLowerCase()
+        })
+      })
+    }
+    
     // Federal status filter (OR logic)
     const federalFilters = Object.keys(filters).filter(key => key.startsWith('federal_') && filters[key] === '1')
     if (federalFilters.length > 0) {

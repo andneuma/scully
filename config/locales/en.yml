@@ -53,6 +53,7 @@ en:
       title: "Filter"
       search: "Search"
       school_type: "School Type"
+      district: "District"
       federal: "Federal Status"
       federal_options:
         state: "State"

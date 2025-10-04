@@ -10,27 +10,47 @@
             = form.text_field :search, placeholder: t('schools.search.placeholder'), class: "form-control form-control-sm", value: params[:search]
           
           .filter-section.mb-4
-            %h6.filter-headline= t('schools.filter.school_type')
-            .filter-options
-              - SchoolType.all.each do |school_type|
-                .form-check
-                  = form.check_box "school_type_#{school_type.id}", { class: "form-check-input", checked: params["school_type_#{school_type.id}"] == "1" }, "1", "0"
-                  = form.label "school_type_#{school_type.id}", school_type.name, class: "form-check-label"
+            %h6.filter-headline.d-flex.justify-content-between.align-items-center.collapsible-header{data: {bs_toggle: "collapse", bs_target: "#schoolTypeCollapse", aria_expanded: "true"}}
+              = t('schools.filter.school_type')
+              %i.fas.fa-chevron-down.collapse-icon
+            .collapse.show#schoolTypeCollapse
+              .filter-options
+                - SchoolType.all.each do |school_type|
+                  .form-check
+                    = form.check_box "school_type_#{school_type.id}", { class: "form-check-input", checked: params["school_type_#{school_type.id}"] == "1" }, "1", "0"
+                    = form.label "school_type_#{school_type.id}", school_type.name, class: "form-check-label"
           
           .filter-section.mb-4
-            %h6.filter-headline= t('schools.filter.federal')
-            .filter-options
-              - [[t('schools.filter.federal_options.state'), 'state'], [t('schools.filter.federal_options.private'), 'private']].each do |label, value|
-                .form-check
-                  = form.check_box "federal_#{value}", { class: "form-check-input", checked: params["federal_#{value}"] == "1" }, "1", "0"
-                  = form.label "federal_#{value}", label, class: "form-check-label"
+            %h6.filter-headline.d-flex.justify-content-between.align-items-center.collapsible-header{data: {bs_toggle: "collapse", bs_target: "#districtCollapse", aria_expanded: "false"}}
+              = t('schools.filter.district')
+              %i.fas.fa-chevron-down.collapse-icon
+            .collapse#districtCollapse
+              .filter-options
+                - School.where.not(district: nil).distinct.order(:district).pluck(:district).each do |district|
+                  .form-check
+                    = form.check_box "district_#{district.parameterize}", { class: "form-check-input", checked: params["district_#{district.parameterize}"] == "1" }, "1", "0"
+                    = form.label "district_#{district.parameterize}", district, class: "form-check-label"
+          
+          .filter-section.mb-4
+            %h6.filter-headline.d-flex.justify-content-between.align-items-center.collapsible-header{data: {bs_toggle: "collapse", bs_target: "#federalCollapse", aria_expanded: "false"}}
+              = t('schools.filter.federal')
+              %i.fas.fa-chevron-down.collapse-icon
+            .collapse#federalCollapse
+              .filter-options
+                - [[t('schools.filter.federal_options.state'), 'state'], [t('schools.filter.federal_options.private'), 'private']].each do |label, value|
+                  .form-check
+                    = form.check_box "federal_#{value}", { class: "form-check-input", checked: params["federal_#{value}"] == "1" }, "1", "0"
+                    = form.label "federal_#{value}", label, class: "form-check-label"
           
           - if logged_in?
             .filter-section.mb-4
-              %h6.filter-headline= t('schools.filter.favorites')
-              .form-check
-                = form.check_box :subscribed_only, { class: "form-check-input", checked: params[:subscribed_only] == "1" }, "1", "0"
-                = form.label :subscribed_only, t('schools.filter.show_favorites'), class: "form-check-label"
+              %h6.filter-headline.d-flex.justify-content-between.align-items-center.collapsible-header{data: {bs_toggle: "collapse", bs_target: "#favoritesCollapse", aria_expanded: "false"}}
+                = t('schools.filter.favorites')
+                %i.fas.fa-chevron-down.collapse-icon
+              .collapse#favoritesCollapse
+                .form-check
+                  = form.check_box :subscribed_only, { class: "form-check-input", checked: params[:subscribed_only] == "1" }, "1", "0"
+                  = form.label :subscribed_only, t('schools.filter.show_favorites'), class: "form-check-label"
           
           .filter-actions
             = form.submit t('schools.filter.apply'), class: "btn btn-primary btn-sm w-100 mb-2"

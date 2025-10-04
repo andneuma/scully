@@ -45,6 +45,25 @@ $theme-colors: (
     margin-bottom: 0.5rem;
     text-transform: uppercase;
     letter-spacing: 0.5px;
+    
+    &.collapsible-header {
+      cursor: pointer;
+      user-select: none;
+      transition: color 0.2s ease;
+      
+      &:hover {
+        color: $ultra-violet;
+      }
+      
+      .collapse-icon {
+        transition: transform 0.2s ease;
+        font-size: 0.8rem;
+      }
+      
+      &[aria-expanded="true"] .collapse-icon {
+        transform: rotate(180deg);
+      }
+    }
   }
   
   .filter-section {
