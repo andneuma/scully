@@ -18,6 +18,7 @@ module Importers
         @test_mode = options[:test_mode] || false
         @random_mode = options[:random_mode] || false
         @random_count = options[:random_count] || 5
+        @skip_existing = options.fetch(:skip_existing, true) # Default to true
         @test_schools = options[:test_schools] || [
           'Heinrich-Hertz-Gymnasium',
           'Jüdisches Gymnasium Moses Mendelssohn',
@@ -26,6 +27,7 @@ module Importers
           'GutsMuths-Grundschule'
         ]
         @test_limit = options[:test_limit] || 5
+        @skipped_count = 0
         
         if @use_capybara
           if defined?(CapybaraScraper)
@@ -59,6 +61,14 @@ module Importers
           
           selected_rows.each_with_index do |row, index|
             school_name = row['name_of_school']
+            
+            # Skip if school already exists and skip_existing flag is true
+            if @skip_existing && School.exists?(name: school_name)
+              puts "[#{index + 1}/#{@random_count}] Skipping: #{school_name} (already exists) ⊘"
+              @skipped_count += 1
+              next
+            end
+            
             print "[#{index + 1}/#{@random_count}] Processing: #{school_name}... "
             
             begin
@@ -88,6 +98,14 @@ module Importers
               break if processed_count >= @test_limit
             end
             
+            # Skip if school already exists and skip_existing flag is true
+            if @skip_existing && School.exists?(name: school_name)
+              puts "[#{current + 1}/#{total_schools}] Skipping: #{school_name} (already exists) ⊘"
+              @skipped_count += 1
+              current += 1
+              next
+            end
+            
             print "[#{current + 1}/#{total_schools}] Processing: #{school_name}... "
             
             begin
@@ -115,6 +133,7 @@ module Importers
         puts "Import Summary:"
         puts "Created: #{stats[:created]}"
         puts "Updated: #{stats[:updated]}"
+        puts "Skipped: #{@skipped_count}"
         puts "Errors: #{stats[:errors].count}"
         
         if stats[:errors].any?

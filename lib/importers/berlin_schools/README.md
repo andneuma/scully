@@ -61,6 +61,13 @@ importer = Importers::BerlinSchools::Importer.new(
   random_count: 15
 )
 importer.import
+
+# Force re-import (overwrite existing schools) - skip_existing defaults to true
+importer = Importers::BerlinSchools::Importer.new(
+  use_capybara: false,
+  skip_existing: false  # Set to false to update existing schools
+)
+importer.import
 ```
 
 ## Modes
