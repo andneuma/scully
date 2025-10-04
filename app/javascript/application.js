@@ -1,5 +1,13 @@
-//= require bootstrap
-//= require_tree .
+// Configure your import map in config/importmap.rb. Read more: https://github.com/rails/importmap-rails
+
+import { Application } from "@hotwired/stimulus"
+import "./controllers"
+
+const application = Application.start()
+
+// Configure Stimulus development experience
+application.debug = false
+window.Stimulus = application
 
 // School comments functionality
 window.toggleReplyForm = function(commentId) {
@@ -111,3 +119,5 @@ window.hideCommentForm = function() {
     console.log('Comment form hidden');
   }
 }
+
+export { application }

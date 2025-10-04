@@ -11,19 +11,19 @@
           
           .filter-section.mb-4
             %h6.filter-headline= t('schools.filter.school_type')
-            = form.select :school_type, options_from_collection_for_select(SchoolType.all, :id, :name, params[:school_type]), { prompt: t('schools.filter.all_types') }, { class: "form-select form-select-sm" }
+            .filter-options
+              - SchoolType.all.each do |school_type|
+                .form-check
+                  = form.check_box "school_type_#{school_type.id}", { class: "form-check-input", checked: params["school_type_#{school_type.id}"] == "1" }, "1", "0"
+                  = form.label "school_type_#{school_type.id}", school_type.name, class: "form-check-label"
           
           .filter-section.mb-4
             %h6.filter-headline= t('schools.filter.federal')
-            = form.select :federal, options_for_select([['Alle', ''], ['Staatlich', 'true'], ['Privat', 'false']], params[:federal]), { class: "form-select form-select-sm" }
-          
-          .filter-section.mb-4
-            %h6.filter-headline= t('schools.filter.students_count')
-            = form.number_field :students_count, placeholder: "Min. Schüler*innen", class: "form-control form-control-sm", value: params[:students_count]
-          
-          .filter-section.mb-4
-            %h6.filter-headline= t('schools.filter.open_school_date')
-            = form.date_field :open_school_date, placeholder: "Ab Datum", class: "form-control form-control-sm", value: params[:open_school_date]
+            .filter-options
+              - [[t('schools.filter.federal_options.state'), 'state'], [t('schools.filter.federal_options.private'), 'private']].each do |label, value|
+                .form-check
+                  = form.check_box "federal_#{value}", { class: "form-check-input", checked: params["federal_#{value}"] == "1" }, "1", "0"
+                  = form.label "federal_#{value}", label, class: "form-check-label"
           
           - if logged_in?
             .filter-section.mb-4
@@ -38,9 +38,10 @@
     
     .col-lg-9
       .results-header.d-flex.justify-content-between.align-items-center.mb-3
-        %h4.mb-0= t('schools.index.title')
-        %span.badge.bg-info{data: {target: "schools-filter.count"}}
-          = "#{@schools.count} Schulen gefunden"
+        %h4.mb-0
+          = t('schools.index.title')
+          %span.text-muted.ms-2{data: {target: "schools-filter.count"}}
+            = "(#{@schools.count})"
       
       .row.schools-container{data: {target: "schools-filter.results"}}
         - if @schools.any?

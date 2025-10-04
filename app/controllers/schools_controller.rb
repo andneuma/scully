@@ -13,8 +13,30 @@ class SchoolsController < ApplicationController
       @schools = @schools.where("name ILIKE ?", "%#{params[:search]}%")
     end
     
-    if params[:school_type].present?
-      @schools = @schools.where(school_type_id: params[:school_type])
+    # Handle school type filtering (school_type_X parameters)
+    school_type_ids = []
+    params.each do |key, value|
+      if key.start_with?('school_type_') && value == '1'
+        school_type_id = key.gsub('school_type_', '').to_i
+        school_type_ids << school_type_id if school_type_id > 0
+      end
+    end
+    
+    if school_type_ids.any?
+      @schools = @schools.where(school_type_id: school_type_ids)
+    end
+    
+    # Handle federal status filtering
+    federal_filters = []
+    if params[:federal_state] == '1'
+      federal_filters << true
+    end
+    if params[:federal_private] == '1'
+      federal_filters << false
+    end
+    
+    if federal_filters.any?
+      @schools = @schools.where(federal: federal_filters)
     end
     
     if params[:subscribed_only] == "1" && logged_in?

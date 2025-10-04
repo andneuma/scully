@@ -10,6 +10,8 @@ export default class extends Controller {
   
   connect() {
     console.log("Schools filter controller connected!")
+    console.log("Schools data:", this.schoolsValue)
+    console.log("Current user:", this.currentUserValue)
     this.initializeFilters()
   }
   
@@ -17,11 +19,7 @@ export default class extends Controller {
     // Set up initial state
     this.filters = {
       search: "",
-      school_type: "",
-      subscribed_only: false,
-      federal: "",
-      students_count: "",
-      open_school_date: ""
+      subscribed_only: false
     }
     
     // Bind form events
@@ -41,6 +39,14 @@ export default class extends Controller {
         this.applyFilters()
       }, 300))
     }
+    
+    // Checkbox changes
+    const checkboxes = this.formTarget.querySelectorAll('input[type="checkbox"]')
+    checkboxes.forEach(checkbox => {
+      checkbox.addEventListener("change", this.debounce(() => {
+        this.applyFilters()
+      }, 300))
+    })
   }
   
   applyFilters() {
@@ -61,7 +67,7 @@ export default class extends Controller {
   filterSchools(filters) {
     let schools = [...this.schoolsValue]
     
-    // Search filter
+    // Search filter (text input)
     if (filters.search) {
       const query = filters.search.toLowerCase()
       schools = schools.filter(school => 
@@ -69,34 +75,32 @@ export default class extends Controller {
       )
     }
     
-    // School type filter
-    if (filters.school_type) {
-      schools = schools.filter(school => 
-        school.school_type_id == filters.school_type
-      )
+    // School type filter (OR logic)
+    const schoolTypeFilters = Object.keys(filters).filter(key => key.startsWith('school_type_') && filters[key] === '1')
+    if (schoolTypeFilters.length > 0) {
+      schools = schools.filter(school => {
+        return schoolTypeFilters.some(filter => {
+          const schoolTypeId = filter.replace('school_type_', '')
+          return school.school_type_id == schoolTypeId
+        })
+      })
     }
     
-    // Federal status filter
-    if (filters.federal) {
-      schools = schools.filter(school => 
-        school.federal === (filters.federal === "true")
-      )
-    }
-    
-    // Students count filter
-    if (filters.students_count) {
-      const count = parseInt(filters.students_count)
-      schools = schools.filter(school => 
-        school.students_count && school.students_count >= count
-      )
-    }
-    
-    // Open school date filter
-    if (filters.open_school_date) {
-      const filterDate = new Date(filters.open_school_date)
-      schools = schools.filter(school => 
-        school.open_school_date && new Date(school.open_school_date) >= filterDate
-      )
+    // Federal status filter (OR logic)
+    const federalFilters = Object.keys(filters).filter(key => key.startsWith('federal_') && filters[key] === '1')
+    if (federalFilters.length > 0) {
+      schools = schools.filter(school => {
+        return federalFilters.some(filter => {
+          switch(filter) {
+            case 'federal_state':
+              return school.federal === true
+            case 'federal_private':
+              return school.federal === false
+            default:
+              return false
+          }
+        })
+      })
     }
     
     // Favorites filter
@@ -121,7 +125,7 @@ export default class extends Controller {
   
   updateCount(count) {
     if (this.hasCountTarget) {
-      this.countTarget.textContent = `${count} Schulen gefunden`
+      this.countTarget.textContent = `(${count})`
     }
   }
   
@@ -226,7 +230,6 @@ export default class extends Controller {
     // Reset filters
     this.filters = {
       search: "",
-      school_type: "",
       subscribed_only: false
     }
     

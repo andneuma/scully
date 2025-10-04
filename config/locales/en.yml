@@ -47,6 +47,20 @@ en:
   schools:
     title: "Schools"
     my_schools: "My Schools"
+    search:
+      placeholder: "Search for school..."
+    filter:
+      title: "Filter"
+      search: "Search"
+      school_type: "School Type"
+      federal: "Federal Status"
+      federal_options:
+        state: "State"
+        private: "Private"
+      favorites: "Favorites"
+      show_favorites: "Show only favorites"
+      apply: "Apply Filters"
+      clear: "Clear Filters"
     back_to_all_schools: "Back to All Schools"
     no_subscribed_schools: "No subscribed schools yet"
     no_subscribed_schools_description: "You haven't subscribed to any schools yet. Discover schools and add interesting ones to your favorites!"

@@ -71,6 +71,16 @@ $theme-colors: (
     color: #495057;
   }
   
+  .filter-options {
+    .form-check {
+      margin-bottom: 0.5rem;
+      
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+  
   .filter-actions {
     margin-top: 1rem;
     padding-top: 1rem;

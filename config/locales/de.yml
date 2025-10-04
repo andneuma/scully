@@ -58,10 +58,10 @@ de:
       title: "Filter"
       search: "Suche"
       school_type: "Schultyp"
-      all_types: "Alle Schultypen"
       federal: "Trägerschaft"
-      students_count: "Schüler*innenzahl"
-      open_school_date: "Tag der offenen Tür"
+      federal_options:
+        state: "Staatlich"
+        private: "Privat"
       favorites: "Favoriten"
       show_favorites: "Nur Favoriten anzeigen"
       apply: "Filter anwenden"
