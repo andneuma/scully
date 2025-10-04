@@ -29,6 +29,84 @@ $theme-colors: (
 
 @import "bootstrap";
 
+// Filter sidebar styles (inspired by Thomann.de)
+.filter-sidebar {
+  background-color: #f8f9fa !important;
+  border: 1px solid #e9ecef;
+  position: sticky;
+  top: 20px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  
+  .filter-headline {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #495057;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  
+  .filter-section {
+    border-bottom: 1px solid #e9ecef;
+    padding-bottom: 1rem;
+    
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+  
+  .form-control, .form-select {
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    
+    &:focus {
+      border-color: $ultra-violet;
+      box-shadow: 0 0 0 0.2rem rgba($ultra-violet, 0.25);
+    }
+  }
+  
+  .form-check-label {
+    font-size: 0.9rem;
+    color: #495057;
+  }
+  
+  .filter-actions {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e9ecef;
+  }
+}
+
+// Results area
+.results-header {
+  background: white;
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  margin-bottom: 1rem;
+}
+
+// No results display
+.no-results {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  padding: 3rem 2rem;
+  
+  .no-results-icon {
+    opacity: 0.6;
+  }
+  
+  h3 {
+    font-weight: 500;
+  }
+  
+  .no-results-actions {
+    margin-top: 1.5rem;
+  }
+}
+
 // Custom utility classes for school type badges
 .bg-ultra-violet-light {
   background-color: $ultra-violet-light !important;

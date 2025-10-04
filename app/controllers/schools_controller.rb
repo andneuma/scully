@@ -3,21 +3,22 @@ class SchoolsController < ApplicationController
   before_action :require_login, except: [:index, :show]
 
   def index
-    @schools = School.all
+    # Get ALL schools for Stimulus (client-side filtering)
+    all_schools = School.includes(:school_type, :subscriptions)
     
-    # Filter by search term if provided
+    # Apply server-side filters for initial display
+    @schools = all_schools
+    
     if params[:search].present?
       @schools = @schools.where("name ILIKE ?", "%#{params[:search]}%")
     end
     
-    # Filter by subscribed schools if user is logged in
-    if params[:subscribed_only] == '1' && logged_in?
-      @schools = @schools.joins(:subscriptions).where(subscriptions: { user_id: current_user.id })
+    if params[:school_type].present?
+      @schools = @schools.where(school_type_id: params[:school_type])
     end
     
-    # Filter by school type if provided
-    if params[:school_type_id].present?
-      @schools = @schools.where(school_type_id: params[:school_type_id])
+    if params[:subscribed_only] == "1" && logged_in?
+      @schools = @schools.joins(:subscriptions).where(subscriptions: { user_id: current_user.id })
     end
     
     # Apply sorting
@@ -38,6 +39,16 @@ class SchoolsController < ApplicationController
       # Default sorting
       @schools = @schools.order(:name)
     end
+    
+    # Pass slim school data to Stimulus for client-side filtering
+    @schools_data = all_schools.as_json(
+      only: [:id, :name, :federal, :latitude, :longitude, :students_count, :open_school_date],
+      include: { 
+        school_type: { only: [:id, :name] },
+        subscriptions: { only: [:user_id] }
+      }
+    )
+    @current_user_data = current_user&.as_json
   end
 
   def my_schools

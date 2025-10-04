@@ -1,115 +1,58 @@
-.container
-  .row.mb-4
-    .col
-      .d-flex.justify-content-between.align-items-center
-        %h1.mb-0= t('schools.title')
-        - if logged_in?
-          = link_to new_school_path, class: "btn bg-powder-blue text-white" do
-            %i.fas.fa-plus-circle.me-2
-            = t('schools.new_school')
-
-  .row.mb-4
-    .col
-      .card.filter-panel
-        .card-body.py-3
-          .d-flex.justify-content-between.align-items-center
-            .d-flex.align-items-center.gap-3
-              .dropdown
-                %button.btn.btn-outline-secondary.btn-sm.dropdown-toggle{type: "button", "data-bs-toggle": "dropdown", "aria-expanded": "false"}
-                  %i.fas.fa-sort.me-1
-                  = t('schools.sort_by')
-                %ul.dropdown-menu
-                  %li
-                    = link_to schools_path(sort: "name_asc", search: params[:search], subscribed_only: params[:subscribed_only], school_type_id: params[:school_type_id]), class: "dropdown-item #{'active' if params[:sort] == 'name_asc'}" do
-                      %i.fas.fa-sort-alpha-down.me-2
-                      = t('schools.sort_by_name_asc')
-                  %li
-                    = link_to schools_path(sort: "name_desc", search: params[:search], subscribed_only: params[:subscribed_only], school_type_id: params[:school_type_id]), class: "dropdown-item #{'active' if params[:sort] == 'name_desc'}" do
-                      %i.fas.fa-sort-alpha-up.me-2
-                      = t('schools.sort_by_name_desc')
-                  %li
-                    %hr.dropdown-divider
-                  %li
-                    = link_to schools_path(sort: "date_asc", search: params[:search], subscribed_only: params[:subscribed_only], school_type_id: params[:school_type_id]), class: "dropdown-item #{'active' if params[:sort] == 'date_asc'}" do
-                      %i.fas.fa-calendar-alt.me-2
-                      = t('schools.sort_by_date_asc')
-                  %li
-                    = link_to schools_path(sort: "date_desc", search: params[:search], subscribed_only: params[:subscribed_only], school_type_id: params[:school_type_id]), class: "dropdown-item #{'active' if params[:sort] == 'date_desc'}" do
-                      %i.fas.fa-calendar-alt.me-2
-                      = t('schools.sort_by_date_desc')
-                  %li
-                    %hr.dropdown-divider
-                  %li
-                    = link_to schools_path(sort: "created_desc", search: params[:search], subscribed_only: params[:subscribed_only], school_type_id: params[:school_type_id]), class: "dropdown-item #{'active' if params[:sort] == 'created_desc'}" do
-                      %i.fas.fa-clock.me-2
-                      = t('schools.sort_by_newest')
-                  %li
-                    = link_to schools_path(sort: "created_asc", search: params[:search], subscribed_only: params[:subscribed_only], school_type_id: params[:school_type_id]), class: "dropdown-item #{'active' if params[:sort] == 'created_asc'}" do
-                      %i.fas.fa-clock.me-2
-                      = t('schools.sort_by_oldest')
-              
-              = form_with url: schools_path, method: :get, local: true, id: "search-form" do |form|
-                = form.hidden_field :sort, value: params[:sort] if params[:sort].present?
-                = form.hidden_field :subscribed_only, value: params[:subscribed_only] if params[:subscribed_only].present?
-                = form.hidden_field :school_type_id, value: params[:school_type_id] if params[:school_type_id].present?
-                
-                .input-group{style: "width: 250px;"}
-                  = form.text_field :search, 
-                      value: params[:search], 
-                      placeholder: "Name der Schule",
-                      class: "form-control form-control-sm",
-                      id: "school-search-input"
-                  - if params[:search].present?
-                    = link_to schools_path(sort: params[:sort], subscribed_only: params[:subscribed_only], school_type_id: params[:school_type_id]), class: "btn btn-outline-secondary btn-sm", title: t('schools.clear_search') do
-                      %i.fas.fa-times
-                  - else
-                    = form.submit t('schools.search'), class: "btn bg-powder-blue text-white btn-sm"
-            
-            .d-flex.align-items-center.gap-3
-              - if logged_in?
-                = form_with url: schools_path, method: :get, local: true, id: "filter-form" do |form|
-                  = form.hidden_field :search, value: params[:search] if params[:search].present?
-                  = form.hidden_field :sort, value: params[:sort] if params[:sort].present?
-                  = form.hidden_field :school_type_id, value: params[:school_type_id] if params[:school_type_id].present?
-                  
-                  = form.check_box :subscribed_only, 
-                      { checked: params[:subscribed_only] == '1', class: "form-check-input", onchange: "this.form.submit();" }, 
-                      '1', '0'
-                  = form.label :subscribed_only, class: "form-check-label mb-0" do
-                    %i.fas.fa-star.me-1
-                    = t('schools.show_only_favorites')
-              
-              = form_with url: schools_path, method: :get, local: true, id: "school-type-form" do |form|
-                = form.hidden_field :search, value: params[:search] if params[:search].present?
-                = form.hidden_field :sort, value: params[:sort] if params[:sort].present?
-                = form.hidden_field :subscribed_only, value: params[:subscribed_only] if params[:subscribed_only].present?
-                
-                .d-flex.align-items-center.gap-2
-                  = form.label :school_type_id, class: "form-label mb-0" do
-                    %i.fas.fa-graduation-cap.me-1
-                    = t('schools.school_type')
-                  = form.select :school_type_id, 
-                      options_from_collection_for_select(SchoolType.all, :id, :name, params[:school_type_id]),
-                      { prompt: t('schools.all_school_types') },
-                      { class: "form-select form-select-sm", style: "width: 200px;", onchange: "this.form.submit();" }
-
-  - if @schools.any?
-    .row.schools-container
-      - @schools.each do |school|
-        = render 'school', school: school
-  - else
-    .container
-      .row.justify-content-center
-        .col-lg-6
-          .card.text-center
-            .card-body.py-5
-              %h2.card-title.text-muted= t('schools.no_schools')
-              %p.card-text= t('schools.be_first_to_add')
-              - if logged_in?
-                = link_to new_school_path, class: "btn bg-powder-blue text-white" do
-                  %i.fas.fa-plus-circle.me-2
-                  = t('schools.add_first_school')
-              - else
-                %p
-                  = link_to t('users.register'), signup_path
-                  = t('schools.to_add_schools')
+.container-fluid{data: {controller: "schools-filter", schools: @schools_data, current_user: @current_user_data, base_url: schools_path}}
+  .row
+    .col-lg-3
+      .filter-sidebar.bg-light.p-3.rounded
+        %h5.mb-3= t('schools.filter.title')
+        
+        = form_with url: schools_path, method: :get, local: true, data: {target: "schools-filter.form"} do |form|
+          .filter-section.mb-4
+            %h6.filter-headline= t('schools.filter.search')
+            = form.text_field :search, placeholder: t('schools.search.placeholder'), class: "form-control form-control-sm", value: params[:search]
+          
+          .filter-section.mb-4
+            %h6.filter-headline= t('schools.filter.school_type')
+            = form.select :school_type, options_from_collection_for_select(SchoolType.all, :id, :name, params[:school_type]), { prompt: t('schools.filter.all_types') }, { class: "form-select form-select-sm" }
+          
+          .filter-section.mb-4
+            %h6.filter-headline= t('schools.filter.federal')
+            = form.select :federal, options_for_select([['Alle', ''], ['Staatlich', 'true'], ['Privat', 'false']], params[:federal]), { class: "form-select form-select-sm" }
+          
+          .filter-section.mb-4
+            %h6.filter-headline= t('schools.filter.students_count')
+            = form.number_field :students_count, placeholder: "Min. Schüler*innen", class: "form-control form-control-sm", value: params[:students_count]
+          
+          .filter-section.mb-4
+            %h6.filter-headline= t('schools.filter.open_school_date')
+            = form.date_field :open_school_date, placeholder: "Ab Datum", class: "form-control form-control-sm", value: params[:open_school_date]
+          
+          - if logged_in?
+            .filter-section.mb-4
+              %h6.filter-headline= t('schools.filter.favorites')
+              .form-check
+                = form.check_box :subscribed_only, { class: "form-check-input", checked: params[:subscribed_only] == "1" }, "1", "0"
+                = form.label :subscribed_only, t('schools.filter.show_favorites'), class: "form-check-label"
+          
+          .filter-actions
+            = form.submit t('schools.filter.apply'), class: "btn btn-primary btn-sm w-100 mb-2"
+            = link_to t('schools.filter.clear'), schools_path, class: "btn btn-outline-secondary btn-sm w-100"
+    
+    .col-lg-9
+      .results-header.d-flex.justify-content-between.align-items-center.mb-3
+        %h4.mb-0= t('schools.index.title')
+        %span.badge.bg-info{data: {target: "schools-filter.count"}}
+          = "#{@schools.count} Schulen gefunden"
+      
+      .row.schools-container{data: {target: "schools-filter.results"}}
+        - if @schools.any?
+          = render @schools
+        - else
+          .col-12
+            .no-results.text-center.py-5
+              .no-results-icon.mb-4
+                %i.fas.fa-search.fa-4x.text-muted
+              %h3.text-muted.mb-3= t('schools.no_results.title')
+              %p.text-muted.mb-4= t('schools.no_results.description')
+              .no-results-actions
+                = link_to t('schools.no_results.clear_filters'), schools_path, class: "btn btn-outline-primary me-2"
+                - if logged_in?
+                  = link_to t('schools.no_results.add_school'), new_school_path, class: "btn bg-ultra-violet text-white"

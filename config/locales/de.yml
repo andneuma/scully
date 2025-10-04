@@ -47,7 +47,30 @@ de:
   schools:
     title: "Berliner Schulen"
     my_schools: "Meine Schulen"
+    my_schools:
+      title: "Meine Schulen"
     back_to_all_schools: "Zurück zu allen Schulen"
+    index:
+      title: "Alle Schulen"
+    search:
+      placeholder: "Schule suchen..."
+    filter:
+      title: "Filter"
+      search: "Suche"
+      school_type: "Schultyp"
+      all_types: "Alle Schultypen"
+      federal: "Trägerschaft"
+      students_count: "Schüler*innenzahl"
+      open_school_date: "Tag der offenen Tür"
+      favorites: "Favoriten"
+      show_favorites: "Nur Favoriten anzeigen"
+      apply: "Filter anwenden"
+      clear: "Filter löschen"
+    no_results:
+      title: "Keine Schulen gefunden"
+      description: "Versuchen Sie andere Suchkriterien oder erweitern Sie Ihre Filter."
+      clear_filters: "Filter zurücksetzen"
+      add_school: "Schule hinzufügen"
     no_subscribed_schools: "Noch keine Schulen abonniert"
     no_subscribed_schools_description: "Sie haben noch keine Schulen zu Ihren Favoriten hinzugefügt. Entdecken Sie Schulen und fügen Sie interessante hinzu!"
     browse_all_schools: "Alle Schulen durchsuchen"
