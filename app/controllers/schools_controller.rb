@@ -7,7 +7,7 @@ class SchoolsController < ApplicationController
     
     # Filter by search term if provided
     if params[:search].present?
-      @schools = @schools.where("name LIKE ? COLLATE NOCASE", "%#{params[:search]}%")
+      @schools = @schools.where("name ILIKE ?", "%#{params[:search]}%")
     end
     
     # Filter by subscribed schools if user is logged in
@@ -46,7 +46,7 @@ class SchoolsController < ApplicationController
     
     # Filter by search term if provided
     if params[:search].present?
-      @schools = @schools.where("name LIKE ? COLLATE NOCASE", "%#{params[:search]}%")
+      @schools = @schools.where("name ILIKE ?", "%#{params[:search]}%")
     end
     
     # Filter by school type if provided

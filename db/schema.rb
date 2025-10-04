@@ -10,7 +10,10 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_10_04_064835) do
+ActiveRecord::Schema[8.0].define(version: 2025_10_04_071840) do
+  # These are extensions that must be enabled in order to support this database
+  enable_extension "pg_catalog.plpgsql"
+
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.string "name", null: false
     t.text "body"
@@ -122,6 +125,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_04_064835) do
     t.string "country"
     t.integer "students_count"
     t.boolean "federal", default: false, null: false
+    t.point "location"
+    t.index ["location"], name: "index_schools_on_location", using: :gist
     t.index ["school_type_id"], name: "index_schools_on_school_type_id"
   end
 

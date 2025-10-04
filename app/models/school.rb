@@ -35,6 +35,34 @@ class School < ApplicationRecord
   scope :federal, -> { where(federal: true) }
   scope :non_federal, -> { where(federal: false) }
   
+  # Spatial scopes for map-based queries
+  scope :with_coordinates, -> { where.not(latitude: nil, longitude: nil) }
+  scope :within_bounds, ->(bounds) {
+    where(
+      latitude: bounds[:south]..bounds[:north],
+      longitude: bounds[:west]..bounds[:east]
+    )
+  }
+  
+  scope :nearby, ->(lat, lng, radius_km = 5) {
+    # Haversine formula for distance calculation
+    distance_sql = <<-SQL
+      (6371 * acos(
+        cos(radians(?)) * 
+        cos(radians(latitude)) * 
+        cos(radians(longitude) - radians(?)) + 
+        sin(radians(?)) * 
+        sin(radians(latitude))
+      ))
+    SQL
+    
+    where("#{distance_sql} <= ?", lat, lng, lat, radius_km)
+  }
+  
+  scope :by_school_type, ->(type_id) { where(school_type_id: type_id) }
+  scope :by_district, ->(district) { where(district: district) }
+  scope :search_by_name, ->(query) { where("name ILIKE ?", "%#{query}%") }
+  
   # Geocoding callbacks
   after_save :geocode_address, if: :saved_change_to_address?
   after_create :geocode_address, if: :address_present?
@@ -86,6 +114,9 @@ class School < ApplicationRecord
         city: result[:city],
         country: result[:country]
       )
+      
+      # Update spatial location point
+      update_location_point
       Rails.logger.info "Successfully geocoded school #{id}: #{result[:latitude]}, #{result[:longitude]}"
       Rails.logger.info "Updated address to: #{result[:address]}"
       Rails.logger.info "Geodata: #{result[:postal_code]}, #{result[:district]}, #{result[:street]}, #{result[:city]}, #{result[:country]}"
@@ -107,5 +138,36 @@ class School < ApplicationRecord
   def coordinates
     return nil unless coordinates_present?
     { latitude: latitude, longitude: longitude }
+  end
+  
+  # Spatial methods
+  def distance_to(other_lat, other_lng)
+    return nil unless coordinates_present?
+    
+    # Haversine formula for distance calculation
+    lat1_rad = latitude * Math::PI / 180
+    lat2_rad = other_lat * Math::PI / 180
+    delta_lat = (other_lat - latitude) * Math::PI / 180
+    delta_lng = (other_lng - longitude) * Math::PI / 180
+    
+    a = Math.sin(delta_lat / 2) ** 2 + 
+        Math.cos(lat1_rad) * Math.cos(lat2_rad) * 
+        Math.sin(delta_lng / 2) ** 2
+    c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))
+    
+    6371 * c # Earth's radius in kilometers
+  end
+  
+  def update_location_point
+    return unless coordinates_present?
+    
+    ActiveRecord::Base.connection.execute(
+      "UPDATE schools SET location = POINT(#{longitude}, #{latitude}) WHERE id = #{id}"
+    )
+  end
+  
+  def location_point
+    return nil unless location.present?
+    { x: location.x, y: location.y }
   end
 end

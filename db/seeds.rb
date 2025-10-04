@@ -21,7 +21,7 @@ Dir[File.join(Rails.root, 'db', 'seeds', '*.rb')].sort.each do |file|
 end
 
 # Execute the seed functions in order
-create_school_types
+# create_school_types
 create_schools
 create_users
 create_matches
