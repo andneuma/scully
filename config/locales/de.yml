@@ -22,7 +22,7 @@ de:
   # Navigation and common elements
   navigation:
     home: "Startseite"
-    schools: "Schulen"
+    schools: "Schule finden"
     login: "Anmelden"
     logout: "Abmelden"
     register: "Registrieren"
@@ -46,7 +46,6 @@ de:
   # School related translations
   schools:
     title: "Berliner Schulen"
-    my_schools: "Meine Schulen"
     my_schools:
       title: "Meine Schulen"
     back_to_all_schools: "Zurück zu allen Schulen"

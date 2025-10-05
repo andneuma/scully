@@ -22,7 +22,7 @@ en:
   # Navigation and common elements
   navigation:
     home: "Home"
-    schools: "Schools"
+    schools: "Find school"
     login: "Login"
     logout: "Logout"
     register: "Register"
