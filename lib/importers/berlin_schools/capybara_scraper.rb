@@ -24,7 +24,8 @@ module Importers
         
         if student_stats.any?
           puts "  ✅ Student statistics found (#{student_stats.count} grades)"
-          data[:students_stats] = format_student_statistics_html(student_stats)
+          source_url = page.current_url
+          data[:students_stats] = format_student_statistics_html(student_stats, source_url)
           data[:students_count] = calculate_total_students(student_stats)
         else
           puts "  ⚠️  No student statistics found"
@@ -208,7 +209,7 @@ module Importers
         {}
       end
       
-      def format_student_statistics_html(student_stats)
+      def format_student_statistics_html(student_stats, source_url)
         return "" unless student_stats.any?
         
         # Extract caption if present
@@ -243,6 +244,10 @@ module Importers
         end
         html += "</div>"
         html += "</div>"
+        
+        # Add source citation at the bottom (same as information field)
+        html += "<p class=\"mt-5\"><em>Quelle: <a href=\"#{source_url}\" target=\"_blank\">#{source_url}</a></em></p>"
+        
         html
       end
       
