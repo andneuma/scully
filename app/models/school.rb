@@ -10,6 +10,7 @@ class School < ApplicationRecord
   has_rich_text :information
   has_rich_text :self_portrait
   has_rich_text :students_stats
+  has_rich_text :teachers_stats
 
   # Serialize degrees_override as an array of degree IDs
   # This allows individual schools to override their school_type's default degrees
@@ -31,6 +32,9 @@ class School < ApplicationRecord
     less_than_or_equal_to: 90 
   }, allow_blank: true
   validates :students_count, numericality: { 
+    greater_than_or_equal_to: 0 
+  }, allow_blank: true
+  validates :teachers_count, numericality: { 
     greater_than_or_equal_to: 0 
   }, allow_blank: true
 
@@ -145,6 +149,14 @@ class School < ApplicationRecord
   def display_students_count
     if students_count.present? && students_count > 0
       students_count
+    else
+      I18n.t('schools.table.not_available')
+    end
+  end
+
+  def display_teachers_count
+    if teachers_count.present? && teachers_count > 0
+      teachers_count
     else
       I18n.t('schools.table.not_available')
     end

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_10_05_154318) do
+ActiveRecord::Schema[8.0].define(version: 2025_10_05_202048) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -157,6 +157,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_05_154318) do
     t.boolean "federal", default: false, null: false
     t.point "location"
     t.text "degrees_override", comment: "Array of degree IDs to override school_type's default degrees"
+    t.integer "teachers_count"
     t.index ["location"], name: "index_schools_on_location", using: :gist
     t.index ["school_type_id"], name: "index_schools_on_school_type_id"
   end
