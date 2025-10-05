@@ -114,6 +114,8 @@ de:
     student_statistics: "Schüler*innenzahlen"
     students: "Schüler*innen"
     no_student_stats: "Noch keine Schüler*innenzahlen verfügbar"
+    teacher_statistics: "Schulpersonal"
+    no_teacher_stats: "Noch keine Personaldaten verfügbar"
     contact: "Kontakt"
     comments: "Kommentare"
     no_comments_yet: "Noch keine Kommentare vorhanden"

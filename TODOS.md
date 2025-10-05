@@ -35,8 +35,8 @@
 ### Add teachers stats
 - [x] model
 - [x] display in index
-- [ ] display in details
-- [ ] remove self portrait (or now)
+- [x] display in details
+- [x] remove self portrait (or now)
 
 ### Session features
 - [ ] Store filtering information in session cookie

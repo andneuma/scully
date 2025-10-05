@@ -106,6 +106,8 @@ en:
     student_statistics: "Student Statistics"
     students: "students"
     no_student_stats: "No student statistics available yet"
+    teacher_statistics: "School Staff"
+    no_teacher_stats: "No staff data available yet"
     total: "Total"
     contact: "Contact"
     comments: "Comments"

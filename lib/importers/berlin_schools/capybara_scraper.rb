@@ -25,8 +25,26 @@ module Importers
         if student_stats.any?
           puts "  ✅ Student statistics found (#{student_stats.count} grades)"
           source_url = page.current_url
-          data[:students_stats] = format_student_statistics_html(student_stats, source_url)
+          
+          # Store structured JSON data with metadata and column definitions
+          caption = student_stats.delete(:caption)
+          school_year = extract_school_year_from_caption(caption)
+          
+          # Build structured table format
+          data[:students_stats_data] = {
+            "caption" => caption || "Schülerschaft",
+            "school_year" => school_year,
+            "source_url" => source_url,
+            "columns" => [
+              {"name" => "Jahrgangsstufe", "type" => "text", "align" => "left"},
+              {"name" => "Schüler*innen", "type" => "number", "align" => "right"}
+            ],
+            "rows" => student_stats.map { |grade, count| [grade, count] }
+          }
           data[:students_count] = calculate_total_students(student_stats)
+          
+          # Keep old HTML format for backwards compatibility (for now)
+          data[:students_stats] = format_student_statistics_html(student_stats.merge(caption: caption), source_url)
         else
           puts "  ⚠️  No student statistics found"
         end
@@ -36,6 +54,11 @@ module Importers
         if teacher_data[:teachers_count]
           puts "  ✅ Teacher statistics found (#{teacher_data[:teachers_count]} total)"
           data[:teachers_count] = teacher_data[:teachers_count]
+          
+          # Store structured JSON data
+          data[:teachers_stats_data] = teacher_data[:json_data] if teacher_data[:json_data]
+          
+          # Keep old HTML format for backwards compatibility (for now)
           data[:teachers_stats] = teacher_data[:teachers_stats]
         else
           puts "  ⚠️  No teacher statistics found"
@@ -281,6 +304,19 @@ module Importers
       end
       
       # Extract teacher statistics from the "Personal der Schule" page
+      def extract_school_year_from_caption(caption)
+        return nil unless caption.present?
+        
+        # Extract year like "2024/25" from caption like "Schülerschaft 2024/25"
+        match = caption.match(/(\d{4}\/\d{2})/)
+        if match
+          # Convert "2024/25" to "24/25"
+          full_year = match[1]
+          year_parts = full_year.split('/')
+          "#{year_parts[0][-2..-1]}/#{year_parts[1]}"
+        end
+      end
+      
       def extract_teacher_statistics(base_url)
         begin
           # Navigate to the "Personal der Schule" page
@@ -320,22 +356,47 @@ module Importers
           # Extract total from the last row
           total_row = table.all('tr').last
           total_cells = total_row.all('td')
+          totals_array = nil
           if total_cells.length >= 4
             total_teachers = total_cells[3].text.strip.to_i
+            # Extract total row data
+            totals_array = [
+              total_cells[0].text.strip,  # "Insgesamt"
+              total_cells[1].text.strip,  # e.g. "63 %"
+              total_cells[2].text.strip,  # e.g. "37 %"
+              total_teachers
+            ]
           end
           
           # Get the school year from the caption
           caption = table.find('caption').text.strip rescue 'Personal'
+          school_year = extract_school_year_from_caption(caption)
           
           # Get the source URL
           source_url = page.current_url
           
-          # Format the HTML similar to student statistics
+          # Format the HTML similar to student statistics (for backwards compatibility)
           teachers_stats_html = format_teacher_statistics_html(teacher_stats_data, caption, source_url)
+          
+          # Prepare structured JSON data with metadata and column definitions
+          json_data = {
+            "caption" => caption,
+            "school_year" => school_year,
+            "source_url" => source_url,
+            "columns" => [
+              {"name" => "Bezeichnung", "type" => "text", "align" => "left"},
+              {"name" => "Weiblich (in %)", "type" => "percent", "align" => "right"},
+              {"name" => "Männlich (in %)", "type" => "percent", "align" => "right"},
+              {"name" => "Insgesamt", "type" => "number", "align" => "right"}
+            ],
+            "rows" => teacher_stats_data.map { |row| [row[:category], row[:female_percent], row[:male_percent], row[:count]] },
+            "totals" => totals_array
+          }
           
           {
             teachers_count: total_teachers,
-            teachers_stats: teachers_stats_html
+            teachers_stats: teachers_stats_html,
+            json_data: json_data
           }
         rescue => e
           puts "    ⚠️  Could not extract teacher statistics: #{e.message}"
@@ -349,30 +410,25 @@ module Importers
         
         html = "<div class=\"teacher-stats-content\">"
         html += "<h5 class=\"mb-3\">#{caption}</h5>"
-        html += "<div class=\"table-responsive\">"
-        html += "<table class=\"table table-sm table-bordered\">"
-        html += "<thead class=\"table-light\">"
-        html += "<tr>"
-        html += "<th><%= t('schools.teacher_stats.category') %></th>"
-        html += "<th><%= t('schools.teacher_stats.female_percent') %></th>"
-        html += "<th><%= t('schools.teacher_stats.male_percent') %></th>"
-        html += "<th><%= t('schools.teacher_stats.count') %></th>"
-        html += "</tr>"
-        html += "</thead>"
-        html += "<tbody>"
         
+        # Header row
+        html += "<div class=\"d-flex fw-bold border-bottom border-2 py-2 bg-light\">"
+        html += "<div class=\"flex-fill\"><%= t('schools.teacher_stats.category') %></div>"
+        html += "<div class=\"text-end\" style=\"min-width: 100px;\"><%= t('schools.teacher_stats.female_percent') %></div>"
+        html += "<div class=\"text-end\" style=\"min-width: 100px;\"><%= t('schools.teacher_stats.male_percent') %></div>"
+        html += "<div class=\"text-end\" style=\"min-width: 80px;\"><%= t('schools.teacher_stats.count') %></div>"
+        html += "</div>"
+        
+        # Data rows
         teacher_data.each do |row|
-          html += "<tr>"
-          html += "<td>#{row[:category]}</td>"
-          html += "<td class=\"text-end\">#{row[:female_percent]}</td>"
-          html += "<td class=\"text-end\">#{row[:male_percent]}</td>"
-          html += "<td class=\"text-end\">#{row[:count]}</td>"
-          html += "</tr>"
+          html += "<div class=\"d-flex border-bottom py-2\">"
+          html += "<div class=\"flex-fill\">#{row[:category]}</div>"
+          html += "<div class=\"text-end text-muted\" style=\"min-width: 100px;\">#{row[:female_percent]}%</div>"
+          html += "<div class=\"text-end text-muted\" style=\"min-width: 100px;\">#{row[:male_percent]}%</div>"
+          html += "<div class=\"text-end fw-bold\" style=\"min-width: 80px;\">#{row[:count]}</div>"
+          html += "</div>"
         end
         
-        html += "</tbody>"
-        html += "</table>"
-        html += "</div>"
         html += "</div>"
         
         # Add source citation at the bottom
