@@ -9,8 +9,8 @@ class School < ApplicationRecord
   belongs_to :school_type, optional: true
   has_rich_text :information
   has_rich_text :self_portrait
-  has_rich_text :students_stats
-  has_rich_text :teachers_stats
+  # Note: students_stats and teachers_stats now stored in JSONB columns
+  # (students_stats_data, teachers_stats_data) for better performance and flexibility
 
   # Serialize degrees_override as an array of degree IDs
   # This allows individual schools to override their school_type's default degrees

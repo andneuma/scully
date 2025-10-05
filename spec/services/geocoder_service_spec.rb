@@ -15,7 +15,7 @@ RSpec.describe GeocoderService do
         display_name: "Schule auf dem lichten Berg, 19, Atzpodienstraße, Bornitz-Viertel, Lichtenberg, Berlin, 10365, Deutschland",
         postal_code: "10365",
         district: "Lichtenberg",
-        street: "19 Atzpodienstraße",
+        street: "Atzpodienstraße 19",
         city: "Berlin",
         country: "Deutschland"
       }
@@ -65,7 +65,7 @@ RSpec.describe GeocoderService do
         expect(result[:display_name]).to include('Schule auf dem lichten Berg')
         expect(result[:postal_code]).to eq('10365')
         expect(result[:district]).to eq('Lichtenberg')
-        expect(result[:street]).to eq('19 Atzpodienstraße')
+        expect(result[:street]).to eq('Atzpodienstraße 19')
         expect(result[:city]).to eq('Berlin')
         expect(result[:country]).to eq('Deutschland')
       end

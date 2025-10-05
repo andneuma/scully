@@ -33,6 +33,47 @@ FactoryBot.define do
         school.singleton_class.send(:remove_method, :geocode_address) rescue nil
       end
     end
+    
+    trait :with_student_stats do
+      students_count { 235 }
+      students_stats_data do
+        {
+          "caption" => "Schülerschaft",
+          "school_year" => "24/25",
+          "source_url" => "https://www.bildung.berlin.de/Schulverzeichnis/schuelerschaft.aspx",
+          "columns" => [
+            {"name" => "Jahrgangsstufe", "type" => "text", "align" => "left"},
+            {"name" => "Schüler*innen", "type" => "number", "align" => "right"}
+          ],
+          "rows" => [
+            ["Klasse 5", 120],
+            ["Klasse 6", 115]
+          ]
+        }
+      end
+    end
+    
+    trait :with_teacher_stats do
+      teachers_count { 84 }
+      teachers_stats_data do
+        {
+          "caption" => "Personal 2024/25",
+          "school_year" => "24/25",
+          "source_url" => "https://www.bildung.berlin.de/Schulverzeichnis/schulpersonal.aspx",
+          "columns" => [
+            {"name" => "Bezeichnung", "type" => "text", "align" => "left"},
+            {"name" => "Weiblich (in %)", "type" => "percent", "align" => "right"},
+            {"name" => "Männlich (in %)", "type" => "percent", "align" => "right"},
+            {"name" => "Insgesamt", "type" => "number", "align" => "right"}
+          ],
+          "rows" => [
+            ["Lehramtsanwärter/in", 75, 25, 4],
+            ["Lehrkräfte", 63, 38, 80]
+          ],
+          "totals" => ["Insgesamt", "63 %", "37 %", 84]
+        }
+      end
+    end
   end
 end
 
