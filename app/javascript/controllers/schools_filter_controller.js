@@ -18,6 +18,32 @@ export default class extends Controller {
       alert("URL has params, applying filters")
       this.applyFilters()
     }
+    
+    // Set up Bootstrap collapse event listeners for chevron rotation
+    this.setupCollapseListeners()
+  }
+  
+  setupCollapseListeners() {
+    // Listen for all collapse show/hide events on the document
+    document.addEventListener('shown.bs.collapse', (event) => {
+      const collapseId = event.target.id
+      if (collapseId && collapseId.startsWith('school-details-')) {
+        const row = event.target.previousElementSibling
+        if (row && row.classList.contains('expandable-row')) {
+          row.setAttribute('aria-expanded', 'true')
+        }
+      }
+    })
+    
+    document.addEventListener('hidden.bs.collapse', (event) => {
+      const collapseId = event.target.id
+      if (collapseId && collapseId.startsWith('school-details-')) {
+        const row = event.target.previousElementSibling
+        if (row && row.classList.contains('expandable-row')) {
+          row.setAttribute('aria-expanded', 'false')
+        }
+      }
+    })
   }
   
   initializeFilters() {
@@ -204,9 +230,9 @@ export default class extends Controller {
       const federalText = school.federal ? 'Staatlich' : 'Privat'
       
       // Build demand statistics displays (individual fields)
-      let availableSpotsDisplay = '<span class="text-muted">Nicht angegeben</span>'
-      let firstChoicesDisplay = '<span class="text-muted">Nicht angegeben</span>'
-      let demandRatioDisplay = '<span class="text-muted">Nicht angegeben</span>'
+      let availableSpotsDisplay = '<span class="text-muted">k.A.</span>'
+      let firstChoicesDisplay = '<span class="text-muted">k.A.</span>'
+      let demandRatioDisplay = '<span class="text-muted">k.A.</span>'
       
       if (school.has_demand_data && school.current_demand) {
         const demand = school.current_demand
@@ -226,12 +252,12 @@ export default class extends Controller {
       const schoolTypeTextColor = school.school_type?.text_color || '#ffffff'
       
       return `
-        <tr class="expandable-row" data-bs-toggle="collapse" data-bs-target="#school-details-${school.id}" aria-expanded="false" style="cursor: pointer;">
-          <td>
+        <tr class="expandable-row" aria-expanded="false">
+          <td data-bs-toggle="collapse" data-bs-target="#school-details-${school.id}" style="cursor: pointer;">
             <i class="fas fa-chevron-right text-muted expand-icon"></i>
           </td>
           <td>
-            <a href="/schools/${school.id}" class="text-decoration-none" onclick="event.stopPropagation();">
+            <a href="/schools/${school.id}" class="text-decoration-none" target="_blank">
               ${school.name}
             </a>
           </td>
@@ -244,7 +270,7 @@ export default class extends Controller {
           <td colspan="4">
             <div class="p-3 bg-light rounded">
               <div class="row">
-                <div class="col-md-6">
+                <div class="col-md-4">
                   <h6 class="mb-3">
                     <i class="fas fa-graduation-cap me-2"></i>
                     Weitere Informationen
@@ -257,7 +283,7 @@ export default class extends Controller {
                       if (school.postal_code) parts.push(school.postal_code)
                       if (school.district) parts.push(school.district)
                       if (school.city) parts.push(school.city)
-                      return parts.length > 0 ? parts.join(', ') : '<span class="text-muted">Nicht angegeben</span>'
+                      return parts.length > 0 ? parts.join(', ') : '<span class="text-muted">k.A.</span>'
                     })()}</span>
                   </div>
                   <div class="mb-2">
@@ -273,10 +299,28 @@ export default class extends Controller {
                     <span>${federalText}</span>
                   </div>
                 </div>
-                <div class="col-md-6">
+                <div class="col-md-4">
+                  <h6 class="mb-3">
+                    <i class="fas fa-users me-2"></i>
+                    Schulgröße
+                  </h6>
+                  <div class="mb-2">
+                    <span class="text-muted me-2">Schüler*innen (gesamt):</span>
+                    <span>${school.display_students_count}</span>
+                  </div>
+                  <div class="mb-2">
+                    <span class="text-muted me-2">Lehrer*innen (gesamt):</span>
+                    <span>${school.display_teachers_count}</span>
+                  </div>
+                  <div class="mb-2">
+                    <span class="text-muted me-2">Verhältnis:</span>
+                    <span>${school.student_teacher_ratio}</span>
+                  </div>
+                </div>
+                <div class="col-md-4">
                   <h6 class="mb-3">
                     <i class="fas fa-chart-line me-2"></i>
-                    Statistik
+                    Nachfrage
                   </h6>
                   <div class="mb-2">
                     <span class="text-muted me-2">Verfügbare Plätze:</span>
@@ -289,10 +333,6 @@ export default class extends Controller {
                   <div class="mb-2">
                     <span class="text-muted me-2">Nachfrage (%):</span>
                     <span>${demandRatioDisplay}</span>
-                  </div>
-                  <div class="mb-2">
-                    <span class="text-muted me-2">Schüler*innen (gesamt):</span>
-                    <span>${school.display_students_count}</span>
                   </div>
                 </div>
               </div>
@@ -310,7 +350,7 @@ export default class extends Controller {
       const isSubscribed = school.subscriptions && school.subscriptions.some(sub => sub.user_id === currentUserId)
       
       // Format open school date
-      const openDate = school.open_school_date ? new Date(school.open_school_date).toLocaleDateString('de-DE') : 'Nicht angegeben'
+      const openDate = school.open_school_date ? new Date(school.open_school_date).toLocaleDateString('de-DE') : 'k.A.'
       
       // Format students count - use display method or format with students_count
       const studentsCount = (school.students_count && school.students_count > 0) 

@@ -161,6 +161,14 @@ class School < ApplicationRecord
       I18n.t('schools.table.not_available')
     end
   end
+  
+  def student_teacher_ratio
+    return I18n.t('schools.table.not_available') unless students_count.present? && students_count > 0 && teachers_count.present? && teachers_count > 0
+    
+    # Calculate the ratio as students per teacher
+    ratio = (students_count.to_f / teachers_count).round
+    "1/#{ratio}"
+  end
 
   def display_district
     district.presence || I18n.t('schools.table.not_available')

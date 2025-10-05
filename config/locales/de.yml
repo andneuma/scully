@@ -60,7 +60,7 @@ de:
       type: "Schultyp"
       degrees: "Abschlüsse"
       federal: "Trägerschaft"
-      not_available: "Nicht angegeben"
+      not_available: "k.A."
       unknown: "Unbekannt"
       no_degrees: "Keine"
     student_stats:
@@ -72,6 +72,7 @@ de:
       female_percent: "Weiblich (in %)"
       male_percent: "Männlich (in %)"
       count: "Anzahl"
+    school_size: "Schulgröße"
     filter:
       title: "Filter"
       name: "Name der Schule"

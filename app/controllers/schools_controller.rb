@@ -83,7 +83,7 @@ class SchoolsController < ApplicationController
           school_type: { only: [:id, :name], methods: [:color, :text_color] },
           subscriptions: { only: [:user_id] }
         },
-        methods: [:display_students_count, :display_district, :display_school_type]
+        methods: [:display_students_count, :display_teachers_count, :student_teacher_ratio, :display_district, :display_school_type]
       )
       # Add available degrees abbreviations
       data['available_degrees'] = school.available_degrees.map(&:abbreviation)

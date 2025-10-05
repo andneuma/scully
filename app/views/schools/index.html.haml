@@ -70,11 +70,11 @@
           %tbody
             - if @schools.any?
               - @schools.each do |school|
-                %tr.expandable-row{data: {bs_toggle: "collapse", bs_target: "#school-details-#{school.id}"}, "aria-expanded" => "false", style: "cursor: pointer;"}
-                  %td
+                %tr.expandable-row{"aria-expanded" => "false"}
+                  %td{data: {bs_toggle: "collapse", bs_target: "#school-details-#{school.id}"}, style: "cursor: pointer;"}
                     %i.fas.fa-chevron-right.text-muted.expand-icon
                   %td
-                    = link_to school.name, school_path(school), class: "text-decoration-none", onclick: "event.stopPropagation();"
+                    = link_to school.name, school_path(school), class: "text-decoration-none", target: "_blank"
                   %td= school.display_district
                   %td
                     %span.badge{style: "background-color: #{school.school_type&.color}; color: #{school.school_type&.text_color};"}= school.display_school_type
@@ -82,7 +82,7 @@
                   %td{colspan: 4}
                     .p-3.bg-light.rounded
                       .row
-                        .col-md-6
+                        .col-md-4
                           %h6.mb-3
                             %i.fas.fa-graduation-cap.me-2
                             Weitere Informationen
@@ -115,10 +115,23 @@
                                 = t('schools.filter.federal_options.state')
                               - else
                                 = t('schools.filter.federal_options.private')
-                        .col-md-6
+                        .col-md-4
+                          %h6.mb-3
+                            %i.fas.fa-users.me-2
+                            Schulgröße
+                          .mb-2
+                            %span.text-muted.me-2 Schüler*innen (gesamt):
+                            %span= school.display_students_count
+                          .mb-2
+                            %span.text-muted.me-2 Lehrer*innen (gesamt):
+                            %span= school.display_teachers_count
+                          .mb-2
+                            %span.text-muted.me-2 Verhältnis:
+                            %span= school.student_teacher_ratio
+                        .col-md-4
                           %h6.mb-3
                             %i.fas.fa-chart-line.me-2
-                            Statistik
+                            Nachfrage
                           .mb-2
                             %span.text-muted.me-2 Verfügbare Plätze:
                             %span
@@ -141,9 +154,6 @@
                                   = "#{school.current_demand.demand_ratio}%"
                               - else
                                 %span.text-muted= t('schools.table.not_available')
-                          .mb-2
-                            %span.text-muted.me-2 Schüler*innen (gesamt):
-                            %span= school.display_students_count
             - else
               %tr
                 %td.text-center{colspan: 4}
