@@ -80,7 +80,7 @@ class SchoolsController < ApplicationController
       data = school.as_json(
         only: [:id, :name, :federal, :latitude, :longitude, :students_count, :open_school_date, :district, :school_type_id, :address, :telephone, :email, :website, :street, :postal_code, :city],
         include: { 
-          school_type: { only: [:id, :name] },
+          school_type: { only: [:id, :name], methods: [:color, :text_color] },
           subscriptions: { only: [:user_id] }
         },
         methods: [:display_students_count, :display_district, :display_school_type]

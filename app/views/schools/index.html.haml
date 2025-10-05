@@ -6,8 +6,24 @@
         
         = form_with url: schools_path, method: :get, local: true, data: {target: "schools-filter.form"} do |form|
           .filter-section.mb-4
-            %h6.filter-headline= t('schools.filter.search')
+            %h6.filter-headline= t('schools.filter.name')
             = form.text_field :search, placeholder: t('schools.search.placeholder'), class: "form-control form-control-sm", value: params[:search]
+          
+          - if logged_in?
+            .filter-section.mb-4
+              %h6.filter-headline= t('schools.filter.favorites')
+              .filter-options
+                .form-check
+                  = form.check_box :subscribed_only, { class: "form-check-input", checked: params[:subscribed_only] == "1" }, "1", "0"
+                  = form.label :subscribed_only, t('schools.filter.show_favorites'), class: "form-check-label"
+          
+          .filter-section.mb-4
+            %h6.filter-headline= t('schools.filter.federal')
+            .filter-options
+              - [[t('schools.filter.federal_options.state'), 'state'], [t('schools.filter.federal_options.private'), 'private']].each do |label, value|
+                .form-check
+                  = check_box_tag "federal_#{value}", "1", params["federal_#{value}"] == "1", class: "form-check-input"
+                  = label_tag "federal_#{value}", label, class: "form-check-label"
           
           .filter-section.mb-4
             %h6.filter-headline.d-flex.justify-content-between.align-items-center.collapsible-header{data: {bs_toggle: "collapse", bs_target: "#schoolTypeCollapse", aria_expanded: "true"}}
@@ -30,27 +46,6 @@
                   .form-check
                     = form.check_box "district_#{district.parameterize}", { class: "form-check-input", checked: params["district_#{district.parameterize}"] == "1" }, "1", "0"
                     = form.label "district_#{district.parameterize}", district, class: "form-check-label"
-          
-          .filter-section.mb-4
-            %h6.filter-headline.d-flex.justify-content-between.align-items-center.collapsible-header{data: {bs_toggle: "collapse", bs_target: "#federalCollapse", aria_expanded: "false"}}
-              = t('schools.filter.federal')
-              %i.fas.fa-chevron-down.collapse-icon
-            .collapse#federalCollapse
-              .filter-options
-                - [[t('schools.filter.federal_options.state'), 'state'], [t('schools.filter.federal_options.private'), 'private']].each do |label, value|
-                  .form-check
-                    = check_box_tag "federal_#{value}", "1", params["federal_#{value}"] == "1", class: "form-check-input"
-                    = label_tag "federal_#{value}", label, class: "form-check-label"
-          
-          - if logged_in?
-            .filter-section.mb-4
-              %h6.filter-headline.d-flex.justify-content-between.align-items-center.collapsible-header{data: {bs_toggle: "collapse", bs_target: "#favoritesCollapse", aria_expanded: "false"}}
-                = t('schools.filter.favorites')
-                %i.fas.fa-chevron-down.collapse-icon
-              .collapse#favoritesCollapse
-                .form-check
-                  = form.check_box :subscribed_only, { class: "form-check-input", checked: params[:subscribed_only] == "1" }, "1", "0"
-                  = form.label :subscribed_only, t('schools.filter.show_favorites'), class: "form-check-label"
           
           .filter-actions
             = form.submit t('schools.filter.apply'), class: "btn bg-powder-blue text-white btn-sm w-100 mb-2"
@@ -82,7 +77,7 @@
                     = link_to school.name, school_path(school), class: "text-decoration-none", onclick: "event.stopPropagation();"
                   %td= school.display_district
                   %td
-                    %span.badge.bg-powder-blue= school.display_school_type
+                    %span.badge{style: "background-color: #{school.school_type&.color}; color: #{school.school_type&.text_color};"}= school.display_school_type
                 %tr.collapse{id: "school-details-#{school.id}"}
                   %td{colspan: 4}
                     .p-3.bg-light.rounded
@@ -105,7 +100,7 @@
                                 %span.text-muted= t('schools.table.not_available')
                           .mb-2
                             %span.text-muted.me-2 Schultyp:
-                            %span.badge.bg-powder-blue= school.display_school_type
+                            %span.badge{style: "background-color: #{school.school_type&.color}; color: #{school.school_type&.text_color};"}= school.display_school_type
                           .mb-2
                             %span.text-muted.me-2 Abschlüsse:
                             %span

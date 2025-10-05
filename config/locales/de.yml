@@ -69,6 +69,7 @@ de:
       total: "Insgesamt"
     filter:
       title: "Filter"
+      name: "Name der Schule"
       search: "Suche"
       school_type: "Schultyp"
       district: "Bezirk"

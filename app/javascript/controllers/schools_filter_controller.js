@@ -222,6 +222,9 @@ export default class extends Controller {
         }
       }
       
+      const schoolTypeColor = school.school_type?.color || '#9eadc8'
+      const schoolTypeTextColor = school.school_type?.text_color || '#ffffff'
+      
       return `
         <tr class="expandable-row" data-bs-toggle="collapse" data-bs-target="#school-details-${school.id}" aria-expanded="false" style="cursor: pointer;">
           <td>
@@ -234,7 +237,7 @@ export default class extends Controller {
           </td>
           <td>${school.display_district}</td>
           <td>
-            <span class="badge bg-powder-blue">${school.display_school_type}</span>
+            <span class="badge" style="background-color: ${schoolTypeColor}; color: ${schoolTypeTextColor};">${school.display_school_type}</span>
           </td>
         </tr>
         <tr class="collapse" id="school-details-${school.id}">
@@ -259,7 +262,7 @@ export default class extends Controller {
                   </div>
                   <div class="mb-2">
                     <span class="text-muted me-2">Schultyp:</span>
-                    <span class="badge bg-powder-blue">${school.display_school_type}</span>
+                    <span class="badge" style="background-color: ${schoolTypeColor}; color: ${schoolTypeTextColor};">${school.display_school_type}</span>
                   </div>
                   <div class="mb-2">
                     <span class="text-muted me-2">Abschlüsse:</span>
