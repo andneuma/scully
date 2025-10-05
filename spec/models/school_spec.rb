@@ -5,6 +5,7 @@ RSpec.describe School, type: :model do
     it { should have_many(:matches).dependent(:destroy) }
     it { should have_many(:subscriptions).dependent(:destroy) }
     it { should have_many(:users).through(:subscriptions) }
+    it { should have_many(:demand_statistics).dependent(:destroy) }
     
     it 'can access degrees through school_type' do
       school_type = create(:school_type)
@@ -21,6 +22,36 @@ RSpec.describe School, type: :model do
     it 'returns empty array when school has no school_type' do
       school = create(:school, school_type: nil)
       expect(school.available_degrees).to eq([])
+    end
+  end
+
+  describe 'demand statistics' do
+    let(:school) { create(:school) }
+
+    describe '#current_demand' do
+      it 'returns most recent demand statistic' do
+        allow(DemandStatistic).to receive(:current_school_year).and_return('2025/26')
+        
+        create(:demand_statistic, school: school, school_year: '2024/25')
+        current = create(:demand_statistic, school: school, school_year: '2025/26')
+        
+        expect(school.current_demand).to eq(current)
+      end
+
+      it 'returns nil when no demand statistics exist' do
+        expect(school.current_demand).to be_nil
+      end
+    end
+
+    describe '#has_demand_data?' do
+      it 'returns true when school has demand statistics' do
+        create(:demand_statistic, school: school)
+        expect(school.has_demand_data?).to be true
+      end
+
+      it 'returns false when school has no demand statistics' do
+        expect(school.has_demand_data?).to be false
+      end
     end
   end
 

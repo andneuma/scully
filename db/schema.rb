@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_10_05_145812) do
+ActiveRecord::Schema[8.0].define(version: 2025_10_05_154318) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -82,6 +82,18 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_05_145812) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["abbreviation"], name: "index_degrees_on_abbreviation", unique: true
+  end
+
+  create_table "demand_statistics", force: :cascade do |t|
+    t.bigint "school_id", null: false
+    t.string "school_year", null: false
+    t.integer "available_spots"
+    t.integer "first_choices"
+    t.date "data_updated_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["school_id", "school_year"], name: "index_demand_statistics_on_school_id_and_school_year", unique: true
+    t.index ["school_id"], name: "index_demand_statistics_on_school_id"
   end
 
   create_table "matches", force: :cascade do |t|
@@ -180,6 +192,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_05_145812) do
   add_foreign_key "comments", "comments", column: "parent_id"
   add_foreign_key "comments", "schools"
   add_foreign_key "comments", "users"
+  add_foreign_key "demand_statistics", "schools"
   add_foreign_key "matches", "schools"
   add_foreign_key "school_tags", "schools"
   add_foreign_key "school_tags", "tags"

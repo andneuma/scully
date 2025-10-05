@@ -5,6 +5,7 @@ class School < ApplicationRecord
   has_many :school_tags, dependent: :destroy
   has_many :tags, through: :school_tags
   has_many :comments, dependent: :destroy
+  has_many :demand_statistics, dependent: :destroy
   belongs_to :school_type, optional: true
   has_rich_text :information
   has_rich_text :self_portrait
@@ -127,6 +128,17 @@ class School < ApplicationRecord
   # Check if school has custom degrees override
   def has_degrees_override?
     degrees_override.present? && degrees_override.is_a?(Array) && degrees_override.any?
+  end
+  
+  # Demand statistics helpers
+  # Get most recent demand statistic for current school year
+  def current_demand
+    demand_statistics.recent.first
+  end
+  
+  # Check if school has any demand data
+  def has_demand_data?
+    demand_statistics.exists?
   end
   
   # Display methods for presentation
