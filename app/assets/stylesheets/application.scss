@@ -574,7 +574,8 @@ body {
     font-size: 0.875rem;
   }
   
-  &:not(.collapsed) .expand-icon {
+  // When expanded (aria-expanded="true"), rotate chevron
+  &[aria-expanded="true"] .expand-icon {
     transform: rotate(90deg);
   }
 }
@@ -589,6 +590,7 @@ body {
   .bg-light {
     background-color: #f8f9fa !important;
     border-left: 3px solid $powder-blue;
+    margin-left: 1rem; // Add left margin for indentation
   }
   
   dl {

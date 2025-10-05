@@ -197,29 +197,33 @@ export default class extends Controller {
   
   renderTableRows(schools) {
     return schools.map(school => {
-      const federalText = school.federal ? 'Staatlich' : 'Privat'
       const degrees = school.available_degrees && school.available_degrees.length > 0
-        ? school.available_degrees.join(', ')
+        ? school.available_degrees.sort().join(', ')
         : '<span class="text-muted">Keine</span>'
       
-      // Build demand statistics row if available
-      let demandRow = ''
+      const federalText = school.federal ? 'Staatlich' : 'Privat'
+      
+      // Build demand statistics displays (individual fields)
+      let availableSpotsDisplay = '<span class="text-muted">Nicht angegeben</span>'
+      let firstChoicesDisplay = '<span class="text-muted">Nicht angegeben</span>'
+      let demandRatioDisplay = '<span class="text-muted">Nicht angegeben</span>'
+      
       if (school.has_demand_data && school.current_demand) {
         const demand = school.current_demand
-        const demandClass = demand.oversubscribed ? 'text-danger fw-bold' : 'text-success'
-        const demandRatio = demand.demand_ratio ? `${demand.demand_ratio}%` : 'N/A'
-        const demandDetails = demand.demand_ratio ? `(${demand.first_choices} / ${demand.available_spots})` : ''
-        demandRow = `
-          <dt class="col-sm-4 text-muted">Nachfrage:</dt>
-          <dd class="col-sm-8">
-            <span class="${demandClass}">${demandRatio}</span>
-            <small class="text-muted">${demandDetails}</small>
-          </dd>
-        `
+        if (demand.available_spots) {
+          availableSpotsDisplay = demand.available_spots
+        }
+        if (demand.first_choices) {
+          firstChoicesDisplay = demand.first_choices
+        }
+        if (demand.demand_ratio) {
+          const demandClass = demand.oversubscribed ? 'text-danger' : 'text-success'
+          demandRatioDisplay = `<span class="${demandClass}">${demand.demand_ratio}%</span>`
+        }
       }
       
       return `
-        <tr class="expandable-row" data-bs-toggle="collapse" data-bs-target="#school-details-${school.id}" style="cursor: pointer;">
+        <tr class="expandable-row" data-bs-toggle="collapse" data-bs-target="#school-details-${school.id}" aria-expanded="false" style="cursor: pointer;">
           <td>
             <i class="fas fa-chevron-right text-muted expand-icon"></i>
           </td>
@@ -228,60 +232,65 @@ export default class extends Controller {
               ${school.name}
             </a>
           </td>
-          <td>${school.display_students_count}</td>
           <td>${school.display_district}</td>
           <td>
             <span class="badge bg-powder-blue">${school.display_school_type}</span>
           </td>
-          <td>${degrees}</td>
-          <td>${federalText}</td>
         </tr>
         <tr class="collapse" id="school-details-${school.id}">
-          <td colspan="7">
+          <td colspan="4">
             <div class="p-3 bg-light rounded">
               <div class="row">
                 <div class="col-md-6">
                   <h6 class="mb-3">
-                    <i class="fas fa-info-circle me-2"></i>
-                    Kontakt
+                    <i class="fas fa-graduation-cap me-2"></i>
+                    Weitere Informationen
                   </h6>
-                  <dl class="row mb-0">
-                    <dt class="col-sm-4 text-muted">Adresse:</dt>
-                    <dd class="col-sm-8">${school.address || 'N/A'}</dd>
-                    ${school.telephone ? `
-                      <dt class="col-sm-4 text-muted">Telefon:</dt>
-                      <dd class="col-sm-8">${school.telephone}</dd>
-                    ` : ''}
-                    ${school.email ? `
-                      <dt class="col-sm-4 text-muted">E-Mail:</dt>
-                      <dd class="col-sm-8">
-                        <a href="mailto:${school.email}" class="text-decoration-none">${school.email}</a>
-                      </dd>
-                    ` : ''}
-                    ${school.website ? `
-                      <dt class="col-sm-4 text-muted">Website:</dt>
-                      <dd class="col-sm-8">
-                        <a href="${school.website}" target="_blank" class="text-decoration-none">${school.website}</a>
-                      </dd>
-                    ` : ''}
-                  </dl>
+                  <div class="mb-2">
+                    <span class="text-muted me-2">Adresse:</span>
+                    <span>${(() => {
+                      const parts = []
+                      if (school.street) parts.push(school.street)
+                      if (school.postal_code) parts.push(school.postal_code)
+                      if (school.district) parts.push(school.district)
+                      if (school.city) parts.push(school.city)
+                      return parts.length > 0 ? parts.join(', ') : '<span class="text-muted">Nicht angegeben</span>'
+                    })()}</span>
+                  </div>
+                  <div class="mb-2">
+                    <span class="text-muted me-2">Schultyp:</span>
+                    <span class="badge bg-powder-blue">${school.display_school_type}</span>
+                  </div>
+                  <div class="mb-2">
+                    <span class="text-muted me-2">Abschlüsse:</span>
+                    <span>${degrees}</span>
+                  </div>
+                  <div class="mb-2">
+                    <span class="text-muted me-2">Trägerschaft:</span>
+                    <span>${federalText}</span>
+                  </div>
                 </div>
                 <div class="col-md-6">
                   <h6 class="mb-3">
                     <i class="fas fa-chart-line me-2"></i>
-                    Details
+                    Statistik
                   </h6>
-                  <dl class="row mb-0">
-                    <dt class="col-sm-4 text-muted">Schultyp:</dt>
-                    <dd class="col-sm-8">
-                      <span class="badge bg-powder-blue">${school.display_school_type}</span>
-                    </dd>
-                    <dt class="col-sm-4 text-muted">Abschlüsse:</dt>
-                    <dd class="col-sm-8">${degrees}</dd>
-                    <dt class="col-sm-4 text-muted">Trägerschaft:</dt>
-                    <dd class="col-sm-8">${federalText}</dd>
-                    ${demandRow}
-                  </dl>
+                  <div class="mb-2">
+                    <span class="text-muted me-2">Verfügbare Plätze:</span>
+                    <span>${availableSpotsDisplay}</span>
+                  </div>
+                  <div class="mb-2">
+                    <span class="text-muted me-2">Erstwünsche:</span>
+                    <span>${firstChoicesDisplay}</span>
+                  </div>
+                  <div class="mb-2">
+                    <span class="text-muted me-2">Nachfrage (%):</span>
+                    <span>${demandRatioDisplay}</span>
+                  </div>
+                  <div class="mb-2">
+                    <span class="text-muted me-2">Schüler*innen (gesamt):</span>
+                    <span>${school.display_students_count}</span>
+                  </div>
                 </div>
               </div>
             </div>

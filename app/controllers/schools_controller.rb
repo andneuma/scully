@@ -4,7 +4,7 @@ class SchoolsController < ApplicationController
 
   def index
     # Get ALL schools for Stimulus (client-side filtering)
-    all_schools = School.includes(:school_type, :subscriptions)
+    all_schools = School.includes(:school_type, :subscriptions, :demand_statistics)
     
     # Apply server-side filters for initial display
     @schools = all_schools
@@ -78,7 +78,7 @@ class SchoolsController < ApplicationController
     # Pass slim school data to Stimulus for client-side filtering
     @schools_data = all_schools.map do |school|
       data = school.as_json(
-        only: [:id, :name, :federal, :latitude, :longitude, :students_count, :open_school_date, :district, :school_type_id, :address, :telephone, :email, :website],
+        only: [:id, :name, :federal, :latitude, :longitude, :students_count, :open_school_date, :district, :school_type_id, :address, :telephone, :email, :website, :street, :postal_code, :city],
         include: { 
           school_type: { only: [:id, :name] },
           subscriptions: { only: [:user_id] }
