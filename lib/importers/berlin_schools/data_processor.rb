@@ -44,6 +44,8 @@ module Importers
           information: data[:information],
           students_stats: data[:students_stats],
           students_count: data[:students_count],
+          teachers_stats: data[:teachers_stats],
+          teachers_count: data[:teachers_count],
           school_type: school_type,
           federal: data[:school_type_data]&.dig(:federal) || false
         )

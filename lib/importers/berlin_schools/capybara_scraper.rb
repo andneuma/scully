@@ -31,6 +31,16 @@ module Importers
           puts "  ⚠️  No student statistics found"
         end
         
+        # Extract teacher statistics
+        teacher_data = extract_teacher_statistics(url)
+        if teacher_data[:teachers_count]
+          puts "  ✅ Teacher statistics found (#{teacher_data[:teachers_count]} total)"
+          data[:teachers_count] = teacher_data[:teachers_count]
+          data[:teachers_stats] = teacher_data[:teachers_stats]
+        else
+          puts "  ⚠️  No teacher statistics found"
+        end
+        
         data
       rescue => e
         puts "  ❌ Capybara scraping failed: #{e.message}"
@@ -268,6 +278,107 @@ module Importers
         
         # Insert before the source citation
         information.gsub(/<p class="mt-5"><em>Quelle:/, "#{stats_html}<p class=\"mt-5\"><em>Quelle:")
+      end
+      
+      # Extract teacher statistics from the "Personal der Schule" page
+      def extract_teacher_statistics(base_url)
+        begin
+          # Navigate to the "Personal der Schule" page
+          # Find the link with the text "Personal der Schule"
+          personal_link = find('a', text: 'Personal der Schule', match: :first)
+          personal_link.click
+          
+          # Wait for the page to load
+          sleep 1
+          find('#ContentPlaceHolderMenuListe_GridViewPersonal')
+          
+          # Extract teacher data from the table
+          teacher_stats_data = []
+          total_teachers = 0
+          
+          # Find all rows in the table (skip header and total row)
+          table = find('#ContentPlaceHolderMenuListe_GridViewPersonal')
+          rows = table.all('tr')[1..-2] # Skip header (first) and total (last) rows
+          
+          rows.each do |row|
+            cells = row.all('td')
+            next if cells.length < 4
+            
+            category = cells[0].text.strip
+            female_percent = cells[1].text.strip
+            male_percent = cells[2].text.strip
+            count = cells[3].text.strip.to_i
+            
+            teacher_stats_data << {
+              category: category,
+              female_percent: female_percent,
+              male_percent: male_percent,
+              count: count
+            }
+          end
+          
+          # Extract total from the last row
+          total_row = table.all('tr').last
+          total_cells = total_row.all('td')
+          if total_cells.length >= 4
+            total_teachers = total_cells[3].text.strip.to_i
+          end
+          
+          # Get the school year from the caption
+          caption = table.find('caption').text.strip rescue 'Personal'
+          
+          # Get the source URL
+          source_url = page.current_url
+          
+          # Format the HTML similar to student statistics
+          teachers_stats_html = format_teacher_statistics_html(teacher_stats_data, caption, source_url)
+          
+          {
+            teachers_count: total_teachers,
+            teachers_stats: teachers_stats_html
+          }
+        rescue => e
+          puts "    ⚠️  Could not extract teacher statistics: #{e.message}"
+          { teachers_count: nil, teachers_stats: nil }
+        end
+      end
+      
+      # Format teacher statistics as HTML (similar to student statistics)
+      def format_teacher_statistics_html(teacher_data, caption, source_url)
+        return "" unless teacher_data.any?
+        
+        html = "<div class=\"teacher-stats-content\">"
+        html += "<h5 class=\"mb-3\">#{caption}</h5>"
+        html += "<div class=\"table-responsive\">"
+        html += "<table class=\"table table-sm table-bordered\">"
+        html += "<thead class=\"table-light\">"
+        html += "<tr>"
+        html += "<th><%= t('schools.teacher_stats.category') %></th>"
+        html += "<th><%= t('schools.teacher_stats.female_percent') %></th>"
+        html += "<th><%= t('schools.teacher_stats.male_percent') %></th>"
+        html += "<th><%= t('schools.teacher_stats.count') %></th>"
+        html += "</tr>"
+        html += "</thead>"
+        html += "<tbody>"
+        
+        teacher_data.each do |row|
+          html += "<tr>"
+          html += "<td>#{row[:category]}</td>"
+          html += "<td class=\"text-end\">#{row[:female_percent]}</td>"
+          html += "<td class=\"text-end\">#{row[:male_percent]}</td>"
+          html += "<td class=\"text-end\">#{row[:count]}</td>"
+          html += "</tr>"
+        end
+        
+        html += "</tbody>"
+        html += "</table>"
+        html += "</div>"
+        html += "</div>"
+        
+        # Add source citation at the bottom
+        html += "<p class=\"mt-5\"><em>Quelle: <a href=\"#{source_url}\" target=\"_blank\">#{source_url}</a></em></p>"
+        
+        html
       end
     end
   end

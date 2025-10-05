@@ -67,6 +67,11 @@ de:
       by_grade: "Schüler*innenzahlen nach Jahrgang"
       students: "Schüler*innen"
       total: "Insgesamt"
+    teacher_stats:
+      category: "Bezeichnung"
+      female_percent: "Weiblich (in %)"
+      male_percent: "Männlich (in %)"
+      count: "Anzahl"
     filter:
       title: "Filter"
       name: "Name der Schule"

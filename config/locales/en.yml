@@ -63,6 +63,11 @@ en:
       by_grade: "Student Numbers by Grade"
       students: "Students"
       total: "Total"
+    teacher_stats:
+      category: "Category"
+      female_percent: "Female (in %)"
+      male_percent: "Male (in %)"
+      count: "Count"
     filter:
       title: "Filter"
       name: "School name"
