@@ -10,6 +10,11 @@ class School < ApplicationRecord
   has_rich_text :self_portrait
   has_rich_text :students_stats
 
+  # Serialize degrees_override as an array of degree IDs
+  # This allows individual schools to override their school_type's default degrees
+  # Example: school.degrees_override = ['Abitur', 'MSA'] or [1, 2]
+  serialize :degrees_override, coder: JSON, type: Array
+
   validates :name, presence: true
   validates :website, presence: true, format: { with: URI::RFC2396_PARSER.make_regexp(%w[http https]) }
   validates :address, presence: true
@@ -85,9 +90,43 @@ class School < ApplicationRecord
     self.tags = tag_objects
   end
 
-  # Access degrees through school_type
+  # Access degrees through school_type or override
   def available_degrees
-    school_type&.degrees || []
+    # If degrees_override is set and not empty, use it
+    if degrees_override.present? && degrees_override.is_a?(Array) && degrees_override.any?
+      Degree.where(id: degrees_override)
+    else
+      # Otherwise, use school_type's degrees
+      school_type&.degrees || []
+    end
+  end
+  
+  # Set degrees override by degree IDs or abbreviations
+  def degrees_override=(value)
+    if value.blank?
+      write_attribute(:degrees_override, [])
+      return
+    end
+    
+    # Handle array of IDs or abbreviations
+    if value.is_a?(Array)
+      degree_ids = value.map do |item|
+        if item.is_a?(Integer) || item.to_s.match?(/^\d+$/)
+          item.to_i
+        else
+          # Assume it's an abbreviation
+          Degree.find_by(abbreviation: item)&.id
+        end
+      end.compact
+      write_attribute(:degrees_override, degree_ids)
+    else
+      write_attribute(:degrees_override, [])
+    end
+  end
+  
+  # Check if school has custom degrees override
+  def has_degrees_override?
+    degrees_override.present? && degrees_override.is_a?(Array) && degrees_override.any?
   end
   
   # Display methods for presentation

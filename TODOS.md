@@ -33,7 +33,7 @@
 * Comments = public notes?
 
 ### Reduce school types
-- [ ] Aggregate Schultypen
+- [x] Aggregate Schultypen
   => Rename: Gymnasien = Gymnasium
   => Rename: Integrierte Sekundarschule => Integrierte Sekundarschule (ISS)
   => Förderschulen zusammenführen (Lernen, geistige Entwicklung, Übrige): Förderschulen
@@ -49,13 +49,13 @@
   => How to deal with Berufsschule mit sonderpäd. Aufgaben? => Include in Berufsschule
 
 
-- [ ] Add Abschlüsse!
+### Add degrees
+- [x] Add Abschlüsse!
     * Need model
     * Might be tricky, some are implicit, others might have to be crowdsourced
 
 ### School type <-> degree mapping
-
-# Berlin School Types and their possible Abschlüsse (qualifications)
+- [x] Map degrees to school types
 
 BERLIN_SCHOOLS = {
   "Grundschule" => [

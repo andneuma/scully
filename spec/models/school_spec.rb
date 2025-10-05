@@ -24,6 +24,176 @@ RSpec.describe School, type: :model do
     end
   end
 
+  describe 'degrees_override' do
+    let!(:school_type) { create(:school_type) }
+    let!(:abitur) { create(:degree, abbreviation: 'Abitur', name: 'Allgemeine Hochschulreife') }
+    let!(:msa) { create(:degree, abbreviation: 'MSA', name: 'Mittlerer Schulabschluss') }
+    let!(:bbr) { create(:degree, abbreviation: 'BBR', name: 'Berufsbildungsreife') }
+    let!(:ebbr) { create(:degree, abbreviation: 'EBBR', name: 'Erweiterte Berufsbildungsreife') }
+    let(:school) { create(:school, school_type: school_type) }
+
+    before do
+      # Set up default degrees for school_type
+      school_type.degrees << [abitur, msa]
+    end
+
+    describe '#available_degrees' do
+      context 'without override' do
+        it 'returns school_type degrees' do
+          expect(school.available_degrees).to match_array([abitur, msa])
+        end
+      end
+
+      context 'with override set' do
+        it 'returns override degrees instead of school_type degrees' do
+          school.degrees_override = [bbr.id, ebbr.id]
+          school.save!
+
+          expect(school.available_degrees).to match_array([bbr, ebbr])
+          expect(school.available_degrees).not_to include(abitur, msa)
+        end
+      end
+
+      context 'with empty override' do
+        it 'returns school_type degrees' do
+          school.degrees_override = []
+          school.save!
+
+          expect(school.available_degrees).to match_array([abitur, msa])
+        end
+      end
+    end
+
+    describe '#degrees_override=' do
+      context 'with degree IDs' do
+        it 'sets override using degree IDs' do
+          school.degrees_override = [bbr.id, ebbr.id]
+          school.save!
+
+          expect(school.degrees_override).to eq([bbr.id, ebbr.id])
+          expect(school.available_degrees).to match_array([bbr, ebbr])
+        end
+      end
+
+      context 'with degree abbreviations' do
+        it 'sets override using degree abbreviations' do
+          school.degrees_override = ['BBR', 'EBBR']
+          school.save!
+
+          expect(school.degrees_override).to eq([bbr.id, ebbr.id])
+          expect(school.available_degrees).to match_array([bbr, ebbr])
+        end
+      end
+
+      context 'with mixed IDs and abbreviations' do
+        it 'handles mixed input' do
+          school.degrees_override = [bbr.id, 'EBBR']
+          school.save!
+
+          expect(school.degrees_override).to eq([bbr.id, ebbr.id])
+          expect(school.available_degrees).to match_array([bbr, ebbr])
+        end
+      end
+
+      context 'with invalid abbreviations' do
+        it 'ignores invalid abbreviations' do
+          school.degrees_override = ['BBR', 'INVALID', 'EBBR']
+          school.save!
+
+          expect(school.degrees_override).to eq([bbr.id, ebbr.id])
+          expect(school.available_degrees).to match_array([bbr, ebbr])
+        end
+      end
+
+      context 'with nil' do
+        it 'clears the override' do
+          school.degrees_override = [bbr.id]
+          school.save!
+          expect(school.has_degrees_override?).to be true
+
+          school.degrees_override = nil
+          school.save!
+
+          expect(school.degrees_override).to eq([])
+          expect(school.has_degrees_override?).to be false
+          expect(school.available_degrees).to match_array([abitur, msa])
+        end
+      end
+
+      context 'with empty array' do
+        it 'clears the override' do
+          school.degrees_override = [bbr.id]
+          school.save!
+          expect(school.has_degrees_override?).to be true
+
+          school.degrees_override = []
+          school.save!
+
+          expect(school.degrees_override).to eq([])
+          expect(school.has_degrees_override?).to be false
+          expect(school.available_degrees).to match_array([abitur, msa])
+        end
+      end
+    end
+
+    describe '#has_degrees_override?' do
+      it 'returns false when no override is set' do
+        expect(school.has_degrees_override?).to be false
+      end
+
+      it 'returns true when override is set' do
+        school.degrees_override = [bbr.id]
+        school.save!
+
+        expect(school.has_degrees_override?).to be true
+      end
+
+      it 'returns false when override is empty array' do
+        school.degrees_override = []
+        school.save!
+
+        expect(school.has_degrees_override?).to be false
+      end
+
+      it 'returns false when override is nil' do
+        school.degrees_override = nil
+        school.save!
+
+        expect(school.has_degrees_override?).to be false
+      end
+    end
+
+    describe 'persistence' do
+      it 'persists override across reloads' do
+        school.degrees_override = ['BBR', 'EBBR']
+        school.save!
+
+        reloaded_school = School.find(school.id)
+        expect(reloaded_school.degrees_override).to eq([bbr.id, ebbr.id])
+        expect(reloaded_school.available_degrees).to match_array([bbr, ebbr])
+      end
+    end
+
+    describe 'edge cases' do
+      it 'handles school without school_type but with override' do
+        school_without_type = create(:school, school_type: nil)
+        school_without_type.degrees_override = [abitur.id]
+        school_without_type.save!
+
+        expect(school_without_type.available_degrees).to match_array([abitur])
+      end
+
+      it 'handles school_type with no degrees but with override' do
+        empty_school_type = create(:school_type)
+        school_with_empty_type = create(:school, school_type: empty_school_type)
+        school_with_empty_type.degrees_override = [msa.id]
+        school_with_empty_type.save!
+
+        expect(school_with_empty_type.available_degrees).to match_array([msa])
+      end
+    end
+  end
+
   describe 'validations' do
     it { should validate_presence_of(:name) }
     it { should validate_presence_of(:website) }
@@ -166,7 +336,7 @@ RSpec.describe School, type: :model do
   end
 
   describe 'geocoding' do
-    let(:school) { create(:school, address: 'Atzpodienstraße 19, 10365 Berlin, Deutschland') }
+    let(:school) { create(:school, :with_geocoding, address: 'Atzpodienstraße 19, 10365 Berlin, Deutschland') }
     
     before do
       allow(GeocoderService).to receive(:geocode).and_return({
@@ -226,7 +396,7 @@ RSpec.describe School, type: :model do
     it 'handles geocoding failure gracefully' do
       allow(GeocoderService).to receive(:geocode).and_return(nil)
       
-      school = create(:school, address: 'Invalid Address')
+      school = create(:school, :with_geocoding, address: 'Invalid Address')
       expect(school.latitude).to be_nil
       expect(school.longitude).to be_nil
       expect(school.postal_code).to be_nil
