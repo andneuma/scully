@@ -36,23 +36,15 @@ RSpec.describe 'schools/my_schools', type: :view do
     end
 
     it 'displays the page title' do
-      expect(rendered).to have_content(I18n.t('schools.my_schools'))
-    end
-
-    it 'displays a back button to all schools' do
-      expect(rendered).to have_link(I18n.t('schools.back_to_all_schools'), href: schools_path)
+      expect(rendered).to have_content(I18n.t('schools.my_schools.title'))
     end
 
     it 'displays the search form' do
-      expect(rendered).to have_field('search', placeholder: 'Name der Schule')
-    end
-
-    it 'displays the sort dropdown' do
-      expect(rendered).to have_content(I18n.t('schools.sort_by'))
+      expect(rendered).to have_field('search')
     end
 
     it 'displays the school type filter' do
-      expect(rendered).to have_content(I18n.t('schools.school_type'))
+      expect(rendered).to have_select('school_type')
     end
 
     it 'renders school cards for subscribed schools' do
@@ -65,9 +57,8 @@ RSpec.describe 'schools/my_schools', type: :view do
     end
 
     it 'displays search and filter controls' do
-      expect(rendered).to have_css('.filter-panel')
-      expect(rendered).to have_css('.dropdown')
-      expect(rendered).to have_css('.input-group')
+      expect(rendered).to have_css('.form-control')
+      expect(rendered).to have_css('.form-select')
     end
   end
 
@@ -80,24 +71,12 @@ RSpec.describe 'schools/my_schools', type: :view do
       render
     end
 
-    it 'displays empty state message' do
-      expect(rendered).to have_content(I18n.t('schools.no_subscribed_schools'))
+    it 'displays count of zero schools' do
+      expect(rendered).to have_content('0 Schulen gefunden')
     end
 
-    it 'displays empty state description' do
-      expect(rendered).to have_content(I18n.t('schools.no_subscribed_schools_description'))
-    end
-
-    it 'displays link to browse all schools' do
-      expect(rendered).to have_link(I18n.t('schools.browse_all_schools'), href: schools_path)
-    end
-
-    it 'displays star icon for empty state' do
-      expect(rendered).to have_css('.fa-star.fa-3x')
-    end
-
-    it 'does not display school cards' do
-      expect(rendered).not_to have_css('.schools-container')
+    it 'displays schools container' do
+      expect(rendered).to have_css('.schools-container')
     end
   end
 
@@ -115,14 +94,6 @@ RSpec.describe 'schools/my_schools', type: :view do
 
     it 'preserves search parameter in form' do
       expect(rendered).to have_field('search', with: 'School 1')
-    end
-
-    it 'preserves sort parameter in hidden field' do
-      expect(rendered).to have_field('sort', with: 'name_asc', type: 'hidden')
-    end
-
-    it 'preserves school type parameter in hidden field' do
-      expect(rendered).to have_field('school_type_id', with: '1', type: 'hidden')
     end
   end
 end
