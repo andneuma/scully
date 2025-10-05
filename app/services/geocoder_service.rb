@@ -30,7 +30,7 @@ module GeocoderService
           display_name: result['display_name'],
           postal_code: address_details['postcode'],
           district: address_details['suburb'] || address_details['city_district'] || address_details['county'],
-          street: [address_details['house_number'], address_details['road']].compact.join(' '),
+          street: [address_details['road'], address_details['house_number']].compact.join(' '),
           city: address_details['city'] || address_details['town'] || address_details['village'],
           country: address_details['country']
         }
