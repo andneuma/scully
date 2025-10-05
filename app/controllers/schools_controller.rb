@@ -77,7 +77,7 @@ class SchoolsController < ApplicationController
     
     # Pass slim school data to Stimulus for client-side filtering
     @schools_data = all_schools.map do |school|
-      school.as_json(
+      data = school.as_json(
         only: [:id, :name, :federal, :latitude, :longitude, :students_count, :open_school_date, :district, :school_type_id],
         include: { 
           school_type: { only: [:id, :name] },
@@ -85,6 +85,9 @@ class SchoolsController < ApplicationController
         },
         methods: [:display_students_count, :display_district, :display_school_type]
       )
+      # Add available degrees abbreviations
+      data['available_degrees'] = school.available_degrees.map(&:abbreviation)
+      data
     end
     @current_user_data = current_user&.as_json
   end

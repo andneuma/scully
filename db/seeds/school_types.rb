@@ -28,26 +28,26 @@ def create_school_types
       text: "Waldorf school following alternative pedagogical approach. Possible qualifications vary."
     },
     
-    # Vocational Schools
+    # Vocational Schools (OSZ - Oberstufenzentrum)
     {
       name: "Berufliches Gymnasium",
-      text: "Vocational upper secondary school leading to Abitur with vocational focus."
+      text: "Vocational upper secondary school leading to Abitur with vocational focus. Part of OSZ (Oberstufenzentrum)."
     },
     {
       name: "Berufsoberschule",
-      text: "Vocational upper secondary school for students with completed vocational training."
+      text: "Vocational upper secondary school for students with completed vocational training. Leads to Abitur or Fachhochschulreife. Part of OSZ."
     },
     {
       name: "Fachoberschule",
-      text: "Technical upper secondary school leading to Fachhochschulreife."
+      text: "Technical upper secondary school leading to Fachhochschulreife or MSA. Part of OSZ."
     },
     {
       name: "Berufsschule",
-      text: "Vocational school providing dual education (school + apprenticeship). Includes schools with special educational support."
+      text: "Vocational school providing dual education (school + apprenticeship). Can lead to BBR, EBBR, or MSA. Part of OSZ."
     },
     {
       name: "Berufsfachschule",
-      text: "Full-time vocational school. Consolidated from Berufsfachschule and Wirtschafts- u. Verwaltungsschule."
+      text: "Full-time vocational school offering BBR, EBBR, MSA, or Fachhochschulreife. Part of OSZ. Consolidated from Berufsfachschule and Wirtschafts- u. Verwaltungsschule."
     },
     {
       name: "Fachschule",

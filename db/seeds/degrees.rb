@@ -52,20 +52,21 @@ def create_degrees
     end
   end
 
-  # Mapping of school types to degrees (based on Berlin school system)
+  # Mapping of school types to degrees (based on Berlin school system graphic)
+  # Source: https://www.berlin.de/sen/bildung/schule/bildungswege/berliner-schulsystem/
   school_type_degrees_mapping = {
-    "Grundschule" => [],
-    "Gymnasium" => ["Abitur", "MSA", "EBBR"],
-    "Integrierte Sekundarschule (ISS)" => ["Abitur", "MSA", "EBBR", "BBR"],
-    "Gemeinschaftsschule" => ["Abitur", "MSA", "EBBR", "BBR"],
-    "Förderschule" => ["MSA", "EBBR", "BBR", "BOA"],
-    "Berufliches Gymnasium" => ["Abitur"],
-    "Berufsoberschule" => ["Abitur"],
-    "Fachoberschule" => ["Fachhochschulreife"],
-    "Berufsschule" => ["BBR", "EBBR", "MSA"],
-    "Berufsfachschule" => ["BBR", "EBBR", "MSA"],
-    "Fachschule" => [],
-    "Freie Waldorfschule" => ["Abitur", "MSA"]
+    "Grundschule" => [],  # Transition school, no final qualifications
+    "Gymnasium" => ["Abitur", "MSA"],  # MSA after grade 10, Abitur after grade 12
+    "Integrierte Sekundarschule (ISS)" => ["Abitur", "MSA", "EBBR", "BBR"],  # All levels, Abitur after grade 13
+    "Gemeinschaftsschule" => ["Abitur", "MSA", "EBBR", "BBR"],  # All levels, Abitur after grade 13
+    "Förderschule" => ["MSA", "EBBR", "BBR", "BOA"],  # Special education: all levels including BOA
+    "Berufliches Gymnasium" => ["Abitur"],  # OSZ upper level: Abitur only (grades 11-13)
+    "Berufsoberschule" => ["Abitur", "Fachhochschulreife"],  # OSZ: for students with completed vocational training
+    "Fachoberschule" => ["Fachhochschulreife"],  # OSZ: Fachhochschulreife (not MSA - that's grade 10)
+    "Berufsschule" => ["BBR", "EBBR", "MSA"],  # OSZ: dual education, various levels
+    "Berufsfachschule" => ["BBR", "EBBR", "MSA", "Fachhochschulreife"],  # OSZ: full-time vocational
+    "Fachschule" => [],  # OSZ: continuing education, no general school degrees
+    "Freie Waldorfschule" => ["Abitur", "MSA"]  # Alternative pedagogy, Abitur and MSA possible
   }
 
   puts "\nMapping degrees to school types..."
@@ -107,5 +108,3 @@ def create_degrees
   puts "Total degrees: #{Degree.count}"
   puts "Total mappings: #{SchoolTypeDegree.count}"
 end
-
-create_degrees

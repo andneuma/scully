@@ -72,6 +72,7 @@
               %th= t('schools.table.students')
               %th= t('schools.table.district')
               %th= t('schools.table.type')
+              %th= t('schools.table.degrees')
               %th= t('schools.table.federal')
           %tbody
             - if @schools.any?
@@ -84,13 +85,18 @@
                   %td
                     %span.badge.bg-powder-blue= school.display_school_type
                   %td
+                    - if school.available_degrees.any?
+                      = school.available_degrees.map(&:abbreviation).join(', ')
+                    - else
+                      %span.text-muted= t('schools.table.no_degrees')
+                  %td
                     - if school.federal
                       = t('schools.filter.federal_options.state')
                     - else
                       = t('schools.filter.federal_options.private')
             - else
               %tr
-                %td.text-center{colspan: 5}
+                %td.text-center{colspan: 6}
                   .py-4
                     %p.text-muted= t('schools.no_results.title')
       

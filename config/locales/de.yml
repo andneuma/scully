@@ -59,9 +59,11 @@ de:
       students: "Schüler*innen"
       district: "Bezirk"
       type: "Schultyp"
+      degrees: "Abschlüsse"
       federal: "Trägerschaft"
       not_available: "Nicht angegeben"
       unknown: "Unbekannt"
+      no_degrees: "Keine"
     student_stats:
       by_grade: "Schüler*innenzahlen nach Jahrgang"
       students: "Schüler*innen"

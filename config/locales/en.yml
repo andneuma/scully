@@ -54,9 +54,11 @@ en:
       students: "Students"
       district: "District"
       type: "School Type"
+      degrees: "Degrees"
       federal: "Ownership"
       not_available: "Not available"
       unknown: "Unknown"
+      no_degrees: "None"
     student_stats:
       by_grade: "Student Numbers by Grade"
       students: "Students"

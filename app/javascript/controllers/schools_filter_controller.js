@@ -167,7 +167,7 @@ export default class extends Controller {
   renderNoResults() {
     return `
       <tr>
-        <td class="text-center" colspan="5">
+        <td class="text-center" colspan="6">
           <div class="py-4">
             <p class="text-muted mb-3">Keine Schulen gefunden</p>
             <a href="${this.baseUrlValue}" class="btn btn-outline-primary btn-sm">Filter zurücksetzen</a>
@@ -198,6 +198,9 @@ export default class extends Controller {
   renderTableRows(schools) {
     return schools.map(school => {
       const federalText = school.federal ? 'Staatlich' : 'Privat'
+      const degrees = school.available_degrees && school.available_degrees.length > 0
+        ? school.available_degrees.join(', ')
+        : '<span class="text-muted">Keine</span>'
       
       return `
         <tr>
@@ -211,6 +214,7 @@ export default class extends Controller {
           <td>
             <span class="badge bg-powder-blue">${school.display_school_type}</span>
           </td>
+          <td>${degrees}</td>
           <td>${federalText}</td>
         </tr>
       `
