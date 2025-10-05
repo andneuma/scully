@@ -5,6 +5,23 @@ RSpec.describe School, type: :model do
     it { should have_many(:matches).dependent(:destroy) }
     it { should have_many(:subscriptions).dependent(:destroy) }
     it { should have_many(:users).through(:subscriptions) }
+    
+    it 'can access degrees through school_type' do
+      school_type = create(:school_type)
+      degree1 = create(:degree, abbreviation: 'Abitur')
+      degree2 = create(:degree, abbreviation: 'MSA')
+      school_type.degrees << [degree1, degree2]
+      
+      school = create(:school, school_type: school_type)
+      
+      expect(school.available_degrees).to include(degree1, degree2)
+      expect(school.available_degrees.count).to eq(2)
+    end
+    
+    it 'returns empty array when school has no school_type' do
+      school = create(:school, school_type: nil)
+      expect(school.available_degrees).to eq([])
+    end
   end
 
   describe 'validations' do

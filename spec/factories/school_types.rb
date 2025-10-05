@@ -1,6 +1,6 @@
 FactoryBot.define do
   factory :school_type do
-    name { "MyString" }
-    text { "MyText" }
+    sequence(:name) { |n| "School Type #{n}" }
+    text { "Academic secondary school" }
   end
 end

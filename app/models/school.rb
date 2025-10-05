@@ -85,6 +85,11 @@ class School < ApplicationRecord
     self.tags = tag_objects
   end
 
+  # Access degrees through school_type
+  def available_degrees
+    school_type&.degrees || []
+  end
+  
   # Display methods for presentation
   def display_students_count
     if students_count.present? && students_count > 0

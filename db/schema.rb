@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_10_04_071840) do
+ActiveRecord::Schema[8.0].define(version: 2025_10_05_135134) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -76,6 +76,14 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_04_071840) do
     t.index ["user_id"], name: "index_comments_on_user_id"
   end
 
+  create_table "degrees", force: :cascade do |t|
+    t.string "abbreviation", null: false
+    t.string "name", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["abbreviation"], name: "index_degrees_on_abbreviation", unique: true
+  end
+
   create_table "matches", force: :cascade do |t|
     t.integer "school_id", null: false
     t.string "phrase"
@@ -95,6 +103,16 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_04_071840) do
     t.index ["school_id", "tag_id"], name: "index_school_tags_on_school_id_and_tag_id", unique: true
     t.index ["school_id"], name: "index_school_tags_on_school_id"
     t.index ["tag_id"], name: "index_school_tags_on_tag_id"
+  end
+
+  create_table "school_type_degrees", force: :cascade do |t|
+    t.bigint "school_type_id", null: false
+    t.bigint "degree_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["degree_id"], name: "index_school_type_degrees_on_degree_id"
+    t.index ["school_type_id", "degree_id"], name: "index_school_type_degrees_on_school_type_id_and_degree_id", unique: true
+    t.index ["school_type_id"], name: "index_school_type_degrees_on_school_type_id"
   end
 
   create_table "school_types", force: :cascade do |t|
@@ -164,6 +182,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_04_071840) do
   add_foreign_key "matches", "schools"
   add_foreign_key "school_tags", "schools"
   add_foreign_key "school_tags", "tags"
+  add_foreign_key "school_type_degrees", "degrees"
+  add_foreign_key "school_type_degrees", "school_types"
   add_foreign_key "schools", "school_types"
   add_foreign_key "subscriptions", "schools"
   add_foreign_key "subscriptions", "users"
