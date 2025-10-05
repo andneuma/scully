@@ -30,10 +30,10 @@ RSpec.describe School, type: :model do
 
     describe '#current_demand' do
       it 'returns most recent demand statistic' do
-        allow(DemandStatistic).to receive(:current_school_year).and_return('2025/26')
+        allow(DemandStatistic).to receive(:current_school_year).and_return('25/26')
         
         create(:demand_statistic, school: school, school_year: '2024/25')
-        current = create(:demand_statistic, school: school, school_year: '2025/26')
+        current = create(:demand_statistic, school: school, school_year: '25/26')
         
         expect(school.current_demand).to eq(current)
       end

@@ -16,7 +16,7 @@ RSpec.describe DemandStatistic, type: :model do
       let(:school) { create(:school) }
 
       it 'accepts valid format YYYY/YY' do
-        statistic = build(:demand_statistic, school: school, school_year: '2025/26')
+        statistic = build(:demand_statistic, school: school, school_year: '25/26')
         expect(statistic).to be_valid
       end
 
@@ -97,16 +97,16 @@ RSpec.describe DemandStatistic, type: :model do
     describe 'uniqueness validation' do
       it 'validates uniqueness of school_id scoped to school_year' do
         school = create(:school)
-        create(:demand_statistic, school: school, school_year: '2025/26')
+        create(:demand_statistic, school: school, school_year: '25/26')
         
-        duplicate = build(:demand_statistic, school: school, school_year: '2025/26')
+        duplicate = build(:demand_statistic, school: school, school_year: '25/26')
         expect(duplicate).not_to be_valid
         expect(duplicate.errors[:school_id]).to include('has already been taken')
       end
 
       it 'allows same school with different school_year' do
         school = create(:school)
-        create(:demand_statistic, school: school, school_year: '2025/26')
+        create(:demand_statistic, school: school, school_year: '25/26')
         
         different_year = build(:demand_statistic, school: school, school_year: '2024/25')
         expect(different_year).to be_valid
@@ -115,9 +115,9 @@ RSpec.describe DemandStatistic, type: :model do
       it 'allows different schools with same school_year' do
         school1 = create(:school)
         school2 = create(:school)
-        create(:demand_statistic, school: school1, school_year: '2025/26')
+        create(:demand_statistic, school: school1, school_year: '25/26')
         
-        different_school = build(:demand_statistic, school: school2, school_year: '2025/26')
+        different_school = build(:demand_statistic, school: school2, school_year: '25/26')
         expect(different_school).to be_valid
       end
     end
@@ -185,13 +185,13 @@ RSpec.describe DemandStatistic, type: :model do
   describe 'scopes' do
     let!(:school1) { create(:school) }
     let!(:school2) { create(:school) }
-    let!(:stat_2025) { create(:demand_statistic, school: school1, school_year: '2025/26', available_spots: 100, first_choices: 200) }
+    let!(:stat_2025) { create(:demand_statistic, school: school1, school_year: '25/26', available_spots: 100, first_choices: 200) }
     let!(:stat_2024) { create(:demand_statistic, school: school1, school_year: '2024/25', available_spots: 100, first_choices: 80) }
-    let!(:stat_2025_school2) { create(:demand_statistic, school: school2, school_year: '2025/26', available_spots: 150, first_choices: 100) }
+    let!(:stat_2025_school2) { create(:demand_statistic, school: school2, school_year: '25/26', available_spots: 150, first_choices: 100) }
 
     describe '.for_year' do
       it 'returns statistics for specific year' do
-        results = DemandStatistic.for_year('2025/26')
+        results = DemandStatistic.for_year('25/26')
         expect(results).to include(stat_2025, stat_2025_school2)
         expect(results).not_to include(stat_2024)
       end
@@ -204,7 +204,7 @@ RSpec.describe DemandStatistic, type: :model do
 
     describe '.recent' do
       it 'returns statistics for current school year' do
-        allow(DemandStatistic).to receive(:current_school_year).and_return('2025/26')
+        allow(DemandStatistic).to receive(:current_school_year).and_return('25/26')
         
         results = DemandStatistic.recent
         expect(results).to include(stat_2025, stat_2025_school2)
@@ -224,7 +224,7 @@ RSpec.describe DemandStatistic, type: :model do
   describe '.current_school_year' do
     it 'returns current year when after August' do
       travel_to Date.new(2025, 9, 1) do
-        expect(DemandStatistic.current_school_year).to eq('2025/26')
+        expect(DemandStatistic.current_school_year).to eq('25/26')
       end
     end
 
@@ -236,13 +236,13 @@ RSpec.describe DemandStatistic, type: :model do
 
     it 'returns current year when in August' do
       travel_to Date.new(2025, 8, 1) do
-        expect(DemandStatistic.current_school_year).to eq('2025/26')
+        expect(DemandStatistic.current_school_year).to eq('25/26')
       end
     end
 
     it 'handles year transition correctly' do
       travel_to Date.new(2026, 1, 15) do
-        expect(DemandStatistic.current_school_year).to eq('2025/26')
+        expect(DemandStatistic.current_school_year).to eq('25/26')
       end
     end
   end

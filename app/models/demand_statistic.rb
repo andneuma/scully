@@ -2,7 +2,7 @@ class DemandStatistic < ApplicationRecord
   belongs_to :school
   
   validates :school_id, presence: true
-  validates :school_year, presence: true, format: { with: /\A\d{4}\/\d{2}\z/, message: "must be in format YYYY/YY" }
+  validates :school_year, presence: true, format: { with: /\A\d{2}\/\d{2}\z/, message: "must be in format YY/YY" }
   validates :available_spots, numericality: { only_integer: true, greater_than_or_equal_to: 0 }, allow_nil: true
   validates :first_choices, numericality: { only_integer: true, greater_than_or_equal_to: 0 }, allow_nil: true
   
@@ -32,12 +32,12 @@ class DemandStatistic < ApplicationRecord
   
   # Helper to get current school year string
   # School year starts in August, so:
-  # - Jan-Jul 2025 -> "2024/25"
-  # - Aug-Dec 2025 -> "2025/26"
-  # @return [String] school year in format "YYYY/YY"
+  # - Jan-Jul 2025 -> "24/25"
+  # - Aug-Dec 2025 -> "25/26"
+  # @return [String] school year in format "YY/YY"
   def self.current_school_year
     now = Date.today
     year = now.month >= 8 ? now.year : now.year - 1
-    "#{year}/#{(year + 1).to_s[2..3]}"
+    "#{year.to_s[2..3]}/#{(year + 1).to_s[2..3]}"
   end
 end

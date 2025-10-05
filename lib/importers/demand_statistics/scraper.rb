@@ -102,8 +102,15 @@ module Importers
     return nil unless header_text
     
     # Extract year from text like "Nachfrage und angebotene Plätze für das Schuljahr 2025/26"
-    match = header_text.match(/(\d{4}\/\d{2})/)
-    match ? match[1] : nil
+    # Convert to short format "25/26"
+    match = header_text.match(/(\d{4})\/(\d{2})/)
+    if match
+      "#{match[1][2..3]}/#{match[2]}"
+    else
+      # Also try to match short format directly
+      match = header_text.match(/(\d{2}\/\d{2})/)
+      match ? match[1] : nil
+    end
   end
   
   def process_row(row, source, school_year, row_number)

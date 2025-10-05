@@ -1,7 +1,7 @@
 FactoryBot.define do
   factory :demand_statistic do
     association :school
-    school_year { '2025/26' }
+    school_year { '25/26' }
     available_spots { 130 }
     first_choices { 200 }
     data_updated_at { Date.today }
@@ -22,7 +22,7 @@ FactoryBot.define do
     end
 
     trait :previous_year do
-      school_year { '2024/25' }
+      school_year { '24/25' }
     end
   end
 end
