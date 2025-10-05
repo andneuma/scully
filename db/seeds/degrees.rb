@@ -1,20 +1,12 @@
 # Degrees/Qualifications (Abschlüsse) seed data
-# This will be implemented in the next phase
-# 
-# TODO: Create Degree model and migration
-# TODO: Create SchoolTypeDegree join table (many-to-many relationship)
-# 
-# Planned structure:
-# - Degree: id, name, abbreviation, description
-# - SchoolTypeDegree: school_type_id, degree_id
-#
-# This will allow:
-# - Filtering schools by achievable degrees
-# - Displaying which degrees can be obtained at each school
-# - Searching for schools that offer specific qualifications
+# Based on Berlin school system structure from TODOS.md
 
 def create_degrees
-  degrees = [
+  puts "Creating degrees and mapping to school types..."
+  puts "=" * 50
+  
+  # Create degrees with descriptions
+  degrees_data = [
     {
       abbreviation: "Abitur",
       name: "Allgemeine Hochschulreife",
@@ -47,8 +39,21 @@ def create_degrees
     }
   ]
 
-  # Mapping of school types to degrees (based on TODOS.md)
-  school_type_degrees = {
+  degrees_data.each do |degree_attrs|
+    degree = Degree.find_or_create_by(abbreviation: degree_attrs[:abbreviation]) do |d|
+      d.name = degree_attrs[:name]
+      d.description = degree_attrs[:description]
+    end
+    
+    if degree.previously_new_record?
+      puts "✓ Created degree: #{degree.abbreviation} (#{degree.name})"
+    else
+      puts "→ Exists: #{degree.abbreviation}"
+    end
+  end
+
+  # Mapping of school types to degrees (based on Berlin school system)
+  school_type_degrees_mapping = {
     "Grundschule" => [],
     "Gymnasium" => ["Abitur", "MSA", "EBBR"],
     "Integrierte Sekundarschule (ISS)" => ["Abitur", "MSA", "EBBR", "BBR"],
@@ -63,34 +68,44 @@ def create_degrees
     "Freie Waldorfschule" => ["Abitur", "MSA"]
   }
 
-  puts "Degrees seed data prepared (not yet implemented)"
-  puts "Run this after creating Degree model and SchoolTypeDegree join table"
+  puts "\nMapping degrees to school types..."
+  puts "-" * 50
   
-  # Uncomment when models are ready:
-  # degrees.each do |degree_attrs|
-  #   degree = Degree.find_or_create_by(abbreviation: degree_attrs[:abbreviation]) do |d|
-  #     d.name = degree_attrs[:name]
-  #     d.description = degree_attrs[:description]
-  #   end
-  #   puts "✓ Degree: #{degree.abbreviation}"
-  # end
-  #
-  # school_type_degrees.each do |school_type_name, degree_abbrevs|
-  #   school_type = SchoolType.find_by(name: school_type_name)
-  #   next unless school_type
-  #   
-  #   degree_abbrevs.each do |abbrev|
-  #     degree = Degree.find_by(abbreviation: abbrev)
-  #     next unless degree
-  #     
-  #     SchoolTypeDegree.find_or_create_by(
-  #       school_type: school_type,
-  #       degree: degree
-  #     )
-  #   end
-  #   puts "✓ Mapped degrees for: #{school_type_name}"
-  # end
+  school_type_degrees_mapping.each do |school_type_name, degree_abbrevs|
+    school_type = SchoolType.find_by(name: school_type_name)
+    
+    unless school_type
+      puts "⚠ School type not found: #{school_type_name}"
+      next
+    end
+    
+    if degree_abbrevs.empty?
+      puts "→ #{school_type_name}: No degrees (transition school)"
+      next
+    end
+    
+    degree_abbrevs.each do |abbrev|
+      degree = Degree.find_by(abbreviation: abbrev)
+      
+      unless degree
+        puts "⚠ Degree not found: #{abbrev}"
+        next
+      end
+      
+      school_type_degree = SchoolTypeDegree.find_or_create_by(
+        school_type: school_type,
+        degree: degree
+      )
+      
+      if school_type_degree.previously_new_record?
+        puts "✓ Mapped: #{school_type_name} → #{abbrev}"
+      end
+    end
+  end
+  
+  puts "=" * 50
+  puts "Total degrees: #{Degree.count}"
+  puts "Total mappings: #{SchoolTypeDegree.count}"
 end
 
-# Don't call this yet - models need to be created first
-# create_degrees
+create_degrees
