@@ -37,7 +37,6 @@
   => Rename: Gymnasien = Gymnasium
   => Rename: Integrierte Sekundarschule => Integrierte Sekundarschule (ISS)
   => Förderschulen zusammenführen (Lernen, geistige Entwicklung, Übrige): Förderschulen
-  => Berufsschule mit sonderpäd. Aufgaben?
   => Wirtschafts- u. Verwaltungsschule => include in Berufsfachschule
   => Remove Kosmetikschule
   => Remove Sonstige Ergänzungsschule
@@ -47,6 +46,7 @@
   => Remove Künstlerische Schule
   => Remove Ausländische Schule
   => Remove Sprachenschule
+  => How to deal with Berufsschule mit sonderpäd. Aufgaben? => Include in Berufsschule
 
 
 - [ ] Add Abschlüsse!

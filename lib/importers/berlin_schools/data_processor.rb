@@ -1,3 +1,5 @@
+require_relative 'school_type_mapper'
+
 module Importers
   module BerlinSchools
     class DataProcessor
@@ -5,9 +7,19 @@ module Importers
         @schools_created = 0
         @schools_updated = 0
         @errors = []
+        @skipped_school_types = 0
       end
       
       def process_school(name, data, csv_row)
+        # Check if school type should be imported
+        if data[:school_type_data].present?
+          scraped_type = data[:school_type_data][:name]
+          unless SchoolTypeMapper.should_import?(scraped_type)
+            @skipped_school_types += 1
+            return :skipped
+          end
+        end
+        
         school = School.find_or_initialize_by(name: name)
         
         # Parse address components
@@ -16,7 +28,7 @@ module Importers
         # Build full address for geocoding
         full_address = "#{data[:street]}, #{address_parts[:postal_code]} #{address_parts[:city]}, Deutschland"
         
-        # Handle school type
+        # Handle school type (with mapping)
         school_type = find_or_create_school_type(data[:school_type_data])
         
         school.assign_attributes(
@@ -54,6 +66,7 @@ module Importers
         {
           created: @schools_created,
           updated: @schools_updated,
+          skipped_school_types: @skipped_school_types,
           errors: @errors
         }
       end
@@ -80,18 +93,28 @@ module Importers
       def find_or_create_school_type(school_type_data)
         return nil if school_type_data.blank?
         
-        # Find existing school type by name
-        school_type = SchoolType.find_by(name: school_type_data[:name])
+        # Map the scraped school type to consolidated type
+        scraped_type = school_type_data[:name]
+        consolidated_type = SchoolTypeMapper.map(scraped_type)
+        
+        return nil if consolidated_type.nil?
+        
+        # Find existing school type by consolidated name
+        school_type = SchoolType.find_by(name: consolidated_type)
         
         if school_type
-          puts "Using existing school type: '#{school_type.name}'"
+          if scraped_type != consolidated_type
+            puts "Mapping '#{scraped_type}' → '#{consolidated_type}'"
+          else
+            puts "Using existing school type: '#{school_type.name}'"
+          end
         else
-          # Create new school type
+          # Create new school type with consolidated name
           school_type = SchoolType.create!(
-            name: school_type_data[:name],
+            name: consolidated_type,
             text: "Imported from berlin.de"
           )
-          puts "Created new school type: '#{school_type.name}'"
+          puts "Created new school type: '#{consolidated_type}'"
         end
         
         school_type

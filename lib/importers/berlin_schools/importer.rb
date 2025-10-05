@@ -73,8 +73,12 @@ module Importers
             
             begin
               school_data = @scraper.scrape_school_data(row['link'])
-              @data_processor.process_school(school_name, school_data, row)
-              puts "✓"
+              result = @data_processor.process_school(school_name, school_data, row)
+              if result == :skipped
+                # Already logged by SchoolTypeMapper
+              else
+                puts "✓"
+              end
               sleep(0.5) # Rate limiting protection
             rescue => e
               puts "✗ (#{e.message})"
@@ -110,9 +114,13 @@ module Importers
             
             begin
               school_data = @scraper.scrape_school_data(row['link'])
-              @data_processor.process_school(school_name, school_data, row)
-              puts "✓"
-              processed_count += 1
+              result = @data_processor.process_school(school_name, school_data, row)
+              if result == :skipped
+                # Already logged by SchoolTypeMapper
+              else
+                puts "✓"
+                processed_count += 1
+              end
               sleep(0.5) # Rate limiting protection
             rescue => e
               puts "✗ (#{e.message})"
@@ -133,7 +141,8 @@ module Importers
         puts "Import Summary:"
         puts "Created: #{stats[:created]}"
         puts "Updated: #{stats[:updated]}"
-        puts "Skipped: #{@skipped_count}"
+        puts "Skipped (existing): #{@skipped_count}"
+        puts "Skipped (school type): #{stats[:skipped_school_types]}"
         puts "Errors: #{stats[:errors].count}"
         
         if stats[:errors].any?
