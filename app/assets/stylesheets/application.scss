@@ -561,3 +561,46 @@ body {
   }
 }
 
+// Expandable table rows
+.expandable-row {
+  transition: background-color 0.2s ease;
+  
+  &:hover {
+    background-color: rgba(0, 0, 0, 0.02);
+  }
+  
+  .expand-icon {
+    transition: transform 0.2s ease;
+    font-size: 0.875rem;
+  }
+  
+  &:not(.collapsed) .expand-icon {
+    transform: rotate(90deg);
+  }
+}
+
+// School details expanded content
+.table tbody tr.collapse {
+  td {
+    padding: 0;
+    border: none;
+  }
+  
+  .bg-light {
+    background-color: #f8f9fa !important;
+    border-left: 3px solid $powder-blue;
+  }
+  
+  dl {
+    font-size: 0.9rem;
+    
+    dt {
+      font-weight: 500;
+    }
+    
+    dd {
+      margin-bottom: 0.5rem;
+    }
+  }
+}
+

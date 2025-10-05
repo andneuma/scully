@@ -68,6 +68,7 @@
         %table.table.table-hover{data: {target: "schools-filter.results"}}
           %thead.table-dark
             %tr
+              %th{style: "width: 30px;"}
               %th= t('schools.table.name')
               %th= t('schools.table.students')
               %th= t('schools.table.district')
@@ -77,9 +78,11 @@
           %tbody
             - if @schools.any?
               - @schools.each do |school|
-                %tr
+                %tr.expandable-row{data: {bs_toggle: "collapse", bs_target: "#school-details-#{school.id}"}, style: "cursor: pointer;"}
                   %td
-                    = link_to school.name, school_path(school), class: "text-decoration-none"
+                    %i.fas.fa-chevron-right.text-muted.expand-icon
+                  %td
+                    = link_to school.name, school_path(school), class: "text-decoration-none", onclick: "event.stopPropagation();"
                   %td= school.display_students_count
                   %td= school.display_district
                   %td
@@ -94,9 +97,62 @@
                       = t('schools.filter.federal_options.state')
                     - else
                       = t('schools.filter.federal_options.private')
+                %tr.collapse{id: "school-details-#{school.id}"}
+                  %td{colspan: 7}
+                    .p-3.bg-light.rounded
+                      .row
+                        .col-md-6
+                          %h6.mb-3
+                            %i.fas.fa-info-circle.me-2
+                            Kontakt
+                          %dl.row.mb-0
+                            %dt.col-sm-4.text-muted Adresse:
+                            %dd.col-sm-8= school.address
+                            - if school.telephone.present?
+                              %dt.col-sm-4.text-muted Telefon:
+                              %dd.col-sm-8= school.telephone
+                            - if school.email.present?
+                              %dt.col-sm-4.text-muted E-Mail:
+                              %dd.col-sm-8
+                                = mail_to school.email, school.email, class: "text-decoration-none"
+                            - if school.website.present?
+                              %dt.col-sm-4.text-muted Website:
+                              %dd.col-sm-8
+                                = link_to school.website, school.website, target: "_blank", class: "text-decoration-none"
+                        .col-md-6
+                          %h6.mb-3
+                            %i.fas.fa-chart-line.me-2
+                            Details
+                          %dl.row.mb-0
+                            %dt.col-sm-4.text-muted Schultyp:
+                            %dd.col-sm-8
+                              %span.badge.bg-powder-blue= school.display_school_type
+                            %dt.col-sm-4.text-muted Abschlüsse:
+                            %dd.col-sm-8
+                              - if school.available_degrees.any?
+                                = school.available_degrees.map(&:abbreviation).join(', ')
+                              - else
+                                %span.text-muted= t('schools.table.no_degrees')
+                            %dt.col-sm-4.text-muted Trägerschaft:
+                            %dd.col-sm-8
+                              - if school.federal
+                                = t('schools.filter.federal_options.state')
+                              - else
+                                = t('schools.filter.federal_options.private')
+                            - if school.has_demand_data?
+                              - demand = school.current_demand
+                              %dt.col-sm-4.text-muted Nachfrage:
+                              %dd.col-sm-8
+                                - if demand.demand_ratio
+                                  %span{class: demand.oversubscribed? ? 'text-danger fw-bold' : 'text-success'}
+                                    = "#{demand.demand_ratio}%"
+                                  %small.text-muted
+                                    = "(#{demand.first_choices} / #{demand.available_spots})"
+                                - else
+                                  %span.text-muted= t('schools.table.not_available')
             - else
               %tr
-                %td.text-center{colspan: 6}
+                %td.text-center{colspan: 7}
                   .py-4
                     %p.text-muted= t('schools.no_results.title')
       

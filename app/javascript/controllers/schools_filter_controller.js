@@ -167,7 +167,7 @@ export default class extends Controller {
   renderNoResults() {
     return `
       <tr>
-        <td class="text-center" colspan="6">
+        <td class="text-center" colspan="7">
           <div class="py-4">
             <p class="text-muted mb-3">Keine Schulen gefunden</p>
             <a href="${this.baseUrlValue}" class="btn btn-outline-primary btn-sm">Filter zurücksetzen</a>
@@ -202,10 +202,29 @@ export default class extends Controller {
         ? school.available_degrees.join(', ')
         : '<span class="text-muted">Keine</span>'
       
+      // Build demand statistics row if available
+      let demandRow = ''
+      if (school.has_demand_data && school.current_demand) {
+        const demand = school.current_demand
+        const demandClass = demand.oversubscribed ? 'text-danger fw-bold' : 'text-success'
+        const demandRatio = demand.demand_ratio ? `${demand.demand_ratio}%` : 'N/A'
+        const demandDetails = demand.demand_ratio ? `(${demand.first_choices} / ${demand.available_spots})` : ''
+        demandRow = `
+          <dt class="col-sm-4 text-muted">Nachfrage:</dt>
+          <dd class="col-sm-8">
+            <span class="${demandClass}">${demandRatio}</span>
+            <small class="text-muted">${demandDetails}</small>
+          </dd>
+        `
+      }
+      
       return `
-        <tr>
+        <tr class="expandable-row" data-bs-toggle="collapse" data-bs-target="#school-details-${school.id}" style="cursor: pointer;">
           <td>
-            <a href="/schools/${school.id}" class="text-decoration-none">
+            <i class="fas fa-chevron-right text-muted expand-icon"></i>
+          </td>
+          <td>
+            <a href="/schools/${school.id}" class="text-decoration-none" onclick="event.stopPropagation();">
               ${school.name}
             </a>
           </td>
@@ -216,6 +235,57 @@ export default class extends Controller {
           </td>
           <td>${degrees}</td>
           <td>${federalText}</td>
+        </tr>
+        <tr class="collapse" id="school-details-${school.id}">
+          <td colspan="7">
+            <div class="p-3 bg-light rounded">
+              <div class="row">
+                <div class="col-md-6">
+                  <h6 class="mb-3">
+                    <i class="fas fa-info-circle me-2"></i>
+                    Kontakt
+                  </h6>
+                  <dl class="row mb-0">
+                    <dt class="col-sm-4 text-muted">Adresse:</dt>
+                    <dd class="col-sm-8">${school.address || 'N/A'}</dd>
+                    ${school.telephone ? `
+                      <dt class="col-sm-4 text-muted">Telefon:</dt>
+                      <dd class="col-sm-8">${school.telephone}</dd>
+                    ` : ''}
+                    ${school.email ? `
+                      <dt class="col-sm-4 text-muted">E-Mail:</dt>
+                      <dd class="col-sm-8">
+                        <a href="mailto:${school.email}" class="text-decoration-none">${school.email}</a>
+                      </dd>
+                    ` : ''}
+                    ${school.website ? `
+                      <dt class="col-sm-4 text-muted">Website:</dt>
+                      <dd class="col-sm-8">
+                        <a href="${school.website}" target="_blank" class="text-decoration-none">${school.website}</a>
+                      </dd>
+                    ` : ''}
+                  </dl>
+                </div>
+                <div class="col-md-6">
+                  <h6 class="mb-3">
+                    <i class="fas fa-chart-line me-2"></i>
+                    Details
+                  </h6>
+                  <dl class="row mb-0">
+                    <dt class="col-sm-4 text-muted">Schultyp:</dt>
+                    <dd class="col-sm-8">
+                      <span class="badge bg-powder-blue">${school.display_school_type}</span>
+                    </dd>
+                    <dt class="col-sm-4 text-muted">Abschlüsse:</dt>
+                    <dd class="col-sm-8">${degrees}</dd>
+                    <dt class="col-sm-4 text-muted">Trägerschaft:</dt>
+                    <dd class="col-sm-8">${federalText}</dd>
+                    ${demandRow}
+                  </dl>
+                </div>
+              </div>
+            </div>
+          </td>
         </tr>
       `
     }).join('')
