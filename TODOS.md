@@ -41,6 +41,10 @@
 ### Session features
 - [ ] Store filtering information in session cookie
 
+### Scraping date information in views
+- [ ] Should inform users when last updates happened
+- [ ] Should inform users about last scaper update (detail view)
+
 ### Reduce school types
 - [x] Aggregate Schultypen
   => Rename: Gymnasien = Gymnasium
