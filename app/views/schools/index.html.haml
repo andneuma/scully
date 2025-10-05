@@ -1,4 +1,4 @@
-.container-fluid{data: {controller: "schools-filter", schools: @schools_data, current_user: @current_user_data, base_url: schools_path}}
+.container-fluid{"data-controller" => "schools-filter", "data-schools-filter-schools-value" => @schools_data.to_json, "data-schools-filter-current-user-value" => @current_user_data.to_json, "data-schools-filter-base-url-value" => schools_path}
   .row
     .col-lg-3
       .filter-sidebar.bg-light.p-3.rounded
@@ -39,8 +39,8 @@
               .filter-options
                 - [[t('schools.filter.federal_options.state'), 'state'], [t('schools.filter.federal_options.private'), 'private']].each do |label, value|
                   .form-check
-                    = form.check_box "federal_#{value}", { class: "form-check-input", checked: params["federal_#{value}"] == "1" }, "1", "0"
-                    = form.label "federal_#{value}", label, class: "form-check-label"
+                    = check_box_tag "federal_#{value}", "1", params["federal_#{value}"] == "1", class: "form-check-input"
+                    = label_tag "federal_#{value}", label, class: "form-check-label"
           
           - if logged_in?
             .filter-section.mb-4
@@ -72,6 +72,7 @@
               %th= t('schools.table.students')
               %th= t('schools.table.district')
               %th= t('schools.table.type')
+              %th= t('schools.table.federal')
           %tbody
             - if @schools.any?
               - @schools.each do |school|
@@ -82,9 +83,14 @@
                   %td= school.display_district
                   %td
                     %span.badge.bg-powder-blue= school.display_school_type
+                  %td
+                    - if school.federal
+                      = t('schools.filter.federal_options.state')
+                    - else
+                      = t('schools.filter.federal_options.private')
             - else
               %tr
-                %td.text-center{colspan: 4}
+                %td.text-center{colspan: 5}
                   .py-4
                     %p.text-muted= t('schools.no_results.title')
       

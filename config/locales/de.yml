@@ -59,6 +59,7 @@ de:
       students: "Schüler*innen"
       district: "Bezirk"
       type: "Schultyp"
+      federal: "Trägerschaft"
       not_available: "Nicht angegeben"
       unknown: "Unbekannt"
     student_stats:

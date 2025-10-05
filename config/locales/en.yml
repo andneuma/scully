@@ -54,6 +54,7 @@ en:
       students: "Students"
       district: "District"
       type: "School Type"
+      federal: "Ownership"
       not_available: "Not available"
       unknown: "Unknown"
     student_stats:

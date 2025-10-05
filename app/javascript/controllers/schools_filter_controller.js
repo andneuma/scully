@@ -9,10 +9,15 @@ export default class extends Controller {
   }
   
   connect() {
-    console.log("Schools filter controller connected!")
-    console.log("Schools data:", this.schoolsValue)
-    console.log("Current user:", this.currentUserValue)
+    alert("Stimulus connected!")
     this.initializeFilters()
+    
+    // Apply filters on page load if there are URL parameters
+    const urlParams = new URLSearchParams(window.location.search)
+    if (urlParams.toString()) {
+      alert("URL has params, applying filters")
+      this.applyFilters()
+    }
   }
   
   initializeFilters() {
@@ -51,7 +56,12 @@ export default class extends Controller {
   
   applyFilters() {
     const formData = new FormData(this.formTarget)
-    const filters = Object.fromEntries(formData.entries())
+    // Get all values (checkboxes send multiple values)
+    const filters = {}
+    for (const [key, value] of formData.entries()) {
+      filters[key] = value // Last value wins (matches Rails behavior)
+    }
+    console.log('FormData filters:', filters)
     
     // Update URL without page reload
     this.updateURL(filters)
@@ -65,12 +75,15 @@ export default class extends Controller {
   }
   
   filterSchools(filters) {
+    console.log('=== filterSchools called ===')
+    console.log('Filters:', filters)
     let schools = [...this.schoolsValue]
-    
+    console.log('Total schools:', schools.length)
+
     // Search filter (text input)
     if (filters.search) {
       const query = filters.search.toLowerCase()
-      schools = schools.filter(school => 
+      schools = schools.filter(school =>
         school.name.toLowerCase().includes(query)
       )
     }
@@ -100,18 +113,20 @@ export default class extends Controller {
     // Federal status filter (OR logic)
     const federalFilters = Object.keys(filters).filter(key => key.startsWith('federal_') && filters[key] === '1')
     if (federalFilters.length > 0) {
+      console.log('Federal filters active:', federalFilters)
+      const beforeCount = schools.length
       schools = schools.filter(school => {
         return federalFilters.some(filter => {
-          switch(filter) {
-            case 'federal_state':
-              return school.federal === true
-            case 'federal_private':
-              return school.federal === false
-            default:
-              return false
+          if (filter === 'federal_state') {
+            return school.federal === true
+          } else if (filter === 'federal_private') {
+            return school.federal === false
           }
+          return false
         })
       })
+      console.log(`Filtered ${beforeCount} -> ${schools.length} schools`)
+      console.log('Sample school federal values:', schools.slice(0, 3).map(s => s.federal))
     }
     
     // Favorites filter
@@ -152,7 +167,7 @@ export default class extends Controller {
   renderNoResults() {
     return `
       <tr>
-        <td class="text-center" colspan="4">
+        <td class="text-center" colspan="5">
           <div class="py-4">
             <p class="text-muted mb-3">Keine Schulen gefunden</p>
             <a href="${this.baseUrlValue}" class="btn btn-outline-primary btn-sm">Filter zurücksetzen</a>
@@ -182,6 +197,8 @@ export default class extends Controller {
   
   renderTableRows(schools) {
     return schools.map(school => {
+      const federalText = school.federal ? 'Staatlich' : 'Privat'
+      
       return `
         <tr>
           <td>
@@ -194,6 +211,7 @@ export default class extends Controller {
           <td>
             <span class="badge bg-powder-blue">${school.display_school_type}</span>
           </td>
+          <td>${federalText}</td>
         </tr>
       `
     }).join('')

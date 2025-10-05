@@ -48,7 +48,7 @@ class SchoolsController < ApplicationController
       federal_filters << false
     end
     
-    if federal_filters.any?
+    unless federal_filters.empty?
       @schools = @schools.where(federal: federal_filters)
     end
     
@@ -78,7 +78,7 @@ class SchoolsController < ApplicationController
     # Pass slim school data to Stimulus for client-side filtering
     @schools_data = all_schools.map do |school|
       school.as_json(
-        only: [:id, :name, :federal, :latitude, :longitude, :students_count, :open_school_date, :district],
+        only: [:id, :name, :federal, :latitude, :longitude, :students_count, :open_school_date, :district, :school_type_id],
         include: { 
           school_type: { only: [:id, :name] },
           subscriptions: { only: [:user_id] }
