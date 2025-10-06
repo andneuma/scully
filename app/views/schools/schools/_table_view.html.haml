@@ -17,7 +17,8 @@
               = link_to school.name, school_path(school), class: "text-decoration-none", target: "_blank"
             %td= school.display_district
             %td
-              %span.badge{style: "background-color: #{school.school_type&.color}; color: #{school.school_type&.text_color};"}= school.display_school_type
+              - if school.school_type.present?
+                %span.badge{style: "background-color: #{school.school_type.color}; color: #{school.school_type.text_color};"}= school.display_school_type
           %tr.collapse{id: "school-details-#{school.id}"}
             %td{colspan: 4}
               .p-3.bg-light.rounded
@@ -40,7 +41,8 @@
                           %span.text-muted= t('schools.table.not_available')
                     .mb-2
                       %span.text-muted.me-2 Schultyp:
-                      %span.badge{style: "background-color: #{school.school_type&.color}; color: #{school.school_type&.text_color};"}= school.display_school_type
+                      - if school.school_type.present?
+                        %span.badge{style: "background-color: #{school.school_type.color}; color: #{school.school_type.text_color};"}= school.display_school_type
                     .mb-2
                       %span.text-muted.me-2 Abschlüsse:
                       %span
