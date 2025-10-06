@@ -24,7 +24,7 @@ class SchoolsController < ApplicationController
     session[:school_filters] = @filters
     
     # Apply server-side filters from session
-    @schools = School.includes(:school_type, :subscriptions, :demand_statistics)
+    @schools = School.includes(:school_type, :subscriptions, :demand_statistics, :tags)
     
     # Search filter
     if @filters[:search].present?
@@ -43,10 +43,16 @@ class SchoolsController < ApplicationController
     
     # Federal status filter (array of booleans)
     if @filters[:federal].present?
-      federal_values = []
-      federal_values << true if @filters[:federal].include?('state')
-      federal_values << false if @filters[:federal].include?('private')
-      @schools = @schools.where(federal: federal_values) if federal_values.any?
+      if @filters[:federal].include?('state') && @filters[:federal].include?('private')
+        # Both selected - show all schools (no filter)
+        # Do nothing
+      elsif @filters[:federal].include?('state')
+        # Only state selected - show federal schools
+        @schools = @schools.where(federal: true)
+      elsif @filters[:federal].include?('private')
+        # Only private selected - show non-federal schools
+        @schools = @schools.where(federal: false)
+      end
     end
     
     # Subscribed only filter
