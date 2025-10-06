@@ -30,8 +30,23 @@ puts "\nSeed data created successfully!"
 puts "Sample login: test@example.com / password123"
 puts "Default login: user@test.com / secret123"
 
-# Import 10 random schools using Capybara
-Importers::BerlinSchools::Importer.new( random_mode: true, random_count: 10, use_capybara: true)
+# Import schools using existing importer
+# Check environment variables for import options
+count = ENV['IMPORT_COUNT']&.to_i
+quick_mode = ENV['QUICK_MODE'] == 'true'
+update_stats = ENV['UPDATE_STATS'] == 'true'
+
+# Use existing importer directly
+importer = Importers::BerlinSchools::Importer.new(
+  random_mode: count ? true : false,  # Use random mode only if count is specified
+  random_count: count || 10,          # Use count or default to 10
+  use_capybara: !quick_mode,          # Use Capybara unless quick mode
+  test_mode: quick_mode,              # Quick mode flag (fast HTTP)
+  skip_existing: !update_stats,       # Skip existing schools unless update_stats is true
+  update_stats: update_stats && !quick_mode  # Update stats only if not in quick mode
+)
+
+importer.import
 
 # Import demand statistics
 demand_scraper = Importers::DemandStatistics::Scraper.new

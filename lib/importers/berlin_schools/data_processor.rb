@@ -1,20 +1,21 @@
-require_relative 'school_type_mapper'
+# School type mapping is now handled by SchoolType model
 
 module Importers
   module BerlinSchools
     class DataProcessor
-      def initialize
+      def initialize(update_stats: false)
         @schools_created = 0
         @schools_updated = 0
         @errors = []
         @skipped_school_types = 0
+        @update_stats = update_stats
       end
       
       def process_school(name, data, csv_row)
         # Check if school type should be imported
         if data[:school_type_data].present?
           scraped_type = data[:school_type_data][:name]
-          unless SchoolTypeMapper.should_import?(scraped_type)
+          unless SchoolType.should_import?(scraped_type)
             @skipped_school_types += 1
             return :skipped
           end
@@ -31,7 +32,8 @@ module Importers
         # Handle school type (with mapping)
         school_type = find_or_create_school_type(data[:school_type_data])
         
-        school.assign_attributes(
+        # Base attributes (always updated)
+        base_attributes = {
           telephone: data[:telephone],
           email: data[:email],
           school_website: data[:school_website] || 'https://example.com', # Fallback for required field
@@ -42,13 +44,24 @@ module Importers
           country: 'Deutschland',
           address: full_address, # This will trigger geocoding
           information: data[:information],
+          school_type: school_type,
+          federal: data[:school_type_data]&.dig(:federal) || false
+        }
+        
+        # Stats attributes (only updated if update_stats is true or school is new)
+        stats_attributes = {
           students_count: data[:students_count],
           students_stats_data: data[:students_stats_data],
           teachers_count: data[:teachers_count],
-          teachers_stats_data: data[:teachers_stats_data],
-          school_type: school_type,
-          federal: data[:school_type_data]&.dig(:federal) || false
-        )
+          teachers_stats_data: data[:teachers_stats_data]
+        }
+        
+        # Combine attributes based on update_stats flag
+        if @update_stats || school.new_record?
+          school.assign_attributes(base_attributes.merge(stats_attributes))
+        else
+          school.assign_attributes(base_attributes)
+        end
         
         if school.new_record?
           school.save!(validate: false) # Skip validations for import
@@ -97,7 +110,7 @@ module Importers
         
         # Map the scraped school type to consolidated type
         scraped_type = school_type_data[:name]
-        consolidated_type = SchoolTypeMapper.map(scraped_type)
+        consolidated_type = SchoolType.map_school_type(scraped_type)
         
         return nil if consolidated_type.nil?
         

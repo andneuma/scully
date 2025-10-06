@@ -1,0 +1,65 @@
+#!/usr/bin/env ruby
+
+# Simple command line interface for importing schools
+# Usage: bin/import_schools [OPTIONS]
+
+# Load Rails environment
+require_relative '../config/environment'
+
+# Parse command line arguments
+count = nil
+quick_mode = false
+update_stats = false
+
+ARGV.each_with_index do |arg, index|
+  case arg
+  when '--quick', '-q'
+    quick_mode = true
+  when '--count', '-c'
+    count = ARGV[index + 1].to_i if ARGV[index + 1]
+  when '--all', '-a'
+    count = nil  # Import all
+  when '--update-stats', '-u'
+    update_stats = true
+  when '--help', '-h'
+    puts <<~HELP
+      🏫 School Importer
+      
+      Usage: bin/import_schools [OPTIONS]
+      
+      Options:
+        --quick, -q          Use fast HTTP scraper (no stats, quick import)
+        --count N, -c N      Import N schools (default: all)
+        --all, -a            Import all schools
+        --update-stats, -u   Update stats for existing schools (requires Capybara)
+        --help, -h           Show this help
+      
+      Examples:
+        bin/import_schools --quick --count 5
+        bin/import_schools --all
+        bin/import_schools --count 10
+        bin/import_schools --update-stats --count 5
+    HELP
+    exit 0
+  end
+end
+
+# Run import using existing importer
+importer = Importers::BerlinSchools::Importer.new(
+  random_mode: count ? true : false,  # Use random mode only if count is specified
+  random_count: count || 5,           # Use count or default to 5
+  use_capybara: !quick_mode,          # Use Capybara unless quick mode
+  test_mode: quick_mode,              # Quick mode flag (fast HTTP)
+  skip_existing: !update_stats,       # Skip existing schools unless update_stats is true
+  update_stats: update_stats && !quick_mode  # Update stats only if not in quick mode
+)
+
+puts "🏫 School Importer"
+puts "=" * 40
+puts "📊 Count: #{count ? "#{count} schools" : 'ALL schools'}"
+puts "⚡ Mode: #{quick_mode ? 'Fast HTTP (Quick)' : 'Full Capybara'}"
+puts "=" * 40
+
+importer.import
+
+puts "\n🎉 Import completed!"

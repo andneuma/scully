@@ -13,7 +13,29 @@ lib/importers/berlin_schools/
 └── README.md            # This file
 ```
 
+**Note:** School type mapping is now handled by the `SchoolType` model (`app/models/school_type.rb`) with the `SCHOOL_TYPE_MAPPING` constant and helper methods.
+
 ## Usage
+
+### Command Line Interface
+
+```bash
+# Quick mode (fast HTTP, no stats)
+bin/import_schools --quick --count 5
+
+# Production mode (full Capybara with stats)
+bin/import_schools --count 10
+bin/import_schools --all
+
+# Update stats for existing schools (requires Capybara)
+bin/import_schools --update-stats --count 5
+bin/import_schools --update-stats --all
+
+# Environment variables for seeds
+IMPORT_COUNT=10 rails db:seed
+QUICK_MODE=true IMPORT_COUNT=5 rails db:seed
+UPDATE_STATS=true IMPORT_COUNT=5 rails db:seed
+```
 
 ### Rake Tasks
 
@@ -72,15 +94,17 @@ importer.import
 
 ## Modes
 
-### HTTP Mode (Default)
+### Quick Mode (--quick)
 - **Fast** - Direct HTTP requests
 - **Reliable** - Works for most school data
-- **Limited** - Cannot handle complex ASP.NET postbacks
+- **Limited** - Cannot access student/teacher statistics
+- **No Stats** - Only basic school information
 
-### Capybara Mode
+### Capybara Mode (Default)
 - **Slower** - Real browser automation
 - **Powerful** - Handles JavaScript and complex interactions
 - **Complete** - Can access student statistics and other dynamic content
+- **Full Stats** - Includes all statistics and demand data
 
 ### Random Mode
 - **Testing** - Import a random subset of schools for testing
@@ -88,16 +112,25 @@ importer.import
 - **Capybara-enabled** - Uses browser automation for complete data
 - **Preview first** - Shows selected schools before processing
 
+### Update Stats Mode
+- **Statistics Update** - Updates `students_count`, `students_stats_data`, `teachers_count`, `teachers_stats_data` for existing schools
+- **Demand Data** - Also updates all demand statistics for existing schools
+- **Selective Update** - Only updates stats, not basic school information
+- **Existing Schools** - Processes existing schools instead of skipping them
+- **Requires Capybara** - Cannot be used with `--quick` mode (needs browser automation for stats)
+
 ## Features
 
 - ✅ **Modular design** - Easy to extend and maintain
 - ✅ **Dual scraping modes** - HTTP for speed, Capybara for complexity
+- ✅ **Clean interface** - Simple command line and environment variable options
 - ✅ **Rate limiting** - Built-in delays to be respectful
 - ✅ **Error handling** - Comprehensive error tracking
 - ✅ **Progress tracking** - Real-time import progress
 - ✅ **Test mode** - Import single schools for testing
 - ✅ **Geocoding integration** - Automatic address geocoding
 - ✅ **Rich text formatting** - Structured HTML output
+- ✅ **School type mapping** - Centralized in SchoolType model
 
 ## Dependencies
 

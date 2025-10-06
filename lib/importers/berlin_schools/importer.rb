@@ -19,6 +19,7 @@ module Importers
         @random_mode = options[:random_mode] || false
         @random_count = options[:random_count] || 5
         @skip_existing = options.fetch(:skip_existing, true) # Default to true
+        @update_stats = options[:update_stats] || false # Default to false
         @test_schools = options[:test_schools] || [
           'Heinrich-Hertz-Gymnasium',
           'Jüdisches Gymnasium Moses Mendelssohn',
@@ -39,7 +40,7 @@ module Importers
         else
           @scraper = FallbackScraper.new
         end
-        @data_processor = DataProcessor.new
+        @data_processor = DataProcessor.new(update_stats: @update_stats)
       end
       
       def import
