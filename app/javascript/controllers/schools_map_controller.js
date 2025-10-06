@@ -7,34 +7,45 @@ export default class extends Controller {
   connect() {
     // Listen for Bootstrap tab shown event
     const mapTab = document.getElementById('map-tab')
+    const demandMapTab = document.getElementById('demand-map-tab')
+    
     if (mapTab) {
       mapTab.addEventListener('shown.bs.tab', () => {
         setTimeout(() => {
-          this.initializeMap()
+          this.initializeMap('schools-map')
+        }, 100) // Small delay to ensure tab is fully rendered
+      })
+    }
+    
+    if (demandMapTab) {
+      demandMapTab.addEventListener('shown.bs.tab', () => {
+        setTimeout(() => {
+          this.initializeMap('demand-map')
         }, 100) // Small delay to ensure tab is fully rendered
       })
     }
   }
   
-  initializeMap() {
+  initializeMap(mapId = 'schools-map') {
     // Wait for Leaflet to be available
     if (typeof L === 'undefined') {
       return
     }
     
     // Check if map container is already initialized by Leaflet
-    const mapContainer = document.getElementById('schools-map')
+    const mapContainer = document.getElementById(mapId)
     if (mapContainer._leaflet_id) {
       return
     }
     
-    // Check if our map instance already exists
-    if (this.map) {
+    // Check if our map instance already exists for this map
+    if (this[mapId + 'Map']) {
       return
     }
     
     // Initialize map centered on Berlin
-    this.map = L.map('schools-map').setView([52.5200, 13.4050], 11)
+    this[mapId + 'Map'] = L.map(mapId).setView([52.5200, 13.4050], 11)
+    this.map = this[mapId + 'Map'] // Set current map reference
     
     // Define base layers
     const baseLayers = {
@@ -95,32 +106,40 @@ export default class extends Controller {
     }).addTo(this.map)
     
     // Add legend
-    this.addLegend()
+    this.addLegend(mapId)
     
     // Add fit bounds button
     this.addFitBoundsButton()
     
     // Load schools data
-    this.loadSchoolsData()
+    this.loadSchoolsData(mapId)
   }
   
-  async loadSchoolsData() {
+  getDemandColor(demandPercentage) {
+    if (!demandPercentage) return '#6C757D' // Grey for no data
+    
+    if (demandPercentage < 90) return '#28a745' // Green
+    if (demandPercentage < 110) return '#ffc107' // Yellow  
+    return '#dc3545' // Red
+  }
+  
+  async loadSchoolsData(mapId = 'schools-map') {
     try {
       // Get current filter parameters from URL
       const urlParams = new URLSearchParams(window.location.search)
       const response = await fetch(`/schools.json?${urlParams.toString()}`)
       const schools = await response.json()
-      this.addSchoolMarkers(schools)
+      this.addSchoolMarkers(schools, mapId)
     } catch (error) {
       // Silently handle error
     }
   }
   
-  addSchoolMarkers(schools) {
+  addSchoolMarkers(schools, mapId = 'schools-map') {
     // Create marker cluster group
     this.markerClusterGroup = L.markerClusterGroup({
       chunkedLoading: true,
-      maxClusterRadius: 50,
+      maxClusterRadius: 20,
       spiderfyOnMaxZoom: true,
       showCoverageOnHover: false,
       zoomToBoundsOnClick: true,
@@ -148,8 +167,13 @@ export default class extends Controller {
     
     schools.forEach(school => {
       if (school.latitude && school.longitude) {
-        // Use the actual school type color from the database
-        const color = school.school_type_color || '#6C757D'
+        // Choose color based on map type
+        let color
+        if (mapId === 'demand-map') {
+          color = this.getDemandColor(school.demand_percentage)
+        } else {
+          color = school.school_type_color || '#6C757D'
+        }
         
         // Create custom drop marker icon
         const markerIcon = L.divIcon({
@@ -173,7 +197,7 @@ export default class extends Controller {
         })
         
         // Add popup
-        const popupContent = `
+        let popupContent = `
           <div class="school-popup">
             <h6 class="mb-2">
               <a href="${school.url}" class="text-decoration-none" target="_blank">
@@ -183,8 +207,18 @@ export default class extends Controller {
             <p class="mb-1"><strong>Typ:</strong> ${school.school_type || 'Nicht angegeben'}</p>
             <p class="mb-1"><strong>Bezirk:</strong> ${school.district || 'Nicht angegeben'}</p>
             <p class="mb-1"><strong>Trägerschaft:</strong> ${school.federal ? 'Staatlich' : 'Privat'}</p>
-          </div>
         `
+        
+        // Add demand info for demand map
+        if (mapId === 'demand-map') {
+          if (school.demand_percentage) {
+            popupContent += `<p class="mb-1"><strong>Nachfrage:</strong> ${school.demand_percentage}%</p>`
+          } else {
+            popupContent += `<p class="mb-1"><strong>Nachfrage:</strong> Keine Daten</p>`
+          }
+        }
+        
+        popupContent += `</div>`
         
         marker.bindPopup(popupContent)
         this.markers.push(marker)
@@ -198,7 +232,7 @@ export default class extends Controller {
     this.map.addLayer(this.markerClusterGroup)
     
     // Update legend with actual school types from data
-    this.updateLegend(schools)
+    this.updateLegend(schools, mapId)
     
     // Fit map to show all markers
     if (this.markers.length > 0) {
@@ -206,9 +240,10 @@ export default class extends Controller {
     }
   }
   
-  addLegend() {
+  addLegend(mapId = 'schools-map') {
     // Create legend HTML - will be populated when schools data is loaded
-    let legendHtml = '<div class="map-legend"><h6>Schultypen</h6><div class="legend-items" id="legend-items"></div></div>'
+    const title = mapId === 'demand-map' ? 'Nachfrage' : 'Schultypen'
+    let legendHtml = `<div class="map-legend"><h6>${title}</h6><div class="legend-items" id="legend-items"></div></div>`
     
     // Add legend to map (positioned to avoid layer controls)
     this.legend = L.control({position: 'bottomright'})
@@ -220,20 +255,42 @@ export default class extends Controller {
     this.legend.addTo(this.map)
   }
   
-  updateLegend(schools) {
-    // Collect unique school types with their colors from the actual data
-    const schoolTypeMap = new Map()
-    
-    schools.forEach(school => {
-      if (school.school_type && school.school_type_color) {
-        schoolTypeMap.set(school.school_type, school.school_type_color)
-      }
-    })
-    
-    // Update legend with actual data
+  updateLegend(schools, mapId = 'schools-map') {
     const legendItems = document.getElementById('legend-items')
-    if (legendItems) {
-      let legendContent = ''
+    if (!legendItems) return
+    
+    let legendContent = ''
+    
+    if (mapId === 'demand-map') {
+      // Demand legend
+      legendContent = `
+        <div class="legend-item">
+          <span class="legend-color" style="background-color: #28a745;"></span>
+          <span class="legend-label">&lt; 90% (Niedrig)</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-color" style="background-color: #ffc107;"></span>
+          <span class="legend-label">90-110% (Normal)</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-color" style="background-color: #dc3545;"></span>
+          <span class="legend-label">&gt; 110% (Hoch)</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-color" style="background-color: #6C757D;"></span>
+          <span class="legend-label">Keine Daten</span>
+        </div>
+      `
+    } else {
+      // School type legend
+      const schoolTypeMap = new Map()
+      
+      schools.forEach(school => {
+        if (school.school_type && school.school_type_color) {
+          schoolTypeMap.set(school.school_type, school.school_type_color)
+        }
+      })
+      
       schoolTypeMap.forEach((color, type) => {
         legendContent += `
           <div class="legend-item">
@@ -242,8 +299,9 @@ export default class extends Controller {
           </div>
         `
       })
-      legendItems.innerHTML = legendContent
     }
+    
+    legendItems.innerHTML = legendContent
   }
   
   addFitBoundsButton() {

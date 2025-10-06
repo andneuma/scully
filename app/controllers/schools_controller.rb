@@ -222,7 +222,8 @@ class SchoolsController < ApplicationController
         district: school.district,
         federal: school.federal,
         address: school.address,
-        url: Rails.application.routes.url_helpers.school_path(school)
+        url: Rails.application.routes.url_helpers.school_path(school),
+        demand_percentage: school.current_demand&.demand_ratio
       }
     end
   end

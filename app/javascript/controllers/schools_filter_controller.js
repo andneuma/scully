@@ -147,30 +147,43 @@ export default class extends Controller {
         }
       }
       
-      // If map tab is active, refresh the map with new data
-      const mapTab = document.getElementById('map-tab')
-      if (mapTab && mapTab.classList.contains('active')) {
-        // Find the map controller and refresh it
-        const mapElement = document.querySelector('[data-controller*="schools-map"]')
-        if (mapElement) {
-          const mapController = this.application.getControllerForElementAndIdentifier(mapElement, 'schools-map')
-          if (mapController && mapController.loadSchoolsData) {
-            // Clear existing markers first
-            if (mapController.markers) {
-              mapController.markers.forEach(marker => {
-                mapController.map.removeLayer(marker)
-              })
-              mapController.markers = []
-            }
-            // Load new data
-            mapController.loadSchoolsData()
-          }
-        }
-      }
+      // Refresh maps if any map tab is active
+      this.refreshActiveMaps()
       
     } catch (error) {
       // Fallback to full page reload
       window.location.reload()
+    }
+  }
+  
+  refreshActiveMaps() {
+    // Check if any map tab is active
+    const mapTab = document.getElementById('map-tab')
+    const demandMapTab = document.getElementById('demand-map-tab')
+    
+    if ((mapTab && mapTab.classList.contains('active')) || 
+        (demandMapTab && demandMapTab.classList.contains('active'))) {
+      
+      // Find the map controller and refresh it
+      const mapElement = document.querySelector('[data-controller*="schools-map"]')
+      if (mapElement) {
+        const mapController = this.application.getControllerForElementAndIdentifier(mapElement, 'schools-map')
+        if (mapController && mapController.loadSchoolsData) {
+          // Clear existing markers first
+          if (mapController.markerClusterGroup) {
+            mapController.markerClusterGroup.clearLayers()
+          }
+          
+          // Determine which map to refresh based on active tab
+          let mapId = 'schools-map'
+          if (demandMapTab && demandMapTab.classList.contains('active')) {
+            mapId = 'demand-map'
+          }
+          
+          // Load new data
+          mapController.loadSchoolsData(mapId)
+        }
+      }
     }
   }
 }
