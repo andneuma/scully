@@ -1,6 +1,7 @@
 namespace :schools do
-  desc "Scrape open house dates for schools with no upcoming date"
+  desc "Scrape open house dates for schools with no upcoming date [DEPRECATED - Use: bin/scrape_school_open_house_dates open_house]"
   task scrape_no_upcoming: :environment do
+    puts "⚠️  DEPRECATED: This task is deprecated. Use 'bin/scrape_school_open_house_dates open_house' instead."
     puts "Starting scraping for schools with no upcoming date..."
     
     schools_to_scrape = School.no_upcoming_date
@@ -50,8 +51,9 @@ namespace :schools do
     puts "  Schools without dates: #{School.count - updated_schools.count}"
   end
   
-  desc "Scrape all schools (regardless of current date status)"
+  desc "Scrape all schools (regardless of current date status) [DEPRECATED - Use: bin/scrape_school_open_house_dates open_house --all]"
   task scrape_all: :environment do
+    puts "⚠️  DEPRECATED: This task is deprecated. Use 'bin/scrape_school_open_house_dates open_house --all' instead."
     puts "Starting scraping for ALL schools..."
     
     schools = School.all

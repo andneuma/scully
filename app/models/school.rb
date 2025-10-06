@@ -1,4 +1,15 @@
 class School < ApplicationRecord
+  # Fallback keywords for open house date scraping when school_websites_open_school is empty
+  FALLBACK_OPEN_HOUSE_LOCATIONS = [
+    "Aktuelles",
+    "Termine", 
+    "Kalender",
+    "Veranstaltungen",
+    "Events",
+    "Tag-der-offenen-Tuer",
+    "Tag-der-offenen-Tür"
+  ].freeze
+
   has_many :matches, dependent: :destroy
   has_many :subscriptions, dependent: :destroy
   has_many :users, through: :subscriptions
@@ -180,12 +191,64 @@ class School < ApplicationRecord
 
   # Extract open house date from the school's website and update if newer
   def extract_open_house_date
-    extracted_date = OpenHouseDateExtractor.extract_date(website)
+    # First try the main school website
+    extracted_date = try_extract_from_url(school_website)
+    
+    # If no date found and school_websites_open_school is empty, try fallback URLs
+    if extracted_date.nil? && (school_websites_open_school.blank? || school_websites_open_school.empty?)
+      extracted_date = try_fallback_urls
+    end
+    
+    # If still no date found, try the specific open school URLs if they exist
+    if extracted_date.nil? && school_websites_open_school.present?
+      school_websites_open_school.each do |url|
+        extracted_date = try_extract_from_url(url)
+        break if extracted_date.present?
+      end
+    end
 
     return nil unless extracted_date.is_a?(Date)
     return nil if open_school_date.present? && extracted_date <= Date.parse(open_school_date)
 
     update!(open_school_date: extracted_date)
+  end
+
+  private
+
+  def try_extract_from_url(url)
+    return nil if url.blank?
+    
+    begin
+      OpenHouseDateExtractor.extract_date(url)
+    rescue => e
+      Rails.logger.warn "Failed to extract date from #{url}: #{e.message}"
+      nil
+    end
+  end
+
+  def try_fallback_urls
+    return nil if school_website.blank?
+    
+    base_url = school_website.chomp('/')
+    
+    FALLBACK_OPEN_HOUSE_LOCATIONS.each do |keyword|
+      fallback_url = "#{base_url}/#{keyword}"
+      
+      begin
+        Rails.logger.info "Trying fallback URL: #{fallback_url}"
+        extracted_date = try_extract_from_url(fallback_url)
+        
+        if extracted_date.present?
+          Rails.logger.info "✅ Found date using fallback keyword '#{keyword}': #{extracted_date}"
+          return extracted_date
+        end
+      rescue => e
+        Rails.logger.debug "Fallback URL #{fallback_url} failed: #{e.message}"
+        # Continue to next keyword - we don't care about 404s or other errors
+      end
+    end
+    
+    nil
   end
   
   # Geocoding methods

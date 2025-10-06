@@ -1,6 +1,7 @@
 namespace :scraping do
-  desc "Scrape all school websites for open house announcements"
+  desc "Scrape all school websites for open house announcements [DEPRECATED - Use: bin/scrape_school_open_house_dates open_house --all]"
   task check_schools: :environment do
+    puts "⚠️  DEPRECATED: This task is deprecated. Use 'bin/scrape_school_open_house_dates open_house --all' instead."
     puts "Starting to scrape school websites..."
     start_time = Time.current
     
@@ -23,8 +24,9 @@ namespace :scraping do
     end
   end
 
-  desc "Test scraping for a specific school"
+  desc "Test scraping for a specific school [DEPRECATED - Use: bin/scrape_school_open_house_dates test --school-id ID]"
   task :test_school, [:school_id] => :environment do |t, args|
+    puts "⚠️  DEPRECATED: This task is deprecated. Use 'bin/scrape_school_open_house_dates test --school-id #{args[:school_id]}' instead."
     school_id = args[:school_id]
     
     if school_id.blank?

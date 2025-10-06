@@ -1,0 +1,219 @@
+#!/usr/bin/env ruby
+
+require_relative '../config/environment'
+
+class ScrapeSchoolOpenHouseDatesCLI
+  def initialize
+    @options = {}
+    parse_arguments
+  end
+
+  def run
+    puts "📅 School Open House Dates Scraper"
+    puts "=" * 50
+    
+    case @options[:action]
+    when 'open_house'
+      scrape_open_house_dates
+    when 'demand_stats'
+      scrape_demand_statistics
+    when 'notifications'
+      send_notifications
+    when 'test'
+      test_school_scraping
+    else
+      show_help
+    end
+  end
+
+  private
+
+  def parse_arguments
+    @options[:action] = ARGV[0]
+    
+    # Parse flags
+    ARGV.each_with_index do |arg, index|
+      case arg
+      when '--all'
+        @options[:all_schools] = true
+      when '--no-upcoming'
+        @options[:no_upcoming_only] = true
+      when '--count'
+        @options[:count] = ARGV[index + 1]&.to_i
+      when '--school-id'
+        @options[:school_id] = ARGV[index + 1]&.to_i
+      when '--help', '-h'
+        show_help
+        exit 0
+      end
+    end
+  end
+
+  def scrape_open_house_dates
+    puts "📅 Scraping Open House Dates"
+    puts "-" * 30
+    
+    schools = get_schools_for_scraping
+    
+    if schools.empty?
+      puts "No schools found to scrape."
+      return
+    end
+    
+    puts "Found #{schools.count} schools to scrape"
+    puts "Starting scraping process...\n"
+    
+    schools.each_with_index do |school, index|
+      puts "[#{index + 1}/#{schools.count}] Processing: #{school.name}"
+      
+      begin
+        result = school.extract_open_house_date
+        
+        if result
+          puts "  ✅ Successfully extracted date: #{school.reload.open_school_date}"
+        else
+          puts "  ⚠️  No date found or date not newer than existing"
+        end
+        
+      rescue => e
+        puts "  ❌ Error processing #{school.name}: #{e.message}"
+        Rails.logger.error "Scraping error for #{school.name}: #{e.message}"
+      end
+      
+      sleep(2) # Be respectful to websites
+    end
+    
+    show_summary
+  end
+
+  def scrape_demand_statistics
+    puts "📊 Scraping Demand Statistics"
+    puts "-" * 30
+    
+    scraper = Importers::DemandStatistics::Scraper.new
+    stats = scraper.scrape_all
+    
+    puts "\nSummary:"
+    puts "  Schools processed: #{stats[:processed]}"
+    puts "  Errors: #{stats[:errors]}"
+    puts "  Success rate: #{((stats[:processed] - stats[:errors]).to_f / stats[:processed] * 100).round(1)}%"
+  end
+
+  def send_notifications
+    puts "📧 Sending Notifications"
+    puts "-" * 30
+    
+    unnotified_count = Match.unnotified.count
+    
+    if unnotified_count > 0
+      puts "Found #{unnotified_count} unnotified matches. Sending notifications..."
+      NotificationService.notify_users_of_new_matches
+      puts "✅ Notifications sent successfully!"
+    else
+      puts "No new matches to notify about."
+    end
+  end
+
+  def test_school_scraping
+    school_id = @options[:school_id]
+    
+    unless school_id
+      puts "❌ Error: --school-id required for test mode"
+      puts "Usage: bin/scrape_schools test --school-id 123"
+      exit 1
+    end
+    
+    school = School.find_by(id: school_id)
+    unless school
+      puts "❌ School with ID #{school_id} not found"
+      exit 1
+    end
+    
+    puts "🧪 Testing scraping for: #{school.name}"
+    puts "Website: #{school.website}"
+    puts "-" * 30
+    
+    scraper = WebsiteScraperService.new(school)
+    found_phrases = scraper.scrape_and_check
+    
+    if found_phrases.any?
+      puts "✅ Found #{found_phrases.count} matching phrases:"
+      found_phrases.each { |phrase| puts "  - #{phrase}" }
+    else
+      puts "❌ No matching phrases found"
+    end
+    
+    puts "Open school date: #{school.open_school_date || 'Not specified'}"
+  end
+
+  def get_schools_for_scraping
+    if @options[:all_schools]
+      School.all
+    elsif @options[:no_upcoming_only]
+      School.no_upcoming_date
+    elsif @options[:count]
+      School.limit(@options[:count])
+    else
+      School.no_upcoming_date # Default behavior
+    end
+  end
+
+  def show_summary
+    updated_schools = School.where.not(open_school_date: nil)
+    puts "\n📊 Summary:"
+    puts "  Total schools: #{School.count}"
+    puts "  Schools with open house dates: #{updated_schools.count}"
+    puts "  Schools without dates: #{School.count - updated_schools.count}"
+  end
+
+  def show_help
+    puts <<~HELP
+      School Open House Dates Scraper - Centralized scraping operations
+
+      USAGE:
+        bin/scrape_school_open_house_dates <action> [options]
+
+      ACTIONS:
+        open_house     Scrape open house dates from school websites
+        demand_stats   Scrape demand statistics from listing sites
+        notifications  Send notifications for new matches
+        test          Test scraping for a specific school
+
+      OPTIONS:
+        --all              Scrape all schools (not just no-upcoming)
+        --no-upcoming      Scrape only schools with no upcoming date (default)
+        --count N          Scrape only N schools
+        --school-id ID     Required for test mode
+        --help, -h         Show this help
+
+      EXAMPLES:
+        # Scrape open house dates for schools with no upcoming date
+        bin/scrape_school_open_house_dates open_house
+
+        # Scrape all schools
+        bin/scrape_school_open_house_dates open_house --all
+
+        # Scrape only 5 schools
+        bin/scrape_school_open_house_dates open_house --count 5
+
+        # Test scraping for a specific school
+        bin/scrape_school_open_house_dates test --school-id 123
+
+        # Scrape demand statistics
+        bin/scrape_school_open_house_dates demand_stats
+
+        # Send notifications
+        bin/scrape_school_open_house_dates notifications
+
+      ENVIRONMENT VARIABLES:
+        SCRAPE_COUNT       Number of schools to scrape (overrides --count)
+        SCRAPE_ALL         Set to 'true' to scrape all schools
+    HELP
+  end
+end
+
+# Run the CLI
+if __FILE__ == $0
+  cli = ScrapeSchoolOpenHouseDatesCLI.new
+  cli.run
+end
