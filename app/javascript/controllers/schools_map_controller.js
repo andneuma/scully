@@ -35,9 +35,62 @@ export default class extends Controller {
     // Initialize map centered on Berlin
     this.map = L.map('schools-map').setView([52.5200, 13.4050], 11)
     
-    // Add OpenStreetMap tiles
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '© OpenStreetMap contributors'
+    // Define base layers
+    const baseLayers = {
+      "OpenStreetMap": L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap contributors'
+      }),
+      "CartoDB Light": L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+        attribution: '© OpenStreetMap contributors © CARTO'
+      }),
+      "CartoDB Dark": L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+        attribution: '© OpenStreetMap contributors © CARTO'
+      })
+    }
+
+    // Define overlay layers
+    const overlayLayers = {
+      "Railways (Standard)": L.tileLayer('https://tiles.openrailwaymap.org/standard/{z}/{x}/{y}.png', {
+        attribution: '© OpenRailwayMap contributors',
+        maxZoom: 18
+      }),
+      "Railways (Signal)": L.tileLayer('https://tiles.openrailwaymap.org/signals/{z}/{x}/{y}.png', {
+        attribution: '© OpenRailwayMap contributors',
+        maxZoom: 18
+      }),
+      "Railways (Maxspeed)": L.tileLayer('https://tiles.openrailwaymap.org/maxspeed/{z}/{x}/{y}.png', {
+        attribution: '© OpenRailwayMap contributors',
+        maxZoom: 18
+      }),
+      "Railways (Electrified)": L.tileLayer('https://tiles.openrailwaymap.org/electrified/{z}/{x}/{y}.png', {
+        attribution: '© OpenRailwayMap contributors',
+        maxZoom: 18
+      }),
+      "Transit Lines": L.tileLayer('https://tiles.openrailwaymap.org/transit/{z}/{x}/{y}.png', {
+        attribution: '© OpenRailwayMap contributors',
+        maxZoom: 18
+      }),
+      "Railway Names": L.tileLayer('https://tiles.openrailwaymap.org/names/{z}/{x}/{y}.png', {
+        attribution: '© OpenRailwayMap contributors',
+        maxZoom: 18
+      }),
+      "Colored Transit": L.tileLayer('https://tiles.openrailwaymap.org/colored/{z}/{x}/{y}.png', {
+        attribution: '© OpenRailwayMap contributors',
+        maxZoom: 18
+      }),
+      "Transit Routes": L.tileLayer('https://tiles.openrailwaymap.org/routes/{z}/{x}/{y}.png', {
+        attribution: '© OpenRailwayMap contributors',
+        maxZoom: 18
+      })
+    }
+
+    // Add default base layer
+    baseLayers["OpenStreetMap"].addTo(this.map)
+
+    // Add layer control
+    L.control.layers(baseLayers, overlayLayers, {
+      position: 'topright',
+      collapsed: false
     }).addTo(this.map)
     
     // Add legend
@@ -124,8 +177,8 @@ export default class extends Controller {
     // Create legend HTML - will be populated when schools data is loaded
     let legendHtml = '<div class="map-legend"><h6>Schultypen</h6><div class="legend-items" id="legend-items"></div></div>'
     
-    // Add legend to map
-    this.legend = L.control({position: 'topright'})
+    // Add legend to map (positioned to avoid layer controls)
+    this.legend = L.control({position: 'bottomright'})
     this.legend.onAdd = function(map) {
       const div = L.DomUtil.create('div', 'map-legend-control')
       div.innerHTML = legendHtml
