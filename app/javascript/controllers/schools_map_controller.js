@@ -1,4 +1,5 @@
 import { Controller } from "@hotwired/stimulus"
+import "leaflet.markercluster"
 
 export default class extends Controller {
   static targets = ["map"]
@@ -116,6 +117,33 @@ export default class extends Controller {
   }
   
   addSchoolMarkers(schools) {
+    // Create marker cluster group
+    this.markerClusterGroup = L.markerClusterGroup({
+      chunkedLoading: true,
+      maxClusterRadius: 50,
+      spiderfyOnMaxZoom: true,
+      showCoverageOnHover: false,
+      zoomToBoundsOnClick: true,
+      iconCreateFunction: function(cluster) {
+        const childCount = cluster.getChildCount()
+        let className = 'marker-cluster marker-cluster-'
+        
+        if (childCount < 10) {
+          className += 'small'
+        } else if (childCount < 100) {
+          className += 'medium'
+        } else {
+          className += 'large'
+        }
+        
+        return L.divIcon({
+          html: '<div><span>' + childCount + '</span></div>',
+          className: className,
+          iconSize: L.point(40, 40)
+        })
+      }
+    })
+    
     this.markers = []
     
     schools.forEach(school => {
@@ -123,53 +151,58 @@ export default class extends Controller {
         // Use the actual school type color from the database
         const color = school.school_type_color || '#6C757D'
         
-          // Create custom drop marker icon
-          const markerIcon = L.divIcon({
-            className: 'custom-marker',
-            html: `<div style="
-              background-color: ${color};
-              width: 20px;
-              height: 20px;
-              border-radius: 50% 50% 50% 0;
-              border: 2px solid #000;
-              box-shadow: 0 2px 4px rgba(0,0,0,0.3);
-              transform: rotate(-45deg);
-            "></div>`,
-            iconSize: [20, 20],
-            iconAnchor: [10, 20]
-          })
+        // Create custom drop marker icon
+        const markerIcon = L.divIcon({
+          className: 'custom-marker',
+          html: `<div style="
+            background-color: ${color};
+            width: 20px;
+            height: 20px;
+            border-radius: 50% 50% 50% 0;
+            border: 2px solid #000;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            transform: rotate(-45deg);
+          "></div>`,
+          iconSize: [20, 20],
+          iconAnchor: [10, 20]
+        })
         
         // Create marker
         const marker = L.marker([school.latitude, school.longitude], {
           icon: markerIcon
-        }).addTo(this.map)
+        })
         
-          // Add popup
-          const popupContent = `
-            <div class="school-popup">
-              <h6 class="mb-2">
-                <a href="${school.url}" class="text-decoration-none" target="_blank">
-                  ${school.name}
-                </a>
-              </h6>
-              <p class="mb-1"><strong>Typ:</strong> ${school.school_type || 'Nicht angegeben'}</p>
-              <p class="mb-1"><strong>Bezirk:</strong> ${school.district || 'Nicht angegeben'}</p>
-              <p class="mb-1"><strong>Trägerschaft:</strong> ${school.federal ? 'Staatlich' : 'Privat'}</p>
-            </div>
-          `
+        // Add popup
+        const popupContent = `
+          <div class="school-popup">
+            <h6 class="mb-2">
+              <a href="${school.url}" class="text-decoration-none" target="_blank">
+                ${school.name}
+              </a>
+            </h6>
+            <p class="mb-1"><strong>Typ:</strong> ${school.school_type || 'Nicht angegeben'}</p>
+            <p class="mb-1"><strong>Bezirk:</strong> ${school.district || 'Nicht angegeben'}</p>
+            <p class="mb-1"><strong>Trägerschaft:</strong> ${school.federal ? 'Staatlich' : 'Privat'}</p>
+          </div>
+        `
         
         marker.bindPopup(popupContent)
         this.markers.push(marker)
+        
+        // Add marker to cluster group
+        this.markerClusterGroup.addLayer(marker)
       }
     })
+    
+    // Add cluster group to map
+    this.map.addLayer(this.markerClusterGroup)
     
     // Update legend with actual school types from data
     this.updateLegend(schools)
     
     // Fit map to show all markers
     if (this.markers.length > 0) {
-      const group = new L.featureGroup(this.markers)
-      this.map.fitBounds(group.getBounds().pad(0.1))
+      this.map.fitBounds(this.markerClusterGroup.getBounds().pad(0.1))
     }
   }
   
@@ -223,9 +256,8 @@ export default class extends Controller {
       
       // Add click handler
       div.addEventListener('click', () => {
-        if (self.markers && self.markers.length > 0) {
-          const group = new L.featureGroup(self.markers)
-          self.map.fitBounds(group.getBounds().pad(0.1))
+        if (self.markerClusterGroup && self.markers && self.markers.length > 0) {
+          self.map.fitBounds(self.markerClusterGroup.getBounds().pad(0.1))
         }
       })
       
