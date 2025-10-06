@@ -94,9 +94,13 @@ class ScrapeSchoolOpenHouseDatesCLI
     stats = scraper.scrape_all
     
     puts "\nSummary:"
-    puts "  Schools processed: #{stats[:processed]}"
+    puts "  Schools processed: #{stats[:total_processed]}"
+    puts "  Schools matched: #{stats[:schools_matched]}"
+    puts "  Schools not found: #{stats[:schools_not_found]}"
     puts "  Errors: #{stats[:errors]}"
-    puts "  Success rate: #{((stats[:processed] - stats[:errors]).to_f / stats[:processed] * 100).round(1)}%"
+    if stats[:total_processed] > 0
+      puts "  Success rate: #{(stats[:schools_matched].to_f / stats[:total_processed] * 100).round(1)}%"
+    end
   end
 
   def send_notifications

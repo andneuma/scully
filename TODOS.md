@@ -7,15 +7,14 @@
     * School types
     * Degrees
 * Possibility to CRUD users
+    
+### Handle double entries in CSV
+* Due to multiple school types under one roof!
 
 ### Cyclic scraping
 - [ ] Connector to berlin.de calendar, cyclic scraping
     * Query Oberschulen: https://www.berlin.de/ba-mitte/politik-und-verwaltung/aemter/schul-und-sportamt/schule/artikel.1496241.php
     * Query OSZ (tricky): https://www.berlin.de/land/kalender/index.php?c=343
-- [ ] Sort by most commented
-- [ ] Maybe use OpenData capabilities?
-    * Overview: https://www.berlin.de/sen/bildung/service/daten/#az__0-s
-    * Schüler:innen und Lehrer:innen-Stats:  https://daten.berlin.de/datensaetze/c3f96c4b-e891-41a7-aa13-39db8bc97008
 - [ ] Highlight updates if changes are there since last login
     
 
@@ -44,19 +43,6 @@
 
 ### Reduce school types
 - [x] Aggregate Schultypen
-  => Rename: Gymnasien = Gymnasium
-  => Rename: Integrierte Sekundarschule => Integrierte Sekundarschule (ISS)
-  => Förderschulen zusammenführen (Lernen, geistige Entwicklung, Übrige): Förderschulen
-  => Wirtschafts- u. Verwaltungsschule => include in Berufsfachschule
-  => Remove Kosmetikschule
-  => Remove Sonstige Ergänzungsschule
-  => Remove Schulpraktisches Seminar
-  => Remove Zweiter Bildungsweg
-  => Remove Heilpraktikerschule
-  => Remove Künstlerische Schule
-  => Remove Ausländische Schule
-  => Remove Sprachenschule
-  => How to deal with Berufsschule mit sonderpäd. Aufgaben? => Include in Berufsschule
 
 
 ### Add degrees
