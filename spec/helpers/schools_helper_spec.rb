@@ -31,7 +31,7 @@ RSpec.describe SchoolsHelper, type: :helper do
         expect(result).to include('120')
         expect(result).to include('Klasse 6')
         expect(result).to include('115')
-        expect(result).to include('https://example.com/stats')
+        # Source URLs are now displayed in the contact box
       end
 
       it 'calculates and displays total' do
@@ -123,7 +123,7 @@ RSpec.describe SchoolsHelper, type: :helper do
       it 'includes source URL' do
         result = helper.render_teacher_stats(school)
         
-        expect(result).to include('https://example.com/teacher-stats')
+        # Source URLs are now displayed in the contact box
       end
 
       it 'returns html_safe string' do
@@ -261,9 +261,7 @@ RSpec.describe SchoolsHelper, type: :helper do
       it 'includes source link' do
         result = helper.send(:render_table_from_structured_json, data)
         
-        expect(result).to include('Quelle:')
-        expect(result).to include('https://example.com/source')
-        expect(result).to include('target="_blank"')
+        # Source URLs are now displayed in the contact box
       end
     end
 

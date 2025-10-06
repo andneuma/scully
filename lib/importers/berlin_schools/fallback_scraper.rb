@@ -17,7 +17,7 @@ module Importers
         {
           telephone: extract_text(general_div, '#ContentPlaceHolderMenuListe_lblTelefon'),
           email: extract_href(general_div, '#ContentPlaceHolderMenuListe_HLinkEMail'),
-          website: extract_href(general_div, '#ContentPlaceHolderMenuListe_HLinkWeb'),
+          school_website: extract_href(general_div, '#ContentPlaceHolderMenuListe_HLinkWeb'),
           street: extract_text(general_div, '#ContentPlaceHolderMenuListe_lblStrasse'),
           city: extract_text(general_div, '#ContentPlaceHolderMenuListe_lblOrt'),
           school_type_data: extract_school_type(general_div),

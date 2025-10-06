@@ -34,7 +34,7 @@ module Importers
         school.assign_attributes(
           telephone: data[:telephone],
           email: data[:email],
-          website: data[:website] || 'https://example.com', # Fallback for required field
+          school_website: data[:school_website] || 'https://example.com', # Fallback for required field
           street: data[:street],
           postal_code: address_parts[:postal_code],
           city: address_parts[:city],
@@ -42,10 +42,8 @@ module Importers
           country: 'Deutschland',
           address: full_address, # This will trigger geocoding
           information: data[:information],
-          students_stats: data[:students_stats],
           students_count: data[:students_count],
           students_stats_data: data[:students_stats_data],
-          teachers_stats: data[:teachers_stats],
           teachers_count: data[:teachers_count],
           teachers_stats_data: data[:teachers_stats_data],
           school_type: school_type,

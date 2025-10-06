@@ -23,11 +23,16 @@ end
 # Execute the seed functions in order
 create_school_types
 create_degrees  # Must come after school_types
-# create_schools
+create_schools  # Import 5 random schools using Capybara
 create_users
-# create_matches
-# create_comments
 
 puts "\nSeed data created successfully!"
 puts "Sample login: test@example.com / password123"
 puts "Default login: user@test.com / secret123"
+
+# Import 10 random schools using Capybara
+Importers::BerlinSchools::Importer.new( random_mode: true, random_count: 10, use_capybara: true)
+
+# Import demand statistics
+demand_scraper = Importers::DemandStatistics::Scraper.new
+demand_scraper.scrape_all

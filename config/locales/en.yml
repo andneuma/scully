@@ -110,6 +110,8 @@ en:
     no_teacher_stats: "No staff data available yet"
     total: "Total"
     contact: "Contact"
+    sources: "Sources"
+    no_sources: "No sources available"
     comments: "Comments"
     no_comments_yet: "No comments yet"
     add_comment: "Add Comment"

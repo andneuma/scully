@@ -1,5 +1,62 @@
-# Create real schools based on actual Berlin schools
+# Import real schools using Capybara scraper
 def create_schools
+  puts "🌍 Importing 10 random schools using Capybara scraper..."
+  puts "=" * 60
+  
+  begin
+    # Initialize the importer with Capybara enabled for full stats
+    importer = Importers::BerlinSchools::Importer.new(
+      random_mode: true,
+      random_count: 10,
+      use_capybara: true
+    )
+    
+    # Run the import
+    importer.import
+    
+    puts "\n✅ School import completed successfully!"
+    puts "📊 Statistics are displayed above."
+    
+    # Now import demand statistics
+    puts "\n📈 Importing demand statistics..."
+    puts "=" * 60
+    
+    begin
+      demand_scraper = Importers::DemandStatistics::Scraper.new
+      demand_stats = demand_scraper.scrape_all
+      
+      puts "\n✅ Demand statistics import completed!"
+      puts "📊 Demand Statistics:"
+      puts "  - Schools processed: #{demand_stats[:total_processed]}"
+      puts "  - Schools matched: #{demand_stats[:schools_matched]}"
+      puts "  - Schools not found: #{demand_stats[:schools_not_found]}"
+      puts "  - Records created: #{demand_stats[:records_created]}"
+      puts "  - Records updated: #{demand_stats[:records_updated]}"
+      puts "  - Errors: #{demand_stats[:errors]}"
+      
+      if demand_stats[:errors] > 0
+        puts "\n⚠️  Some errors occurred during demand import:"
+        demand_stats[:error_messages].each { |error| puts "  - #{error}" }
+      end
+      
+    rescue => e
+      puts "❌ Error during demand statistics import: #{e.message}"
+      puts "Continuing without demand statistics..."
+    end
+    
+  rescue => e
+    puts "❌ Error during import: #{e.message}"
+    puts "Falling back to static test data..."
+    
+    # Fallback to static data if import fails
+    create_fallback_schools
+  end
+end
+
+# Fallback method with static test data
+def create_fallback_schools
+  puts "Creating fallback test schools..."
+  
   schools_data = [
     {
       name: "Test-Schule 1",
@@ -40,46 +97,6 @@ def create_schools
       federal: true,
       self_portrait: "<h3>Willkommen an der Test-Schule 2</h3><p>Die <strong>Test-Schule 2</strong> ist ein traditionsreiches Gymnasium in Friedrichshain mit einem modernen pädagogischen Konzept. Wir bereiten unsere Schülerinnen und Schüler optimal auf das <em>Abitur</em> vor.</p><h4>Besondere Angebote:</h4><ul><li>MINT-Schwerpunkt (Mathematik, Informatik, Naturwissenschaften, Technik)</li><li>Bilingualer Unterricht in Englisch</li><li>Musikklassen und Orchester</li><li>Sportprofil mit modernen Sportanlagen</li><li>Studien- und Berufsorientierung</li></ul><p>Unser engagiertes Kollegium fördert sowohl die <strong>akademische Exzellenz</strong> als auch die persönliche Entwicklung unserer Schülerinnen und Schüler.</p>",
       information: ""
-    },
-    {
-      name: "Test-Schule 3",
-      address: "Bornitzstraße, 10367 Berlin",
-      school_website: "https://sozdia.de/taetigkeitsbereiche/schule/grundschule-am-campus-hedwig/ueber-uns",
-      telephone: "+49 30 1234 9012",
-      email: "kontakt@campus-hedwig.de",
-      open_school_date: nil,
-      school_websites_open_school: ["https://sozdia.de/taetigkeitsbereiche/schule/grundschule-am-campus-hedwig/termine"],
-      latitude: 52.549039,
-      longitude: 13.495277,
-      postal_code: "10367",
-      district: "Lichtenberg",
-      street: "Bornitzstraße",
-      city: "Berlin",
-      country: "Deutschland",
-      school_type: "freie Grundschule",
-      federal: false,
-      self_portrait: "",
-      information: ""
-    },
-    {
-      name: "Test-Schule 4",
-      address: "Rüdersdorfer Str. 20-27, 10243 Berlin",
-      school_website: "https://ellen-key-schule.de/",
-      telephone: "+49 30 3456 7890",
-      email: "info@ellen-key-schule.de",
-      open_school_date: nil,
-      school_websites_open_school: ["https://ellen-key-schule.de/tag-der-offenen-tur/"],
-      latitude: 52.517389,
-      longitude: 13.395131,
-      postal_code: "10243",
-      district: "Friedrichshain",
-      street: "20-27 Rüdersdorfer Str.",
-      city: "Berlin",
-      country: "Deutschland",
-      school_type: "Integrierte Sekundarstufe (ISS)",
-      federal: true,
-      self_portrait: "",
-      information: ""
     }
   ]
 
@@ -117,6 +134,6 @@ def create_schools
       school.save!
     end
     
-    puts "Created school: #{school.name} (#{school.latitude}, #{school.longitude}) - #{school.school_type&.name || 'No school type'}"
+    puts "Created fallback school: #{school.name} (#{school.latitude}, #{school.longitude}) - #{school.school_type&.name || 'No school type'}"
   end
 end

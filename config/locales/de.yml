@@ -117,6 +117,8 @@ de:
     teacher_statistics: "Schulpersonal"
     no_teacher_stats: "Noch keine Personaldaten verfügbar"
     contact: "Kontakt"
+    sources: "Quellen"
+    no_sources: "Keine Quellen verfügbar"
     comments: "Kommentare"
     no_comments_yet: "Noch keine Kommentare vorhanden"
     add_comment: "Kommentar hinzufügen"

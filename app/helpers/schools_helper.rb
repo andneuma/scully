@@ -99,10 +99,7 @@ module SchoolsHelper
       html += '</div>'
     end
     
-    # Source link
-    if data['source_url']
-      html += "<p class=\"mt-5\"><em>Quelle: <a href=\"#{data['source_url']}\" target=\"_blank\">#{data['source_url']}</a></em></p>"
-    end
+    # Source links are now displayed in the contact box
     
     html.html_safe
   end

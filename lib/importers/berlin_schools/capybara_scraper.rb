@@ -44,7 +44,7 @@ module Importers
           data[:students_count] = calculate_total_students(student_stats)
           
           # Keep old HTML format for backwards compatibility (for now)
-          data[:students_stats] = format_student_statistics_html(student_stats.merge(caption: caption), source_url)
+          # students_stats removed - using JSONB format instead
         else
           puts "  ⚠️  No student statistics found"
         end
@@ -76,7 +76,7 @@ module Importers
         {
           telephone: find('#ContentPlaceHolderMenuListe_lblTelefon').text.strip,
           email: find('#ContentPlaceHolderMenuListe_HLinkEMail')['href'].gsub('mailto:', ''),
-          website: find('#ContentPlaceHolderMenuListe_HLinkWeb')['href'],
+          school_website: find('#ContentPlaceHolderMenuListe_HLinkWeb')['href'],
           street: find('#ContentPlaceHolderMenuListe_lblStrasse').text.strip,
           city: find('#ContentPlaceHolderMenuListe_lblOrt').text.strip,
           school_type_data: extract_school_type,

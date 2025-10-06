@@ -1,0 +1,14 @@
+.card.mb-4
+  .card-header.bg-pear.text-white
+    %h3.card-title.mb-0
+      %i.fas.fa-external-link-alt.me-2
+      = t('schools.sources')
+  .card-body
+    - if school.all_data_sources.any?
+      %ul.list-unstyled.mb-0
+        - school.all_data_sources.each do |source|
+          %li.mb-2
+            %i.fas.fa-external-link-alt.me-2.text-muted
+            = link_to URI.parse(source).host, source, target: "_blank", class: "text-decoration-none"
+    - else
+      .text-muted.fst-italic= t('schools.no_sources')
