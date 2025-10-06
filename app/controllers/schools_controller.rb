@@ -163,7 +163,7 @@ class SchoolsController < ApplicationController
   end
 
   def school_params
-    params.require(:school).permit(:name, :address, :website, :telephone, :email, :tag_names, :school_type_id, :open_school_date, :website_dates, :self_portrait, :information)
+    params.require(:school).permit(:name, :address, :school_website, :telephone, :email, :tag_names, :school_type_id, :open_school_date, :school_websites_open_school, :school_websites_sources, :self_portrait, :information)
   end
   
   def extract_filter_params

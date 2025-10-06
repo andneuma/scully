@@ -3,7 +3,7 @@ require 'rails_helper'
 RSpec.describe UserMailer, type: :mailer do
   describe '#new_matches_notification' do
     let(:user) { create(:user, email: 'user@example.com', name: 'John Doe') }
-    let(:school) { create(:school, name: 'Test School', website: 'https://testschool.com') }
+    let(:school) { create(:school, name: 'Test School', school_website: 'https://testschool.com') }
     let(:match1) { create(:match, school: school, phrase: 'Tag der offenen Tür', found_at: 2.days.ago) }
     let(:match2) { create(:match, school: school, phrase: 'Informationstag', found_at: 1.day.ago) }
     let(:matches) { [match1, match2] }
@@ -24,7 +24,7 @@ RSpec.describe UserMailer, type: :mailer do
     end
 
     it 'includes the school website in the body' do
-      expect(mail.body.encoded).to match(school.website)
+      expect(mail.body.encoded).to match(school.school_website)
     end
 
     it 'includes all matched phrases in the body' do

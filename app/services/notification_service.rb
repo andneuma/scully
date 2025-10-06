@@ -37,7 +37,7 @@ class NotificationService
       school: school,
       phrase: "Tag der offenen Tür",
       found_at: Time.current,
-      url: school.website,
+      url: school.school_website,
       notified: false
     )
     

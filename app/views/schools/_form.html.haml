@@ -25,8 +25,8 @@
         = form.text_area :address, class: "form-control", rows: 3, placeholder: t('schools.address_placeholder')
 
       .mb-3
-        = form.label :website, t('schools.website'), class: "form-label"
-        = form.url_field :website, class: "form-control", placeholder: t('schools.website_placeholder')
+        = form.label :school_website, t('schools.website'), class: "form-label"
+        = form.url_field :school_website, class: "form-control", placeholder: t('schools.website_placeholder')
         .form-text= t('schools.website_help')
 
       .mb-3
@@ -45,8 +45,8 @@
         .form-text= t('schools.open_school_date_help')
 
       .mb-3
-        = form.label :website_dates, t('schools.website_dates'), class: "form-label"
-        = form.text_area :website_dates, class: "form-control", rows: 3, placeholder: t('schools.website_dates_placeholder')
+        = form.label :school_websites_open_school, t('schools.website_dates'), class: "form-label"
+        = form.text_area :school_websites_open_school, class: "form-control", rows: 3, placeholder: t('schools.website_dates_placeholder')
         .form-text= t('schools.website_dates_help')
 
       .mb-3

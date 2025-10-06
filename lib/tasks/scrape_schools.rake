@@ -111,9 +111,9 @@ namespace :schools do
       puts "Schools with no upcoming date (#{schools.count}):"
       schools.each do |school|
         puts "  - #{school.name}"
-        puts "    Website: #{school.website}"
+        puts "    Website: #{school.school_website}"
         puts "    Current date: #{school.open_school_date || 'None'}"
-        puts "    Scraping URLs: #{school.website_dates || 'None'}"
+        puts "    Scraping URLs: #{school.school_websites_open_school&.join(', ') || 'None'}"
         puts
       end
     end

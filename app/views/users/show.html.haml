@@ -24,7 +24,7 @@
             %h3= link_to school.name, school
             %p.school-address= school.address
             %p.school-website
-              = link_to school.website, school.website, target: "_blank"
+              = link_to school.school_website, school.school_website, target: "_blank"
             
             .school-meta
               - recent_matches = school.recent_matches

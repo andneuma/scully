@@ -1,7 +1,7 @@
 require 'rails_helper'
 
 RSpec.describe WebsiteScraperService do
-  let(:school) { create(:school, website: 'https://example.com') }
+  let(:school) { create(:school, school_website: 'https://example.com') }
 
   describe '.scrape_and_extract_dom_snippets' do
     let(:html_content) do
@@ -21,12 +21,12 @@ RSpec.describe WebsiteScraperService do
 
     context 'when website returns successful response' do
       before do
-        stub_request(:get, school.website)
+        stub_request(:get, school.school_website)
           .to_return(status: 200, body: html_content, headers: { 'Content-Type' => 'text/html' })
       end
 
       it 'finds matching phrases and returns DOM snippets' do
-        dom_snippets = described_class.scrape_and_extract_dom_snippets(school.website)
+        dom_snippets = described_class.scrape_and_extract_dom_snippets(school.school_website)
         expect(dom_snippets).to be_an(Array)
         expect(dom_snippets).not_to be_empty
         expect(dom_snippets.first).to include('Tag der offenen Tür')
@@ -35,7 +35,7 @@ RSpec.describe WebsiteScraperService do
       end
 
       it 'returns DOM snippets containing relevant content' do
-        dom_snippets = described_class.scrape_and_extract_dom_snippets(school.website)
+        dom_snippets = described_class.scrape_and_extract_dom_snippets(school.school_website)
         expect(dom_snippets).to be_an(Array)
         expect(dom_snippets).not_to be_empty
         
@@ -49,7 +49,7 @@ RSpec.describe WebsiteScraperService do
 
     context 'when phrase already exists recently' do
       before do
-        stub_request(:get, school.website)
+        stub_request(:get, school.school_website)
           .to_return(status: 200, body: html_content, headers: { 'Content-Type' => 'text/html' })
         
         create(:match, 
@@ -60,7 +60,7 @@ RSpec.describe WebsiteScraperService do
       end
 
       it 'still returns DOM snippets even with existing matches' do
-        dom_snippets = described_class.scrape_and_extract_dom_snippets(school.website)
+        dom_snippets = described_class.scrape_and_extract_dom_snippets(school.school_website)
         expect(dom_snippets).to be_an(Array)
         expect(dom_snippets).not_to be_empty
       end
@@ -77,18 +77,18 @@ RSpec.describe WebsiteScraperService do
       end
 
       before do
-        stub_request(:get, school.website)
+        stub_request(:get, school.school_website)
           .to_return(status: 200, body: html_without_matches, headers: { 'Content-Type' => 'text/html' })
       end
 
       it 'does not create any matches' do
         expect {
-          described_class.scrape_and_extract_dom_snippets(school.website)
+          described_class.scrape_and_extract_dom_snippets(school.school_website)
         }.not_to change { school.matches.count }
       end
 
       it 'returns an empty array' do
-        result = described_class.scrape_and_extract_dom_snippets(school.website)
+        result = described_class.scrape_and_extract_dom_snippets(school.school_website)
         expect(result).to eq([])
       end
 
@@ -96,18 +96,18 @@ RSpec.describe WebsiteScraperService do
 
     context 'when website returns an error' do
       before do
-        stub_request(:get, school.website)
+        stub_request(:get, school.school_website)
           .to_return(status: 404)
       end
 
       it 'does not create any matches' do
         expect {
-          described_class.scrape_and_extract_dom_snippets(school.website)
+          described_class.scrape_and_extract_dom_snippets(school.school_website)
         }.not_to change { school.matches.count }
       end
 
       it 'returns an empty array' do
-        result = described_class.scrape_and_extract_dom_snippets(school.website)
+        result = described_class.scrape_and_extract_dom_snippets(school.school_website)
         expect(result).to eq([])
       end
 
@@ -115,17 +115,17 @@ RSpec.describe WebsiteScraperService do
 
     context 'when request times out' do
       before do
-        stub_request(:get, school.website).to_timeout
+        stub_request(:get, school.school_website).to_timeout
       end
 
       it 'handles the error gracefully' do
         expect {
-          described_class.scrape_and_extract_dom_snippets(school.website)
+          described_class.scrape_and_extract_dom_snippets(school.school_website)
         }.not_to raise_error
       end
 
       it 'returns an empty array' do
-        result = described_class.scrape_and_extract_dom_snippets(school.website)
+        result = described_class.scrape_and_extract_dom_snippets(school.school_website)
         expect(result).to eq([])
       end
 
@@ -136,24 +136,24 @@ RSpec.describe WebsiteScraperService do
       let(:service) { described_class.new(school_without_website) }
 
       it 'returns empty array without making requests' do
-        dom_snippets = described_class.scrape_and_extract_dom_snippets(school_without_website.website)
+        dom_snippets = described_class.scrape_and_extract_dom_snippets(school_without_website.school_website)
         expect(dom_snippets).to be_empty
       end
     end
   end
 
   describe '.scrape_all_schools' do
-    let!(:school1) { create(:school, website: 'https://school1.com') }
-    let!(:school2) { create(:school, website: 'https://school2.com') }
+    let!(:school1) { create(:school, school_website: 'https://school1.com') }
+    let!(:school2) { create(:school, school_website: 'https://school2.com') }
     
     let(:html_with_match) do
       '<html><body><p>We invite you to our Tag der offenen Tür on March 15th.</p></body></html>'
     end
 
     before do
-      stub_request(:get, school1.website)
+      stub_request(:get, school1.school_website)
         .to_return(status: 200, body: html_with_match, headers: { 'Content-Type' => 'text/html' })
-      stub_request(:get, school2.website)
+      stub_request(:get, school2.school_website)
         .to_return(status: 200, body: html_with_match, headers: { 'Content-Type' => 'text/html' })
       
       allow_any_instance_of(Object).to receive(:sleep)

@@ -32,7 +32,7 @@
         %h5.mt-4.mb-3= t('schools.contact')
         %p
           %i.fas.fa-globe.me-2
-          = link_to school.website, school.website, target: "_blank", class: "text-decoration-none"
+          = link_to school.school_website, school.school_website, target: "_blank", class: "text-decoration-none"
         
         - if school.telephone.present?
           %p

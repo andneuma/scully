@@ -2,9 +2,10 @@ FactoryBot.define do
   factory :school do
     name { Faker::Company.name }
     address { "#{Faker::Address.street_address}, #{Faker::Address.city}" }
-    website { "https://#{Faker::Internet.domain_name}" }
+    school_website { "https://#{Faker::Internet.domain_name}" }
     open_school_date { nil }
-    website_dates { nil }
+    school_websites_open_school { [] }
+    school_websites_sources { [] }
     federal { false }
     latitude { nil }
     longitude { nil }
@@ -15,7 +16,7 @@ FactoryBot.define do
     end
 
     trait :without_website do
-      website { nil }
+      school_website { nil }
     end
 
     trait :federal do

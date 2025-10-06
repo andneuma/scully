@@ -30,9 +30,9 @@
       
       .mb-3
         %p.card-text
-          = link_to school.website, target: "_blank", class: "text-decoration-none" do
+          = link_to school.school_website, target: "_blank", class: "text-decoration-none" do
             %i.fas.fa-globe.me-2
-            = school.website
+            = school.school_website
       
       - if school.open_school_date
         .mb-3

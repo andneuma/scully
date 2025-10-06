@@ -2,7 +2,7 @@
   .card-header.bg-ultra-violet.text-white
     %h3.card-title.mb-0= t('schools.teacher_statistics')
   .card-body
-    - if school.teachers_stats_data.present? || school.teachers_stats.present?
+    - if school.teachers_stats_data.present?
       .teachers-stats-content
         = render_teacher_stats(school)
     - else

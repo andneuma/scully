@@ -69,7 +69,7 @@ module WebsiteScraperService
 
   def self.scrape_all_schools
     School.find_each do |school|
-      dom_snippets = scrape_and_extract_dom_snippets(school.website)
+      dom_snippets = scrape_and_extract_dom_snippets(school.school_website)
       
       if dom_snippets.any?
         Rails.logger.info "School #{school.name}: Found open house information"

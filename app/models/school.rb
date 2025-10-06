@@ -18,7 +18,7 @@ class School < ApplicationRecord
   serialize :degrees_override, coder: JSON, type: Array
 
   validates :name, presence: true
-  validates :website, presence: true, format: { with: URI::RFC2396_PARSER.make_regexp(%w[http https]) }
+  validates :school_website, presence: true, format: { with: URI::RFC2396_PARSER.make_regexp(%w[http https]) }
   validates :address, presence: true
   validates :email, format: { with: URI::MailTo::EMAIL_REGEXP }, allow_blank: true
   validates :telephone, format: { with: /\A[\+]?[0-9\s\-\(\)]{7,}\z/ }, allow_blank: true

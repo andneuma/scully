@@ -51,13 +51,13 @@ RSpec.describe School, 'geocoding functionality' do
     end
 
     it 'allows valid coordinates' do
-      school = School.new(name: 'Test School', website: 'https://example.com', address: 'Test Address', latitude: 52.5169271, longitude: 13.4950339)
+      school = School.new(name: 'Test School', school_website: 'https://example.com', address: 'Test Address', latitude: 52.5169271, longitude: 13.4950339)
       expect(school).to be_valid
     end
   end
 
   describe '#geocode_address' do
-    let(:school) { School.new(name: 'Test School', website: 'https://example.com', address: 'Test Address') }
+    let(:school) { School.new(name: 'Test School', school_website: 'https://example.com', address: 'Test Address') }
     let(:mock_result) { { latitude: 52.5169271, longitude: 13.4950339, display_name: 'Test Location' } }
 
     it 'updates coordinates when geocoding succeeds' do

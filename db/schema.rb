@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_10_05_213832) do
+ActiveRecord::Schema[8.0].define(version: 2025_10_06_060648) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -138,12 +138,12 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_05_213832) do
   create_table "schools", force: :cascade do |t|
     t.string "name"
     t.text "address"
-    t.string "website"
+    t.string "school_website"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "school_type_id"
     t.string "open_school_date"
-    t.string "website_dates"
+    t.text "school_websites_open_school", default: [], array: true
     t.decimal "latitude", precision: 10, scale: 6
     t.decimal "longitude", precision: 10, scale: 6
     t.string "telephone"
@@ -160,6 +160,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_05_213832) do
     t.integer "teachers_count"
     t.jsonb "students_stats_data"
     t.jsonb "teachers_stats_data"
+    t.text "school_websites_sources", default: [], array: true
     t.index ["location"], name: "index_schools_on_location", using: :gist
     t.index ["school_type_id"], name: "index_schools_on_school_type_id"
   end

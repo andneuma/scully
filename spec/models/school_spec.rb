@@ -227,22 +227,22 @@ RSpec.describe School, type: :model do
 
   describe 'validations' do
     it { should validate_presence_of(:name) }
-    it { should validate_presence_of(:website) }
+    it { should validate_presence_of(:school_website) }
     it { should validate_presence_of(:address) }
 
-    it 'validates website format' do
-      school = build(:school, website: 'invalid-url')
+    it 'validates school_website format' do
+      school = build(:school, school_website: 'invalid-url')
       expect(school).not_to be_valid
-      expect(school.errors[:website]).to include('is invalid')
+      expect(school.errors[:school_website]).to include('is invalid')
     end
 
-    it 'accepts valid http URL' do
-      school = build(:school, website: 'http://example.com')
+    it 'accepts valid http URL for school_website' do
+      school = build(:school, school_website: 'http://example.com')
       expect(school).to be_valid
     end
 
-    it 'accepts valid https URL' do
-      school = build(:school, website: 'https://example.com')
+    it 'accepts valid https URL for school_website' do
+      school = build(:school, school_website: 'https://example.com')
       expect(school).to be_valid
     end
 
@@ -287,30 +287,65 @@ RSpec.describe School, type: :model do
       end
     end
 
-    describe 'website_dates field' do
-      it 'accepts any string value' do
-        school = build(:school, website_dates: 'Some scraped date information')
+    describe 'school_websites_open_school field' do
+      it 'accepts array of strings' do
+        school = build(:school, school_websites_open_school: ['2025-01-15', '2025-02-20'])
         expect(school).to be_valid
       end
 
-      it 'accepts nil website_dates' do
-        school = build(:school, website_dates: nil)
+      it 'accepts empty array' do
+        school = build(:school, school_websites_open_school: [])
         expect(school).to be_valid
       end
 
-      it 'accepts blank website_dates' do
-        school = build(:school, website_dates: '')
+      it 'accepts nil school_websites_open_school' do
+        school = build(:school, school_websites_open_school: nil)
         expect(school).to be_valid
       end
 
-      it 'accepts multiline text' do
-        school = build(:school, website_dates: "Line 1\nLine 2\nLine 3")
+      it 'accepts single date string' do
+        school = build(:school, school_websites_open_school: ['2025-01-15'])
         expect(school).to be_valid
       end
 
-      it 'accepts long text' do
-        long_text = 'A' * 1000
-        school = build(:school, website_dates: long_text)
+      it 'accepts mixed date formats' do
+        school = build(:school, school_websites_open_school: ['2025-01-15', '15.02.2025', 'March 2025'])
+        expect(school).to be_valid
+      end
+    end
+
+    describe 'school_websites_sources field' do
+      it 'accepts array of source URLs' do
+        sources = [
+          'https://www.bildung.berlin.de/Schulverzeichnis/schuelerschaft.aspx',
+          'https://www.bildung.berlin.de/Schulverzeichnis/schulpersonal.aspx'
+        ]
+        school = build(:school, school_websites_sources: sources)
+        expect(school).to be_valid
+      end
+
+      it 'accepts empty array' do
+        school = build(:school, school_websites_sources: [])
+        expect(school).to be_valid
+      end
+
+      it 'accepts nil school_websites_sources' do
+        school = build(:school, school_websites_sources: nil)
+        expect(school).to be_valid
+      end
+
+      it 'accepts single source URL' do
+        school = build(:school, school_websites_sources: ['https://example.com'])
+        expect(school).to be_valid
+      end
+
+      it 'accepts mixed URL formats' do
+        sources = [
+          'https://www.bildung.berlin.de/Schulverzeichnis/schuelerschaft.aspx',
+          'http://example.com',
+          'https://berlin.de/schools'
+        ]
+        school = build(:school, school_websites_sources: sources)
         expect(school).to be_valid
       end
     end

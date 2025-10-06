@@ -162,7 +162,7 @@ RSpec.describe SchoolsController, type: :controller do
           {
             name: 'Test School',
             address: '123 Test St',
-            website: 'https://example.com'
+            school_website: 'https://example.com'
           }
         end
 

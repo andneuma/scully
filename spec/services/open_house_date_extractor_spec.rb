@@ -1,7 +1,7 @@
 require 'rails_helper'
 
 RSpec.describe OpenHouseDateExtractor do
-  let(:school) { create(:school, website: 'https://example.com') }
+  let(:school) { create(:school, school_website: 'https://example.com') }
 
   describe '.extract_date' do
     context 'when URL is invalid' do
@@ -52,7 +52,7 @@ RSpec.describe OpenHouseDateExtractor do
       end
 
       before do
-        stub_request(:get, school.website)
+        stub_request(:get, school.school_website)
           .to_return(status: 200, body: html_content, headers: { 'Content-Type' => 'text/html' })
         
         # Mock AI service to return a valid date
@@ -60,16 +60,16 @@ RSpec.describe OpenHouseDateExtractor do
       end
 
       it 'extracts the open house date' do
-        date = described_class.extract_date(school.website)
+        date = described_class.extract_date(school.school_website)
         expect(date).to eq('15.03.2025')
       end
 
       it 'calls WebsiteScraperService with the correct URL' do
         expect(WebsiteScraperService).to receive(:scrape_and_extract_dom_snippets)
-          .with(school.website)
+          .with(school.school_website)
           .and_return(['<p>Tag der offenen Tür on March 15th, 2025</p>'])
         
-        described_class.extract_date(school.website)
+        described_class.extract_date(school.school_website)
       end
 
       it 'calls AiService with DOM snippets' do
@@ -81,7 +81,7 @@ RSpec.describe OpenHouseDateExtractor do
           .with(dom_snippets)
           .and_return('15.03.2025')
         
-        described_class.extract_date(school.website)
+        described_class.extract_date(school.school_website)
       end
     end
 
@@ -100,18 +100,18 @@ RSpec.describe OpenHouseDateExtractor do
       end
 
       before do
-        stub_request(:get, school.website)
+        stub_request(:get, school.school_website)
           .to_return(status: 200, body: html_content, headers: { 'Content-Type' => 'text/html' })
       end
 
       it 'returns nil when no keywords found' do
-        date = described_class.extract_date(school.website)
+        date = described_class.extract_date(school.school_website)
         expect(date).to be_nil
       end
 
       it 'does not call AiService when no snippets found' do
         expect(AiService).not_to receive(:extract_open_house_dates)
-        described_class.extract_date(school.website)
+        described_class.extract_date(school.school_website)
       end
     end
 
@@ -128,14 +128,14 @@ RSpec.describe OpenHouseDateExtractor do
       end
 
       before do
-        stub_request(:get, school.website)
+        stub_request(:get, school.school_website)
           .to_return(status: 200, body: html_content, headers: { 'Content-Type' => 'text/html' })
         
         allow(AiService).to receive(:extract_open_house_dates).and_return('NO_DATE')
       end
 
       it 'returns nil when AI cannot extract date' do
-        date = described_class.extract_date(school.website)
+        date = described_class.extract_date(school.school_website)
         expect(date).to be_nil
       end
     end
@@ -153,14 +153,14 @@ RSpec.describe OpenHouseDateExtractor do
       end
 
       before do
-        stub_request(:get, school.website)
+        stub_request(:get, school.school_website)
           .to_return(status: 200, body: html_content, headers: { 'Content-Type' => 'text/html' })
         
         allow(AiService).to receive(:extract_open_house_dates).and_return('')
       end
 
       it 'returns nil when AI returns blank' do
-        date = described_class.extract_date(school.website)
+        date = described_class.extract_date(school.school_website)
         expect(date).to be_nil
       end
     end
@@ -179,12 +179,12 @@ RSpec.describe OpenHouseDateExtractor do
 
     context 'when website returns an error' do
       before do
-        stub_request(:get, school.website)
+        stub_request(:get, school.school_website)
           .to_return(status: 404)
       end
 
       it 'returns nil when website is not accessible' do
-        date = described_class.extract_date(school.website)
+        date = described_class.extract_date(school.school_website)
         expect(date).to be_nil
       end
     end
@@ -197,7 +197,7 @@ RSpec.describe OpenHouseDateExtractor do
 
       it 'returns nil and logs the error' do
         expect(Rails.logger).to receive(:error).with(/OpenHouseDateExtractor error/)
-        date = described_class.extract_date(school.website)
+        date = described_class.extract_date(school.school_website)
         expect(date).to be_nil
       end
     end
@@ -216,7 +216,7 @@ RSpec.describe OpenHouseDateExtractor do
     end
 
     before do
-      stub_request(:get, school.website)
+      stub_request(:get, school.school_website)
         .to_return(status: 200, body: html_content, headers: { 'Content-Type' => 'text/html' })
       
       # Stub the geocoding API to prevent interference
@@ -246,7 +246,7 @@ RSpec.describe OpenHouseDateExtractor do
       allow(WebsiteScraperService).to receive(:scrape_and_extract_dom_snippets)
         .and_return(['<p>Tag der offenen Tür on March 15th, 2025</p>'])
       
-      result = described_class.test_extraction(school.website)
+      result = described_class.test_extraction(school.school_website)
       
       expect(result[:found]).to be true
       expect(result[:date]).to eq('15.03.2025')
@@ -256,7 +256,7 @@ RSpec.describe OpenHouseDateExtractor do
       allow(WebsiteScraperService).to receive(:scrape_and_extract_dom_snippets)
         .and_return([])
       
-      result = described_class.test_extraction(school.website)
+      result = described_class.test_extraction(school.school_website)
       
       expect(result[:found]).to be false
       expect(result[:reason]).to eq('No keywords found')
@@ -267,7 +267,7 @@ RSpec.describe OpenHouseDateExtractor do
         .and_return(['<p>Tag der offenen Tür on March 15th, 2025</p>'])
       allow(AiService).to receive(:extract_open_house_dates).and_return('NO_DATE')
       
-      result = described_class.test_extraction(school.website)
+      result = described_class.test_extraction(school.school_website)
       
       expect(result[:found]).to be false
       expect(result[:reason]).to eq('AI extraction failed')
