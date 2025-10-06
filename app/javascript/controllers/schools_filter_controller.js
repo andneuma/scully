@@ -38,9 +38,6 @@ export default class extends Controller {
     
     const filterColumn = document.getElementById('filterColumn')
     const contentColumn = document.getElementById('contentColumn')
-    const showFiltersBtn = document.getElementById('showFiltersBtn')
-    
-    console.log("Elements found:", { filterColumn, contentColumn, showFiltersBtn })
     
     if (this.filterVisible) {
       // Show filter sidebar
@@ -54,11 +51,6 @@ export default class extends Controller {
       if (filterCollapse) {
         filterCollapse.classList.add('show')
       }
-      
-      // Hide show filters button
-      if (showFiltersBtn) {
-        showFiltersBtn.classList.add('d-none')
-      }
     } else {
       // Hide filter sidebar
       filterColumn.classList.remove('col-lg-3')
@@ -70,11 +62,6 @@ export default class extends Controller {
       const filterCollapse = document.getElementById('filterCollapse')
       if (filterCollapse) {
         filterCollapse.classList.remove('show')
-      }
-      
-      // Show show filters button
-      if (showFiltersBtn) {
-        showFiltersBtn.classList.remove('d-none')
       }
     }
   }

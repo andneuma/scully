@@ -1,13 +1,3 @@
-/ Show Filters button (hidden by default, shown when filter is collapsed)
-.show-filters-btn.d-none{id: "showFiltersBtn"}
-  .container-fluid.py-2.bg-light.border-bottom
-    .row
-      .col-12
-        .d-flex.justify-content-between.align-items-center
-          %button.btn.btn-primary.btn-sm{onclick: "toggleFilterSidebar()"}
-            %i.fas.fa-filter.me-2
-            = t('schools.filter.show_filters')
-          %small.text-muted Filter sind ausgeblendet
 
 .container-fluid{"data-controller" => "schools-filter schools-map"}
   / Filter Toggle Button (always visible)
@@ -20,10 +10,7 @@
   
   .row
     .col-lg-3.filter-column{id: "filterColumn"}
-      .filter-sidebar.bg-light.p-3.rounded.position-relative
-        / Close button (X) in top right
-        %button.btn.btn-sm.btn-outline-secondary.position-absolute{style: "top: 10px; right: 10px; z-index: 10;", data: {action: "click->schools-filter#toggleFilter"}}
-          %i.fas.fa-times
+      .filter-sidebar.bg-light.p-3.rounded
         %h5.mb-3= t('schools.filter.title')
         
         .collapse.show#filterCollapse
