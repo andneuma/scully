@@ -21,7 +21,24 @@ module Importers
           end
         end
         
-        school = School.find_or_initialize_by(name: name)
+        # Extract Berlin Schulverzeichnis ID from CSV link
+        berlin_id = csv_row['link'].match(/IDSchulzweig=(\d+)/)&.[](1)
+        
+        # Extract specialization from school name (content in brackets)
+        specialization = extract_specialization(name)
+        
+        # Use Berlin ID as primary identifier, fallback to name + specialization
+        if berlin_id.present?
+          school = School.find_or_initialize_by(berlin_schulverzeichnis_id: berlin_id)
+          # If school exists but has different name, update it
+          if school.persisted? && school.name != name
+            Rails.logger.info "Updating school name: #{school.name} -> #{name} (Berlin ID: #{berlin_id})"
+          end
+        else
+          # Fallback to name + specialization lookup if no Berlin ID
+          school = School.find_or_initialize_by(name: name, specialization: specialization)
+          Rails.logger.warn "No Berlin ID found for school: #{name} (#{csv_row['link']})"
+        end
         
         # Parse address components
         address_parts = parse_address(data[:city])
@@ -34,6 +51,9 @@ module Importers
         
         # Base attributes (always updated)
         base_attributes = {
+          name: data[:name] || name, # Use scraped name if available, fallback to CSV name
+          berlin_schulverzeichnis_id: berlin_id, # Set Berlin ID
+          specialization: specialization, # Set specialization
           telephone: data[:telephone],
           email: data[:email],
           school_website: data[:school_website] || 'https://example.com', # Fallback for required field
@@ -133,6 +153,18 @@ module Importers
         end
         
         school_type
+      end
+      
+      def extract_specialization(school_name)
+        # Extract content from brackets in school name
+        # Examples: "Förderschule (Geistige Entwicklung)" -> "Geistige Entwicklung"
+        #          "Grundschule (öffentlich)" -> "öffentlich"
+        #          "Schule am Beispiel" -> nil
+        if match = school_name.match(/\(([^)]+)\)/)
+          match[1].strip
+        else
+          nil
+        end
       end
     end
   end

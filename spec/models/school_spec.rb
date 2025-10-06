@@ -472,6 +472,57 @@ RSpec.describe School, type: :model do
       expect(school.country).to be_nil
     end
   end
+
+  describe 'specialization field' do
+    it 'allows schools with same name but different specializations' do
+      school1 = create(:school, name: "Test School", specialization: "Grundschule")
+      school2 = create(:school, name: "Test School", specialization: "Gymnasium")
+      
+      expect(school1).to be_valid
+      expect(school2).to be_valid
+      expect(School.where(name: "Test School").count).to eq(2)
+    end
+
+    it 'allows schools with same name and no specialization' do
+      school1 = create(:school, name: "Test School", specialization: nil)
+      school2 = create(:school, name: "Test School", specialization: "Grundschule")
+      
+      expect(school1).to be_valid
+      expect(school2).to be_valid
+    end
+
+    it 'allows blank specialization' do
+      school = build(:school, specialization: nil)
+      expect(school).to be_valid
+      
+      school = build(:school, specialization: "")
+      expect(school).to be_valid
+    end
+  end
+
+  describe 'berlin_schulverzeichnis_id field' do
+    it 'validates uniqueness of berlin_schulverzeichnis_id' do
+      create(:school, berlin_schulverzeichnis_id: "12345")
+      school2 = build(:school, berlin_schulverzeichnis_id: "12345")
+      
+      expect(school2).not_to be_valid
+      expect(school2.errors[:berlin_schulverzeichnis_id]).to include("has already been taken")
+    end
+
+    it 'allows multiple schools with same name but different Berlin IDs' do
+      school1 = create(:school, name: "Test School", berlin_schulverzeichnis_id: "12345")
+      school2 = create(:school, name: "Test School", berlin_schulverzeichnis_id: "67890")
+      
+      expect(school1).to be_valid
+      expect(school2).to be_valid
+      expect(School.where(name: "Test School").count).to eq(2)
+    end
+
+    it 'allows blank berlin_schulverzeichnis_id' do
+      school = build(:school, berlin_schulverzeichnis_id: nil)
+      expect(school).to be_valid
+    end
+  end
 end
 
 

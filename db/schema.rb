@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_10_06_194208) do
+ActiveRecord::Schema[8.0].define(version: 2025_10_06_210543) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -162,6 +162,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_06_194208) do
     t.jsonb "teachers_stats_data"
     t.text "school_websites_sources", default: [], array: true
     t.string "berlin_schulverzeichnis_id"
+    t.string "specialization"
     t.index ["berlin_schulverzeichnis_id"], name: "index_schools_on_berlin_schulverzeichnis_id", unique: true
     t.index ["location"], name: "index_schools_on_location", using: :gist
     t.index ["school_type_id"], name: "index_schools_on_school_type_id"

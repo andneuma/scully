@@ -15,6 +15,7 @@ module Importers
         return {} unless general_div
         
         {
+          name: extract_text(general_div, '#ContentPlaceHolderMenuListe_lblSchulname'),
           telephone: extract_text(general_div, '#ContentPlaceHolderMenuListe_lblTelefon'),
           email: extract_href(general_div, '#ContentPlaceHolderMenuListe_HLinkEMail'),
           school_website: extract_href(general_div, '#ContentPlaceHolderMenuListe_HLinkWeb'),
