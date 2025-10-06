@@ -49,7 +49,7 @@ importer = Importers::BerlinSchools::Importer.new(
   random_mode: count ? true : false,  # Use random mode only if count is specified
   random_count: count || 5,           # Use count or default to 5
   use_capybara: !quick_mode,          # Use Capybara unless quick mode
-  test_mode: quick_mode,              # Quick mode flag (fast HTTP)
+  test_mode: false,                   # Never use test mode for CLI
   skip_existing: !update_stats,       # Skip existing schools unless update_stats is true
   update_stats: update_stats && !quick_mode  # Update stats only if not in quick mode
 )
