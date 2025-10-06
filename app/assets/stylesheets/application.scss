@@ -163,6 +163,74 @@ $fa-font-path: "font-awesome";
 
 // Custom styles
 
+// Collapsible filter bar
+.filter-sidebar {
+  .position-absolute {
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #dee2e6;
+    background: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    
+    &:hover {
+      background-color: #f8f9fa;
+      border-color: #adb5bd;
+    }
+    
+    i {
+      font-size: 12px;
+    }
+  }
+}
+
+// Dynamic column classes
+.col-lg-0 {
+  display: none !important;
+}
+
+// Smooth transitions for column changes
+.filter-column,
+.content-column {
+  transition: all 0.3s ease;
+}
+
+// When filter is hidden, show a toggle button
+.filter-column.col-lg-0 {
+  display: none !important;
+}
+
+// Filter toggle bar styling
+.filter-toggle-bar {
+  .row {
+    margin: 0;
+  }
+  
+  .col-12 {
+    padding: 0;
+  }
+  
+  .btn {
+    margin: 0;
+  }
+}
+
+// Map styles
+.map-container {
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+// Custom marker styles
+.custom-marker {
+  background: transparent !important;
+  border: none !important;
+}
+
 // Student statistics styling
 .students-stats-content {
   .student-stats-list {

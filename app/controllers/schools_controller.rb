@@ -73,6 +73,11 @@ class SchoolsController < ApplicationController
       @schools = @schools.order(:name)
     end
     
+    # Respond to different formats
+    respond_to do |format|
+      format.html # Render the normal HTML view
+      format.json { render json: schools_for_map(@schools) }
+    end
   end
 
   def my_schools
@@ -196,5 +201,23 @@ class SchoolsController < ApplicationController
     filters[:sort] = params[:sort] if params[:sort].present?
     
     filters
+  end
+  
+  # Helper method to format schools data for map
+  def schools_for_map(schools)
+    schools.map do |school|
+      {
+        id: school.id,
+        name: school.name,
+        latitude: school.latitude,
+        longitude: school.longitude,
+        school_type: school.school_type&.name,
+        school_type_color: school.school_type&.color,
+        district: school.district,
+        federal: school.federal,
+        address: school.address,
+        url: Rails.application.routes.url_helpers.school_path(school)
+      }
+    end
   end
 end

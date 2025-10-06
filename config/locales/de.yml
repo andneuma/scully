@@ -85,6 +85,7 @@ de:
         private: "Privat"
       favorites: "Favoriten"
       show_favorites: "Nur Favoriten anzeigen"
+      show_filters: "Filter anzeigen"
       apply: "Filter anwenden"
       clear: "Filter löschen"
     no_results:
@@ -119,6 +120,9 @@ de:
     contact: "Kontakt"
     sources: "Quellen"
     no_sources: "Keine Quellen verfügbar"
+    tabs:
+      table: "Tabelle"
+      map: "Karte"
     comments: "Kommentare"
     no_comments_yet: "Noch keine Kommentare vorhanden"
     add_comment: "Kommentar hinzufügen"

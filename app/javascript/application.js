@@ -6,8 +6,51 @@ import "controllers/index"
 const application = Application.start()
 
 // Configure Stimulus development experience
-application.debug = false
+application.debug = true
 window.Stimulus = application
+
+console.log("Stimulus application started")
+console.log("Available controllers:", application.router.modulesByIdentifier)
+
+// Global function for filter toggle
+window.toggleFilterSidebar = function() {
+  console.log("toggleFilterSidebar called")
+  alert("Filter toggle clicked!") // Temporary debug
+  
+  const filterColumn = document.getElementById('filterColumn')
+  const contentColumn = document.getElementById('contentColumn')
+  const showFiltersBtn = document.getElementById('showFiltersBtn')
+  
+  if (!filterColumn || !contentColumn) {
+    console.error("Required elements not found")
+    return
+  }
+  
+  // Toggle classes
+  if (filterColumn.classList.contains('col-lg-3')) {
+    // Hide filter
+    filterColumn.classList.remove('col-lg-3')
+    filterColumn.classList.add('col-lg-0')
+    contentColumn.classList.remove('col-lg-9')
+    contentColumn.classList.add('col-lg-12')
+    
+    // Show show filters button
+    if (showFiltersBtn) {
+      showFiltersBtn.classList.remove('d-none')
+    }
+  } else {
+    // Show filter
+    filterColumn.classList.remove('col-lg-0')
+    filterColumn.classList.add('col-lg-3')
+    contentColumn.classList.remove('col-lg-12')
+    contentColumn.classList.add('col-lg-9')
+    
+    // Hide show filters button
+    if (showFiltersBtn) {
+      showFiltersBtn.classList.add('d-none')
+    }
+  }
+}
 
 // School comments functionality
 window.toggleReplyForm = function(commentId) {
