@@ -1,0 +1,64 @@
+/ Filter Toggle Button (always visible)
+.filter-toggle-bar.py-1
+  .row
+    .col-12
+      %button.btn.btn-outline-secondary.btn-sm{data: {action: "click->schools-filter#toggleFilterBar"}}
+        %i.fas.fa-filter.me-2
+        Filter ein-/ausblenden
+
+.col-lg-3.filter-column{id: "filterColumn"}
+  .filter-sidebar.bg-light.p-3.rounded
+    %h5.mb-3= t('schools.filter.title')
+    
+    .collapse.show#filterCollapse
+      = form_with url: schools_path, method: :get, local: false, data: {target: "schools-filter.form", action: "submit->schools-filter#handleFilterSubmit"} do |form|
+        / Basic filter sections
+        .filter-section.mb-4
+          %h6.filter-headline= t('schools.filter.name')
+          = form.text_field :search, placeholder: t('schools.search.placeholder'), class: "form-control form-control-sm", value: @filters[:search]
+
+        - if logged_in?
+          .filter-section.mb-4
+            %h6.filter-headline= t('schools.filter.favorites')
+            .filter-options
+              .form-check
+                = check_box_tag :subscribed_only, "1", @filters[:subscribed_only] == true, class: "form-check-input"
+                = label_tag :subscribed_only, t('schools.filter.show_favorites'), class: "form-check-label"
+
+        .filter-section.mb-4
+          %h6.filter-headline= t('schools.filter.federal')
+          .filter-options
+            - [[t('schools.filter.federal_options.state'), 'state'], [t('schools.filter.federal_options.private'), 'private']].each do |label, value|
+              .form-check
+                = check_box_tag "federal[]", value, (@filters[:federal] || []).include?(value), class: "form-check-input"
+                = label_tag "federal_#{value}", label, class: "form-check-label"
+
+        / School type filter
+        .filter-section.mb-4
+          %h6.filter-headline.d-flex.justify-content-between.align-items-center.collapsible-header{data: {bs_toggle: "collapse", bs_target: "#schoolTypeCollapse", aria_expanded: "true"}}
+            = t('schools.filter.school_type')
+            %i.fas.fa-chevron-down.collapse-icon
+          .collapse.show#schoolTypeCollapse
+            .filter-options
+              - SchoolType.all.each do |school_type|
+                .form-check
+                  = check_box_tag "school_types[]", school_type.id, (@filters[:school_types] || []).include?(school_type.id), class: "form-check-input", id: "school_type_#{school_type.id}"
+                  = label_tag "school_type_#{school_type.id}", school_type.name, class: "form-check-label"
+
+        / District filter
+        .filter-section.mb-4
+          %h6.filter-headline.d-flex.justify-content-between.align-items-center.collapsible-header{data: {bs_toggle: "collapse", bs_target: "#districtCollapse", aria_expanded: "false"}}
+            = t('schools.filter.district')
+            %i.fas.fa-chevron-down.collapse-icon
+          .collapse#districtCollapse
+            .filter-options
+              - School.where.not(district: nil).distinct.order(:district).pluck(:district).each do |district|
+                .form-check
+                  = check_box_tag "districts[]", district, (@filters[:districts] || []).include?(district), class: "form-check-input", id: "district_#{district.parameterize}"
+                  = label_tag "district_#{district.parameterize}", district, class: "form-check-label"
+
+        / Filter actions
+        .filter-actions
+          %button.btn.bg-powder-blue.text-white.btn-sm.w-100.mb-2{type: "submit"}
+            = t('schools.filter.apply')
+          = link_to t('schools.filter.clear'), schools_path(clear_filters: 1), class: "btn btn-outline-secondary btn-sm w-100"

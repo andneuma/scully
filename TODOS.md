@@ -20,8 +20,8 @@
     
 
 ### Add further stats
-- [ ] Nachfrage: https://www.sekundarschulen-berlin.de/nachfrage
-- [ ] Gym Stats in Berlin: https://www.gymnasium-berlin.net/statistikberlin
+- [x] Nachfrage: https://www.sekundarschulen-berlin.de/nachfrage
+- [x] Gym Stats in Berlin: https://www.gymnasium-berlin.net/statistikberlin
 - [ ] Stammdaten also available via https://www.bildungsstatistik.berlin.de/statistik/ListGen/Schuldaten.aspx
 - [ ] Stats also available via https://www.bildungsstatistik.berlin.de/statistik/ListGen/Schuldaten_SDB.aspx
 
@@ -66,62 +66,3 @@
 
 ### School type <-> degree mapping
 - [x] Map degrees to school types
-
-BERLIN_SCHOOLS = {
-  "Grundschule" => [
-    # Primary school (grades 1-6), no final qualification
-  ],
-  
-  "Gymnasium" => [
-    "Abitur", # After 12 years (grades 7-12 or 5-12 for grundständiges Gymnasium)
-    "MSA",    # Mittlerer Schulabschluss (after grade 10)
-    "EBBR"    # Erweiterte Berufsbildungsreife (can be obtained)
-  ],
-  
-  "Integrierte Sekundarschule" => [
-    "Abitur", # After 13 years (with gymnasiale Oberstufe)
-    "MSA",    # Mittlerer Schulabschluss
-    "EBBR",   # Erweiterte Berufsbildungsreife
-    "BBR"     # Berufsbildungsreife
-  ],
-  
-  "Gemeinschaftsschule" => [
-    "Abitur", # After 13 years
-    "MSA",    # Mittlerer Schulabschluss
-    "EBBR",   # Erweiterte Berufsbildungsreife
-    "BBR"     # Berufsbildungsreife
-  ],
-  
-  "Berufliches Gymnasium / OSZ" => [
-    "Abitur"  # Hochschulreife with vocational focus
-  ],
-  
-  "Schulen mit sonderpädagogischem Förderschwerpunkt" => [
-    "MSA",    # Mittlerer Schulabschluss
-    "EBBR",   # Erweiterte Berufsbildungsreife
-    "BBR",    # Berufsbildungsreife
-    "BOA"     # Berufsorientierender Abschluss (for students with learning support needs)
-  ]
-}
-
-# Abschlüsse Definitions:
-ABSCHLUESSE = {
-  "Abitur" => "Allgemeine Hochschulreife (university entrance qualification)",
-  "MSA" => "Mittlerer Schulabschluss (intermediate school leaving certificate)",
-  "EBBR" => "Erweiterte Berufsbildungsreife (extended vocational training readiness)",
-  "BBR" => "Berufsbildungsreife (vocational training readiness)",
-  "BOA" => "Berufsorientierender Abschluss (career-orienting certificate)"
-}
-
-# Example usage:
-puts "School types and their possible qualifications:"
-BERLIN_SCHOOLS.each do |school_type, abschluesse|
-  puts "\n#{school_type}:"
-  if abschluesse.empty?
-    puts "  No final qualification (transition school)"
-  else
-    abschluesse.each do |abschluss|
-      puts "  - #{abschluss}: #{ABSCHLUESSE[abschluss]}"
-    end
-  end
-end
