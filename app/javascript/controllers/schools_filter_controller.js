@@ -150,13 +150,21 @@ export default class extends Controller {
       // If map tab is active, refresh the map with new data
       const mapTab = document.getElementById('map-tab')
       if (mapTab && mapTab.classList.contains('active')) {
-        // Trigger map refresh
-        const mapController = this.application.getControllerForElementAndIdentifier(
-          document.querySelector('[data-controller*="schools-map"]'), 
-          'schools-map'
-        )
-        if (mapController && mapController.loadSchoolsData) {
-          mapController.loadSchoolsData()
+        // Find the map controller and refresh it
+        const mapElement = document.querySelector('[data-controller*="schools-map"]')
+        if (mapElement) {
+          const mapController = this.application.getControllerForElementAndIdentifier(mapElement, 'schools-map')
+          if (mapController && mapController.loadSchoolsData) {
+            // Clear existing markers first
+            if (mapController.markers) {
+              mapController.markers.forEach(marker => {
+                mapController.map.removeLayer(marker)
+              })
+              mapController.markers = []
+            }
+            // Load new data
+            mapController.loadSchoolsData()
+          }
         }
       }
       
