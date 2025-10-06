@@ -1,64 +1,84 @@
-.page-header
-  %h1 Your Profile
-  = link_to "← Back to Home", root_path
+.container-fluid.py-4
+  .row.justify-content-center
+    .col-12.col-lg-10.col-xl-8
+      .page-header.mb-4
+        .d-flex.justify-content-between.align-items-center
+          %h1.mb-0 Account Settings
+          = link_to "← Back to Home", root_path, class: "btn btn-outline-secondary"
 
-.user-profile
-  .profile-info
-    %h2 Account Information
-    %p
-      %strong Name:
-      = @user.name
-    %p
-      %strong Email:
-      = @user.email
-    %p
-      %strong Member since:
-      = @user.created_at.strftime("%B %d, %Y")
+      .row
+        .col-lg-8
+          .account-settings
+            %h2.mb-4 Personal Information
+            = form_with model: @user, local: true, class: "settings-form" do |form|
+              .row
+                .col-md-6
+                  .form-group.mb-3
+                    = form.label :name, "Full Name", class: "form-label"
+                    = form.text_field :name, class: "form-control", placeholder: "Enter your full name"
+                
+                .col-md-6
+                  .form-group.mb-3
+                    = form.label :email, "Email Address", class: "form-label"
+                    = form.email_field :email, class: "form-control", placeholder: "Enter your email address"
+              
+              .password-section.mt-4.pt-4.border-top
+                %h3.mb-3 Change Password
+                %p.text-muted.mb-4 Enter your current password to make changes to your account.
+                
+                .row
+                  .col-12
+                    .form-group.mb-4
+                      = form.label :current_password, "Current Password", class: "form-label"
+                      = form.password_field :current_password, class: "form-control", placeholder: "Enter current password to make changes"
+                
+                .row
+                  .col-md-6
+                    .form-group.mb-3
+                      = form.label :password, "New Password", class: "form-label"
+                      = form.password_field :password, class: "form-control", placeholder: "Leave blank if you don't want to change it"
+                    
+                  .col-md-6
+                    .form-group.mb-3
+                      = form.label :password_confirmation, "Confirm New Password", class: "form-label"
+                      = form.password_field :password_confirmation, class: "form-control", placeholder: "Confirm your new password"
+              
+              .form-actions.mt-4
+                = form.submit "Update Account", class: "btn btn-primary me-2"
+                = link_to "Cancel", root_path, class: "btn btn-outline-secondary"
 
-  .subscriptions
-    %h2 Your School Subscriptions
-    - if @subscribed_schools.any?
-      .schools-grid
-        - @subscribed_schools.each do |school|
-          .school-card
-            %h3= link_to school.name, school
-            %p.school-address= school.address
-            %p.school-website
-              = link_to school.school_website, school.school_website, target: "_blank"
-            
-            .school-meta
-              - recent_matches = school.recent_matches
-              - if recent_matches.any?
-                %small.text-success
-                  = pluralize(recent_matches.count, "recent match", "recent matches")
-              - else
-                %small.text-muted No recent matches
+        .col-lg-4
+          .account-info
+            %h2.mb-4 Account Details
+            .info-card
+              .info-item
+                %label Member Since
+                %p= @user.created_at.strftime("%B %d, %Y")
+              
+              .info-item
+                %label Last Updated
+                %p= @user.updated_at.strftime("%B %d, %Y")
+              
+              .info-item
+                %label Account Status
+                %p.text-success Active
 
-            .school-actions
-              = link_to "View Details", school, class: "btn btn-sm"
-              = link_to "Unsubscribe", unsubscribe_school_path(school), method: :delete, confirm: "Are you sure you want to unsubscribe from #{school.name}?", class: "btn btn-sm btn-secondary", data: { "turbo-method": :delete }
-    - else
-      .empty-state
-        %h3 No Subscriptions Yet
-        %p You haven't subscribed to any schools yet. Browse schools and subscribe to get notified about open house events.
-        = link_to "Browse Schools", schools_path, class: "btn btn-primary"
-
-  .recent-activity
-    %h2 Recent Activity
-    - recent_matches = Match.joins(:school).where(schools: { id: @subscribed_schools.pluck(:id) }).recent.limit(5).includes(:school)
-    - if recent_matches.any?
-      .match-list
-        - recent_matches.each do |match|
-          .match-item
-            %h4= link_to match.school.name, match.school
-            %p Found: "#{match.phrase}"
-            %p
-              %small= time_ago_in_words(match.found_at) + " ago"
-            - if match.notified?
-              %p
-                %small.text-success ✓ You were notified
-            - else
-              %p
-                %small.text-warning ⏳ Notification pending
-    - else
-      %p No recent activity from your subscribed schools.
+      .row.mt-4
+        .col-12
+          .subscription-settings
+            %h2.mb-4 Notification Settings
+            .settings-card
+              %p.mb-4 Configure how you want to receive notifications about school open house events.
+              
+              .form-check.mb-3
+                = check_box_tag :email_notifications, "1", true, class: "form-check-input", id: "email_notifications"
+                = label_tag :email_notifications, "Email Notifications", class: "form-check-label"
+                %small.form-text.text-muted Receive email updates about open house events
+              
+              .form-check.mb-3
+                = check_box_tag :weekly_digest, "1", true, class: "form-check-input", id: "weekly_digest"
+                = label_tag :weekly_digest, "Weekly Digest", class: "form-check-label"
+                %small.form-text.text-muted Get a weekly summary of all open house events
+              
+              .mt-4
+                = link_to "Save Notification Settings", "#", class: "btn btn-outline-secondary"

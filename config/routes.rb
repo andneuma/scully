@@ -22,7 +22,7 @@ Rails.application.routes.draw do
   resources :school_types
 
   # User authentication and management
-  resources :users, only: [:new, :create, :show]
+  resources :users, only: [:new, :create, :show, :update]
   resources :sessions, only: [:new, :create, :destroy]
 
   # Tag autocomplete

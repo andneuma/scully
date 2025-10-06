@@ -18,12 +18,21 @@ class UsersController < ApplicationController
 
   def show
     @user = current_user
-    @subscribed_schools = @user.schools
+  end
+
+  def update
+    @user = current_user
+    
+    if @user.update_with_password(user_params)
+      redirect_to user_path(@user), notice: 'Account updated successfully!'
+    else
+      render :show
+    end
   end
 
   private
 
   def user_params
-    params.require(:user).permit(:name, :email, :password, :password_confirmation)
+    params.require(:user).permit(:name, :email, :password, :password_confirmation, :current_password)
   end
 end

@@ -161,6 +161,303 @@ $fa-font-path: "font-awesome";
 
 @import "font-awesome";
 
+// User Profile Styles
+.account-settings {
+  background: white;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  margin-bottom: 2rem;
+
+  h2 {
+    color: $ultra-violet;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 0.5rem;
+  }
+
+  .settings-form {
+    .form-label {
+      font-weight: 600;
+      color: $ultra-violet;
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    .form-control {
+      border: 2px solid #e9ecef;
+      border-radius: 6px;
+      padding: 0.75rem;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+
+      &:focus {
+        border-color: $ultra-violet;
+        box-shadow: 0 0 0 0.2rem rgba(108, 117, 125, 0.25);
+      }
+    }
+
+    .form-actions {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #e9ecef;
+      text-align: right;
+    }
+  }
+}
+
+.account-info {
+  background: white;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  margin-bottom: 2rem;
+
+  h2 {
+    color: $ultra-violet;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 0.5rem;
+  }
+
+  .info-card {
+    .info-item {
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #f0f0f0;
+
+      &:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+      }
+
+      label {
+        display: block;
+        font-weight: 600;
+        color: $ultra-violet;
+        margin-bottom: 0.5rem;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      p {
+        margin: 0;
+        font-size: 1.1rem;
+        color: #333;
+      }
+    }
+  }
+}
+
+.subscription-settings {
+  background: white;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+
+  h2 {
+    color: $ultra-violet;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 0.5rem;
+  }
+
+  .settings-card {
+    .form-check {
+      margin-bottom: 1.5rem;
+      padding: 1.5rem;
+      background: #f8f9fa;
+      border-radius: 8px;
+      border: 1px solid #e9ecef;
+      transition: all 0.3s ease;
+
+      &:hover {
+        background: #e9ecef;
+        border-color: $ultra-violet;
+      }
+
+      .form-check-input {
+        margin-top: 0.25rem;
+        transform: scale(1.2);
+      }
+
+      .form-check-label {
+        font-weight: 600;
+        color: #333;
+        margin-left: 0.5rem;
+        font-size: 1rem;
+      }
+
+      .form-text {
+        margin-top: 0.5rem;
+        margin-left: 1.5rem;
+        color: #6c757d;
+        font-size: 0.9rem;
+        line-height: 1.4;
+      }
+    }
+  }
+}
+
+  .subscriptions {
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    margin-bottom: 2rem;
+
+    h2 {
+      color: $ultra-violet;
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+    }
+
+    .schools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+
+      .school-card {
+        background: #f8f9fa;
+        border: 1px solid #e9ecef;
+        border-radius: 8px;
+        padding: 1.5rem;
+        transition: all 0.3s ease;
+        border-left: 4px solid $ultra-violet;
+
+        &:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        h3 {
+          margin-bottom: 0.5rem;
+          
+          a {
+            color: $ultra-violet;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+
+            &:hover {
+              color: darken($ultra-violet, 10%);
+              text-decoration: underline;
+            }
+          }
+        }
+
+        .school-address {
+          color: #6c757d;
+          font-size: 0.9rem;
+          margin-bottom: 0.5rem;
+        }
+
+        .school-website {
+          margin-bottom: 1rem;
+
+          a {
+            color: $powder-blue;
+            text-decoration: none;
+            font-size: 0.9rem;
+
+            &:hover {
+              text-decoration: underline;
+            }
+          }
+        }
+
+        .school-meta {
+          margin-bottom: 1rem;
+
+          small {
+            font-size: 0.8rem;
+          }
+        }
+
+        .school-actions {
+          display: flex;
+          gap: 0.5rem;
+          flex-wrap: wrap;
+
+          .btn {
+            font-size: 0.8rem;
+            padding: 0.4rem 0.8rem;
+          }
+        }
+      }
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 2rem;
+      color: #6c757d;
+
+      h3 {
+        color: $ultra-violet;
+        margin-bottom: 1rem;
+      }
+
+      p {
+        margin-bottom: 2rem;
+        font-size: 1.1rem;
+      }
+    }
+  }
+
+  .recent-activity {
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+
+    h2 {
+      color: $ultra-violet;
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+    }
+
+    .match-list {
+      .match-item {
+        background: #f8f9fa;
+        border: 1px solid #e9ecef;
+        border-radius: 6px;
+        padding: 1rem;
+        margin-bottom: 1rem;
+        border-left: 4px solid $light-green;
+
+        h4 {
+          margin-bottom: 0.5rem;
+
+          a {
+            color: $ultra-violet;
+            text-decoration: none;
+            font-weight: 600;
+
+            &:hover {
+              color: darken($ultra-violet, 10%);
+              text-decoration: underline;
+            }
+          }
+        }
+
+        p {
+          margin-bottom: 0.3rem;
+          font-size: 0.9rem;
+        }
+
+        small {
+          font-size: 0.8rem;
+        }
+      }
+    }
+  }
+}
+
 // Custom styles
 
 // Collapsible filter bar
