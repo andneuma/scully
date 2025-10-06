@@ -1,39 +1,39 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static targets = ["form", "toggleButton"]
+  static targets = ["form"]
   
   connect() {
-    console.log("Stimulus schools-filter controller connected")
-    console.log("Controller element:", this.element)
-    
     // Set up Bootstrap collapse event listeners for chevron rotation in expandable table rows
     this.setupCollapseListeners()
     
     // Initialize filter state
     this.filterVisible = true
-    
-    // Add direct click listeners as backup
-    this.addDirectClickListeners()
   }
   
-  addDirectClickListeners() {
-    // Add direct click listeners to buttons
-    const toggleButtons = document.querySelectorAll('[data-action*="toggleFilter"]')
-    console.log("Found toggle buttons:", toggleButtons.length)
+  toggleFilterBar() {
+    const filterColumn = document.getElementById('filterColumn')
+    const contentColumn = document.getElementById('contentColumn')
     
-    toggleButtons.forEach(button => {
-      button.addEventListener('click', (e) => {
-        console.log("Direct click listener triggered")
-        e.preventDefault()
-        this.toggleFilter()
-      })
-    })
+    if (!filterColumn || !contentColumn) {
+      return
+    }
+    
+    // Toggle the entire filter column visibility
+    if (filterColumn.style.display === 'none') {
+      // Show filter
+      filterColumn.style.display = 'block'
+      contentColumn.classList.remove('col-lg-12')
+      contentColumn.classList.add('col-lg-9')
+    } else {
+      // Hide filter
+      filterColumn.style.display = 'none'
+      contentColumn.classList.remove('col-lg-9')
+      contentColumn.classList.add('col-lg-12')
+    }
   }
   
   toggleFilter() {
-    console.log("toggleFilter called, current state:", this.filterVisible)
-    alert("Toggle filter clicked!") // Temporary debug
     this.filterVisible = !this.filterVisible
     
     const filterColumn = document.getElementById('filterColumn')
@@ -100,5 +100,82 @@ export default class extends Controller {
         }
       }
     })
+  }
+  
+  handleFilterSubmit(event) {
+    event.preventDefault()
+    
+    // Get form data
+    const formData = new FormData(event.target)
+    const params = new URLSearchParams()
+    
+    // Add all form data to params
+    for (let [key, value] of formData.entries()) {
+      if (value) {
+        params.append(key, value)
+      }
+    }
+    
+    // Update URL without page refresh
+    const newUrl = `${window.location.pathname}?${params.toString()}`
+    window.history.pushState({}, '', newUrl)
+    
+    // Reload the page content
+    this.reloadContent()
+  }
+  
+  async reloadContent() {
+    try {
+      // Get current URL with parameters
+      const response = await fetch(window.location.href)
+      const html = await response.text()
+      
+      // Parse the response to extract the content we need
+      const parser = new DOMParser()
+      const doc = parser.parseFromString(html, 'text/html')
+      
+      // Update the results section
+      const newResults = doc.querySelector('[data-target="schools-filter.results"]')
+      const newMobileResults = doc.querySelector('[data-target="schools-filter.mobileResults"]')
+      const newCount = doc.querySelector('[data-target="schools-filter.count"]')
+      
+      if (newResults) {
+        const currentResults = document.querySelector('[data-target="schools-filter.results"]')
+        if (currentResults) {
+          currentResults.innerHTML = newResults.innerHTML
+        }
+      }
+      
+      if (newMobileResults) {
+        const currentMobileResults = document.querySelector('[data-target="schools-filter.mobileResults"]')
+        if (currentMobileResults) {
+          currentMobileResults.innerHTML = newMobileResults.innerHTML
+        }
+      }
+      
+      if (newCount) {
+        const currentCount = document.querySelector('[data-target="schools-filter.count"]')
+        if (currentCount) {
+          currentCount.innerHTML = newCount.innerHTML
+        }
+      }
+      
+      // If map tab is active, refresh the map with new data
+      const mapTab = document.getElementById('map-tab')
+      if (mapTab && mapTab.classList.contains('active')) {
+        // Trigger map refresh
+        const mapController = this.application.getControllerForElementAndIdentifier(
+          document.querySelector('[data-controller*="schools-map"]'), 
+          'schools-map'
+        )
+        if (mapController && mapController.loadSchoolsData) {
+          mapController.loadSchoolsData()
+        }
+      }
+      
+    } catch (error) {
+      // Fallback to full page reload
+      window.location.reload()
+    }
   }
 }

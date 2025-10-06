@@ -1,56 +1,19 @@
 // Configure your import map in config/importmap.rb. Read more: https://github.com/rails/importmap-rails
 
 import { Application } from "@hotwired/stimulus"
-import "controllers/index"
 
 const application = Application.start()
 
 // Configure Stimulus development experience
-application.debug = true
+application.debug = false
 window.Stimulus = application
 
-console.log("Stimulus application started")
-console.log("Available controllers:", application.router.modulesByIdentifier)
+// Import controllers directly to avoid circular dependency
+import SchoolsFilterController from "controllers/schools_filter_controller"
+import SchoolsMapController from "controllers/schools_map_controller"
 
-// Global function for filter toggle
-window.toggleFilterSidebar = function() {
-  console.log("toggleFilterSidebar called")
-  alert("Filter toggle clicked!") // Temporary debug
-  
-  const filterColumn = document.getElementById('filterColumn')
-  const contentColumn = document.getElementById('contentColumn')
-  const showFiltersBtn = document.getElementById('showFiltersBtn')
-  
-  if (!filterColumn || !contentColumn) {
-    console.error("Required elements not found")
-    return
-  }
-  
-  // Toggle classes
-  if (filterColumn.classList.contains('col-lg-3')) {
-    // Hide filter
-    filterColumn.classList.remove('col-lg-3')
-    filterColumn.classList.add('col-lg-0')
-    contentColumn.classList.remove('col-lg-9')
-    contentColumn.classList.add('col-lg-12')
-    
-    // Show show filters button
-    if (showFiltersBtn) {
-      showFiltersBtn.classList.remove('d-none')
-    }
-  } else {
-    // Show filter
-    filterColumn.classList.remove('col-lg-0')
-    filterColumn.classList.add('col-lg-3')
-    contentColumn.classList.remove('col-lg-12')
-    contentColumn.classList.add('col-lg-9')
-    
-    // Hide show filters button
-    if (showFiltersBtn) {
-      showFiltersBtn.classList.add('d-none')
-    }
-  }
-}
+application.register("schools-filter", SchoolsFilterController)
+application.register("schools-map", SchoolsMapController)
 
 // School comments functionality
 window.toggleReplyForm = function(commentId) {

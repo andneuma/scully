@@ -1,86 +1,33 @@
+/ Show Filters button (hidden by default, shown when filter is collapsed)
+.show-filters-btn.d-none{id: "showFiltersBtn"}
+  .container-fluid.py-2.bg-light.border-bottom
+    .row
+      .col-12
+        .d-flex.justify-content-between.align-items-center
+          %button.btn.btn-primary.btn-sm{onclick: "toggleFilterSidebar()"}
+            %i.fas.fa-filter.me-2
+            = t('schools.filter.show_filters')
+          %small.text-muted Filter sind ausgeblendet
 
-.container-fluid{"data-controller" => "schools-filter"}
+.container-fluid{"data-controller" => "schools-filter schools-map"}
   / Filter Toggle Button (always visible)
   .filter-toggle-bar.py-1
     .row
       .col-12
-        %button.btn.btn-outline-secondary.btn-sm{onclick: "toggleFilterBar()"}
+        %button.btn.btn-outline-secondary.btn-sm{data: {action: "click->schools-filter#toggleFilterBar"}}
           %i.fas.fa-filter.me-2
           Filter ein-/ausblenden
   
-  :javascript
-    window.toggleFilterBar = function() {
-      console.log("toggleFilterBar called")
-      
-      const filterColumn = document.getElementById('filterColumn')
-      const contentColumn = document.getElementById('contentColumn')
-      
-      if (!filterColumn || !contentColumn) {
-        console.error("Required elements not found")
-        return
-      }
-      
-      // Toggle the entire filter column visibility
-      if (filterColumn.style.display === 'none') {
-        // Show filter
-        filterColumn.style.display = 'block'
-        contentColumn.classList.remove('col-lg-12')
-        contentColumn.classList.add('col-lg-9')
-      } else {
-        // Hide filter
-        filterColumn.style.display = 'none'
-        contentColumn.classList.remove('col-lg-9')
-        contentColumn.classList.add('col-lg-12')
-      }
-    }
-    
-    window.toggleFilterSidebar = function() {
-      console.log("toggleFilterSidebar called")
-      
-      const filterColumn = document.getElementById('filterColumn')
-      const contentColumn = document.getElementById('contentColumn')
-      const showFiltersBtn = document.getElementById('showFiltersBtn')
-      
-      if (!filterColumn || !contentColumn) {
-        console.error("Required elements not found")
-        return
-      }
-      
-      // Toggle classes
-      if (filterColumn.classList.contains('col-lg-3')) {
-        // Hide filter
-        filterColumn.classList.remove('col-lg-3')
-        filterColumn.classList.add('col-lg-0')
-        contentColumn.classList.remove('col-lg-9')
-        contentColumn.classList.add('col-lg-12')
-        
-        // Show show filters button
-        if (showFiltersBtn) {
-          showFiltersBtn.classList.remove('d-none')
-        }
-      } else {
-        // Show filter
-        filterColumn.classList.remove('col-lg-0')
-        filterColumn.classList.add('col-lg-3')
-        contentColumn.classList.remove('col-lg-12')
-        contentColumn.classList.add('col-lg-9')
-        
-        // Hide show filters button
-        if (showFiltersBtn) {
-          showFiltersBtn.classList.add('d-none')
-        }
-      }
-    }
   .row
     .col-lg-3.filter-column{id: "filterColumn"}
       .filter-sidebar.bg-light.p-3.rounded.position-relative
         / Close button (X) in top right
-        %button.btn.btn-sm.btn-outline-secondary.position-absolute{style: "top: 10px; right: 10px; z-index: 10;", onclick: "toggleFilterSidebar()"}
+        %button.btn.btn-sm.btn-outline-secondary.position-absolute{style: "top: 10px; right: 10px; z-index: 10;", data: {action: "click->schools-filter#toggleFilter"}}
           %i.fas.fa-times
         %h5.mb-3= t('schools.filter.title')
         
         .collapse.show#filterCollapse
-          = form_with url: schools_path, method: :get, local: true, data: {target: "schools-filter.form"} do |form|
+          = form_with url: schools_path, method: :get, local: false, data: {target: "schools-filter.form", action: "submit->schools-filter#handleFilterSubmit"} do |form|
             .filter-section.mb-4
               %h6.filter-headline= t('schools.filter.name')
               = form.text_field :search, placeholder: t('schools.search.placeholder'), class: "form-control form-control-sm", value: @filters[:search]
@@ -273,5 +220,5 @@
           
           / Map Tab
           .tab-pane.fade#map-pane{role: "tabpanel", "aria-labelledby" => "map-tab"}
-            .map-container{style: "height: 600px;", data: {controller: "schools-map"}}
+            .map-container{style: "height: 800px;", data: {controller: "schools-map"}}
               #schools-map{style: "height: 100%; width: 100%;"}
