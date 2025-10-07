@@ -214,6 +214,33 @@ class School < ApplicationRecord
     update!(open_school_date: extracted_date)
   end
 
+  def coordinates_present?
+    latitude.present? && longitude.present?
+  end
+
+  # Get all data sources for this school
+  def all_data_sources
+    sources = []
+    
+    # Add main Berlin school directory URL
+    if id.present?
+      sources << "https://www.bildung.berlin.de/Schulverzeichnis/Schulportrait.aspx?IDSchulzweig=#{id}"
+    end
+    
+    # Add school_websites_sources
+    sources += school_websites_sources if school_websites_sources.present?
+    
+    # Add demand statistics scraping URLs (these are the important ones!)
+    demand_sources = [
+      'https://www.sekundarschulen-berlin.de/nachfrage',
+      'https://www.gymnasium-berlin.net/nachfrage'
+    ]
+    sources += demand_sources
+    
+    # Remove duplicates and return
+    sources.uniq.compact
+  end
+
   private
 
   def try_extract_from_url(url)
@@ -288,10 +315,6 @@ class School < ApplicationRecord
     address.present?
   end
   
-  def coordinates_present?
-    latitude.present? && longitude.present?
-  end
-  
   def coordinates
     return nil unless coordinates_present?
     { latitude: latitude, longitude: longitude }
@@ -326,28 +349,5 @@ class School < ApplicationRecord
   def location_point
     return nil unless location.present?
     { x: location.x, y: location.y }
-  end
-  
-  # Get all data sources for this school
-  def all_data_sources
-    sources = []
-    
-    # Add main Berlin school directory URL
-    if id.present?
-      sources << "https://www.bildung.berlin.de/Schulverzeichnis/Schulportrait.aspx?IDSchulzweig=#{id}"
-    end
-    
-    # Add school_websites_sources
-    sources += school_websites_sources if school_websites_sources.present?
-    
-    # Add demand statistics scraping URLs (these are the important ones!)
-    demand_sources = [
-      'https://www.sekundarschulen-berlin.de/nachfrage',
-      'https://www.gymnasium-berlin.net/nachfrage'
-    ]
-    sources += demand_sources
-    
-    # Remove duplicates and return
-    sources.uniq.compact
   end
 end
