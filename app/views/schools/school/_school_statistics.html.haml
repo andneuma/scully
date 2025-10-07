@@ -1,0 +1,38 @@
+.card.mb-4
+  .card-header.bg-ultra-violet.text-white
+    %h3.card-title.mb-0= t('schools.statistics')
+  .card-body
+    -# Demand Statistics Section (First - most important)
+    - if school.has_demand_data?
+      .mb-4
+        .demand-stats-content
+          = render_demand_stats(school)
+    - else
+      .mb-4
+        .text-muted.fst-italic= t('schools.no_demand_stats')
+    
+    %hr.my-4
+    
+    -# Student Statistics Section
+    - if school.students_stats_data.present?
+      .mb-4
+        %h5.mb-3= t('schools.student_statistics')
+        .students-stats-content
+          = render_student_stats(school)
+    - else
+      .mb-4
+        %h5.mb-3= t('schools.student_statistics')
+        .text-muted.fst-italic= t('schools.no_student_stats')
+    
+    %hr.my-4
+    
+    -# Teacher Statistics Section
+    - if school.teachers_stats_data.present?
+      .mb-4
+        %h5.mb-3= t('schools.teacher_statistics')
+        .teachers-stats-content
+          = render_teacher_stats(school)
+    - else
+      .mb-4
+        %h5.mb-3= t('schools.teacher_statistics')
+        .text-muted.fst-italic= t('schools.no_teacher_stats')

@@ -119,6 +119,7 @@ de:
     no_teacher_stats: "Noch keine Personaldaten verfügbar"
     demand_statistics: "Nachfragestatistiken"
     no_demand_stats: "Noch keine Nachfragedaten verfügbar"
+    statistics: "Statistik"
     contact: "Kontakt"
     sources: "Quellen"
     no_sources: "Keine Quellen verfügbar"
@@ -219,6 +220,7 @@ de:
     website_dates_help: "Geben Sie URLs ein (durch Kommas getrennt), die für Tag der offenen Tür-Datumsinformationen gescrapt werden sollen"
     location_map: "Standort"
     demand_stats:
+      demand: "Nachfrage"
       school_year: "Schuljahr"
       available_spots: "Verfügbare Plätze"
       first_choices: "Erstwünsche"

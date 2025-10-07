@@ -111,6 +111,7 @@ en:
     no_teacher_stats: "No staff data available yet"
     demand_statistics: "Demand Statistics"
     no_demand_stats: "No demand data available yet"
+    statistics: "Statistics"
     total: "Total"
     contact: "Contact"
     sources: "Sources"
@@ -212,6 +213,7 @@ en:
     website_dates_help: "Enter URLs (comma-separated) that should be scraped for open house date information"
     location_map: "Location"
     demand_stats:
+      demand: "Demand"
       school_year: "School Year"
       available_spots: "Available Spots"
       first_choices: "First Choices"

@@ -5,9 +5,7 @@
     .col-lg-8
       -# = render 'schools/school/school_description', school: @school
       = render 'schools/school/school_information', school: @school
-      = render 'schools/school/school_student_stats', school: @school
-      = render 'schools/school/school_teacher_stats', school: @school
-      = render 'schools/school/school_demand_stats', school: @school
+      = render 'schools/school/school_statistics', school: @school
     
     .col-lg-4
       = render 'schools/school/school_contact', school: @school

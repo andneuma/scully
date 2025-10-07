@@ -24,8 +24,8 @@ module SchoolsHelper
     
     html = ''
     
-    # School year as headline
-    html += "<h5 class=\"mb-3\">#{t('schools.demand_stats.school_year')} #{demand.school_year}</h5>"
+    # Demand and school year as headline
+    html += "<h5 class=\"mb-3\">#{t('schools.demand_stats.demand')} - #{t('schools.demand_stats.school_year')} #{demand.school_year}</h5>"
     
     # Available spots
     if demand.available_spots.present?
@@ -54,20 +54,10 @@ module SchoolsHelper
         'text-success'
       end
       
-      # Status indicator
-      status_text = if demand.oversubscribed?
-        t('schools.demand_stats.oversubscribed')
-      elsif demand.demand_ratio >= 80
-        t('schools.demand_stats.high_demand')
-      else
-        t('schools.demand_stats.moderate_demand')
-      end
-      
       html += "<div class=\"mb-2\">"
       html += "<span class=\"text-muted\">#{t('schools.demand_stats.demand_ratio')}:</span> "
       html += "<span class=\"fw-bold #{ratio_class}\">#{demand.demand_ratio}%</span>"
       html += "</div>"
-      html += "<div class=\"text-muted small\">#{status_text}</div>"
     end
     
     html.html_safe
