@@ -8,6 +8,7 @@ export default class extends Controller {
     // Listen for Bootstrap tab shown event
     const mapTab = document.getElementById('map-tab')
     const demandMapTab = document.getElementById('demand-map-tab')
+    const overlayMapTab = document.getElementById('overlay-map-tab')
     
     if (mapTab) {
       mapTab.addEventListener('shown.bs.tab', () => {
@@ -24,6 +25,17 @@ export default class extends Controller {
         }, 100) // Small delay to ensure tab is fully rendered
       })
     }
+    
+    if (overlayMapTab) {
+      overlayMapTab.addEventListener('shown.bs.tab', () => {
+        setTimeout(() => {
+          this.initializeMap('overlay-map')
+        }, 100) // Small delay to ensure tab is fully rendered
+      })
+    }
+    
+    // Set up toggle event listeners for overlay map
+    this.setupOverlayToggles()
   }
   
   initializeMap(mapId = 'schools-map') {
@@ -52,61 +64,28 @@ export default class extends Controller {
       "OpenStreetMap": L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '© OpenStreetMap contributors'
       }),
-      "CartoDB Light": L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-        attribution: '© OpenStreetMap contributors © CARTO'
-      }),
-      "CartoDB Dark": L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-        attribution: '© OpenStreetMap contributors © CARTO'
-      })
+      "CartoDB Light + Railways": L.layerGroup([
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+          attribution: '© OpenStreetMap contributors © CARTO'
+        }),
+        L.tileLayer('https://tiles.openrailwaymap.org/standard/{z}/{x}/{y}.png', {
+          attribution: '© OpenRailwayMap contributors',
+          maxZoom: 18
+        })
+      ])
     }
 
-    // Define overlay layers
-    const overlayLayers = {
-      "Railways (Standard)": L.tileLayer('https://tiles.openrailwaymap.org/standard/{z}/{x}/{y}.png', {
-        attribution: '© OpenRailwayMap contributors',
-        maxZoom: 18
-      }),
-      "Railways (Signal)": L.tileLayer('https://tiles.openrailwaymap.org/signals/{z}/{x}/{y}.png', {
-        attribution: '© OpenRailwayMap contributors',
-        maxZoom: 18
-      }),
-      "Railways (Maxspeed)": L.tileLayer('https://tiles.openrailwaymap.org/maxspeed/{z}/{x}/{y}.png', {
-        attribution: '© OpenRailwayMap contributors',
-        maxZoom: 18
-      }),
-      "Railways (Electrified)": L.tileLayer('https://tiles.openrailwaymap.org/electrified/{z}/{x}/{y}.png', {
-        attribution: '© OpenRailwayMap contributors',
-        maxZoom: 18
-      }),
-      "Transit Lines": L.tileLayer('https://tiles.openrailwaymap.org/transit/{z}/{x}/{y}.png', {
-        attribution: '© OpenRailwayMap contributors',
-        maxZoom: 18
-      }),
-      "Railway Names": L.tileLayer('https://tiles.openrailwaymap.org/names/{z}/{x}/{y}.png', {
-        attribution: '© OpenRailwayMap contributors',
-        maxZoom: 18
-      }),
-      "Colored Transit": L.tileLayer('https://tiles.openrailwaymap.org/colored/{z}/{x}/{y}.png', {
-        attribution: '© OpenRailwayMap contributors',
-        maxZoom: 18
-      }),
-      "Transit Routes": L.tileLayer('https://tiles.openrailwaymap.org/routes/{z}/{x}/{y}.png', {
-        attribution: '© OpenRailwayMap contributors',
-        maxZoom: 18
-      })
-    }
+    // Add default base layer (CartoDB Light + Railways)
+    baseLayers["CartoDB Light + Railways"].addTo(this.map)
 
-    // Add default base layer
-    baseLayers["OpenStreetMap"].addTo(this.map)
-
-    // Add layer control
-    L.control.layers(baseLayers, overlayLayers, {
+    // Add legend first (top right)
+    this.addLegend(mapId)
+    
+    // Add layer control underneath legend
+    L.control.layers(baseLayers, null, {
       position: 'topright',
       collapsed: false
     }).addTo(this.map)
-    
-    // Add legend
-    this.addLegend(mapId)
     
     // Add fit bounds button
     this.addFitBoundsButton()
@@ -123,12 +102,75 @@ export default class extends Controller {
     return '#dc3545' // Red
   }
   
+  getOverlayColor(school) {
+    // Check which radio button is selected
+    const selectedOverlay = document.querySelector('input[name="overlay-type"]:checked')?.value
+    
+    switch (selectedOverlay) {
+      case 'demand':
+        return school.demand_percentage ? this.getDemandColor(school.demand_percentage) : '#6C757D'
+      case 'students':
+        return school.available_spots ? this.getStudentCountColor(school.available_spots) : '#6C757D'
+      case 'ratio':
+        return (school.first_choices && school.available_spots) ? 
+          this.getRatioColor(school.first_choices / school.available_spots) : '#6C757D'
+      case 'school-type':
+      default:
+        return school.school_type_color || '#6C757D'
+    }
+  }
+  
+  getStudentCountColor(availableSpots) {
+    if (!availableSpots) return '#6C757D'
+    
+    if (availableSpots < 50) return '#28a745' // Green - small schools
+    if (availableSpots < 100) return '#ffc107' // Yellow - medium schools
+    return '#dc3545' // Red - large schools
+  }
+  
+  getRatioColor(ratio) {
+    if (!ratio) return '#6C757D'
+    
+    if (ratio > 0.1) return '#28a745' // Green - good ratio (1:10 or better)
+    if (ratio > 0.05) return '#ffc107' // Yellow - medium ratio (1:20)
+    return '#dc3545' // Red - poor ratio (worse than 1:20)
+  }
+  
+  setupOverlayToggles() {
+    const toggles = ['toggle-school-type', 'toggle-demand', 'toggle-students', 'toggle-ratio']
+    
+    toggles.forEach(toggleId => {
+      const toggle = document.getElementById(toggleId)
+      if (toggle) {
+        toggle.addEventListener('change', () => {
+          this.refreshOverlayMap()
+        })
+      }
+    })
+  }
+  
+  refreshOverlayMap() {
+    if (this['overlay-mapMap'] && this.schoolsData) {
+      // Clear existing markers
+      if (this.markerClusterGroup) {
+        this.markerClusterGroup.clearLayers()
+      }
+      
+      // Add markers with current toggle settings
+      this.addSchoolMarkers(this.schoolsData, 'overlay-map')
+    }
+  }
+  
   async loadSchoolsData(mapId = 'schools-map') {
     try {
       // Get current filter parameters from URL
       const urlParams = new URLSearchParams(window.location.search)
       const response = await fetch(`/schools.json?${urlParams.toString()}`)
       const schools = await response.json()
+      
+      // Store schools data for overlay map
+      this.schoolsData = schools
+      
       this.addSchoolMarkers(schools, mapId)
     } catch (error) {
       // Silently handle error
@@ -167,28 +209,45 @@ export default class extends Controller {
     
     schools.forEach(school => {
       if (school.latitude && school.longitude) {
-        // Choose color based on map type
-        let color
+        // Choose color based on map type and toggle settings
+        let color = '#6C757D' // Default grey
+        
         if (mapId === 'demand-map') {
           color = this.getDemandColor(school.demand_percentage)
+        } else if (mapId === 'overlay-map') {
+          color = this.getOverlayColor(school)
         } else {
           color = school.school_type_color || '#6C757D'
         }
         
-        // Create custom drop marker icon
+        // Create custom drop marker icon with demand text
+        const demandText = school.demand_percentage ? `${Math.round(school.demand_percentage)}%` : ''
+        
+        // Determine text color based on marker color for better contrast
+        const isYellowMarker = color === '#ffc107' || color === '#ffeb3b' || color === '#ffd700'
+        const textColor = isYellowMarker ? 'black' : 'white'
+        const textShadow = isYellowMarker ? '1px 1px 1px rgba(255,255,255,0.8)' : '1px 1px 1px rgba(0,0,0,0.8)'
+        
         const markerIcon = L.divIcon({
           className: 'custom-marker',
           html: `<div style="
             background-color: ${color};
-            width: 20px;
-            height: 20px;
+            width: 32px;
+            height: 32px;
             border-radius: 50% 50% 50% 0;
             border: 2px solid #000;
             box-shadow: 0 2px 4px rgba(0,0,0,0.3);
             transform: rotate(-45deg);
-          "></div>`,
-          iconSize: [20, 20],
-          iconAnchor: [10, 20]
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: bold;
+            color: ${textColor};
+            text-shadow: ${textShadow};
+          ">${demandText}</div>`,
+          iconSize: [32, 32],
+          iconAnchor: [16, 32]
         })
         
         // Create marker
@@ -209,13 +268,19 @@ export default class extends Controller {
             <p class="mb-1"><strong>Trägerschaft:</strong> ${school.federal ? 'Staatlich' : 'Privat'}</p>
         `
         
-        // Add demand info for demand map
-        if (mapId === 'demand-map') {
-          if (school.demand_percentage) {
-            popupContent += `<p class="mb-1"><strong>Nachfrage:</strong> ${school.demand_percentage}%</p>`
-          } else {
-            popupContent += `<p class="mb-1"><strong>Nachfrage:</strong> Keine Daten</p>`
-          }
+        // Add demand info for all maps if available
+        if (school.first_choices) {
+          popupContent += `<p class="mb-1"><strong>Erstwünsche:</strong> ${school.first_choices}</p>`
+        }
+        if (school.available_spots) {
+          popupContent += `<p class="mb-1"><strong>Verfügbare Plätze:</strong> ${school.available_spots}</p>`
+        }
+        if (school.available_spots && school.first_choices) {
+          // Calculate percentage: (first_choices / available_spots) * 100
+          const calculatedPercentage = Math.round((school.first_choices / school.available_spots) * 100)
+          popupContent += `<p class="mb-1"><strong>Nachfrage:</strong> ${school.available_spots} / ${school.first_choices} (${calculatedPercentage}%)</p>`
+        } else if (school.demand_percentage) {
+          popupContent += `<p class="mb-1"><strong>Nachfrage:</strong> ${Math.round(school.demand_percentage)}%</p>`
         }
         
         popupContent += `</div>`
@@ -242,11 +307,16 @@ export default class extends Controller {
   
   addLegend(mapId = 'schools-map') {
     // Create legend HTML - will be populated when schools data is loaded
-    const title = mapId === 'demand-map' ? 'Nachfrage' : 'Schultypen'
+    let title = 'Schultypen'
+    if (mapId === 'demand-map') {
+      title = 'Nachfrage'
+    } else if (mapId === 'overlay-map') {
+      title = 'Overlay'
+    }
     let legendHtml = `<div class="map-legend"><h6>${title}</h6><div class="legend-items" id="legend-items"></div></div>`
     
-    // Add legend to map (positioned to avoid layer controls)
-    this.legend = L.control({position: 'bottomright'})
+    // Add legend to map (positioned in top right)
+    this.legend = L.control({position: 'topright'})
     this.legend.onAdd = function(map) {
       const div = L.DomUtil.create('div', 'map-legend-control')
       div.innerHTML = legendHtml
@@ -258,9 +328,9 @@ export default class extends Controller {
   updateLegend(schools, mapId = 'schools-map') {
     const legendItems = document.getElementById('legend-items')
     if (!legendItems) return
-    
+
     let legendContent = ''
-    
+
     if (mapId === 'demand-map') {
       // Demand legend
       legendContent = `
@@ -281,16 +351,103 @@ export default class extends Controller {
           <span class="legend-label">Keine Daten</span>
         </div>
       `
+    } else if (mapId === 'overlay-map') {
+      // Overlay legend - show based on selected radio button
+      const selectedOverlay = document.querySelector('input[name="overlay-type"]:checked')?.value
+      
+      switch (selectedOverlay) {
+        case 'demand':
+          legendContent = `
+            <div class="legend-item">
+              <span class="legend-color" style="background-color: #28a745;"></span>
+              <span class="legend-label">Nachfrage &lt; 90%</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-color" style="background-color: #ffc107;"></span>
+              <span class="legend-label">Nachfrage 90-110%</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-color" style="background-color: #dc3545;"></span>
+              <span class="legend-label">Nachfrage &gt; 110%</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-color" style="background-color: #6C757D;"></span>
+              <span class="legend-label">Keine Daten</span>
+            </div>
+          `
+          break
+          
+        case 'students':
+          legendContent = `
+            <div class="legend-item">
+              <span class="legend-color" style="background-color: #28a745;"></span>
+              <span class="legend-label">Kleine Schule (&lt; 50 Plätze)</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-color" style="background-color: #ffc107;"></span>
+              <span class="legend-label">Mittlere Schule (50-100 Plätze)</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-color" style="background-color: #dc3545;"></span>
+              <span class="legend-label">Große Schule (&gt; 100 Plätze)</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-color" style="background-color: #6C757D;"></span>
+              <span class="legend-label">Keine Daten</span>
+            </div>
+          `
+          break
+          
+        case 'ratio':
+          legendContent = `
+            <div class="legend-item">
+              <span class="legend-color" style="background-color: #28a745;"></span>
+              <span class="legend-label">Gutes Verhältnis (&gt; 1:10)</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-color" style="background-color: #ffc107;"></span>
+              <span class="legend-label">Mittleres Verhältnis (1:20)</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-color" style="background-color: #dc3545;"></span>
+              <span class="legend-label">Schlechtes Verhältnis (&lt; 1:20)</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-color" style="background-color: #6C757D;"></span>
+              <span class="legend-label">Keine Daten</span>
+            </div>
+          `
+          break
+          
+        case 'school-type':
+        default:
+          const schoolTypeMap = new Map()
+          schools.forEach(school => {
+            if (school.school_type && school.school_type_color) {
+              schoolTypeMap.set(school.school_type, school.school_type_color)
+            }
+          })
+          
+          schoolTypeMap.forEach((color, type) => {
+            legendContent += `
+              <div class="legend-item">
+                <span class="legend-color" style="background-color: ${color};"></span>
+                <span class="legend-label">${type}</span>
+              </div>
+            `
+          })
+          break
+      }
     } else {
       // School type legend
       const schoolTypeMap = new Map()
-      
+
       schools.forEach(school => {
         if (school.school_type && school.school_type_color) {
           schoolTypeMap.set(school.school_type, school.school_type_color)
         }
       })
-      
+
       schoolTypeMap.forEach((color, type) => {
         legendContent += `
           <div class="legend-item">
@@ -300,7 +457,7 @@ export default class extends Controller {
         `
       })
     }
-    
+
     legendItems.innerHTML = legendContent
   }
   

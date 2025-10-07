@@ -212,6 +212,7 @@ class SchoolsController < ApplicationController
   # Helper method to format schools data for map
   def schools_for_map(schools)
     schools.map do |school|
+      current_demand = school.current_demand
       {
         id: school.id,
         name: school.name,
@@ -223,7 +224,9 @@ class SchoolsController < ApplicationController
         federal: school.federal,
         address: school.address,
         url: Rails.application.routes.url_helpers.school_path(school),
-        demand_percentage: school.current_demand&.demand_ratio
+        demand_percentage: current_demand&.demand_ratio,
+        available_spots: current_demand&.available_spots,
+        first_choices: current_demand&.first_choices
       }
     end
   end

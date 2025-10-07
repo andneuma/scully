@@ -160,9 +160,11 @@ export default class extends Controller {
     // Check if any map tab is active
     const mapTab = document.getElementById('map-tab')
     const demandMapTab = document.getElementById('demand-map-tab')
+    const overlayMapTab = document.getElementById('overlay-map-tab')
     
     if ((mapTab && mapTab.classList.contains('active')) || 
-        (demandMapTab && demandMapTab.classList.contains('active'))) {
+        (demandMapTab && demandMapTab.classList.contains('active')) ||
+        (overlayMapTab && overlayMapTab.classList.contains('active'))) {
       
       // Find the map controller and refresh it
       const mapElement = document.querySelector('[data-controller*="schools-map"]')
@@ -178,6 +180,8 @@ export default class extends Controller {
           let mapId = 'schools-map'
           if (demandMapTab && demandMapTab.classList.contains('active')) {
             mapId = 'demand-map'
+          } else if (overlayMapTab && overlayMapTab.classList.contains('active')) {
+            mapId = 'overlay-map'
           }
           
           // Load new data

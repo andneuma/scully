@@ -19,6 +19,10 @@
             %button.nav-link#demand-map-tab{data: {bs_toggle: "tab", bs_target: "#demand-map-pane"}, type: "button", role: "tab", "aria-controls" => "demand-map-pane", "aria-selected" => "false"}
               %i.fas.fa-chart-line.me-2
               Nachfrage
+          %li.nav-item{role: "presentation"}
+            %button.nav-link#overlay-map-tab{data: {bs_toggle: "tab", bs_target: "#overlay-map-pane"}, type: "button", role: "tab", "aria-controls" => "overlay-map-pane", "aria-selected" => "false"}
+              %i.fas.fa-layer-group.me-2
+              Overlays
         
         / Tab Content
         .tab-content#schools-tab-content
@@ -42,3 +46,30 @@
           .tab-pane.fade#demand-map-pane{role: "tabpanel", "aria-labelledby" => "demand-map-tab"}
             .map-container{style: "height: 800px;", data: {controller: "schools-map"}}
               #demand-map{style: "height: 100%; width: 100%;"}
+
+          / Overlay Map Tab
+          .tab-pane.fade#overlay-map-pane{role: "tabpanel", "aria-labelledby" => "overlay-map-tab"}
+            .overlay-controls.mb-3
+              .row
+                .col-md-3
+                  .form-check
+                    %input.form-check-input#toggle-school-type{type: "radio", name: "overlay-type", value: "school-type", checked: true}
+                    %label.form-check-label{for: "toggle-school-type"}
+                      Schulart
+                .col-md-3
+                  .form-check
+                    %input.form-check-input#toggle-demand{type: "radio", name: "overlay-type", value: "demand"}
+                    %label.form-check-label{for: "toggle-demand"}
+                      Nachfrage
+                .col-md-3
+                  .form-check
+                    %input.form-check-input#toggle-students{type: "radio", name: "overlay-type", value: "students"}
+                    %label.form-check-label{for: "toggle-students"}
+                      Schüleranzahl
+                .col-md-3
+                  .form-check
+                    %input.form-check-input#toggle-ratio{type: "radio", name: "overlay-type", value: "ratio"}
+                    %label.form-check-label{for: "toggle-ratio"}
+                      Lehrer/Schüler
+            .map-container{style: "height: 800px;", data: {controller: "schools-map"}}
+              #overlay-map{style: "height: 100%; width: 100%;"}
