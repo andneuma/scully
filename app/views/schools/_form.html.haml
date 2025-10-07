@@ -49,15 +49,6 @@
         = form.text_area :school_websites_open_school, class: "form-control", rows: 3, placeholder: t('schools.website_dates_placeholder')
         .form-text= t('schools.website_dates_help')
 
-      .mb-3
-        = form.label :self_portrait, t('schools.self_portrait'), class: "form-label"
-        = form.rich_text_area :self_portrait, class: "form-control"
-        .form-text= t('schools.self_portrait_help')
-
-      .mb-3
-        = form.label :tag_names, t('schools.tags'), class: "form-label"
-        = form.text_field :tag_names, class: "form-control", placeholder: t('schools.tags_placeholder'), id: "tag-input", value: (school.persisted? ? school.tag_names.join(", ") : nil)
-        .form-text= t('schools.tags_help')
 
       .d-flex.gap-2.justify-content-end
         = form.submit submit_text, class: "btn bg-powder-blue text-white"

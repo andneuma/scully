@@ -46,12 +46,6 @@
             %i.fas.fa-envelope.me-2
             = link_to school.email, "mailto:#{school.email}", class: "text-decoration-none"
         
-        - if school.tags.any?
-          %p
-            %strong= "#{t('schools.tags')}:"
-            %br
-            - school.tags.each do |tag|
-              %span.badge.bg-secondary.me-1.mb-1= tag.name
         
         - if school.open_school_date
           %p
