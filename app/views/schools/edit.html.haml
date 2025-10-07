@@ -3,9 +3,8 @@
     .col-md-8.col-lg-6
       .d-flex.justify-content-between.align-items-center.mb-4
         %h1.mb-0= t('schools.edit_school')
-        = link_to @school, class: "btn btn-light" do
+        = link_to @school, class: "btn bg-powder-blue text-white" do
           %i.fas.fa-arrow-left.me-2
           = t('navigation.back')
-          = t('navigation.school')
 
       = render 'form', school: @school, school_types: @school_types, submit_text: t('schools.update_school'), cancel_text: t('navigation.cancel'), cancel_path: @school, show_delete: true

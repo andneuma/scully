@@ -23,6 +23,7 @@ en:
   navigation:
     home: "Home"
     schools: "Find school"
+    school: "School"
     login: "Login"
     logout: "Logout"
     register: "Register"
@@ -207,10 +208,10 @@ en:
     name_placeholder: "e.g., Gymnasium Musterstadt"
     address_placeholder: "Full address of the school"
     website_placeholder: "https://www.school-website.de"
-    website_help: "The website will be checked for open house announcements"
-    open_school_date_help: "Enter the date when the school opens (YYYY-MM-DD format)"
+    website_help: ""
+    open_school_date_help: "Enter here the date (YYYY-MM-DD format) when the next open house day takes place"
     website_dates_placeholder: "https://school.com/events, https://school.com/calendar"
-    website_dates_help: "Enter URLs (comma-separated) that should be scraped for open house date information"
+    website_dates_help: "Enter URLs (separated by comma, semicolon, or line break) that will be searched for information about the next open house date."
     location_map: "Location"
     demand_stats:
       demand: "Demand"

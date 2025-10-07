@@ -67,4 +67,30 @@ RSpec.describe 'I18n functionality' do
       end
     end
   end
+
+  describe 'missing translations' do
+    it 'does not have missing translations for navigation keys' do
+      navigation_keys = %w[home schools school login logout register profile back edit delete save subscribed not_subscribed cancel create update show new search filter subscribe unsubscribe]
+      
+      navigation_keys.each do |key|
+        expect(I18n.t("navigation.#{key}")).not_to include('translation missing')
+      end
+    end
+
+    it 'does not have missing translations for common keys' do
+      common_keys = %w[yes no]
+      
+      common_keys.each do |key|
+        expect(I18n.t("common.#{key}")).not_to include('translation missing')
+      end
+    end
+
+    it 'does not have missing translations for schools keys' do
+      schools_keys = %w[title my_schools statistics student_statistics teacher_statistics demand_statistics no_demand_stats no_student_stats no_teacher_stats]
+      
+      schools_keys.each do |key|
+        expect(I18n.t("schools.#{key}")).not_to include('translation missing')
+      end
+    end
+  end
 end
