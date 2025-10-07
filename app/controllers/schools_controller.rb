@@ -174,7 +174,21 @@ class SchoolsController < ApplicationController
   end
 
   def school_params
-    params.require(:school).permit(:name, :address, :school_website, :telephone, :email, :tag_names, :school_type_id, :open_school_date, :school_websites_open_school, :school_websites_sources, :self_portrait, :information)
+    permitted_params = params.require(:school).permit(:name, :address, :school_website, :telephone, :email, :tag_names, :school_type_id, :open_school_date, :school_websites_open_school, :school_websites_sources, :self_portrait, :information)
+    
+    # Process school_websites_open_school to split by comma, semicolon, or newline
+    if permitted_params[:school_websites_open_school].present?
+      urls = permitted_params[:school_websites_open_school]
+        .split(/[,;\n]/)
+        .map(&:strip)
+        .reject(&:blank?)
+        .select(&:valid_url?)
+      permitted_params[:school_websites_open_school] = urls
+    else
+      permitted_params[:school_websites_open_school] = []
+    end
+    
+    permitted_params
   end
   
   def extract_filter_params

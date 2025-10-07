@@ -533,5 +533,108 @@ RSpec.describe SchoolsController, type: :controller do
       end
     end
   end
+
+  describe 'URL processing in school_params' do
+    let(:controller) { SchoolsController.new }
+    
+    before do
+      allow(controller).to receive(:params).and_return(ActionController::Parameters.new({
+        school: {
+          name: 'Test School',
+          school_websites_open_school: url_input
+        }
+      }))
+    end
+    
+    context 'with comma-separated URLs' do
+      let(:url_input) { 'https://school1.de, https://school2.de, https://school3.de' }
+      
+      it 'splits URLs by comma' do
+        result = controller.send(:school_params)
+        expect(result[:school_websites_open_school]).to eq(['https://school1.de', 'https://school2.de', 'https://school3.de'])
+      end
+    end
+    
+    context 'with semicolon-separated URLs' do
+      let(:url_input) { 'https://school1.de; https://school2.de; https://school3.de' }
+      
+      it 'splits URLs by semicolon' do
+        result = controller.send(:school_params)
+        expect(result[:school_websites_open_school]).to eq(['https://school1.de', 'https://school2.de', 'https://school3.de'])
+      end
+    end
+    
+    context 'with newline-separated URLs' do
+      let(:url_input) { "https://school1.de\nhttps://school2.de\nhttps://school3.de" }
+      
+      it 'splits URLs by newline' do
+        result = controller.send(:school_params)
+        expect(result[:school_websites_open_school]).to eq(['https://school1.de', 'https://school2.de', 'https://school3.de'])
+      end
+    end
+    
+    context 'with mixed separators' do
+      let(:url_input) { 'https://school1.de, https://school2.de; https://school3.de' }
+      
+      it 'splits URLs by any separator' do
+        result = controller.send(:school_params)
+        expect(result[:school_websites_open_school]).to eq(['https://school1.de', 'https://school2.de', 'https://school3.de'])
+      end
+    end
+    
+    context 'with whitespace around URLs' do
+      let(:url_input) { '  https://school1.de  ,  https://school2.de  ' }
+      
+      it 'strips whitespace from URLs' do
+        result = controller.send(:school_params)
+        expect(result[:school_websites_open_school]).to eq(['https://school1.de', 'https://school2.de'])
+      end
+    end
+    
+    context 'with empty URLs' do
+      let(:url_input) { 'https://school1.de, , https://school2.de' }
+      
+      it 'removes blank entries' do
+        result = controller.send(:school_params)
+        expect(result[:school_websites_open_school]).to eq(['https://school1.de', 'https://school2.de'])
+      end
+    end
+    
+    context 'with empty input' do
+      let(:url_input) { '' }
+      
+      it 'returns empty array' do
+        result = controller.send(:school_params)
+        expect(result[:school_websites_open_school]).to eq([])
+      end
+    end
+    
+    context 'with nil input' do
+      let(:url_input) { nil }
+      
+      it 'returns empty array' do
+        result = controller.send(:school_params)
+        expect(result[:school_websites_open_school]).to eq([])
+      end
+    end
+    
+    context 'with invalid URLs' do
+      let(:url_input) { 'https://valid.com, not-a-url, ftp://invalid.com' }
+      
+      it 'filters out invalid URLs' do
+        result = controller.send(:school_params)
+        expect(result[:school_websites_open_school]).to eq(['https://valid.com'])
+      end
+    end
+    
+    context 'with all invalid URLs' do
+      let(:url_input) { 'not-a-url, ftp://invalid.com, malformed' }
+      
+      it 'returns empty array' do
+        result = controller.send(:school_params)
+        expect(result[:school_websites_open_school]).to eq([])
+      end
+    end
+  end
 end
 

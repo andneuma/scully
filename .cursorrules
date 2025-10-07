@@ -4,6 +4,7 @@
 - Be concise in your answer, don't write unnecessary prose. KEEP IT SHORT (but stay descriptive!)!
 
 ## Testing
+- DO NOT USE THE RAILS CONSOLE (rails c), you will get stuck there!
 - Always run `bundle exec rspec` after each task or significant change to ensure all tests pass
 - Run specs to verify changes work correctly and don't break existing functionality
 - Report on test status after finishing the task with special focus on pending specs

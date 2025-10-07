@@ -46,7 +46,7 @@
 
       .mb-3
         = form.label :school_websites_open_school, t('schools.website_dates'), class: "form-label"
-        = form.text_area :school_websites_open_school, class: "form-control", rows: 3, placeholder: t('schools.website_dates_placeholder')
+        = form.text_area :school_websites_open_school, class: "form-control", rows: 3, placeholder: t('schools.website_dates_placeholder'), value: school.school_websites_open_school.present? ? school.school_websites_open_school.join("\n") : ""
         .form-text= t('schools.website_dates_help')
 
 
