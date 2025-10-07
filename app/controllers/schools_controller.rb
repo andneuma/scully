@@ -148,6 +148,7 @@ class SchoolsController < ApplicationController
     if @school.update(school_params)
       redirect_to @school, notice: 'School was successfully updated.'
     else
+      @school_types = SchoolType.by_name
       render :edit
     end
   end
@@ -182,7 +183,6 @@ class SchoolsController < ApplicationController
         .split(/[,;\n]/)
         .map(&:strip)
         .reject(&:blank?)
-        .select(&:valid_url?)
       permitted_params[:school_websites_open_school] = urls
     else
       permitted_params[:school_websites_open_school] = []

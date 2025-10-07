@@ -117,6 +117,8 @@ de:
     no_student_stats: "Noch keine Schüler*innenzahlen verfügbar"
     teacher_statistics: "Schulpersonal"
     no_teacher_stats: "Noch keine Personaldaten verfügbar"
+    demand_statistics: "Nachfragestatistiken"
+    no_demand_stats: "Noch keine Nachfragedaten verfügbar"
     contact: "Kontakt"
     sources: "Quellen"
     no_sources: "Keine Quellen verfügbar"
@@ -216,6 +218,14 @@ de:
     website_dates_placeholder: "https://schule.de/events, https://schule.de/kalender"
     website_dates_help: "Geben Sie URLs ein (durch Kommas getrennt), die für Tag der offenen Tür-Datumsinformationen gescrapt werden sollen"
     location_map: "Standort"
+    demand_stats:
+      school_year: "Schuljahr"
+      available_spots: "Verfügbare Plätze"
+      first_choices: "Erstwünsche"
+      demand_ratio: "Nachfrageverhältnis"
+      oversubscribed: "Übernachgefragt"
+      high_demand: "Hohe Nachfrage"
+      moderate_demand: "Moderate Nachfrage"
     no_coordinates_available: "Keine Koordinaten verfügbar"
     coordinates_explanation: "Die Adresse wird automatisch in Koordinaten umgewandelt, sobald die Schule gespeichert wird."
     tags_placeholder: "Tags durch Kommas getrennt eingeben (z.B., gymnasium, öffentlich, zweisprachig)"
@@ -291,6 +301,7 @@ de:
     date_format: "Datum muss im Format YYYY-MM-DD sein"
     error: "Fehler"
     prohibited_save: "verhinderte das Speichern dieser Schule:"
+    invalid_urls: "enthält ungültige URLs: %{urls}"
   
   # Success and error messages
   messages:

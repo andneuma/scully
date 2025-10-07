@@ -109,6 +109,8 @@ en:
     no_student_stats: "No student statistics available yet"
     teacher_statistics: "School Staff"
     no_teacher_stats: "No staff data available yet"
+    demand_statistics: "Demand Statistics"
+    no_demand_stats: "No demand data available yet"
     total: "Total"
     contact: "Contact"
     sources: "Sources"
@@ -209,6 +211,14 @@ en:
     website_dates_placeholder: "https://school.com/events, https://school.com/calendar"
     website_dates_help: "Enter URLs (comma-separated) that should be scraped for open house date information"
     location_map: "Location"
+    demand_stats:
+      school_year: "School Year"
+      available_spots: "Available Spots"
+      first_choices: "First Choices"
+      demand_ratio: "Demand Ratio"
+      oversubscribed: "Oversubscribed"
+      high_demand: "High Demand"
+      moderate_demand: "Moderate Demand"
     no_coordinates_available: "No coordinates available"
     coordinates_explanation: "The address will be automatically converted to coordinates when the school is saved."
     tags_placeholder: "Enter tags separated by commas (e.g., gymnasium, public, bilingual)"
@@ -284,6 +294,7 @@ en:
     date_format: "Date must be in YYYY-MM-DD format"
     error: "error"
     prohibited_save: "prohibited this school from being saved:"
+    invalid_urls: "contains invalid URLs: %{urls}"
   
   # Success and error messages
   messages:

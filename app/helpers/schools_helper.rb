@@ -17,6 +17,62 @@ module SchoolsHelper
     end
   end
   
+  # Render demand statistics
+  def render_demand_stats(school)
+    demand = school.current_demand
+    return '' unless demand
+    
+    html = ''
+    
+    # School year as headline
+    html += "<h5 class=\"mb-3\">#{t('schools.demand_stats.school_year')} #{demand.school_year}</h5>"
+    
+    # Available spots
+    if demand.available_spots.present?
+      html += "<div class=\"mb-2\">"
+      html += "<span class=\"text-muted\">#{t('schools.demand_stats.available_spots')}:</span> "
+      html += "<span class=\"fw-bold\">#{demand.available_spots}</span>"
+      html += "</div>"
+    end
+    
+    # First choices
+    if demand.first_choices.present?
+      html += "<div class=\"mb-2\">"
+      html += "<span class=\"text-muted\">#{t('schools.demand_stats.first_choices')}:</span> "
+      html += "<span class=\"fw-bold\">#{demand.first_choices}</span>"
+      html += "</div>"
+    end
+    
+    # Demand ratio
+    if demand.demand_ratio.present?
+      # Color coding based on demand
+      ratio_class = if demand.oversubscribed?
+        'text-danger'
+      elsif demand.demand_ratio >= 80
+        'text-warning'
+      else
+        'text-success'
+      end
+      
+      # Status indicator
+      status_text = if demand.oversubscribed?
+        t('schools.demand_stats.oversubscribed')
+      elsif demand.demand_ratio >= 80
+        t('schools.demand_stats.high_demand')
+      else
+        t('schools.demand_stats.moderate_demand')
+      end
+      
+      html += "<div class=\"mb-2\">"
+      html += "<span class=\"text-muted\">#{t('schools.demand_stats.demand_ratio')}:</span> "
+      html += "<span class=\"fw-bold #{ratio_class}\">#{demand.demand_ratio}%</span>"
+      html += "</div>"
+      html += "<div class=\"text-muted small\">#{status_text}</div>"
+    end
+    
+    html.html_safe
+  end
+  
   private
   
   # Universal table renderer for structured JSON format (Option 1)

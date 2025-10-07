@@ -15,6 +15,7 @@
 - Add appropriate validations and tests for new features
 - Write concise code
 - Remove any additional debugging scripts and log outputs created during work on the task at hand
+- When writing views, displayed messages etc. respect, that this is an i18n enabled app, so we need translations in every language present!
 
 ## Development Workflow
 - Write specs first, than the implementation (test driven development; TDD)

@@ -232,7 +232,11 @@ RSpec.describe SchoolsController, type: :controller do
 
   describe 'PATCH #update' do
     context 'when user is logged in' do
-      before { login_user(user) }
+      before do
+        login_user(user)
+        create(:school_type, name: 'Grundschule')
+        create(:school_type, name: 'Gymnasium')
+      end
 
       context 'with valid attributes' do
         let(:new_attributes) do
@@ -268,6 +272,44 @@ RSpec.describe SchoolsController, type: :controller do
         it 'renders the edit template' do
           patch :update, params: { id: school.id, school: invalid_attributes }
           expect(response).to render_template(:edit)
+        end
+
+        it 'sets @school_types for the form' do
+          patch :update, params: { id: school.id, school: invalid_attributes }
+          expect(assigns(:school_types)).to be_present
+        end
+      end
+
+      context 'with invalid URLs in school_websites_open_school' do
+        let(:invalid_url_attributes) do
+          {
+            name: 'Test School',
+            address: 'Test Address',
+            school_website: 'https://test.com',
+            school_websites_open_school: 'https://fooo.bar, http:/goooge.de'
+          }
+        end
+
+        it 'does not update the school' do
+          original_websites = school.school_websites_open_school
+          patch :update, params: { id: school.id, school: invalid_url_attributes }
+          school.reload
+          expect(school.school_websites_open_school).to eq(original_websites)
+        end
+
+        it 'renders the edit template' do
+          patch :update, params: { id: school.id, school: invalid_url_attributes }
+          expect(response).to render_template(:edit)
+        end
+
+        it 'sets @school_types for the form' do
+          patch :update, params: { id: school.id, school: invalid_url_attributes }
+          expect(assigns(:school_types)).to be_present
+        end
+
+        it 'adds validation errors to the school' do
+          patch :update, params: { id: school.id, school: invalid_url_attributes }
+          expect(assigns(:school).errors[:school_websites_open_school]).to be_present
         end
       end
     end
@@ -621,18 +663,18 @@ RSpec.describe SchoolsController, type: :controller do
     context 'with invalid URLs' do
       let(:url_input) { 'https://valid.com, not-a-url, ftp://invalid.com' }
       
-      it 'filters out invalid URLs' do
+      it 'passes all URLs to model for validation' do
         result = controller.send(:school_params)
-        expect(result[:school_websites_open_school]).to eq(['https://valid.com'])
+        expect(result[:school_websites_open_school]).to eq(['https://valid.com', 'not-a-url', 'ftp://invalid.com'])
       end
     end
     
     context 'with all invalid URLs' do
       let(:url_input) { 'not-a-url, ftp://invalid.com, malformed' }
       
-      it 'returns empty array' do
+      it 'passes all URLs to model for validation' do
         result = controller.send(:school_params)
-        expect(result[:school_websites_open_school]).to eq([])
+        expect(result[:school_websites_open_school]).to eq(['not-a-url', 'ftp://invalid.com', 'malformed'])
       end
     end
   end

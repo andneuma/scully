@@ -1,0 +1,9 @@
+.card.mb-4
+  .card-header.bg-ultra-violet.text-white
+    %h3.card-title.mb-0= t('schools.demand_statistics')
+  .card-body
+    - if school.has_demand_data?
+      .demand-stats-content
+        = render_demand_stats(school)
+    - else
+      .text-muted.fst-italic= t('schools.no_demand_stats')

@@ -25,6 +25,72 @@ RSpec.describe School, type: :model do
     end
   end
 
+  describe 'URL validation for school_websites_open_school' do
+    let(:school) { build(:school) }
+
+    context 'with valid HTTPS URLs' do
+      it 'accepts single valid HTTPS URL' do
+        school.school_websites_open_school = ['https://example.com']
+        expect(school).to be_valid
+      end
+
+      it 'accepts multiple valid HTTPS URLs' do
+        school.school_websites_open_school = ['https://example.com', 'https://test.org/events']
+        expect(school).to be_valid
+      end
+
+      it 'accepts URLs with paths and query parameters' do
+        school.school_websites_open_school = ['https://example.com/events?date=2024']
+        expect(school).to be_valid
+      end
+    end
+
+    context 'with invalid URLs' do
+      it 'rejects HTTP URLs' do
+        school.school_websites_open_school = ['http://example.com']
+        expect(school).not_to be_valid
+        expect(school.errors[:school_websites_open_school]).to include(I18n.t('forms.invalid_urls', urls: 'http://example.com'))
+      end
+
+      it 'rejects FTP URLs' do
+        school.school_websites_open_school = ['ftp://example.com']
+        expect(school).not_to be_valid
+        expect(school.errors[:school_websites_open_school]).to include(I18n.t('forms.invalid_urls', urls: 'ftp://example.com'))
+      end
+
+      it 'rejects malformed URLs' do
+        school.school_websites_open_school = ['not-a-url']
+        expect(school).not_to be_valid
+        expect(school.errors[:school_websites_open_school]).to include(I18n.t('forms.invalid_urls', urls: 'not-a-url'))
+      end
+
+      it 'rejects URLs without host' do
+        school.school_websites_open_school = ['https://']
+        expect(school).not_to be_valid
+        expect(school.errors[:school_websites_open_school]).to include(I18n.t('forms.invalid_urls', urls: 'https://'))
+      end
+
+      it 'rejects mixed valid and invalid URLs' do
+        school.school_websites_open_school = ['https://example.com', 'http://invalid.com']
+        expect(school).not_to be_valid
+        expect(school.errors[:school_websites_open_school]).to include(I18n.t('forms.invalid_urls', urls: 'http://invalid.com'))
+      end
+
+      it 'rejects empty URLs' do
+        school.school_websites_open_school = ['']
+        expect(school).not_to be_valid
+        expect(school.errors[:school_websites_open_school]).to include(I18n.t('forms.invalid_urls', urls: ''))
+      end
+    end
+
+    context 'with empty array' do
+      it 'accepts empty array' do
+        school.school_websites_open_school = []
+        expect(school).to be_valid
+      end
+    end
+  end
+
   describe 'demand statistics' do
     let(:school) { create(:school) }
 
@@ -288,8 +354,8 @@ RSpec.describe School, type: :model do
     end
 
     describe 'school_websites_open_school field' do
-      it 'accepts array of strings' do
-        school = build(:school, school_websites_open_school: ['2025-01-15', '2025-02-20'])
+      it 'accepts array of valid HTTPS URLs' do
+        school = build(:school, school_websites_open_school: ['https://example.com', 'https://test.org/events'])
         expect(school).to be_valid
       end
 
@@ -303,14 +369,15 @@ RSpec.describe School, type: :model do
         expect(school).to be_valid
       end
 
-      it 'accepts single date string' do
-        school = build(:school, school_websites_open_school: ['2025-01-15'])
+      it 'accepts single valid HTTPS URL' do
+        school = build(:school, school_websites_open_school: ['https://example.com'])
         expect(school).to be_valid
       end
 
-      it 'accepts mixed date formats' do
-        school = build(:school, school_websites_open_school: ['2025-01-15', '15.02.2025', 'March 2025'])
-        expect(school).to be_valid
+      it 'rejects invalid URLs' do
+        school = build(:school, school_websites_open_school: ['http://example.com', 'not-a-url'])
+        expect(school).not_to be_valid
+        expect(school.errors[:school_websites_open_school]).to include(I18n.t('forms.invalid_urls', urls: 'http://example.com, not-a-url'))
       end
     end
 

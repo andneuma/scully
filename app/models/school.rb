@@ -49,6 +49,9 @@ class School < ApplicationRecord
   validates :teachers_count, numericality: { 
     greater_than_or_equal_to: 0 
   }, allow_blank: true
+  
+  # Custom validation for school_websites_open_school URLs
+  validate :validate_school_websites_open_school_urls
 
   scope :no_upcoming_date, -> { 
     where('open_school_date IS NULL OR open_school_date < ?', Date.current.strftime('%Y-%m-%d')) 
@@ -266,6 +269,16 @@ class School < ApplicationRecord
       )
     else
       Rails.logger.warn "Geocoding failed for address: #{address}"
+    end
+  end
+
+  def validate_school_websites_open_school_urls
+    return if school_websites_open_school.blank?
+    
+    invalid_urls = school_websites_open_school.reject(&:valid_url?)
+    
+    if invalid_urls.any?
+      errors.add(:school_websites_open_school, I18n.t('forms.invalid_urls', urls: invalid_urls.join(', ')))
     end
   end
 
