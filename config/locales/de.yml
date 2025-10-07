@@ -1,351 +1,79 @@
+---
 de:
-  # Application-wide translations
-  app_name: "Schul-Info"
-
-  # Home page translations
-  home:
-    title: "Gemeinsam Schule entdecken"
-    description: "Sammeln und teilen Sie Informationen über Schulen in Ihrer Region. Von Öffnungstagen bis hin zu besonderen Programmen - gemeinsam schaffen wir eine umfassende Schuldatenbank."
-    browse_schools: "Schulen entdecken"
-    sign_up_notifications: "Mitmachen & Teilen"
-    recent_schools: "Aktuelle Schulen"
-    recent_matches: "Neue Funde"
-    added_ago: "Vor %{time} hinzugefügt"
-    no_schools_yet: "Noch keine Schulen hinzugefügt"
-    add_first_school: "Erste hinzufügen!"
-    found_phrase: "Gefunden: \"%{phrase}\""
-    found_ago: "vor %{time}"
-    view_source: "Quelle anzeigen"
-    no_matches_yet: "Noch keine Übereinstimmungen gefunden"
-    automatic_checking: "Das System wird automatisch Schulwebsites auf Tag der offenen Tür-Ankündigungen überprüfen."
-  
-  # Navigation and common elements
-  navigation:
-    home: "Startseite"
-    schools: "Schule finden"
-    school: "Schule"
-    login: "Anmelden"
-    logout: "Abmelden"
-    register: "Registrieren"
-    profile: "Profil"
-    back: "zurück"
-    edit: "Bearbeiten"
-    delete: "Löschen"
-    save: "Speichern"
-    subscribed: "Abonniert"
-    not_subscribed: "Nicht abonniert"
-    cancel: "Abbrechen"
-    create: "Erstellen"
-    update: "Aktualisieren"
-    show: "Anzeigen"
-    new: "Neu"
-    search: "Suchen"
-    filter: "Filtern"
-    subscribe: "Abonnieren"
-    unsubscribe: "Abonnement beenden"
-  
-  # School related translations
-  schools:
-    title: "Berliner Schulen"
-    my_schools:
-      title: "Meine Schulen"
-    back_to_all_schools: "Zurück zu allen Schulen"
-    index:
-      title: "Alle Schulen"
-    search:
-      placeholder: "Schule suchen..."
-    table:
-      name: "Name"
-      students: "Schüler*innen"
-      district: "Bezirk"
-      type: "Schultyp"
-      degrees: "Abschlüsse"
-      federal: "Trägerschaft"
-      not_available: "k.A."
-      unknown: "Unbekannt"
-      no_degrees: "Keine"
-    student_stats:
-      by_grade: "Schüler*innenzahlen nach Jahrgang"
-      students: "Schüler*innen"
-      total: "Insgesamt"
-    teacher_stats:
-      category: "Bezeichnung"
-      female_percent: "Weiblich (in %)"
-      male_percent: "Männlich (in %)"
-      count: "Anzahl"
-    school_size: "Schulgröße"
-    filter:
-      title: "Filter"
-      name: "Name der Schule"
-      search: "Suche"
-      school_type: "Schultyp"
-      district: "Bezirk"
-      federal: "Trägerschaft"
-      federal_options:
-        state: "Staatlich"
-        private: "Privat"
-      favorites: "Favoriten"
-      show_favorites: "Nur Favoriten anzeigen"
-      show_filters: "Filter anzeigen"
-      apply: "Filter anwenden"
-      clear: "Filter löschen"
-    no_results:
-      title: "Keine Schulen gefunden"
-      description: "Versuchen Sie andere Suchkriterien oder erweitern Sie Ihre Filter."
-      clear_filters: "Filter zurücksetzen"
-      add_school: "Schule hinzufügen"
-    no_subscribed_schools: "Noch keine Schulen abonniert"
-    no_subscribed_schools_description: "Sie haben noch keine Schulen zu Ihren Favoriten hinzugefügt. Entdecken Sie Schulen und fügen Sie interessante hinzu!"
-    browse_all_schools: "Alle Schulen durchsuchen"
-    new_school: "Neue Schule"
-    edit_school: "Schule bearbeiten"
-    school_details: "Schuldetails"
-    school_information: "Schulinformationen"
-    name: "Name"
-    address: "Adresse"
-    website: "Website"
-    school_type: "Schultyp"
-    open_school_date: "Tag der offenen Tür"
-    website_dates: "Scraping-URLs"
-    self_portrait: "Selbstporträt der Schule"
-    self_portrait_help: "Detaillierte Beschreibung der Schule mit Formatierungsmöglichkeiten"
-    no_self_portrait: "Noch keine Beschreibung vorhanden"
-    information: "Allgemeine Informationen"
-    information_help: "Zusätzliche Informationen über die Schule"
-    no_information: "Noch keine Informationen vorhanden"
-    student_statistics: "Schüler*innenzahlen"
-    students: "Schüler*innen"
-    no_student_stats: "Noch keine Schüler*innenzahlen verfügbar"
-    teacher_statistics: "Schulpersonal"
-    no_teacher_stats: "Noch keine Personaldaten verfügbar"
-    demand_statistics: "Nachfragestatistiken"
-    no_demand_stats: "Noch keine Nachfragedaten verfügbar"
-    statistics: "Statistik"
-    contact: "Kontakt"
-    sources: "Quellen"
-    no_sources: "Keine Quellen verfügbar"
-    tabs:
-      table: "Tabelle"
-      map: "Karte"
-    comments: "Kommentare"
-    no_comments_yet: "Noch keine Kommentare vorhanden"
-    add_comment: "Kommentar hinzufügen"
-    create_comment: "Kommentar erstellen"
-    comment_title: "Titel"
-    comment_content: "Kommentar"
-    submit_comment: "Kommentar absenden"
-    submit_reply: "Antwort absenden"
-    reply_to_comment: "Antworten"
-    one_reply: "1 Antwort"
-    multiple_replies: "Antworten"
-    thumbs_up: "Daumen hoch"
-    thumbs_down: "Daumen runter"
-    remove_vote: "Bewertung entfernen"
-    created_successfully: "Kommentar erfolgreich erstellt"
-    create_failed: "Fehler beim Erstellen des Kommentars"
-    deleted_successfully: "Kommentar erfolgreich gelöscht"
-    delete_failed: "Fehler beim Löschen des Kommentars"
-    invalid_vote: "Ungültige Bewertung"
-    cannot_vote_own_comment: "Sie können nicht auf Ihren eigenen Kommentar abstimmen"
-    vote_recorded: "Bewertung erfolgreich gespeichert"
-    vote_updated: "Bewertung erfolgreich aktualisiert"
-    vote_removed: "Bewertung entfernt"
-    no_vote_to_remove: "Keine Bewertung zum Entfernen vorhanden"
-    comment_by: "von"
-    reply: "Antworten"
-    show_replies: "Antworten anzeigen"
-    hide_replies: "Antworten verstecken"
-    delete_comment: "Kommentar löschen"
-    cancel: "Abbrechen"
-    telephone: "Telefon"
-    telephone_placeholder: "z.B. +49 30 12345678"
-    telephone_help: "Telefonnummer der Schule"
-    email: "E-Mail"
-    email_placeholder: "z.B. info@schule-berlin.de"
-    email_help: "E-Mail-Adresse der Schule"
-    tags: "Tags"
-    tag_names: "Tag-Namen"
-    no_schools: "Keine Schulen gefunden"
-    subscribe_to_updates: "Updates abonnieren"
-    subscribed: "Abonniert"
-    not_subscribed: "Nicht abonniert"
-    last_checked: "Zuletzt geprüft"
-    extract_date: "Datum extrahieren"
-    not_assigned: "Nicht zugewiesen"
-    open_date_not_specified: "Keine aktueller Tag der offenen Tür bekannt"
-    be_first_to_add: "Seien Sie der Erste, der eine Schule hinzufügt, um Tag der offenen Tür-Events zu verfolgen!"
-    add_first_school: "Erste Schule hinzufügen"
-    to_add_schools: "um Schulen hinzuzufügen."
-    search_by_name: "Nach Name suchen"
-    search_placeholder: "Schulname eingeben..."
-    search: "Suchen"
-    clear_search: "Löschen"
-    sort_by: "Sortieren"
-    sort_by_name_asc: "Name A-Z"
-    sort_by_name_desc: "Name Z-A"
-    sort_by_date_asc: "Nächster Öffnungstermin"
-    sort_by_date_desc: "Spätester Öffnungstermin"
-    sort_by_newest: "Neueste zuerst"
-    sort_by_oldest: "Älteste zuerst"
-    filters: "Filter"
-    show_only_favorites: "Nur Favoriten"
-    school_type: "Schultyp"
-    all_school_types: "Alle Schultypen"
-    apply_filters: "Filter anwenden"
-    clear_filters: "Filter löschen"
-    scraped_information: "Gescrapte Informationen"
-    no_website_dates: "Noch keine Scraping-URLs konfiguriert."
-    website_dates_explanation: "Dieses Feld enthält die URLs, die für Tag der offenen Tür-Datumsinformationen gescrapt werden."
-    recent_matches: "Aktuelle Tag der offenen Tür-Übereinstimmungen"
-    found: "Gefunden"
-    confirm_subscribe: "Möchten Sie Benachrichtigungen für \"%{school_name}\" abonnieren?"
-    confirm_unsubscribe: "Möchten Sie Benachrichtigungen für \"%{school_name}\" abbestellen?"
-    when: "Wann"
-    view_source: "Quellseite anzeigen"
-    subscribers_notified: "Abonnenten benachrichtigt"
-    notification_pending: "Benachrichtigung ausstehend"
-    no_events_found: "Noch keine Tag der offenen Tür-Events gefunden"
-    automatic_checking: "Das System wird die Website dieser Schule automatisch periodisch überprüfen."
-    notifications: "Benachrichtigungen"
-    subscribed_to_notifications: "Sie sind für Benachrichtigungen zu dieser Schule angemeldet."
-    subscribe_for_notifications: "Abonnieren Sie, um benachrichtigt zu werden, wenn neue Tag der offenen Tür-Events für diese Schule gefunden werden."
-    to_subscribe: "um Benachrichtigungen zu abonnieren."
-    
-    # Form fields
-    name_placeholder: "z.B., Gymnasium Musterstadt"
-    address_placeholder: "Vollständige Adresse der Schule"
-    website_placeholder: "https://www.schule-website.de"
-    website_help: ""
-    open_school_date_help: "Geben Sie hier das Datum (JJJJ-MM-TT Format) ein, an dem der nächste Tag der offenen Schule stattfindet"
-    website_dates_placeholder: "https://schule.de/events, https://schule.de/kalender"
-    website_dates_help: "Geben Sie URLs ein (durch Komma, Semikolon oder Zeilenumbruch getrennt), die nach Informationen zum nächsten Tag der offenen Tür durchsucht werden sollen."
-    location_map: "Standort"
-    demand_stats:
-      demand: "Nachfrage"
-      school_year: "Schuljahr"
-      available_spots: "Verfügbare Plätze"
-      first_choices: "Erstwünsche"
-      demand_ratio: "Nachfrageverhältnis"
-      oversubscribed: "Übernachgefragt"
-      high_demand: "Hohe Nachfrage"
-      moderate_demand: "Moderate Nachfrage"
-    no_coordinates_available: "Keine Koordinaten verfügbar"
-    coordinates_explanation: "Die Adresse wird automatisch in Koordinaten umgewandelt, sobald die Schule gespeichert wird."
-    tags_placeholder: "Tags durch Kommas getrennt eingeben (z.B., gymnasium, öffentlich, zweisprachig)"
-    tags_help: "Beginnen Sie zu tippen, um vorhandene Tags zu sehen, oder geben Sie neue ein"
-    select_school_type: "Schultyp auswählen"
-    add_school: "Schule hinzufügen"
-    update_school: "Schule aktualisieren"
-    delete_school: "Schule löschen"
-    delete_confirmation: "Sind Sie sicher? Dies wird alle zugehörigen Übereinstimmungen und Abonnements löschen."
-    
-    # School types
-    school_types:
-      primary: "Grundschule"
-      secondary: "Sekundarschule"
-      gymnasium: "Gymnasium"
-      comprehensive: "Gesamtschule"
-      special: "Förderschule"
-      federal: "Bundesland"
-  
-  # User related translations
-  users:
-    title: "Benutzer"
-    new_user: "Neuer Benutzer"
-    edit_user: "Benutzer bearbeiten"
-    user_details: "Benutzerdetails"
-    email: "E-Mail"
-    password: "Passwort"
-    password_confirmation: "Passwort bestätigen"
-    name: "Name"
-    login: "Anmelden"
-    logout: "Abmelden"
-    register: "Registrieren"
-    profile: "Profil"
-    my_subscriptions: "Meine Abonnements"
-    subscribed_schools: "Abonnierte Schulen"
-  
-  # Sessions
-  sessions:
-    login: "Anmelden"
-    logout: "Abmelden"
-    email: "E-Mail"
-    password: "Passwort"
-    remember_me: "Angemeldet bleiben"
-    forgot_password: "Passwort vergessen?"
-    login_successful: "Erfolgreich angemeldet"
-    logout_successful: "Erfolgreich abgemeldet"
-    invalid_credentials: "Ungültige Anmeldedaten"
-  
-  # Tags
-  tags:
-    title: "Tags"
-    new_tag: "Neuer Tag"
-    edit_tag: "Tag bearbeiten"
-    tag_name: "Tag-Name"
-    no_tags: "Keine Tags gefunden"
-  
-  # Matches and notifications
-  matches:
-    title: "Übereinstimmungen"
-    new_matches: "Neue Übereinstimmungen"
-    no_matches: "Keine Übereinstimmungen gefunden"
-    match_found: "Übereinstimmung gefunden"
-    notification_sent: "Benachrichtigung gesendet"
-  
-  # Forms and validation messages
-  forms:
-    required: "Dieses Feld ist erforderlich"
-    invalid_format: "Ungültiges Format"
-    too_short: "Zu kurz"
-    too_long: "Zu lang"
-    invalid_email: "Ungültige E-Mail-Adresse"
-    passwords_dont_match: "Passwörter stimmen nicht überein"
-    date_format: "Datum muss im Format YYYY-MM-DD sein"
-    error: "Fehler"
-    prohibited_save: "verhinderte das Speichern dieser Schule:"
-    invalid_urls: "enthält ungültige URLs: %{urls}"
-  
-  # Success and error messages
-  messages:
-    success: "Erfolgreich"
-    error: "Fehler"
-    warning: "Warnung"
-    info: "Information"
-    created: "Erfolgreich erstellt"
-    updated: "Erfolgreich aktualisiert"
-    deleted: "Erfolgreich gelöscht"
-    not_found: "Nicht gefunden"
-    access_denied: "Zugriff verweigert"
-    something_went_wrong: "Etwas ist schiefgelaufen"
-    try_again: "Bitte versuchen Sie es erneut"
-    invalid_language: "Ungültige Sprache ausgewählt"
-  
-  # Date and time
+  app_name: Schul-Info
+  common:
+    all: Alle
+    back: zurück
+    cancel: Abbrechen
+    clear: Löschen
+    close: Schließen
+    confirm: Bestätigen
+    create: Erstellen
+    delete: Löschen
+    edit: Bearbeiten
+    entries: Einträge
+    first: Erste
+    last: Letzte
+    loading: Lädt...
+    next: Weiter
+    'no': Nein
+    none: Keine
+    of: von
+    ok: OK
+    open: Öffnen
+    or: oder
+    page: Seite
+    per_page: pro Seite
+    please_wait: Bitte warten...
+    previous: Zurück
+    reset: Zurücksetzen
+    results: Ergebnisse
+    save: Speichern
+    select: Auswählen
+    showing: Zeige
+    submit: Absenden
+    to: bis
+    total: Gesamt
+    update: Aktualisieren
+    view: Anzeigen
+    'yes': Ja
   date:
+    abbr_day_names:
+    - So
+    - Mo
+    - Di
+    - Mi
+    - Do
+    - Fr
+    - Sa
+    abbr_month_names:
+    -
+    - Jan
+    - Feb
+    - Mär
+    - Apr
+    - Mai
+    - Jun
+    - Jul
+    - Aug
+    - Sep
+    - Okt
+    - Nov
+    - Dez
+    day_names:
+    - Sonntag
+    - Montag
+    - Dienstag
+    - Mittwoch
+    - Donnerstag
+    - Freitag
+    - Samstag
     formats:
       default: "%d.%m.%Y"
-      short: "%d.%m.%y"
       long: "%d. %B %Y"
-    day_names: 
-      - Sonntag
-      - Montag
-      - Dienstag
-      - Mittwoch
-      - Donnerstag
-      - Freitag
-      - Samstag
-    abbr_day_names: 
-      - So
-      - Mo
-      - Di
-      - Mi
-      - Do
-      - Fr
-      - Sa
-    month_names: 
-      - ~
-      - Januar
+      short: "%d.%m.%y"
+    month_names:
+    - - Januar
       - Februar
       - März
       - April
@@ -357,75 +85,315 @@ de:
       - Oktober
       - November
       - Dezember
-    abbr_month_names: 
-      - ~
-      - Jan
-      - Feb
-      - Mär
-      - Apr
-      - Mai
-      - Jun
-      - Jul
-      - Aug
-      - Sep
-      - Okt
-      - Nov
-      - Dez
-    order: 
-      - :day
-      - :month
-      - :year
-  
-  # Time
+    order:
+    - :day
+    - :month
+    - :year
+  forms:
+    date_format: Datum muss im Format YYYY-MM-DD sein
+    error: Fehler
+    invalid_email: Ungültige E-Mail-Adresse
+    invalid_format: Ungültiges Format
+    invalid_urls: 'enthält ungültige URLs: %{urls}'
+    passwords_dont_match: Passwörter stimmen nicht überein
+    prohibited_save: 'verhinderte das Speichern dieser Schule:'
+    required: Dieses Feld ist erforderlich
+    too_long: Zu lang
+    too_short: Zu kurz
+  home:
+    add_first_school: Erste hinzufügen!
+    added_ago: Vor %{time} hinzugefügt
+    automatic_checking: Das System wird automatisch Schulwebsites auf Tag der offenen Tür-Ankündigungen überprüfen.
+    browse_schools: Schulen entdecken
+    description: Sammeln und teilen Sie Informationen über Schulen in Ihrer Region. Von Öffnungstagen bis hin zu besonderen Programmen - gemeinsam schaffen wir eine umfassende Schuldatenbank.
+    found_ago: vor %{time}
+    found_phrase: 'Gefunden: "%{phrase}"'
+    no_matches_yet: Noch keine Übereinstimmungen gefunden
+    no_schools_yet: Noch keine Schulen hinzugefügt
+    recent_matches: Neue Funde
+    recent_schools: Aktuelle Schulen
+    sign_up_notifications: Mitmachen & Teilen
+    title: Gemeinsam Schule entdecken
+    view_source: Quelle anzeigen
+  language:
+    current: Aktuelle Sprache
+    english: English
+    german: Deutsch
+    select: Sprache wählen
+  matches:
+    match_found: Übereinstimmung gefunden
+    new_matches: Neue Übereinstimmungen
+    no_matches: Keine Übereinstimmungen gefunden
+    notification_sent: Benachrichtigung gesendet
+    title: Übereinstimmungen
+  messages:
+    access_denied: Zugriff verweigert
+    created: Erfolgreich erstellt
+    deleted: Erfolgreich gelöscht
+    error: Fehler
+    info: Information
+    invalid_language: Ungültige Sprache ausgewählt
+    not_found: Nicht gefunden
+    something_went_wrong: Etwas ist schiefgelaufen
+    success: Erfolgreich
+    try_again: Bitte versuchen Sie es erneut
+    updated: Erfolgreich aktualisiert
+    warning: Warnung
+  navigation:
+    back: zurück
+    cancel: Abbrechen
+    create: Erstellen
+    delete: Löschen
+    edit: Bearbeiten
+    filter: Filtern
+    home: Startseite
+    login: Anmelden
+    logout: Abmelden
+    new: Neu
+    not_subscribed: Nicht abonniert
+    profile: Profil
+    register: Registrieren
+    save: Speichern
+    school: Schule
+    schools: Schule finden
+    search: Suchen
+    show: Anzeigen
+    subscribe: Abonnieren
+    subscribed: Abonniert
+    unsubscribe: Abonnement beenden
+    update: Aktualisieren
+  schools:
+    add_comment: Kommentar hinzufügen
+    add_first_school: Erste Schule hinzufügen
+    add_school: Schule hinzufügen
+    address: Adresse
+    address_placeholder: Vollständige Adresse der Schule
+    all_school_types: Alle Schultypen
+    apply_filters: Filter anwenden
+    automatic_checking: Das System wird die Website dieser Schule automatisch periodisch überprüfen.
+    back_to_all_schools: Zurück zu allen Schulen
+    be_first_to_add: Seien Sie der Erste, der eine Schule hinzufügt, um Tag der offenen Tür-Events zu verfolgen!
+    browse_all_schools: Alle Schulen durchsuchen
+    cancel: Abbrechen
+    cannot_vote_own_comment: Sie können nicht auf Ihren eigenen Kommentar abstimmen
+    clear_filters: Filter löschen
+    clear_search: Löschen
+    comment_by: von
+    comment_content: Kommentar
+    comment_title: Titel
+    comments: Kommentare
+    confirm_subscribe: Möchten Sie Benachrichtigungen für "%{school_name}" abonnieren?
+    confirm_unsubscribe: Möchten Sie Benachrichtigungen für "%{school_name}" abbestellen?
+    contact: Kontakt
+    coordinates_explanation: Die Adresse wird automatisch in Koordinaten umgewandelt, sobald die Schule gespeichert wird.
+    create_comment: Kommentar erstellen
+    create_failed: Fehler beim Erstellen des Kommentars
+    created_successfully: Kommentar erfolgreich erstellt
+    delete_comment: Kommentar löschen
+    delete_confirmation: Sind Sie sicher? Dies wird alle zugehörigen Übereinstimmungen und Abonnements löschen.
+    delete_failed: Fehler beim Löschen des Kommentars
+    delete_school: Schule löschen
+    deleted_successfully: Kommentar erfolgreich gelöscht
+    demand_statistics: Nachfragestatistiken
+    demand_stats:
+      available_spots: Verfügbare Plätze
+      demand: Nachfrage
+      demand_ratio: Nachfrageverhältnis
+      first_choices: Erstwünsche
+      high_demand: Hohe Nachfrage
+      moderate_demand: Moderate Nachfrage
+      oversubscribed: Übernachgefragt
+      school_year: Schuljahr
+    edit_school: Schule bearbeiten
+    email: E-Mail
+    email_help: E-Mail-Adresse der Schule
+    email_placeholder: z.B. info@schule-berlin.de
+    extract_date: Datum extrahieren
+    filter:
+      apply: Filter anwenden
+      clear: Filter löschen
+      district: Bezirk
+      favorites: Favoriten
+      federal: Trägerschaft
+      federal_options:
+        private: Privat
+        state: Staatlich
+      name: Name der Schule
+      school_type: Schultyp
+      search: Suche
+      show_favorites: Nur Favoriten anzeigen
+      show_filters: Filter anzeigen
+      title: Filter
+    filters: Filter
+    found: Gefunden
+    hide_replies: Antworten verstecken
+    index:
+      title: Alle Schulen
+    information: Allgemeine Informationen
+    information_help: Zusätzliche Informationen über die Schule
+    invalid_vote: Ungültige Bewertung
+    last_checked: Zuletzt geprüft
+    location_map: Standort
+    multiple_replies: Antworten
+    my_schools:
+      title: Meine Schulen
+    name: Name
+    name_placeholder: z.B., Gymnasium Musterstadt
+    new_school: Neue Schule
+    no_comments_yet: Noch keine Kommentare vorhanden
+    no_coordinates_available: Keine Koordinaten verfügbar
+    no_demand_stats: Noch keine Nachfragedaten verfügbar
+    no_events_found: Noch keine Tag der offenen Tür-Events gefunden
+    no_information: Noch keine Informationen vorhanden
+    no_results:
+      add_school: Schule hinzufügen
+      clear_filters: Filter zurücksetzen
+      description: Versuchen Sie andere Suchkriterien oder erweitern Sie Ihre Filter.
+      title: Keine Schulen gefunden
+    no_schools: Keine Schulen gefunden
+    no_self_portrait: Noch keine Beschreibung vorhanden
+    no_sources: Keine Quellen verfügbar
+    no_student_stats: Noch keine Schüler*innenzahlen verfügbar
+    no_subscribed_schools: Noch keine Schulen abonniert
+    no_subscribed_schools_description: Sie haben noch keine Schulen zu Ihren Favoriten hinzugefügt. Entdecken Sie Schulen und fügen Sie interessante hinzu!
+    no_teacher_stats: Noch keine Personaldaten verfügbar
+    no_vote_to_remove: Keine Bewertung zum Entfernen vorhanden
+    no_website_dates: Noch keine Scraping-URLs konfiguriert.
+    not_assigned: Nicht zugewiesen
+    not_subscribed: Nicht abonniert
+    notification_pending: Benachrichtigung ausstehend
+    notifications: Benachrichtigungen
+    one_reply: 1 Antwort
+    open_date_not_specified: Keine aktueller Tag der offenen Tür bekannt
+    open_school_date: Tag der offenen Tür
+    open_school_date_help: Geben Sie hier das Datum (JJJJ-MM-TT Format) ein, an dem der nächste Tag der offenen Schule stattfindet
+    recent_matches: Aktuelle Tag der offenen Tür-Übereinstimmungen
+    remove_vote: Bewertung entfernen
+    reply: Antworten
+    reply_to_comment: Antworten
+    school_details: Schuldetails
+    school_information: Schulinformationen
+    school_size: Schulgröße
+    school_type: Schultyp
+    school_types:
+      comprehensive: Gesamtschule
+      federal: Bundesland
+      gymnasium: Gymnasium
+      primary: Grundschule
+      secondary: Sekundarschule
+      special: Förderschule
+    scraped_information: Gescrapte Informationen
+    search:
+      placeholder: Schulen suchen...
+    search_by_name: Nach Name suchen
+    search_placeholder: Schulname eingeben...
+    select_school_type: Schultyp auswählen
+    self_portrait: Selbstporträt der Schule
+    self_portrait_help: Detaillierte Beschreibung der Schule mit Formatierungsmöglichkeiten
+    show_only_favorites: Nur Favoriten
+    show_replies: Antworten anzeigen
+    sort_by: Sortieren
+    sort_by_date_asc: Nächster Öffnungstermin
+    sort_by_date_desc: Spätester Öffnungstermin
+    sort_by_name_asc: Name A-Z
+    sort_by_name_desc: Name Z-A
+    sort_by_newest: Neueste zuerst
+    sort_by_oldest: Älteste zuerst
+    sources: Quellen
+    statistics: Statistik
+    student_statistics: Schüler*innenzahlen
+    student_stats:
+      by_grade: Schüler*innenzahlen nach Jahrgang
+      students: Schüler*innen
+      total: Insgesamt
+    students: Schüler*innen
+    submit_comment: Kommentar absenden
+    submit_reply: Antwort absenden
+    subscribe_for_notifications: Abonnieren Sie, um benachrichtigt zu werden, wenn neue Tag der offenen Tür-Events für diese Schule gefunden werden.
+    subscribe_to_updates: Updates abonnieren
+    subscribed: Abonniert
+    subscribed_to_notifications: Sie sind für Benachrichtigungen zu dieser Schule angemeldet.
+    subscribers_notified: Abonnenten benachrichtigt
+    table:
+      degrees: Abschlüsse
+      district: Bezirk
+      federal: Trägerschaft
+      name: Name
+      no_degrees: Keine
+      not_available: k.A.
+      students: Schüler*innen
+      type: Schultyp
+      unknown: Unbekannt
+    tabs:
+      map: Karte
+      table: Tabelle
+    tag_names: Tag-Namen
+    tags: Tags
+    tags_help: Beginnen Sie zu tippen, um vorhandene Tags zu sehen, oder geben Sie neue ein
+    tags_placeholder: Tags durch Kommas getrennt eingeben (z.B., gymnasium, öffentlich, zweisprachig)
+    teacher_statistics: Schulpersonal
+    teacher_stats:
+      category: Bezeichnung
+      count: Anzahl
+      female_percent: Weiblich (in %)
+      male_percent: Männlich (in %)
+    telephone: Telefon
+    telephone_help: Telefonnummer der Schule
+    telephone_placeholder: z.B. +49 30 12345678
+    thumbs_down: Daumen runter
+    thumbs_up: Daumen hoch
+    title: Berliner Schulen
+    to_add_schools: um Schulen hinzuzufügen.
+    to_subscribe: um Benachrichtigungen zu abonnieren.
+    total: Gesamt
+    update_school: Schule aktualisieren
+    view_source: Quellseite anzeigen
+    vote_recorded: Bewertung erfolgreich gespeichert
+    vote_removed: Bewertung entfernt
+    vote_updated: Bewertung erfolgreich aktualisiert
+    website: Website
+    website_dates: Scraping-URLs
+    website_dates_explanation: Dieses Feld enthält die URLs, die für Tag der offenen Tür-Datumsinformationen gescrapt werden.
+    website_dates_help: Geben Sie URLs ein (durch Komma, Semikolon oder Zeilenumbruch getrennt), die nach Informationen zum nächsten Tag der offenen Tür durchsucht werden sollen.
+    website_dates_placeholder: https://schule.de/events, https://schule.de/kalender
+    website_help: ''
+    website_placeholder: https://www.schule-website.de
+    when: Wann
+  sessions:
+    email: E-Mail
+    forgot_password: Passwort vergessen?
+    invalid_credentials: Ungültige Anmeldedaten
+    login: Anmelden
+    login_successful: Erfolgreich angemeldet
+    logout: Abmelden
+    logout_successful: Erfolgreich abgemeldet
+    password: Passwort
+    remember_me: Angemeldet bleiben
+  tags:
+    edit_tag: Tag bearbeiten
+    new_tag: Neuer Tag
+    no_tags: Keine Tags gefunden
+    tag_name: Tag-Name
+    title: Tags
   time:
+    am: ''
     formats:
       default: "%d.%m.%Y %H:%M"
-      short: "%d.%m.%y %H:%M"
       long: "%d. %B %Y um %H:%M Uhr"
-    am: ""
-    pm: ""
-  
-  # Common words
-  common:
-    "yes": "Ja"
-    "no": "Nein"
-    ok: "OK"
-    close: "Schließen"
-    open: "Öffnen"
-    loading: "Lädt..."
-    please_wait: "Bitte warten..."
-    all: "Alle"
-    none: "Keine"
-    select: "Auswählen"
-    clear: "Löschen"
-    reset: "Zurücksetzen"
-    submit: "Absenden"
-    confirm: "Bestätigen"
-    cancel: "Abbrechen"
-    delete: "Löschen"
-    edit: "Bearbeiten"
-    view: "Anzeigen"
-    create: "Erstellen"
-    update: "Aktualisieren"
-    save: "Speichern"
-    back: "zurück"
-    next: "Weiter"
-    previous: "Zurück"
-    first: "Erste"
-    last: "Letzte"
-    page: "Seite"
-    of: "von"
-    total: "Gesamt"
-    results: "Ergebnisse"
-    per_page: "pro Seite"
-    showing: "Zeige"
-    to: "bis"
-    entries: "Einträge"
-    or: "oder"
-  
-  # Language selector
-  language:
-    select: "Sprache wählen"
-    german: "Deutsch"
-    english: "English"
-    current: "Aktuelle Sprache"
+      short: "%d.%m.%y %H:%M"
+    pm: ''
+  users:
+    edit_user: Benutzer bearbeiten
+    email: E-Mail
+    login: Anmelden
+    logout: Abmelden
+    my_subscriptions: Meine Abonnements
+    name: Name
+    new_user: Neuer Benutzer
+    password: Passwort
+    password_confirmation: Passwort bestätigen
+    profile: Profil
+    register: Registrieren
+    subscribed_schools: Abonnierte Schulen
+    title: Benutzer
+    user_details: Benutzerdetails

@@ -1,344 +1,79 @@
+---
 en:
-  # Application-wide translations
-  app_name: "School Info"
-
-  # Home page translations
-  home:
-    title: "Let's discover Schools Together"
-    description: "Collect and share information about schools in your region. From open house days to special programs - together we build a comprehensive school database."
-    browse_schools: "Discover Schools"
-    sign_up_notifications: "Join & Share"
-    recent_schools: "Recent Schools"
-    recent_matches: "New Findings"
-    added_ago: "Added %{time} ago"
-    no_schools_yet: "No schools added yet"
-    add_first_school: "Add the first one!"
-    found_phrase: "Found: \"%{phrase}\""
-    found_ago: "%{time} ago"
-    view_source: "View Source"
-    no_matches_yet: "No matches found yet"
-    automatic_checking: "The system will automatically check school websites for open house announcements."
-  
-  # Navigation and common elements
-  navigation:
-    home: "Home"
-    schools: "Find school"
-    school: "School"
-    login: "Login"
-    logout: "Logout"
-    register: "Register"
-    profile: "Profile"
-    back: "Back"
-    edit: "Edit"
-    delete: "Delete"
-    save: "Save"
-    subscribed: "Subscribed"
-    not_subscribed: "Not subscribed"
-    cancel: "Cancel"
-    create: "Create"
-    update: "Update"
-    show: "Show"
-    new: "New"
-    search: "Search"
-    filter: "Filter"
-    subscribe: "Subscribe"
-    unsubscribe: "Unsubscribe"
-  
-  # School related translations
-  schools:
-    title: "Schools"
-    my_schools: "My Schools"
-    search:
-      placeholder: "Search for school..."
-    table:
-      name: "Name"
-      students: "Students"
-      district: "District"
-      type: "School Type"
-      degrees: "Degrees"
-      federal: "Ownership"
-      not_available: "N/A"
-      unknown: "Unknown"
-      no_degrees: "None"
-    student_stats:
-      by_grade: "Student Numbers by Grade"
-      students: "Students"
-      total: "Total"
-    teacher_stats:
-      category: "Category"
-      female_percent: "Female (in %)"
-      male_percent: "Male (in %)"
-      count: "Count"
-    school_size: "School size"
-    filter:
-      title: "Filter"
-      name: "School name"
-      search: "Search"
-      school_type: "School Type"
-      district: "District"
-      federal: "Federal Status"
-      federal_options:
-        state: "State"
-        private: "Private"
-      favorites: "Favorites"
-      show_favorites: "Show only favorites"
-      show_filters: "Show filters"
-      apply: "Apply Filters"
-      clear: "Clear Filters"
-    back_to_all_schools: "Back to All Schools"
-    no_subscribed_schools: "No subscribed schools yet"
-    no_subscribed_schools_description: "You haven't subscribed to any schools yet. Discover schools and add interesting ones to your favorites!"
-    browse_all_schools: "Browse All Schools"
-    new_school: "New School"
-    edit_school: "Edit School"
-    school_details: "School Details"
-    school_information: "School Information"
-    name: "Name"
-    address: "Address"
-    website: "Website"
-    school_type: "School Type"
-    open_school_date: "Open House Date"
-    website_dates: "Scraping URLs"
-    self_portrait: "Self Portrait of the School"
-    self_portrait_help: "Detailed description of the school with formatting options"
-    no_self_portrait: "No description available yet"
-    information: "Information"
-    information_help: "Additional information about the school"
-    no_information: "No information available yet"
-    student_statistics: "Student Statistics"
-    students: "students"
-    no_student_stats: "No student statistics available yet"
-    teacher_statistics: "School Staff"
-    no_teacher_stats: "No staff data available yet"
-    demand_statistics: "Demand Statistics"
-    no_demand_stats: "No demand data available yet"
-    statistics: "Statistics"
-    total: "Total"
-    contact: "Contact"
-    sources: "Sources"
-    no_sources: "No sources available"
-    tabs:
-      table: "Table"
-      map: "Map"
-    comments: "Comments"
-    no_comments_yet: "No comments yet"
-    add_comment: "Add Comment"
-    create_comment: "Create Comment"
-    comment_title: "Title"
-    comment_content: "Comment"
-    submit_comment: "Submit Comment"
-    submit_reply: "Submit Reply"
-    reply_to_comment: "Reply"
-    one_reply: "1 Reply"
-    multiple_replies: "Replies"
-    thumbs_up: "Thumbs up"
-    thumbs_down: "Thumbs down"
-    remove_vote: "Remove vote"
-    created_successfully: "Comment created successfully"
-    create_failed: "Failed to create comment"
-    deleted_successfully: "Comment deleted successfully"
-    delete_failed: "Failed to delete comment"
-    invalid_vote: "Invalid vote"
-    cannot_vote_own_comment: "You cannot vote on your own comment"
-    vote_recorded: "Vote recorded successfully"
-    vote_updated: "Vote updated successfully"
-    vote_removed: "Vote removed"
-    no_vote_to_remove: "No vote to remove"
-    comment_by: "by"
-    reply: "Reply"
-    show_replies: "Show Replies"
-    hide_replies: "Hide Replies"
-    delete_comment: "Delete comment"
-    cancel: "Cancel"
-    telephone: "Telephone"
-    telephone_placeholder: "e.g. +49 30 12345678"
-    telephone_help: "School telephone number"
-    email: "Email"
-    email_placeholder: "e.g. info@school-berlin.de"
-    email_help: "School email address"
-    tags: "Tags"
-    tag_names: "Tag Names"
-    no_schools: "No schools found"
-    subscribe_to_updates: "Subscribe to Updates"
-    subscribed: "Subscribed"
-    not_subscribed: "Not Subscribed"
-    last_checked: "Last Checked"
-    extract_date: "Extract Date"
-    not_assigned: "Not assigned"
-    open_date_not_specified: "Open house date not specified"
-    be_first_to_add: "Be the first to add a school to track open house events!"
-    add_first_school: "Add First School"
-    to_add_schools: "to add schools."
-    search_by_name: "Search by Name"
-    search_placeholder: "Enter school name..."
-    search: "Search"
-    clear_search: "Clear"
-    sort_by: "Sort by"
-    sort_by_name_asc: "Name A-Z"
-    sort_by_name_desc: "Name Z-A"
-    sort_by_date_asc: "Closest opening date"
-    sort_by_date_desc: "Farthest opening date"
-    sort_by_newest: "Newest first"
-    sort_by_oldest: "Oldest first"
-    filters: "Filters"
-    show_only_favorites: "Only favorites"
-    school_type: "School Type"
-    all_school_types: "All School Types"
-    apply_filters: "Apply Filters"
-    clear_filters: "Clear Filters"
-    scraped_information: "Scraped Information"
-    no_website_dates: "No scraping URLs configured yet."
-    website_dates_explanation: "This field contains the URLs that will be scraped for open house date information."
-    recent_matches: "Recent Open House Matches"
-    found: "Found"
-    confirm_subscribe: "Do you want to subscribe to notifications for \"%{school_name}\"?"
-    confirm_unsubscribe: "Do you want to unsubscribe from notifications for \"%{school_name}\"?"
-    when: "When"
-    view_source: "View Source Page"
-    subscribers_notified: "Subscribers notified"
-    notification_pending: "Notification pending"
-    no_events_found: "No open house events found yet"
-    automatic_checking: "The system will automatically check this school's website periodically."
-    notifications: "Notifications"
-    subscribed_to_notifications: "You are subscribed to notifications for this school."
-    subscribe_for_notifications: "Subscribe to get notified when new open house events are found for this school."
-    to_subscribe: "to subscribe to notifications."
-    
-    # Form fields
-    name_placeholder: "e.g., Gymnasium Musterstadt"
-    address_placeholder: "Full address of the school"
-    website_placeholder: "https://www.school-website.de"
-    website_help: ""
-    open_school_date_help: "Enter here the date (YYYY-MM-DD format) when the next open house day takes place"
-    website_dates_placeholder: "https://school.com/events, https://school.com/calendar"
-    website_dates_help: "Enter URLs (separated by comma, semicolon, or line break) that will be searched for information about the next open house date."
-    location_map: "Location"
-    demand_stats:
-      demand: "Demand"
-      school_year: "School Year"
-      available_spots: "Available Spots"
-      first_choices: "First Choices"
-      demand_ratio: "Demand Ratio"
-      oversubscribed: "Oversubscribed"
-      high_demand: "High Demand"
-      moderate_demand: "Moderate Demand"
-    no_coordinates_available: "No coordinates available"
-    coordinates_explanation: "The address will be automatically converted to coordinates when the school is saved."
-    tags_placeholder: "Enter tags separated by commas (e.g., gymnasium, public, bilingual)"
-    tags_help: "Start typing to see existing tags, or enter new ones"
-    select_school_type: "Select school type"
-    add_school: "Add School"
-    update_school: "Update School"
-    delete_school: "Delete School"
-    delete_confirmation: "Are you sure? This will delete all associated matches and subscriptions."
-    
-    # School types
-    school_types:
-      primary: "Primary School"
-      secondary: "Secondary School"
-      gymnasium: "Gymnasium"
-      comprehensive: "Comprehensive School"
-      special: "Special Needs School"
-      federal: "Federal"
-  
-  # User related translations
-  users:
-    title: "Users"
-    new_user: "New User"
-    edit_user: "Edit User"
-    user_details: "User Details"
-    email: "Email"
-    password: "Password"
-    password_confirmation: "Password Confirmation"
-    name: "Name"
-    login: "Login"
-    logout: "Logout"
-    register: "Register"
-    profile: "Profile"
-    my_subscriptions: "My Subscriptions"
-    subscribed_schools: "Subscribed Schools"
-  
-  # Sessions
-  sessions:
-    login: "Login"
-    logout: "Logout"
-    email: "Email"
-    password: "Password"
-    remember_me: "Remember me"
-    forgot_password: "Forgot password?"
-    login_successful: "Successfully logged in"
-    logout_successful: "Successfully logged out"
-    invalid_credentials: "Invalid credentials"
-  
-  # Tags
-  tags:
-    title: "Tags"
-    new_tag: "New Tag"
-    edit_tag: "Edit Tag"
-    tag_name: "Tag Name"
-    no_tags: "No tags found"
-  
-  # Matches and notifications
-  matches:
-    title: "Matches"
-    new_matches: "New Matches"
-    no_matches: "No matches found"
-    match_found: "Match found"
-    notification_sent: "Notification sent"
-  
-  # Forms and validation messages
-  forms:
-    required: "This field is required"
-    invalid_format: "Invalid format"
-    too_short: "Too short"
-    too_long: "Too long"
-    invalid_email: "Invalid email address"
-    passwords_dont_match: "Passwords don't match"
-    date_format: "Date must be in YYYY-MM-DD format"
-    error: "error"
-    prohibited_save: "prohibited this school from being saved:"
-    invalid_urls: "contains invalid URLs: %{urls}"
-  
-  # Success and error messages
-  messages:
-    success: "Success"
-    error: "Error"
-    warning: "Warning"
-    info: "Information"
-    created: "Successfully created"
-    updated: "Successfully updated"
-    deleted: "Successfully deleted"
-    not_found: "Not found"
-    access_denied: "Access denied"
-    something_went_wrong: "Something went wrong"
-    try_again: "Please try again"
-    invalid_language: "Invalid language selected"
-  
-  # Date and time
+  app_name: School Info
+  common:
+    all: All
+    back: Back
+    cancel: Cancel
+    clear: Clear
+    close: Close
+    confirm: Confirm
+    create: Create
+    delete: Delete
+    edit: Edit
+    entries: entries
+    first: First
+    last: Last
+    loading: Loading...
+    next: Next
+    'no': 'No'
+    none: None
+    of: of
+    ok: OK
+    open: Open
+    or: or
+    page: Page
+    per_page: per page
+    please_wait: Please wait...
+    previous: Previous
+    reset: Reset
+    results: Results
+    save: Save
+    select: Select
+    showing: Showing
+    submit: Submit
+    to: to
+    total: Total
+    update: Update
+    view: View
+    'yes': 'Yes'
   date:
+    abbr_day_names:
+    - Sun
+    - Mon
+    - Tue
+    - Wed
+    - Thu
+    - Fri
+    - Sat
+    abbr_month_names:
+    -
+    - Jan
+    - Feb
+    - Mar
+    - Apr
+    - May
+    - Jun
+    - Jul
+    - Aug
+    - Sep
+    - Oct
+    - Nov
+    - Dec
+    day_names:
+    - Sunday
+    - Monday
+    - Tuesday
+    - Wednesday
+    - Thursday
+    - Friday
+    - Saturday
     formats:
       default: "%m/%d/%Y"
-      short: "%m/%d/%y"
       long: "%B %d, %Y"
-    day_names: 
-      - Sunday
-      - Monday
-      - Tuesday
-      - Wednesday
-      - Thursday
-      - Friday
-      - Saturday
-    abbr_day_names: 
-      - Sun
-      - Mon
-      - Tue
-      - Wed
-      - Thu
-      - Fri
-      - Sat
-    month_names: 
-      - ~
-      - January
+      short: "%m/%d/%y"
+    month_names:
+    - - January
       - February
       - March
       - April
@@ -350,75 +85,315 @@ en:
       - October
       - November
       - December
-    abbr_month_names: 
-      - ~
-      - Jan
-      - Feb
-      - Mar
-      - Apr
-      - May
-      - Jun
-      - Jul
-      - Aug
-      - Sep
-      - Oct
-      - Nov
-      - Dec
-    order: 
-      - :month
-      - :day
-      - :year
-  
-  # Time
+    order:
+    - :month
+    - :day
+    - :year
+  forms:
+    date_format: Date must be in YYYY-MM-DD format
+    error: error
+    invalid_email: Invalid email address
+    invalid_format: Invalid format
+    invalid_urls: 'contains invalid URLs: %{urls}'
+    passwords_dont_match: Passwords don't match
+    prohibited_save: 'prohibited this school from being saved:'
+    required: This field is required
+    too_long: Too long
+    too_short: Too short
+  home:
+    add_first_school: Add the first one!
+    added_ago: Added %{time} ago
+    automatic_checking: The system will automatically check school websites for open house announcements.
+    browse_schools: Discover Schools
+    description: Collect and share information about schools in your region. From open house days to special programs - together we build a comprehensive school database.
+    found_ago: "%{time} ago"
+    found_phrase: 'Found: "%{phrase}"'
+    no_matches_yet: No matches found yet
+    no_schools_yet: No schools added yet
+    recent_matches: New Findings
+    recent_schools: Recent Schools
+    sign_up_notifications: Join & Share
+    title: Let's discover Schools Together
+    view_source: View Source
+  language:
+    current: Current Language
+    english: English
+    german: Deutsch
+    select: Select Language
+  matches:
+    match_found: Match found
+    new_matches: New Matches
+    no_matches: No matches found
+    notification_sent: Notification sent
+    title: Matches
+  messages:
+    access_denied: Access denied
+    created: Successfully created
+    deleted: Successfully deleted
+    error: Error
+    info: Information
+    invalid_language: Invalid language selected
+    not_found: Not found
+    something_went_wrong: Something went wrong
+    success: Success
+    try_again: Please try again
+    updated: Successfully updated
+    warning: Warning
+  navigation:
+    back: Back
+    cancel: Cancel
+    create: Create
+    delete: Delete
+    edit: Edit
+    filter: Filter
+    home: Home
+    login: Login
+    logout: Logout
+    new: New
+    not_subscribed: Not subscribed
+    profile: Profile
+    register: Register
+    save: Save
+    school: School
+    schools: Find school
+    search: Search
+    show: Show
+    subscribe: Subscribe
+    subscribed: Subscribed
+    unsubscribe: Unsubscribe
+    update: Update
+  schools:
+    add_comment: Add Comment
+    add_first_school: Add First School
+    add_school: Add School
+    address: Address
+    address_placeholder: Full address of the school
+    all_school_types: All School Types
+    apply_filters: Apply Filters
+    automatic_checking: The system will automatically check this school's website periodically.
+    back_to_all_schools: Back to All Schools
+    be_first_to_add: Be the first to add a school to track open house events!
+    browse_all_schools: Browse All Schools
+    cancel: Cancel
+    cannot_vote_own_comment: You cannot vote on your own comment
+    clear_filters: Clear Filters
+    clear_search: Clear
+    comment_by: by
+    comment_content: Comment
+    comment_title: Title
+    comments: Comments
+    confirm_subscribe: Do you want to subscribe to notifications for "%{school_name}"?
+    confirm_unsubscribe: Do you want to unsubscribe from notifications for "%{school_name}"?
+    contact: Contact
+    coordinates_explanation: The address will be automatically converted to coordinates when the school is saved.
+    create_comment: Create Comment
+    create_failed: Failed to create comment
+    created_successfully: Comment created successfully
+    delete_comment: Delete comment
+    delete_confirmation: Are you sure? This will delete all associated matches and subscriptions.
+    delete_failed: Failed to delete comment
+    delete_school: Delete School
+    deleted_successfully: Comment deleted successfully
+    demand_statistics: Demand Statistics
+    demand_stats:
+      available_spots: Available Spots
+      demand: Demand
+      demand_ratio: Demand Ratio
+      first_choices: First Choices
+      high_demand: High Demand
+      moderate_demand: Moderate Demand
+      oversubscribed: Oversubscribed
+      school_year: School Year
+    edit_school: Edit School
+    email: Email
+    email_help: School email address
+    email_placeholder: e.g. info@school-berlin.de
+    extract_date: Extract Date
+    filter:
+      apply: Apply Filters
+      clear: Clear Filters
+      district: District
+      favorites: Favorites
+      federal: Federal Status
+      federal_options:
+        private: Private
+        state: State
+      name: School name
+      school_type: School Type
+      search: Search
+      show_favorites: Show only favorites
+      show_filters: Show filters
+      title: Filter
+    filters: Filters
+    found: Found
+    hide_replies: Hide Replies
+    index:
+      title: All Schools
+    information: Information
+    information_help: Additional information about the school
+    invalid_vote: Invalid vote
+    last_checked: Last Checked
+    location_map: Location
+    multiple_replies: Replies
+    my_schools:
+      title: My Schools
+    name: Name
+    name_placeholder: e.g., Gymnasium Musterstadt
+    new_school: New School
+    no_comments_yet: No comments yet
+    no_coordinates_available: No coordinates available
+    no_demand_stats: No demand data available yet
+    no_events_found: No open house events found yet
+    no_information: No information available yet
+    no_results:
+      add_school: Add School
+      clear_filters: Reset Filters
+      description: Try different search criteria or expand your filters.
+      title: No schools found
+    no_schools: No schools found
+    no_self_portrait: No description available yet
+    no_sources: No sources available
+    no_student_stats: No student statistics available yet
+    no_subscribed_schools: No subscribed schools yet
+    no_subscribed_schools_description: You haven't subscribed to any schools yet. Discover schools and add interesting ones to your favorites!
+    no_teacher_stats: No staff data available yet
+    no_vote_to_remove: No vote to remove
+    no_website_dates: No scraping URLs configured yet.
+    not_assigned: Not assigned
+    not_subscribed: Not Subscribed
+    notification_pending: Notification pending
+    notifications: Notifications
+    one_reply: 1 Reply
+    open_date_not_specified: Open house date not specified
+    open_school_date: Open House Date
+    open_school_date_help: Enter here the date (YYYY-MM-DD format) when the next open house day takes place
+    recent_matches: Recent Open House Matches
+    remove_vote: Remove vote
+    reply: Reply
+    reply_to_comment: Reply
+    school_details: School Details
+    school_information: School Information
+    school_size: School size
+    school_type: School Type
+    school_types:
+      comprehensive: Comprehensive School
+      federal: Federal
+      gymnasium: Gymnasium
+      primary: Primary School
+      secondary: Secondary School
+      special: Special Needs School
+    scraped_information: Scraped Information
+    search:
+      placeholder: Search schools...
+    search_by_name: Search by Name
+    search_placeholder: Enter school name...
+    select_school_type: Select school type
+    self_portrait: Self Portrait of the School
+    self_portrait_help: Detailed description of the school with formatting options
+    show_only_favorites: Only favorites
+    show_replies: Show Replies
+    sort_by: Sort by
+    sort_by_date_asc: Closest opening date
+    sort_by_date_desc: Farthest opening date
+    sort_by_name_asc: Name A-Z
+    sort_by_name_desc: Name Z-A
+    sort_by_newest: Newest first
+    sort_by_oldest: Oldest first
+    sources: Sources
+    statistics: Statistics
+    student_statistics: Student Statistics
+    student_stats:
+      by_grade: Student Numbers by Grade
+      students: Students
+      total: Total
+    students: students
+    submit_comment: Submit Comment
+    submit_reply: Submit Reply
+    subscribe_for_notifications: Subscribe to get notified when new open house events are found for this school.
+    subscribe_to_updates: Subscribe to Updates
+    subscribed: Subscribed
+    subscribed_to_notifications: You are subscribed to notifications for this school.
+    subscribers_notified: Subscribers notified
+    table:
+      degrees: Degrees
+      district: District
+      federal: Ownership
+      name: Name
+      no_degrees: None
+      not_available: N/A
+      students: Students
+      type: School Type
+      unknown: Unknown
+    tabs:
+      map: Map
+      table: Table
+    tag_names: Tag Names
+    tags: Tags
+    tags_help: Start typing to see existing tags, or enter new ones
+    tags_placeholder: Enter tags separated by commas (e.g., gymnasium, public, bilingual)
+    teacher_statistics: School Staff
+    teacher_stats:
+      category: Category
+      count: Count
+      female_percent: Female (in %)
+      male_percent: Male (in %)
+    telephone: Telephone
+    telephone_help: School telephone number
+    telephone_placeholder: e.g. +49 30 12345678
+    thumbs_down: Thumbs down
+    thumbs_up: Thumbs up
+    title: Schools
+    to_add_schools: to add schools.
+    to_subscribe: to subscribe to notifications.
+    total: Total
+    update_school: Update School
+    view_source: View Source Page
+    vote_recorded: Vote recorded successfully
+    vote_removed: Vote removed
+    vote_updated: Vote updated successfully
+    website: Website
+    website_dates: Scraping URLs
+    website_dates_explanation: This field contains the URLs that will be scraped for open house date information.
+    website_dates_help: Enter URLs (separated by comma, semicolon, or line break) that will be searched for information about the next open house date.
+    website_dates_placeholder: https://school.com/events, https://school.com/calendar
+    website_help: ''
+    website_placeholder: https://www.school-website.de
+    when: When
+  sessions:
+    email: Email
+    forgot_password: Forgot password?
+    invalid_credentials: Invalid credentials
+    login: Login
+    login_successful: Successfully logged in
+    logout: Logout
+    logout_successful: Successfully logged out
+    password: Password
+    remember_me: Remember me
+  tags:
+    edit_tag: Edit Tag
+    new_tag: New Tag
+    no_tags: No tags found
+    tag_name: Tag Name
+    title: Tags
   time:
+    am: AM
     formats:
       default: "%m/%d/%Y %I:%M %p"
-      short: "%m/%d/%y %I:%M %p"
       long: "%B %d, %Y at %I:%M %p"
-    am: "AM"
-    pm: "PM"
-  
-  # Common words
-  common:
-    "yes": "Yes"
-    "no": "No"
-    ok: "OK"
-    close: "Close"
-    open: "Open"
-    loading: "Loading..."
-    please_wait: "Please wait..."
-    all: "All"
-    none: "None"
-    select: "Select"
-    clear: "Clear"
-    reset: "Reset"
-    submit: "Submit"
-    confirm: "Confirm"
-    cancel: "Cancel"
-    delete: "Delete"
-    edit: "Edit"
-    view: "View"
-    create: "Create"
-    update: "Update"
-    save: "Save"
-    back: "Back"
-    next: "Next"
-    previous: "Previous"
-    first: "First"
-    last: "Last"
-    page: "Page"
-    of: "of"
-    total: "Total"
-    results: "Results"
-    per_page: "per page"
-    showing: "Showing"
-    to: "to"
-    entries: "entries"
-    or: "or"
-  
-  # Language selector
-  language:
-    select: "Select Language"
-    german: "Deutsch"
-    english: "English"
-    current: "Current Language"
+      short: "%m/%d/%y %I:%M %p"
+    pm: PM
+  users:
+    edit_user: Edit User
+    email: Email
+    login: Login
+    logout: Logout
+    my_subscriptions: My Subscriptions
+    name: Name
+    new_user: New User
+    password: Password
+    password_confirmation: Password Confirmation
+    profile: Profile
+    register: Register
+    subscribed_schools: Subscribed Schools
+    title: Users
+    user_details: User Details
