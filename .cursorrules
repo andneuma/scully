@@ -1,0 +1,22 @@
+# Project Instructions for School Tracker
+
+## Task output
+- Be concise in your answer, don't write unnecessary prose. KEEP IT SHORT (but stay descriptive!)!
+
+## Testing
+- Always run `bundle exec rspec` after each task or significant change to ensure all tests pass
+- Run specs to verify changes work correctly and don't break existing functionality
+- Report on test status after finishing the task with special focus on pending specs
+
+## Code Quality
+- Follow Rails conventions and best practices
+- Write clean, readable code with proper error handling
+- Add appropriate validations and tests for new features
+- Write concise code
+- Remove any additional debugging scripts and log outputs created during work on the task at hand
+
+## Development Workflow
+- Write specs first, than the implementation (test driven development; TDD)
+- Test changes incrementally
+- Ensure all existing functionality remains intact
+- Document any new features or significant changes

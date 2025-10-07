@@ -18,6 +18,7 @@ class UsersController < ApplicationController
 
   def show
     @user = current_user
+    @subscribed_schools = @user.schools
   end
 
   def update

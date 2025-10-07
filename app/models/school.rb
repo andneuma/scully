@@ -241,6 +241,34 @@ class School < ApplicationRecord
     sources.uniq.compact
   end
 
+  def coordinates
+    return nil unless coordinates_present?
+    { latitude: latitude, longitude: longitude }
+  end
+
+  def geocode_address
+    return unless address.present?
+    
+    Rails.logger.info "Geocoding address for school #{id}: #{address}"
+    
+    result = GeocoderService.geocode(address)
+    
+    if result
+      update_columns(
+        latitude: result[:latitude],
+        longitude: result[:longitude],
+        address: result[:address],
+        postal_code: result[:postal_code],
+        district: result[:district],
+        street: result[:street],
+        city: result[:city],
+        country: result[:country]
+      )
+    else
+      Rails.logger.warn "Geocoding failed for address: #{address}"
+    end
+  end
+
   private
 
   def try_extract_from_url(url)
@@ -279,45 +307,8 @@ class School < ApplicationRecord
     nil
   end
   
-  # Geocoding methods
-  def geocode_address
-    return unless address.present?
-    
-    Rails.logger.info "Geocoding address for school #{id}: #{address}"
-    
-    result = GeocoderService.geocode(address)
-    
-    if result
-      update_columns(
-        latitude: result[:latitude],
-        longitude: result[:longitude],
-        address: result[:address],
-        postal_code: result[:postal_code],
-        district: result[:district],
-        street: result[:street],
-        city: result[:city],
-        country: result[:country]
-      )
-      
-      # Update spatial location point
-      update_location_point
-      Rails.logger.info "Successfully geocoded school #{id}: #{result[:latitude]}, #{result[:longitude]}"
-      Rails.logger.info "Updated address to: #{result[:address]}"
-      Rails.logger.info "Geodata: #{result[:postal_code]}, #{result[:district]}, #{result[:street]}, #{result[:city]}, #{result[:country]}"
-    else
-      Rails.logger.warn "Failed to geocode address for school #{id}: #{address}"
-    end
-  rescue => e
-    Rails.logger.error "Geocoding error for school #{id}: #{e.message}"
-  end
-  
   def address_present?
     address.present?
-  end
-  
-  def coordinates
-    return nil unless coordinates_present?
-    { latitude: latitude, longitude: longitude }
   end
   
   # Spatial methods
