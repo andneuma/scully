@@ -151,13 +151,29 @@ export default class extends Controller {
   
   refreshOverlayMap() {
     if (this['overlay-mapMap'] && this.schoolsData) {
+      // Store current map view to preserve zoom and center with precise values
+      const currentCenter = this.map.getCenter()
+      const currentZoom = this.map.getZoom()
+      
+      console.log('Storing view - Center:', currentCenter.lat, currentCenter.lng, 'Zoom:', currentZoom)
+      
       // Clear existing markers
       if (this.markerClusterGroup) {
         this.markerClusterGroup.clearLayers()
       }
       
+      // Set flag to skip fitBounds
+      this.preserveZoom = true
+      
       // Add markers with current toggle settings
       this.addSchoolMarkers(this.schoolsData, 'overlay-map')
+      
+      // Restore the map view after a short delay to ensure markers are loaded
+      setTimeout(() => {
+        console.log('Restoring view - Center:', currentCenter.lat, currentCenter.lng, 'Zoom:', currentZoom)
+        this.map.setView([currentCenter.lat, currentCenter.lng], currentZoom, { animate: false })
+        this.preserveZoom = false
+      }, 200) // Increased delay to ensure markers are fully loaded
     }
   }
   
@@ -299,8 +315,8 @@ export default class extends Controller {
     // Update legend with actual school types from data
     this.updateLegend(schools, mapId)
     
-    // Fit map to show all markers
-    if (this.markers.length > 0) {
+    // Fit map to show all markers (skip if preserving zoom)
+    if (this.markers.length > 0 && !this.preserveZoom) {
       this.map.fitBounds(this.markerClusterGroup.getBounds().pad(0.1))
     }
   }
