@@ -34,43 +34,43 @@
                     %li
                       .dropdown-item-text
                         %div.form-check
-                          %input.form-check-input#column-name{type: "checkbox", checked: true, data: {column: "name", target: "column-visibility.checkbox"}}
+                          %input.form-check-input#column-name{type: "checkbox", checked: @column_visibility['name'], data: {column: "name", target: "column-visibility.checkbox"}}
                           %label.form-check-label{for: "column-name"}
                             = t('schools.columns.name')
                     %li
                       .dropdown-item-text
                         %div.form-check
-                          %input.form-check-input#column-district{type: "checkbox", checked: true, data: {column: "district", target: "column-visibility.checkbox"}}
+                          %input.form-check-input#column-district{type: "checkbox", checked: @column_visibility['district'], data: {column: "district", target: "column-visibility.checkbox"}}
                           %label.form-check-label{for: "column-district"}
                             = t('schools.columns.district')
                     %li
                       .dropdown-item-text
                         %div.form-check
-                          %input.form-check-input#column-type{type: "checkbox", checked: true, data: {column: "type", target: "column-visibility.checkbox"}}
+                          %input.form-check-input#column-type{type: "checkbox", checked: @column_visibility['type'], data: {column: "type", target: "column-visibility.checkbox"}}
                           %label.form-check-label{for: "column-type"}
                             = t('schools.columns.type')
                     %li
                       .dropdown-item-text
                         %div.form-check
-                          %input.form-check-input#column-federal{type: "checkbox", checked: false, data: {column: "federal", target: "column-visibility.checkbox"}}
+                          %input.form-check-input#column-federal{type: "checkbox", checked: @column_visibility['federal'], data: {column: "federal", target: "column-visibility.checkbox"}}
                           %label.form-check-label{for: "column-federal"}
                             = t('schools.columns.federal')
                     %li
                       .dropdown-item-text
                         %div.form-check
-                          %input.form-check-input#column-students{type: "checkbox", checked: false, data: {column: "students", target: "column-visibility.checkbox"}}
+                          %input.form-check-input#column-students{type: "checkbox", checked: @column_visibility['students'], data: {column: "students", target: "column-visibility.checkbox"}}
                           %label.form-check-label{for: "column-students"}
                             = t('schools.columns.students')
                     %li
                       .dropdown-item-text
                         %div.form-check
-                          %input.form-check-input#column-teachers{type: "checkbox", checked: false, data: {column: "teachers", target: "column-visibility.checkbox"}}
+                          %input.form-check-input#column-teachers{type: "checkbox", checked: @column_visibility['teachers'], data: {column: "teachers", target: "column-visibility.checkbox"}}
                           %label.form-check-label{for: "column-teachers"}
                             = t('schools.columns.teachers')
                     %li
                       .dropdown-item-text
                         %div.form-check
-                          %input.form-check-input#column-demand{type: "checkbox", checked: false, data: {column: "demand", target: "column-visibility.checkbox"}}
+                          %input.form-check-input#column-demand{type: "checkbox", checked: @column_visibility['demand'], data: {column: "demand", target: "column-visibility.checkbox"}}
                           %label.form-check-label{for: "column-demand"}
                             = t('schools.columns.demand')
             

@@ -23,6 +23,30 @@ class SchoolsController < ApplicationController
     # Save filters back to session
     session[:school_filters] = @filters
     
+    # Handle column visibility from URL parameters or session
+    if params[:columns].present?
+      # Convert array to hash with all columns
+      visible_columns = params[:columns]
+      session[:column_visibility] = {
+        'name' => visible_columns.include?('name'),
+        'district' => visible_columns.include?('district'),
+        'type' => visible_columns.include?('type'),
+        'federal' => visible_columns.include?('federal'),
+        'students' => visible_columns.include?('students'),
+        'teachers' => visible_columns.include?('teachers'),
+        'demand' => visible_columns.include?('demand')
+      }
+    end
+    @column_visibility = session[:column_visibility] || {
+      'name' => true,
+      'district' => true, 
+      'type' => true,
+      'federal' => false,
+      'students' => false,
+      'teachers' => false,
+      'demand' => false
+    }
+    
     # Apply server-side filters from session
     @schools = School.includes(:school_type, :subscriptions, :demand_statistics, :tags, school_type: :degrees)
     
@@ -81,16 +105,22 @@ class SchoolsController < ApplicationController
       @schools = @schools.joins(:school_type).order('school_types.name DESC')
     when 'demand_asc'
       @schools = @schools.left_joins(:demand_statistics)
-        .group('schools.id, demand_statistics.first_choices, demand_statistics.available_spots')
         .order(Arel.sql('COALESCE((demand_statistics.first_choices::float / NULLIF(demand_statistics.available_spots, 0)) * 100, 0) ASC'))
     when 'demand_desc'
       @schools = @schools.left_joins(:demand_statistics)
-        .group('schools.id, demand_statistics.first_choices, demand_statistics.available_spots')
         .order(Arel.sql('COALESCE((demand_statistics.first_choices::float / NULLIF(demand_statistics.available_spots, 0)) * 100, 0) DESC'))
     when 'federal_asc'
       @schools = @schools.order(:federal)
     when 'federal_desc'
       @schools = @schools.order(federal: :desc)
+    when 'students_asc'
+      @schools = @schools.order(:students_count)
+    when 'students_desc'
+      @schools = @schools.order(students_count: :desc)
+    when 'teachers_asc'
+      @schools = @schools.order(:teachers_count)
+    when 'teachers_desc'
+      @schools = @schools.order(teachers_count: :desc)
     when 'date_asc'
       @schools = @schools.order(:open_school_date)
     when 'date_desc'

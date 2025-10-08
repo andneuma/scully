@@ -4,22 +4,26 @@
     %thead.table-dark
       %tr
         %th{style: "width: 30px;"}
-        %th.sortable.column-name{data: {sort: "name", target: "schools-sorting.header"}, style: "cursor: pointer;"}
+        %th.sortable.column-name{class: @column_visibility['name'] ? '' : 'd-none', data: {sort: "name", target: "schools-sorting.header"}, style: "cursor: pointer;"}
           %i.fas.fa-sort.text-white.me-1
           = t('schools.table.name')
-        %th.sortable.column-district{data: {sort: "district", target: "schools-sorting.header"}, style: "cursor: pointer;"}
+        %th.sortable.column-district{class: @column_visibility['district'] ? '' : 'd-none', data: {sort: "district", target: "schools-sorting.header"}, style: "cursor: pointer;"}
           %i.fas.fa-sort.text-white.me-1
           = t('schools.table.district')
-        %th.sortable.column-type{data: {sort: "type", target: "schools-sorting.header"}, style: "cursor: pointer;"}
+        %th.sortable.column-type{class: @column_visibility['type'] ? '' : 'd-none', data: {sort: "type", target: "schools-sorting.header"}, style: "cursor: pointer;"}
           %i.fas.fa-sort.text-white.me-1
           = t('schools.table.type')
-        %th.column-federal.d-none
+        %th.sortable.column-federal{class: @column_visibility['federal'] ? '' : 'd-none', data: {sort: "federal", target: "schools-sorting.header"}, style: "cursor: pointer;"}
+          %i.fas.fa-sort.text-white.me-1
           = t('schools.columns.federal')
-        %th.column-students.d-none
+        %th.sortable.column-students{class: @column_visibility['students'] ? '' : 'd-none', data: {sort: "students", target: "schools-sorting.header"}, style: "cursor: pointer;"}
+          %i.fas.fa-sort.text-white.me-1
           = t('schools.columns.students')
-        %th.column-teachers.d-none
+        %th.sortable.column-teachers{class: @column_visibility['teachers'] ? '' : 'd-none', data: {sort: "teachers", target: "schools-sorting.header"}, style: "cursor: pointer;"}
+          %i.fas.fa-sort.text-white.me-1
           = t('schools.columns.teachers')
-        %th.column-demand.d-none
+        %th.sortable.column-demand{class: @column_visibility['demand'] ? '' : 'd-none', data: {sort: "demand", target: "schools-sorting.header"}, style: "cursor: pointer;"}
+          %i.fas.fa-sort.text-white.me-1
           = t('schools.columns.demand')
     %tbody
       - if @schools.any?
@@ -27,20 +31,20 @@
           %tr.expandable-row{"aria-expanded" => "false"}
             %td{data: {bs_toggle: "collapse", bs_target: "#school-details-#{school.id}"}, style: "cursor: pointer;"}
               %i.fas.fa-chevron-right.text-muted.expand-icon
-            %td.column-name
+            %td.column-name{class: @column_visibility['name'] ? '' : 'd-none'}
               = link_to school.name, school_path(school), class: "text-decoration-none", target: "_blank"
-            %td.column-district= school.display_district
-            %td.column-type
+            %td.column-district{class: @column_visibility['district'] ? '' : 'd-none'}= school.display_district
+            %td.column-type{class: @column_visibility['type'] ? '' : 'd-none'}
               - if school.school_type.present?
                 %span.badge{style: "background-color: #{school.school_type.color}; color: #{school.school_type.text_color};"}= school.display_school_type
-            %td.column-federal.d-none
+            %td.column-federal{class: @column_visibility['federal'] ? '' : 'd-none'}
               - if school.federal
                 = t('schools.filter.federal_options.state')
               - else
                 = t('schools.filter.federal_options.private')
-            %td.column-students.d-none= school.display_students_count
-            %td.column-teachers.d-none= school.display_teachers_count
-            %td.column-demand.d-none
+            %td.column-students{class: @column_visibility['students'] ? '' : 'd-none'}= school.display_students_count
+            %td.column-teachers{class: @column_visibility['teachers'] ? '' : 'd-none'}= school.display_teachers_count
+            %td.column-demand{class: @column_visibility['demand'] ? '' : 'd-none'}
               - if school.has_demand_data? && school.current_demand.demand_ratio
                 %span{class: school.current_demand.oversubscribed? ? 'text-danger' : 'text-success'}
                   = "#{school.current_demand.demand_ratio}%"
