@@ -8,6 +8,13 @@ require 'rspec/rails'
 # Add additional requires below this line. Rails is not loaded until this point!
 require 'webmock/rspec'
 
+# Configure WebMock to allow localhost connections for Capybara
+WebMock.disable_net_connect!(allow_localhost: true)
+
+# Configure Capybara for headless testing
+Capybara.default_driver = :selenium_chrome_headless
+Capybara.javascript_driver = :selenium_chrome_headless
+
 # Stub GeocoderService for all tests to prevent real HTTP requests
 # (except for GeocoderService specs which need to test the actual service)
 RSpec.configure do |config|
