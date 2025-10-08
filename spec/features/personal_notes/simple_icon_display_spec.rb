@@ -13,7 +13,7 @@ RSpec.describe 'Personal Notes Icon Display', type: :feature do
     context 'when there are different types of notes' do
       let!(:public_note) { create(:personal_note, :public, school: school, user: user, title: 'Public Note', text: 'This is public') }
       let!(:private_note) { create(:personal_note, :private, school: school, user: user, title: 'Private Note', text: 'This is private') }
-      let!(:shared_note) { create(:personal_note, :public, school: school, user: user, title: 'Shared Note', text: 'This is shared', shared_with_users: [other_user.id]) }
+      let!(:shared_note) { create(:personal_note, :public, school: school, user: user, title: 'Shared Note', text: 'This is shared', shared_with_emails: [other_user.email]) }
 
       it 'displays correct icons for each note type' do
         visit school_path(school)

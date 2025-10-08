@@ -28,8 +28,5 @@ RSpec.describe 'Personal Notes Email Whitelist - Non-existent User', type: :feat
       expect(page).not_to have_css('i.fas.fa-globe')
       expect(page).not_to have_css('i.fas.fa-key')
     end
-    
-    # Sleep to see the result
-    sleep 10
   end
 end

@@ -9,7 +9,7 @@ RSpec.describe PersonalNote, type: :model do
   describe 'visible_to_user scope' do
     let!(:public_note) { create(:personal_note, :public, school: school, user: user) }
     let!(:private_note) { create(:personal_note, :private, school: school, user: user) }
-    let!(:shared_note) { create(:personal_note, school: school, user: user, shared_with_users: [other_user.id]) }
+    let!(:shared_note) { create(:personal_note, school: school, user: user, shared_with_emails: [other_user.email]) }
     let!(:other_user_note) { create(:personal_note, :public, school: school, user: other_user) }
 
     context 'when user is logged in' do

@@ -16,7 +16,7 @@ RSpec.describe 'Simple Personal Notes Display', type: :feature do
       school: school, 
       user: user, 
       public: true, 
-      shared_with_users: []
+      shared_with_emails: []
     )
     
     private_note = PersonalNote.create!(
@@ -25,7 +25,7 @@ RSpec.describe 'Simple Personal Notes Display', type: :feature do
       school: school, 
       user: user, 
       public: false, 
-      shared_with_users: []
+      shared_with_emails: []
     )
     
     puts "Created notes - Public: #{public_note.id}, Private: #{private_note.id}"

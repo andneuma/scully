@@ -48,7 +48,7 @@ class PersonalNotesController < ApplicationController
     
     # If user is not logged in, only allow access to public notes without email whitelist
     unless logged_in?
-      unless @personal_note.public? && @personal_note.shared_with_users.empty?
+      unless @personal_note.public? && @personal_note.shared_with_emails.empty?
         redirect_to school_path(@school), alert: t('personal_notes.access_denied')
       end
       return
@@ -56,8 +56,8 @@ class PersonalNotesController < ApplicationController
     
     # If user is logged in, check access based on priority: email whitelist > public > owner
     unless @personal_note.user == current_user || 
-           @personal_note.shared_with_users.include?(current_user.id) ||
-           (@personal_note.public? && @personal_note.shared_with_users.empty?)
+           @personal_note.shared_with_emails.include?(current_user.email) ||
+           (@personal_note.public? && @personal_note.shared_with_emails.empty?)
       redirect_to school_path(@school), alert: t('personal_notes.access_denied')
     end
   end

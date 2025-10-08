@@ -7,7 +7,7 @@ RSpec.describe PersonalNote, type: :model do
 
   describe 'sharing_status method' do
     context 'when note is public with no shared users' do
-      let(:note) { create(:personal_note, :public, school: school, user: user, shared_with_users: []) }
+      let(:note) { create(:personal_note, :public, school: school, user: user, shared_with_emails: []) }
       
       it 'returns :public' do
         expect(note.sharing_status).to eq(:public)
@@ -15,7 +15,7 @@ RSpec.describe PersonalNote, type: :model do
     end
 
     context 'when note is public but has shared users' do
-      let(:note) { create(:personal_note, :public, school: school, user: user, shared_with_users: [other_user.id]) }
+      let(:note) { create(:personal_note, :public, school: school, user: user, shared_with_emails: [other_user.email]) }
       
       it 'returns :shared' do
         expect(note.sharing_status).to eq(:shared)
@@ -23,7 +23,7 @@ RSpec.describe PersonalNote, type: :model do
     end
 
     context 'when note is private with no shared users' do
-      let(:note) { create(:personal_note, :private, school: school, user: user, shared_with_users: []) }
+      let(:note) { create(:personal_note, :private, school: school, user: user, shared_with_emails: []) }
       
       it 'returns :private' do
         expect(note.sharing_status).to eq(:private)
@@ -31,7 +31,7 @@ RSpec.describe PersonalNote, type: :model do
     end
 
     context 'when note is private with shared users' do
-      let(:note) { create(:personal_note, :private, school: school, user: user, shared_with_users: [other_user.id]) }
+      let(:note) { create(:personal_note, :private, school: school, user: user, shared_with_emails: [other_user.email]) }
       
       it 'returns :shared' do
         expect(note.sharing_status).to eq(:shared)
@@ -41,17 +41,17 @@ RSpec.describe PersonalNote, type: :model do
 
   describe 'icon display logic' do
     it 'shows correct icon for public note' do
-      note = create(:personal_note, :public, school: school, user: user, shared_with_users: [])
+      note = create(:personal_note, :public, school: school, user: user, shared_with_emails: [])
       expect(note.sharing_status).to eq(:public)
     end
 
     it 'shows correct icon for shared note' do
-      note = create(:personal_note, :public, school: school, user: user, shared_with_users: [other_user.id])
+      note = create(:personal_note, :public, school: school, user: user, shared_with_emails: [other_user.email])
       expect(note.sharing_status).to eq(:shared)
     end
 
     it 'shows correct icon for private note' do
-      note = create(:personal_note, :private, school: school, user: user, shared_with_users: [])
+      note = create(:personal_note, :private, school: school, user: user, shared_with_emails: [])
       expect(note.sharing_status).to eq(:private)
     end
   end

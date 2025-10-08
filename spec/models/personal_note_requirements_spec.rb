@@ -22,14 +22,14 @@ RSpec.describe "Personal Note Requirements", type: :model do
     it "creates private notes by default" do
       note = create(:personal_note, user: user, school: school)
       expect(note.public).to be false
-      # Private notes without email addresses are allowed to have empty shared_with_users
-      expect(note.shared_with_users).to eq([])
+      # Private notes without email addresses are allowed to have empty shared_with_emails
+      expect(note.shared_with_emails).to eq([])
     end
 
     it "allows public notes when explicitly set" do
       note = create(:personal_note, :public, user: user, school: school)
       expect(note.public).to be true
-      expect(note.shared_with_users).to eq([])
+      expect(note.shared_with_emails).to eq([])
     end
   end
 
@@ -54,9 +54,9 @@ RSpec.describe "Personal Note Requirements", type: :model do
       expect(note.public).to be false
     end
 
-    it "has empty shared_with_users by default" do
+    it "has empty shared_with_emails by default" do
       note = PersonalNote.new
-      expect(note.shared_with_users).to eq([])
+      expect(note.shared_with_emails).to eq([])
     end
   end
 end

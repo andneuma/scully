@@ -29,8 +29,8 @@ RSpec.describe PersonalNote, type: :model do
         subject.school = build(:school)
         subject.user = build(:user)
       end
-      it 'allows empty shared_with_users' do
-        subject.shared_with_users = []
+      it 'allows empty shared_with_emails' do
+        subject.shared_with_emails = []
         expect(subject).to be_valid
       end
     end
@@ -56,13 +56,11 @@ RSpec.describe PersonalNote, type: :model do
 
     describe '.shared_with_user' do
       let!(:shared_user) { create(:user, email: 'shared@example.com') }
-      let(:user_id) { shared_user.id }
       
       it 'returns notes shared with specific user' do
-        # Create a note with actual user ID for testing
-        note_with_actual_user = create(:personal_note, :private, email_addresses: 'shared@example.com')
-        expect(PersonalNote.shared_with_user(user_id)).to include(note_with_actual_user)
-        expect(PersonalNote.shared_with_user(user_id)).not_to include(public_note)
+        note_with_actual_user = create(:personal_note, :private, shared_with_emails: [shared_user.email])
+        expect(PersonalNote.shared_with_user(shared_user)).to include(note_with_actual_user)
+        expect(PersonalNote.shared_with_user(shared_user)).not_to include(public_note)
       end
     end
   end
@@ -76,13 +74,13 @@ RSpec.describe PersonalNote, type: :model do
     it 'creates a public note with trait' do
       note = build(:personal_note, :public)
       expect(note.public).to be true
-      expect(note.shared_with_users).to eq([])
+      expect(note.shared_with_emails).to eq([])
     end
 
     it 'creates a private note with trait' do
       note = build(:personal_note, :private)
       expect(note.public).to be false
-      expect(note.shared_with_users).to eq([999])
+      expect(note.shared_with_emails).to eq([])
     end
   end
 

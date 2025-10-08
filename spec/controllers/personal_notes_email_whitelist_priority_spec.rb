@@ -17,7 +17,7 @@ RSpec.describe PersonalNotesController, type: :controller do
                school: school, 
                user: user, 
                public: true, 
-               shared_with_users: [other_user.id])
+               shared_with_emails: [other_user.email])
       end
 
       it "allows access to whitelisted user" do
@@ -52,7 +52,7 @@ RSpec.describe PersonalNotesController, type: :controller do
                school: school, 
                user: user, 
                public: true, 
-               shared_with_users: [])
+               shared_with_emails: [])
       end
 
       it "allows access to any logged-in user" do
@@ -74,7 +74,7 @@ RSpec.describe PersonalNotesController, type: :controller do
                school: school, 
                user: user, 
                public: false, 
-               shared_with_users: [other_user.id])
+               shared_with_emails: [other_user.email])
       end
 
       it "allows access to whitelisted user" do
@@ -110,7 +110,7 @@ RSpec.describe PersonalNotesController, type: :controller do
                school: school, 
                user: user, 
                public: false, 
-               shared_with_users: [999]) # Use non-existent user ID
+               shared_with_emails: ['nonexistent@example.com']) # Use non-existent email
       end
 
       it "allows access to note owner" do
@@ -140,7 +140,7 @@ RSpec.describe PersonalNotesController, type: :controller do
              school: school, 
              user: user, 
              public: true, 
-             shared_with_users: [other_user.id])
+             shared_with_emails: [other_user.email])
     end
 
     it "prioritizes email whitelist over public setting" do

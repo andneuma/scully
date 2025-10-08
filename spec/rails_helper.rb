@@ -12,8 +12,8 @@ require 'webmock/rspec'
 WebMock.disable_net_connect!(allow_localhost: true)
 
 # Configure Capybara for headless testing
-Capybara.default_driver = :selenium_chrome
-Capybara.javascript_driver = :selenium_chrome
+Capybara.default_driver = :selenium_chrome_headless
+Capybara.javascript_driver = :selenium_chrome_headless
 
 # Set a larger window size to ensure desktop view
 Capybara.register_driver :selenium_chrome_headless do |app|

@@ -95,7 +95,7 @@ RSpec.describe PersonalNote, type: :model do
                             user: user, 
                             email_addresses: 'other@example.com, third@example.com')
       
-      expect(personal_note.shared_with_users).to contain_exactly(other_user.id, third_user.id)
+      expect(personal_note.shared_with_emails).to contain_exactly('other@example.com', 'third@example.com')
     end
 
     it 'handles empty email addresses' do
@@ -105,7 +105,7 @@ RSpec.describe PersonalNote, type: :model do
                             email_addresses: '')
       personal_note.save!
       
-      expect(personal_note.shared_with_users).to be_empty
+      expect(personal_note.shared_with_emails).to be_empty
     end
 
     it 'handles whitespace-only email addresses' do
@@ -115,7 +115,7 @@ RSpec.describe PersonalNote, type: :model do
                             email_addresses: '   ,  ,  ')
       personal_note.save!
       
-      expect(personal_note.shared_with_users).to be_empty
+      expect(personal_note.shared_with_emails).to be_empty
     end
 
     it 'handles mixed existing and non-existing emails' do
@@ -125,17 +125,17 @@ RSpec.describe PersonalNote, type: :model do
                             email_addresses: 'other@example.com, nonexistent@example.com')
       personal_note.save!
       
-      # Only existing emails should be included
-      expect(personal_note.shared_with_users).to contain_exactly(other_user.id)
+      # All valid emails should be included, regardless of user existence
+      expect(personal_note.shared_with_emails).to contain_exactly('other@example.com', 'nonexistent@example.com')
     end
   end
 
   describe 'email address display' do
-    it 'populates email_addresses from shared_with_users on load' do
+    it 'populates email_addresses from shared_with_emails on load' do
       personal_note = create(:personal_note, 
                             school: school, 
                             user: user, 
-                            shared_with_users: [other_user.id, third_user.id])
+                            shared_with_emails: [other_user.email, third_user.email])
       
       # Reload to test the getter method
       reloaded_note = PersonalNote.find(personal_note.id)
