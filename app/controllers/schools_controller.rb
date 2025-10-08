@@ -71,6 +71,26 @@ class SchoolsController < ApplicationController
       @schools = @schools.order(:name)
     when 'name_desc'
       @schools = @schools.order(name: :desc)
+    when 'district_asc'
+      @schools = @schools.order(:district)
+    when 'district_desc'
+      @schools = @schools.order(district: :desc)
+    when 'type_asc'
+      @schools = @schools.joins(:school_type).order('school_types.name')
+    when 'type_desc'
+      @schools = @schools.joins(:school_type).order('school_types.name DESC')
+    when 'demand_asc'
+      @schools = @schools.left_joins(:demand_statistics)
+        .group('schools.id, demand_statistics.first_choices, demand_statistics.available_spots')
+        .order(Arel.sql('COALESCE((demand_statistics.first_choices::float / NULLIF(demand_statistics.available_spots, 0)) * 100, 0) ASC'))
+    when 'demand_desc'
+      @schools = @schools.left_joins(:demand_statistics)
+        .group('schools.id, demand_statistics.first_choices, demand_statistics.available_spots')
+        .order(Arel.sql('COALESCE((demand_statistics.first_choices::float / NULLIF(demand_statistics.available_spots, 0)) * 100, 0) DESC'))
+    when 'federal_asc'
+      @schools = @schools.order(:federal)
+    when 'federal_desc'
+      @schools = @schools.order(federal: :desc)
     when 'date_asc'
       @schools = @schools.order(:open_school_date)
     when 'date_desc'

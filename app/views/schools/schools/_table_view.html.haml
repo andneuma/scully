@@ -4,9 +4,15 @@
     %thead.table-dark
       %tr
         %th{style: "width: 30px;"}
-        %th= t('schools.table.name')
-        %th= t('schools.table.district')
-        %th= t('schools.table.type')
+        %th.sortable{data: {sort: "name", target: "schools-sorting.header"}, style: "cursor: pointer;"}
+          %i.fas.fa-sort.text-white.me-1
+          = t('schools.table.name')
+        %th.sortable{data: {sort: "district", target: "schools-sorting.header"}, style: "cursor: pointer;"}
+          %i.fas.fa-sort.text-white.me-1
+          = t('schools.table.district')
+        %th.sortable{data: {sort: "type", target: "schools-sorting.header"}, style: "cursor: pointer;"}
+          %i.fas.fa-sort.text-white.me-1
+          = t('schools.table.type')
     %tbody
       - if @schools.any?
         - @schools.each do |school|

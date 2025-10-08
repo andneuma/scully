@@ -678,5 +678,33 @@ RSpec.describe SchoolsController, type: :controller do
       end
     end
   end
+
+  describe 'demand and federal sorting' do
+    let!(:school_type) { create(:school_type, name: 'Gymnasium') }
+    let!(:school1) { create(:school, name: 'School A', federal: true, school_type: school_type) }
+    let!(:school2) { create(:school, name: 'School B', federal: false, school_type: school_type) }
+    let!(:demand1) { create(:demand_statistic, school: school1, available_spots: 100, first_choices: 50) }
+    let!(:demand2) { create(:demand_statistic, school: school2, available_spots: 100, first_choices: 80) }
+
+    it 'sorts by demand ascending' do
+      get :index, params: { sort: 'demand_asc' }
+      expect(assigns(:schools)).to eq([school1, school2])
+    end
+
+    it 'sorts by demand descending' do
+      get :index, params: { sort: 'demand_desc' }
+      expect(assigns(:schools)).to eq([school2, school1])
+    end
+
+    it 'sorts by federal ascending' do
+      get :index, params: { sort: 'federal_asc' }
+      expect(assigns(:schools)).to eq([school2, school1])
+    end
+
+    it 'sorts by federal descending' do
+      get :index, params: { sort: 'federal_desc' }
+      expect(assigns(:schools)).to eq([school1, school2])
+    end
+  end
 end
 

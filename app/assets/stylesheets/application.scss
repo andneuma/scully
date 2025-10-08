@@ -1105,3 +1105,17 @@ body {
   }
 }
 
+// Sorting controls styling
+.sortable {
+  cursor: pointer;
+  user-select: none;
+  
+  i {
+    transition: all 0.2s ease;
+  }
+}
+
+.text-pear {
+  color: #8fbc8f !important; // Pear green color
+}
+

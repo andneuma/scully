@@ -327,6 +327,18 @@ de:
     tabs:
       map: Karte
       table: Tabelle
+    sorting:
+      sort_by: Sortieren nach
+      name_asc: Name (A-Z)
+      name_desc: Name (Z-A)
+      district_asc: Bezirk (A-Z)
+      district_desc: Bezirk (Z-A)
+      type_asc: Schultyp (A-Z)
+      type_desc: Schultyp (Z-A)
+      demand_asc: Nachfrage (niedrig-hoch)
+      demand_desc: Nachfrage (hoch-niedrig)
+      federal_asc: Trägerschaft (staatlich-privat)
+      federal_desc: Trägerschaft (privat-staatlich)
     tag_names: Tag-Namen
     tags: Tags
     tags_help: Beginnen Sie zu tippen, um vorhandene Tags zu sehen, oder geben Sie neue ein
