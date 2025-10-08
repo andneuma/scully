@@ -12,10 +12,12 @@ window.Stimulus = application
 import SchoolsFilterController from "controllers/schools_filter_controller"
 import SchoolsMapController from "controllers/schools_map_controller"
 import SchoolsSortingController from "controllers/schools_sorting_controller"
+import ColumnVisibilityController from "controllers/column_visibility_controller"
 
 application.register("schools-filter", SchoolsFilterController)
 application.register("schools-map", SchoolsMapController)
 application.register("schools-sorting", SchoolsSortingController)
+application.register("column-visibility", ColumnVisibilityController)
 
 // School comments functionality
 window.toggleReplyForm = function(commentId) {

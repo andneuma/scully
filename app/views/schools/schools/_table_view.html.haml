@@ -4,27 +4,48 @@
     %thead.table-dark
       %tr
         %th{style: "width: 30px;"}
-        %th.sortable{data: {sort: "name", target: "schools-sorting.header"}, style: "cursor: pointer;"}
+        %th.sortable.column-name{data: {sort: "name", target: "schools-sorting.header"}, style: "cursor: pointer;"}
           %i.fas.fa-sort.text-white.me-1
           = t('schools.table.name')
-        %th.sortable{data: {sort: "district", target: "schools-sorting.header"}, style: "cursor: pointer;"}
+        %th.sortable.column-district{data: {sort: "district", target: "schools-sorting.header"}, style: "cursor: pointer;"}
           %i.fas.fa-sort.text-white.me-1
           = t('schools.table.district')
-        %th.sortable{data: {sort: "type", target: "schools-sorting.header"}, style: "cursor: pointer;"}
+        %th.sortable.column-type{data: {sort: "type", target: "schools-sorting.header"}, style: "cursor: pointer;"}
           %i.fas.fa-sort.text-white.me-1
           = t('schools.table.type')
+        %th.column-federal.d-none
+          = t('schools.columns.federal')
+        %th.column-students.d-none
+          = t('schools.columns.students')
+        %th.column-teachers.d-none
+          = t('schools.columns.teachers')
+        %th.column-demand.d-none
+          = t('schools.columns.demand')
     %tbody
       - if @schools.any?
         - @schools.each do |school|
           %tr.expandable-row{"aria-expanded" => "false"}
             %td{data: {bs_toggle: "collapse", bs_target: "#school-details-#{school.id}"}, style: "cursor: pointer;"}
               %i.fas.fa-chevron-right.text-muted.expand-icon
-            %td
+            %td.column-name
               = link_to school.name, school_path(school), class: "text-decoration-none", target: "_blank"
-            %td= school.display_district
-            %td
+            %td.column-district= school.display_district
+            %td.column-type
               - if school.school_type.present?
                 %span.badge{style: "background-color: #{school.school_type.color}; color: #{school.school_type.text_color};"}= school.display_school_type
+            %td.column-federal.d-none
+              - if school.federal
+                = t('schools.filter.federal_options.state')
+              - else
+                = t('schools.filter.federal_options.private')
+            %td.column-students.d-none= school.display_students_count
+            %td.column-teachers.d-none= school.display_teachers_count
+            %td.column-demand.d-none
+              - if school.has_demand_data? && school.current_demand.demand_ratio
+                %span{class: school.current_demand.oversubscribed? ? 'text-danger' : 'text-success'}
+                  = "#{school.current_demand.demand_ratio}%"
+              - else
+                %span.text-muted= t('schools.table.not_available')
           %tr.collapse{id: "school-details-#{school.id}"}
             %td{colspan: 4}
               .p-3.bg-light.rounded

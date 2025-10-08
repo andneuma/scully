@@ -339,6 +339,15 @@ de:
       demand_desc: Nachfrage (hoch-niedrig)
       federal_asc: Trägerschaft (staatlich-privat)
       federal_desc: Trägerschaft (privat-staatlich)
+    columns:
+      visibility: Spalten
+      name: Name
+      district: Bezirk
+      type: Schultyp
+      federal: Trägerschaft
+      students: Schüler*innen
+      teachers: Lehrer*innen
+      demand: Nachfrage
     tag_names: Tag-Namen
     tags: Tags
     tags_help: Beginnen Sie zu tippen, um vorhandene Tags zu sehen, oder geben Sie neue ein

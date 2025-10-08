@@ -339,6 +339,15 @@ en:
       demand_desc: Demand (high-low)
       federal_asc: Ownership (state-private)
       federal_desc: Ownership (private-state)
+    columns:
+      visibility: Columns
+      name: Name
+      district: District
+      type: School Type
+      federal: Ownership
+      students: Students
+      teachers: Teachers
+      demand: Demand
     tag_names: Tag Names
     tags: Tags
     tags_help: Start typing to see existing tags, or enter new ones
