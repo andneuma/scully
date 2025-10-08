@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe 'Personal Notes Email Whitelist - Non-existent User', type: :feature do
+RSpec.describe 'Personal Notes Email Whitelist - Non-existent User', type: :feature, js: true do
   let(:school) { create(:school) }
   let(:user) { create(:user) }
 
@@ -12,7 +12,7 @@ RSpec.describe 'Personal Notes Email Whitelist - Non-existent User', type: :feat
     visit new_school_personal_note_path(school)
     
     # Fill in the form with a non-existent email
-    fill_in 'Notizen', with: 'Shared Note with Non-existent Email'
+    fill_in 'Titel', with: 'Shared Note with Non-existent Email'
     find('trix-editor').click
     find('trix-editor').set('This note is shared with a non-existent user')
     fill_in 'Geteilt mit Benutzern', with: 'foo@bart.com'

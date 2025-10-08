@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe 'Personal Notes Email Whitelist - Removal', type: :feature do
+RSpec.describe 'Personal Notes Email Whitelist - Removal', type: :feature, js: true do
   let(:school) { create(:school) }
   let(:user) { create(:user) }
 
@@ -12,7 +12,7 @@ RSpec.describe 'Personal Notes Email Whitelist - Removal', type: :feature do
     # First create a note with email whitelist
     visit new_school_personal_note_path(school)
     
-    fill_in 'Notizen', with: 'Note with Email Whitelist'
+    fill_in 'Titel', with: 'Note with Email Whitelist'
     find('trix-editor').click
     find('trix-editor').set('This note has email whitelist')
     fill_in 'Geteilt mit Benutzern', with: 'foo@bart.com'

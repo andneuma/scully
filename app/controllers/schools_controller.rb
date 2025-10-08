@@ -178,6 +178,9 @@ class SchoolsController < ApplicationController
   def show
     @recent_matches = @school.recent_matches
     @personal_notes = @school.personal_notes.visible_to_user(current_user).order(created_at: :desc)
+    Rails.logger.debug "DEBUG: current_user = #{current_user.inspect}"
+    Rails.logger.debug "DEBUG: personal_notes count = #{@personal_notes.count}"
+    Rails.logger.debug "DEBUG: personal_notes = #{@personal_notes.map(&:title)}"
   end
 
   def new

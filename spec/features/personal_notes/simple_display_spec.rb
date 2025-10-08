@@ -28,12 +28,7 @@ RSpec.describe 'Simple Personal Notes Display', type: :feature do
       shared_with_emails: []
     )
     
-    puts "Created notes - Public: #{public_note.id}, Private: #{private_note.id}"
-    puts "School ID: #{school.id}, User ID: #{user.id}"
-    
     visit school_path(school)
-    
-    puts "Page content: #{page.text}"
     
     expect(page).to have_content('Public Note')
     expect(page).to have_content('Private Note')

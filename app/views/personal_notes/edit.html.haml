@@ -1,7 +1,12 @@
 .container
-  .row
-    .col-12
-      %h3.mb-3= t('personal_notes.edit_note')
+  .row.justify-content-center
+    .col-md-8.col-lg-6
+      .d-flex.justify-content-between.align-items-center.mb-4
+        %h1.mb-0= t('personal_notes.edit_note')
+        = link_to @school, class: "btn bg-powder-blue text-white" do
+          %i.fas.fa-arrow-left.me-2
+          = t('navigation.back')
+      
       .card
         .card-body
           = form_with model: [@school, @personal_note], local: true, class: "needs-validation", novalidate: true, data: { controller: "personal-notes trix" } do |form|

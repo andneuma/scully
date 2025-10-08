@@ -383,7 +383,7 @@ de:
   personal_notes:
     new_note: Neue Notiz
     edit_note: Notiz bearbeiten
-    title: Notizen
+    title: Titel
     text: Text
     public: Öffentlich
     public_help: Öffentliche Notizen sind für alle Benutzer sichtbar

@@ -34,7 +34,7 @@ class PersonalNote < ApplicationRecord
     if user
       where("public = true OR user_id = ? OR shared_with_emails @> ?", user.id, [user.email].to_json)
     else
-      where("public = true AND shared_with_emails = '[]'")
+      where("public = true AND (shared_with_emails IS NULL OR shared_with_emails = '[]'::jsonb)")
     end
   }
 

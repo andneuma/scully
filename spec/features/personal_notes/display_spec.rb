@@ -21,11 +21,6 @@ RSpec.describe 'Personal Notes Display', type: :feature do
       let!(:public_note) { create(:personal_note, :public, school: school, user: user, title: 'Public Note', text: 'This is a public note') }
       let!(:private_note) { create(:personal_note, :private, school: school, user: user, title: 'Private Note', text: 'This is a private note') }
       
-      before do
-        puts "Test setup - School ID: #{school.id}, User ID: #{user.id}"
-        puts "Public note - School ID: #{public_note.school_id}, User ID: #{public_note.user_id}, Public: #{public_note.public?}"
-        puts "Private note - School ID: #{private_note.school_id}, User ID: #{private_note.user_id}, Public: #{private_note.public?}"
-      end
 
       it 'shows the personal notes section' do
         visit school_path(school)
@@ -36,11 +31,6 @@ RSpec.describe 'Personal Notes Display', type: :feature do
         visit school_path(school)
         
         # Debug output
-        puts "Public note ID: #{public_note.id}"
-        puts "Private note ID: #{private_note.id}"
-        puts "Public note public?: #{public_note.public?}"
-        puts "Private note public?: #{private_note.public?}"
-        puts "Page content: #{page.text}"
         
         expect(page).to have_content('Public Note')
         expect(page).to have_content('Private Note')
@@ -56,15 +46,19 @@ RSpec.describe 'Personal Notes Display', type: :feature do
       it 'shows edit button for user\'s own notes' do
         visit school_path(school)
         
-        # Check that edit buttons are present in the accordion headers
+        # Expand the accordion items to make edit buttons visible
+        page.all('.accordion-button').each { |button| button.click }
+        
+        # Check that edit buttons are present in the accordion bodies
         expect(page).to have_link(I18n.t('personal_notes.edit_note'), count: 2)
       end
 
       it 'shows visibility badges' do
         visit school_path(school)
         
-        expect(page).to have_content(I18n.t('personal_notes.public'))
-        expect(page).to have_content(I18n.t('personal_notes.private'))
+        # Check for the visibility icons instead of text
+        expect(page).to have_css('i.fas.fa-globe') # Public note icon
+        expect(page).to have_css('i.fas.fa-key')   # Private note icon
       end
 
       it 'shows author information' do
@@ -104,6 +98,8 @@ RSpec.describe 'Personal Notes Display', type: :feature do
     context 'when user is not logged in' do
       before do
         logout_user
+        # Clear any session state
+        page.driver.browser.manage.delete_all_cookies if page.driver.browser.respond_to?(:manage)
       end
 
       let!(:public_note) { create(:personal_note, :public, school: school, user: user, title: 'Public Note', text: 'This is a public note') }
@@ -111,6 +107,9 @@ RSpec.describe 'Personal Notes Display', type: :feature do
 
       it 'shows only public notes' do
         visit school_path(school)
+        
+        # Check that we're not logged in by looking for login link instead of logout
+        expect(page).to have_content('Anmelden')
         
         expect(page).to have_content('Public Note')
         expect(page).not_to have_content('Private Note')

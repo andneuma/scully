@@ -74,6 +74,7 @@ group :test do
   gem "webmock"
   gem "vcr"
   gem "i18n-tasks"
+  gem "database_cleaner-active_record"
 end
 
 group :development do
