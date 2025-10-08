@@ -8,6 +8,7 @@
 - Always run `bundle exec rspec` after each task or significant change to ensure all tests pass
 - Run specs to verify changes work correctly and don't break existing functionality
 - Report on test status after finishing the task with special focus on pending specs
+- pending specs are not passing specs!!!
 
 ## Code Quality
 - Follow Rails conventions and best practices
@@ -22,3 +23,4 @@
 - Test changes incrementally
 - Ensure all existing functionality remains intact
 - Document any new features or significant changes
+- Rather stop progressing and ask if you are unsure about things!!!

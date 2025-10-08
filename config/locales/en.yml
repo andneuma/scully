@@ -178,6 +178,15 @@ en:
     cannot_vote_own_comment: You cannot vote on your own comment
     clear_filters: Clear Filters
     clear_search: Clear
+    columns:
+      demand: Demand
+      district: District
+      federal: Ownership
+      name: Name
+      students: Students
+      teachers: Teachers
+      type: School Type
+      visibility: Columns
     comment_by: by
     comment_content: Comment
     comment_title: Title
@@ -299,6 +308,18 @@ en:
     sort_by_name_desc: Name Z-A
     sort_by_newest: Newest first
     sort_by_oldest: Oldest first
+    sorting:
+      demand_asc: Demand (low-high)
+      demand_desc: Demand (high-low)
+      district_asc: District (A-Z)
+      district_desc: District (Z-A)
+      federal_asc: Ownership (state-private)
+      federal_desc: Ownership (private-state)
+      name_asc: Name (A-Z)
+      name_desc: Name (Z-A)
+      sort_by: Sort by
+      type_asc: School Type (A-Z)
+      type_desc: School Type (Z-A)
     sources: Sources
     statistics: Statistics
     student_statistics: Student Statistics
@@ -327,27 +348,6 @@ en:
     tabs:
       map: Map
       table: Table
-    sorting:
-      sort_by: Sort by
-      name_asc: Name (A-Z)
-      name_desc: Name (Z-A)
-      district_asc: District (A-Z)
-      district_desc: District (Z-A)
-      type_asc: School Type (A-Z)
-      type_desc: School Type (Z-A)
-      demand_asc: Demand (low-high)
-      demand_desc: Demand (high-low)
-      federal_asc: Ownership (state-private)
-      federal_desc: Ownership (private-state)
-    columns:
-      visibility: Columns
-      name: Name
-      district: District
-      type: School Type
-      federal: Ownership
-      students: Students
-      teachers: Teachers
-      demand: Demand
     tag_names: Tag Names
     tags: Tags
     tags_help: Start typing to see existing tags, or enter new ones

@@ -178,6 +178,15 @@ de:
     cannot_vote_own_comment: Sie können nicht auf Ihren eigenen Kommentar abstimmen
     clear_filters: Filter löschen
     clear_search: Löschen
+    columns:
+      demand: Nachfrage
+      district: Bezirk
+      federal: Trägerschaft
+      name: Name
+      students: Schüler*innen
+      teachers: Lehrer*innen
+      type: Schultyp
+      visibility: Spalten
     comment_by: von
     comment_content: Kommentar
     comment_title: Titel
@@ -299,6 +308,18 @@ de:
     sort_by_name_desc: Name Z-A
     sort_by_newest: Neueste zuerst
     sort_by_oldest: Älteste zuerst
+    sorting:
+      demand_asc: Nachfrage (niedrig-hoch)
+      demand_desc: Nachfrage (hoch-niedrig)
+      district_asc: Bezirk (A-Z)
+      district_desc: Bezirk (Z-A)
+      federal_asc: Trägerschaft (staatlich-privat)
+      federal_desc: Trägerschaft (privat-staatlich)
+      name_asc: Name (A-Z)
+      name_desc: Name (Z-A)
+      sort_by: Sortieren nach
+      type_asc: Schultyp (A-Z)
+      type_desc: Schultyp (Z-A)
     sources: Quellen
     statistics: Statistik
     student_statistics: Schüler*innenzahlen
@@ -327,27 +348,6 @@ de:
     tabs:
       map: Karte
       table: Tabelle
-    sorting:
-      sort_by: Sortieren nach
-      name_asc: Name (A-Z)
-      name_desc: Name (Z-A)
-      district_asc: Bezirk (A-Z)
-      district_desc: Bezirk (Z-A)
-      type_asc: Schultyp (A-Z)
-      type_desc: Schultyp (Z-A)
-      demand_asc: Nachfrage (niedrig-hoch)
-      demand_desc: Nachfrage (hoch-niedrig)
-      federal_asc: Trägerschaft (staatlich-privat)
-      federal_desc: Trägerschaft (privat-staatlich)
-    columns:
-      visibility: Spalten
-      name: Name
-      district: Bezirk
-      type: Schultyp
-      federal: Trägerschaft
-      students: Schüler*innen
-      teachers: Lehrer*innen
-      demand: Nachfrage
     tag_names: Tag-Namen
     tags: Tags
     tags_help: Beginnen Sie zu tippen, um vorhandene Tags zu sehen, oder geben Sie neue ein
