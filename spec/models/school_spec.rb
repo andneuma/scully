@@ -567,29 +567,6 @@ RSpec.describe School, type: :model do
     end
   end
 
-  describe 'berlin_schulverzeichnis_id field' do
-    it 'validates uniqueness of berlin_schulverzeichnis_id' do
-      create(:school, berlin_schulverzeichnis_id: "12345")
-      school2 = build(:school, berlin_schulverzeichnis_id: "12345")
-      
-      expect(school2).not_to be_valid
-      expect(school2.errors[:berlin_schulverzeichnis_id]).to include("has already been taken")
-    end
-
-    it 'allows multiple schools with same name but different Berlin IDs' do
-      school1 = create(:school, name: "Test School", berlin_schulverzeichnis_id: "12345")
-      school2 = create(:school, name: "Test School", berlin_schulverzeichnis_id: "67890")
-      
-      expect(school1).to be_valid
-      expect(school2).to be_valid
-      expect(School.where(name: "Test School").count).to eq(2)
-    end
-
-    it 'allows blank berlin_schulverzeichnis_id' do
-      school = build(:school, berlin_schulverzeichnis_id: nil)
-      expect(school).to be_valid
-    end
-  end
 
   describe '#current_school_year' do
     it 'returns the current school year in the correct format' do

@@ -1,0 +1,114 @@
+# Low-effort data processor for Berlin schools
+# Handles different data sources and parsing approaches
+module Importers
+  module BerlinSchoolsLowEffort
+    class DataProcessor
+      attr_reader :update_stats, :stats
+      
+      def initialize(update_stats: false)
+        @update_stats = update_stats
+        @stats = {
+          processed: 0,
+          created: 0,
+          updated: 0,
+          skipped: 0,
+          errors: 0
+        }
+      end
+      
+      def process_school(school_data)
+        @stats[:processed] += 1
+        start_time = Time.current
+        
+        begin
+          # Find or create school by name and school_base_data_website
+          school = School.find_or_initialize_by(
+            name: school_data[:name],
+            school_base_data_website: school_data[:school_base_data_website]
+          )
+          
+          
+          # Map school type
+          school_type = find_school_type(school_data[:school_type])
+          school.school_type = school_type if school_type
+          
+          # Update school attributes - only assign if they have values
+          attributes_to_update = {}
+          
+          # Basic attributes - only update if different
+          # Skip address updates if school already has coordinates (no need to geocode again)
+          if school_data[:address].present? && (school.latitude.blank? || school.longitude.blank?)
+            attributes_to_update[:address] = school_data[:address]
+          elsif school_data[:address].present? && school.address != school_data[:address]
+            attributes_to_update[:address] = school_data[:address]
+          end
+          # Only update fields if they're different
+          attributes_to_update[:district] = school_data[:district] if school_data[:district].present? && school.district != school_data[:district]
+          attributes_to_update[:city] = school_data[:city] if school_data[:city].present? && school.city != school_data[:city]
+          attributes_to_update[:students_count] = school_data[:students_count] if school_data[:students_count].present? && school.students_count != school_data[:students_count]
+          attributes_to_update[:teachers_count] = school_data[:teachers_count] if school_data[:teachers_count].present? && school.teachers_count != school_data[:teachers_count]
+          attributes_to_update[:school_website] = school_data[:school_website] if school_data[:school_website].present? && school.school_website != school_data[:school_website]
+          attributes_to_update[:federal] = school_data[:federal] if school_data[:federal] != nil && school.federal != school_data[:federal]
+          
+          # Skip specialization for now - focus on base data
+          
+          # Contact information - only update if different
+          attributes_to_update[:email] = school_data[:email] if school_data[:email].present? && school.email != school_data[:email]
+          attributes_to_update[:telephone] = school_data[:phone] if school_data[:phone].present? && school.telephone != school_data[:phone]
+          
+          # Only assign attributes that have values
+          school.assign_attributes(attributes_to_update) if attributes_to_update.any?
+          
+          # Save the school
+          if school.save
+            processing_time = Time.current - start_time
+            if school.previously_new_record?
+              @stats[:created] += 1
+              puts "  ✓ Created: #{school.name} (#{processing_time.round(3)}s)"
+            else
+              @stats[:updated] += 1
+              puts "  ↻ Updated: #{school.name} (#{processing_time.round(3)}s)"
+            end
+          else
+            @stats[:errors] += 1
+            puts "  ❌ Failed to save #{school.name}: #{school.errors.full_messages.join(', ')}"
+          end
+          
+        rescue => e
+          @stats[:errors] += 1
+          puts "  ❌ Error processing #{school_data[:name]}: #{e.message}"
+        end
+      end
+      
+      private
+      
+      def find_school_type(type_name)
+        return nil unless type_name
+        
+        SchoolType.find_by('LOWER(name) = ?', type_name.downcase)
+      end
+
+      def build_specialization(school_data)
+        parts = []
+        
+        # Add school number if present
+        parts << "Schulnummer: #{school_data[:school_number]}" if school_data[:school_number]
+        
+        # Add languages if present
+        parts << "Sprachen: #{school_data[:languages]}" if school_data[:languages]
+        
+        # Add subjects if present
+        parts << "Leistungskurse: #{school_data[:subjects]}" if school_data[:subjects]
+        
+        # Add special features
+        features = []
+        features << "Klasse 5 verfügbar" if school_data[:grade_5_available]
+        features << "Schnelllernerklassen" if school_data[:schnelllernerklassen]
+        
+        parts << "Besonderheiten: #{features.join(', ')}" if features.any?
+        
+        parts.join(' | ')
+      end
+    end
+  end
+end

@@ -1,0 +1,35 @@
+#!/usr/bin/env ruby
+
+# frozen_string_literal: true
+
+require_relative '../config/environment'
+require_relative '../lib/importers/berlin_schools_low_effort/importer'
+
+puts "🏫 Low-Effort Berlin School Importer"
+puts "=" * 60
+
+# Parse command line arguments
+options = {}
+ARGV.each do |arg|
+  case arg
+  when '--help', '-h'
+    puts "Usage: bin/import_schools_low_effort [options]"
+    puts ""
+    puts "Options:"
+    puts "  --help, -h     Show this help message"
+    puts "  --update-stats Update statistics for existing schools"
+    puts ""
+    puts "This importer scrapes basic school data from various Berlin school websites."
+    puts "It uses a 'low-effort' approach focusing on simplicity and direct data extraction."
+    exit 0
+  when '--update-stats', '-u'
+    options[:update_stats] = true
+  end
+end
+
+# Run the importer
+importer = Importers::BerlinSchoolsLowEffort::Importer.new(options)
+importer.import_all
+
+puts "=" * 60
+puts "🎉 Low-effort import process finished!"

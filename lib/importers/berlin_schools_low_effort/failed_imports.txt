@@ -1,0 +1,23 @@
+Failed Berlin Schools Import - Federal Gymnasium
+================================================
+
+Total schools attempted: 94
+Successfully imported: 93
+Failed to import: 1
+
+FAILED SCHOOLS:
+===============
+
+1. Europaschulen
+   - Reason: Not a specific school, but a category/listing page
+   - URL: https://www.gymnasium-berlin.net/europaschulen
+   - Note: This is a category page listing European schools, not an individual school
+
+SUMMARY:
+========
+- Success Rate: 98.9% (93/94)
+- Only 1 school failed: "Europaschulen" (which is actually a category page, not a school)
+- All actual individual schools were successfully imported
+- The simplified address extraction regex (/\d{5}\s+Berlin/) worked perfectly
+
+Generated: #{Time.current.strftime('%Y-%m-%d %H:%M:%S')}
