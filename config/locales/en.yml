@@ -60,19 +60,19 @@ en:
     - Oct
     - Nov
     - Dec
-    day_names:
-    - Sunday
-    - Monday
-    - Tuesday
-    - Wednesday
-    - Thursday
-    - Friday
-    - Saturday
+    day_names: 
+      - Sunday
+      - Monday
+      - Tuesday
+      - Wednesday
+      - Thursday
+      - Friday
+      - Saturday
     formats:
       default: "%m/%d/%Y"
       long: "%B %d, %Y"
       short: "%m/%d/%y"
-    month_names:
+    month_names: 
     - - January
       - February
       - March
@@ -85,10 +85,10 @@ en:
       - October
       - November
       - December
-    order:
-    - :month
-    - :day
-    - :year
+    order: 
+      - :month
+      - :day
+      - :year
   forms:
     date_format: Date must be in YYYY-MM-DD format
     error: error
@@ -144,7 +144,7 @@ en:
     cancel: Cancel
     create: Create
     delete: Delete
-    edit: Edit
+    edit: Edit School
     filter: Filter
     home: Home
     login: Login

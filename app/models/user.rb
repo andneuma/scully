@@ -5,6 +5,7 @@ class User < ApplicationRecord
   has_many :schools, through: :subscriptions
   has_many :comments, dependent: :destroy
   has_many :comment_votes, dependent: :destroy
+  has_many :personal_notes, dependent: :destroy
 
   validates :email, presence: true, uniqueness: true, format: { with: URI::MailTo::EMAIL_REGEXP }
   validates :name, presence: true

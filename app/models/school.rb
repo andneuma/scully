@@ -17,6 +17,7 @@ class School < ApplicationRecord
   has_many :tags, through: :school_tags
   has_many :comments, dependent: :destroy
   has_many :demand_statistics, dependent: :destroy
+  has_many :personal_notes, dependent: :destroy
   belongs_to :school_type, optional: true
   has_rich_text :information
   has_rich_text :self_portrait
