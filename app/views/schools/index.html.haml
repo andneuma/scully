@@ -12,17 +12,9 @@
               %i.fas.fa-table.me-2
               = t('schools.tabs.table')
           %li.nav-item{role: "presentation"}
-            %button.nav-link#map-tab{data: {bs_toggle: "tab", bs_target: "#map-pane"}, type: "button", role: "tab", "aria-controls" => "map-pane", "aria-selected" => "false"}
-              %i.fas.fa-map-marked-alt.me-2
-              = t('schools.tabs.map')
-          %li.nav-item{role: "presentation"}
-            %button.nav-link#demand-map-tab{data: {bs_toggle: "tab", bs_target: "#demand-map-pane"}, type: "button", role: "tab", "aria-controls" => "demand-map-pane", "aria-selected" => "false"}
-              %i.fas.fa-chart-line.me-2
-              Nachfrage
-          %li.nav-item{role: "presentation"}
             %button.nav-link#overlay-map-tab{data: {bs_toggle: "tab", bs_target: "#overlay-map-pane"}, type: "button", role: "tab", "aria-controls" => "overlay-map-pane", "aria-selected" => "false"}
               %i.fas.fa-layer-group.me-2
-              Overlays
+              = t('schools.tabs.map')
         
         / Tab Content
         .tab-content#schools-tab-content
@@ -37,16 +29,6 @@
             = render 'schools/schools/table_view'
             = render 'schools/schools/mobile_view'
           
-          / Map Tab
-          .tab-pane.fade#map-pane{role: "tabpanel", "aria-labelledby" => "map-tab"}
-            .map-container{style: "height: 800px;", data: {controller: "schools-map"}}
-              #schools-map{style: "height: 100%; width: 100%;"}
-          
-          / Demand Map Tab
-          .tab-pane.fade#demand-map-pane{role: "tabpanel", "aria-labelledby" => "demand-map-tab"}
-            .map-container{style: "height: 800px;", data: {controller: "schools-map"}}
-              #demand-map{style: "height: 100%; width: 100%;"}
-
           / Overlay Map Tab
           .tab-pane.fade#overlay-map-pane{role: "tabpanel", "aria-labelledby" => "overlay-map-tab"}
             .overlay-controls.mb-3

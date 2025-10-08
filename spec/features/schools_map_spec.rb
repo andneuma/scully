@@ -12,38 +12,32 @@ RSpec.feature "Schools Map", type: :feature, js: true, :pending => "FAILING: Web
     school2.update!(latitude: 52.5300, longitude: 13.4150)
   end
 
-  scenario "displays schools index with all tabs" do
+  scenario "displays schools index with remaining tabs" do
     visit schools_path
 
     expect(page).to have_content("Schulen")
     expect(page).to have_selector("#table-tab")
-    expect(page).to have_selector("#map-tab")
-    expect(page).to have_selector("#demand-map-tab")
     expect(page).to have_selector("#overlay-map-tab")
+    expect(page).not_to have_selector("#map-tab")
+    expect(page).not_to have_selector("#demand-map-tab")
   end
 
-  scenario "switches between map tabs" do
+  scenario "switches between remaining tabs" do
     visit schools_path
 
-    # Test regular map tab
-    click_on "Karte"
-    expect(page).to have_selector("#schools-map")
-    expect(page).to have_selector("#map-tab.active")
-
-    # Test demand map tab
-    click_on "Nachfrage"
-    expect(page).to have_selector("#demand-map")
-    expect(page).to have_selector("#demand-map-tab.active")
-
     # Test overlay map tab
-    click_on "Overlays"
+    click_on "Karte"
     expect(page).to have_selector("#overlay-map")
     expect(page).to have_selector("#overlay-map-tab.active")
+
+    # Test table tab
+    click_on "Tabelle"
+    expect(page).to have_selector("#table-tab.active")
   end
 
   scenario "overlay map has toggle controls" do
     visit schools_path
-    click_on "Overlays"
+    click_on "Karte"
 
     expect(page).to have_selector("#toggle-school-type")
     expect(page).to have_selector("#toggle-demand")
@@ -58,7 +52,7 @@ RSpec.feature "Schools Map", type: :feature, js: true, :pending => "FAILING: Web
 
   scenario "overlay map toggles work correctly" do
     visit schools_path
-    click_on "Overlays"
+    click_on "Karte"
 
     # Test school type toggle (should be checked by default)
     school_type_toggle = find("#toggle-school-type")
@@ -109,7 +103,7 @@ RSpec.feature "Schools Map", type: :feature, js: true, :pending => "FAILING: Web
 
   scenario "overlay map displays with toggle controls" do
     visit schools_path
-    click_on "Overlays"
+    click_on "Karte"
 
     # Wait for map to load
     expect(page).to have_selector("#overlay-map", wait: 10)
@@ -140,7 +134,7 @@ RSpec.feature "Schools Map", type: :feature, js: true, :pending => "FAILING: Web
 
   scenario "legend updates based on active toggles" do
     visit schools_path
-    click_on "Overlays"
+    click_on "Karte"
 
     # Wait for map to load
     expect(page).to have_selector("#overlay-map", wait: 10)
