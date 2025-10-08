@@ -275,7 +275,22 @@ module Importers
         end
 
         def extract_school_website(doc)
-          # Look for homepage link in the table
+          # Look for the "Homepage" row and then get the link from the next row
+          doc.css('table tr').each do |row|
+            # Check if this row contains "Homepage"
+            if row.text.include?('Homepage')
+              # Get the next row which should contain the actual link
+              next_row = row.next_element
+              if next_row
+                link = next_row.at_css('a[target="_blank"]')
+                if link && link['href']&.start_with?('http')
+                  return link['href']
+                end
+              end
+            end
+          end
+          
+          # Fallback: look for any homepage link in the table
           doc.css('table a[target="_blank"]').each do |link|
             href = link['href']
             if href&.start_with?('http')

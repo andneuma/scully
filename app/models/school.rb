@@ -237,6 +237,42 @@ class School < ApplicationRecord
     update!(open_school_date: extracted_date)
   end
 
+  # Trigger open house date extraction using the OpenHouseDateExtractor service
+  def fetch_open_house_date
+    return nil unless school_website.present? || school_base_data_website.present?
+    
+    begin
+      # Try main school website first
+      extracted_date = school_website.present? ? OpenHouseDateExtractor.extract_date(school_website) : nil
+      
+      # If no date found and we have a base data website, try that too
+      if extracted_date.blank? && school_base_data_website.present?
+        extracted_date = OpenHouseDateExtractor.extract_date(school_base_data_website)
+      end
+      
+      if extracted_date.present?
+        # Convert string date to Date object if needed
+        date_object = extracted_date.is_a?(String) ? Date.parse(extracted_date) : extracted_date
+        
+        # Only update if the new date is newer than the current one
+        if open_school_date.blank? || date_object > Date.parse(open_school_date)
+          update_column(:open_school_date, date_object)
+          return date_object
+        else
+          Rails.logger.info "School #{name}: New date #{date_object} is not newer than existing #{open_school_date}"
+          return nil
+        end
+      else
+        Rails.logger.info "School #{name}: No open house date found"
+        return nil
+      end
+      
+    rescue => e
+      Rails.logger.error "Failed to fetch open house date for #{name}: #{e.message}"
+      nil
+    end
+  end
+
   def coordinates_present?
     latitude.present? && longitude.present?
   end
