@@ -130,6 +130,18 @@ export default class extends Controller {
         const currentResults = document.querySelector('[data-target="schools-filter.results"]')
         if (currentResults) {
           currentResults.innerHTML = newResults.innerHTML
+          
+          // Reconnect Stimulus controllers to the new DOM elements
+          // Use a small delay to ensure DOM is updated, then reconnect
+          setTimeout(() => {
+            // Find the main container and trigger a reconnection
+            const mainContainer = document.querySelector('[data-controller*="schools-sorting"]')
+            if (mainContainer) {
+              // Dispatch a custom event to trigger reconnection
+              const event = new CustomEvent('stimulus:reconnect', { bubbles: true })
+              mainContainer.dispatchEvent(event)
+            }
+          }, 100)
         }
       }
       

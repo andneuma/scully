@@ -4,8 +4,17 @@ export default class extends Controller {
   static targets = ["header"]
 
   connect() {
+    console.log('Schools sorting controller connected')
+    console.log('Found', this.headerTargets.length, 'header targets')
     this.setupHeaderSorting()
     this.updateSortIcons()
+    
+    // Listen for reconnection events after content updates
+    this.element.addEventListener('stimulus:reconnect', () => {
+      console.log('Schools sorting controller received reconnect event')
+      this.setupHeaderSorting()
+      this.updateSortIcons()
+    })
   }
 
   setupHeaderSorting() {
@@ -30,7 +39,7 @@ export default class extends Controller {
   }
 
   applySorting(sortValue) {
-    // Update URL with new sort parameter
+    // Update URL with new sort parameter while preserving existing parameters
     const url = new URL(window.location)
     url.searchParams.set('sort', sortValue)
     
