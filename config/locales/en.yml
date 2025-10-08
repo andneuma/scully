@@ -380,6 +380,29 @@ en:
     website_help: ''
     website_placeholder: https://www.school-website.de
     when: When
+  personal_notes:
+    new_note: New Note
+    edit_note: Edit Note
+    title: Title
+    text: Text
+    public: Public
+    public_help: Public notes are visible to all users
+    private: Private
+    shared_with_users: Shared with Users
+    shared_help: Select users to share this note with
+    shared_with: Shared with
+    author: Author
+    visibility: Visibility
+    created_at: Created at
+    updated_at: Updated at
+    create: Create Note
+    update: Update Note
+    delete: Delete Note
+    created: Note successfully created
+    updated: Note successfully updated
+    deleted: Note successfully deleted
+    confirm_delete: Are you sure you want to delete this note?
+    access_denied: You don't have access to this note
   sessions:
     email: Email
     forgot_password: Forgot password?

@@ -1,0 +1,48 @@
+.container
+  = render 'schools/school/school_header', school: @school
+  
+  .row
+    .col-lg-8
+      .card
+        .card-header.d-flex.justify-content-between.align-items-center
+          %h3.mb-0= @personal_note.title
+          .d-flex.gap-2
+            - if @personal_note.user == current_user
+              = link_to edit_school_personal_note_path(@school, @personal_note), class: "btn btn-sm btn-outline-primary" do
+                %i.fas.fa-edit.me-1
+                = t('navigation.edit')
+              = link_to school_personal_note_path(@school, @personal_note), method: :delete, 
+                  class: "btn btn-sm btn-outline-danger", 
+                  data: { confirm: t('personal_notes.confirm_delete') } do
+                %i.fas.fa-trash.me-1
+                = t('navigation.delete')
+        
+        .card-body
+          .mb-3
+            %strong= t('personal_notes.author')
+            = @personal_note.user.name
+          
+          .mb-3
+            %strong= t('personal_notes.visibility')
+            - if @personal_note.public?
+              %span.badge.bg-success= t('personal_notes.public')
+            - else
+              %span.badge.bg-warning= t('personal_notes.private')
+              - if @personal_note.shared_with_users.any?
+                %br
+                %small.text-muted= t('personal_notes.shared_with') + ": " + User.where(id: @personal_note.shared_with_users).pluck(:name).join(", ")
+          
+          .mb-3
+            %strong= t('personal_notes.text')
+            .border.p-3.rounded
+              = @personal_note.text
+          
+          .text-muted.small
+            = t('personal_notes.created_at') + ": " + l(@personal_note.created_at, format: :long)
+            - if @personal_note.updated_at != @personal_note.created_at
+              %br
+              = t('personal_notes.updated_at') + ": " + l(@personal_note.updated_at, format: :long)
+    
+    .col-lg-4
+      = render 'schools/school/school_contact', school: @school
+      = render 'schools/school/school_sources', school: @school

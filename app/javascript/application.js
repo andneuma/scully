@@ -131,3 +131,5 @@ window.hideCommentForm = function() {
 }
 
 export { application }
+import "trix"
+import "@rails/actiontext"

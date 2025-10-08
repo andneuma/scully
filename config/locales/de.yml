@@ -380,6 +380,29 @@ de:
     website_help: ''
     website_placeholder: https://www.schule-website.de
     when: Wann
+  personal_notes:
+    new_note: Neue Notiz
+    edit_note: Notiz bearbeiten
+    title: Titel
+    text: Text
+    public: Öffentlich
+    public_help: Öffentliche Notizen sind für alle Benutzer sichtbar
+    private: Privat
+    shared_with_users: Geteilt mit Benutzern
+    shared_help: Wählen Sie Benutzer aus, mit denen Sie diese Notiz teilen möchten
+    shared_with: Geteilt mit
+    author: Autor
+    visibility: Sichtbarkeit
+    created_at: Erstellt am
+    updated_at: Aktualisiert am
+    create: Notiz erstellen
+    update: Notiz aktualisieren
+    delete: Notiz löschen
+    created: Notiz erfolgreich erstellt
+    updated: Notiz erfolgreich aktualisiert
+    deleted: Notiz erfolgreich gelöscht
+    confirm_delete: Sind Sie sicher, dass Sie diese Notiz löschen möchten?
+    access_denied: Sie haben keinen Zugriff auf diese Notiz
   sessions:
     email: E-Mail
     forgot_password: Passwort vergessen?

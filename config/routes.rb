@@ -13,6 +13,7 @@ Rails.application.routes.draw do
         delete :unvote
       end
     end
+    resources :personal_notes, except: [:index]
   end
   
   # My schools (subscribed schools)
