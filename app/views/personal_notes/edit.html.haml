@@ -17,15 +17,12 @@
               - if @personal_note.errors[:text].any?
                 .invalid-feedback.d-block= @personal_note.errors[:text].first
             
-            .mb-3#shared-users-section{data: { target: "personal-notes.sharedUsersSection" }, style: (@personal_note.public? ? 'display: none;' : '')}
-              = form.label :shared_with_users, t('personal_notes.shared_with_users'), class: "form-label"
-              = form.select :shared_with_users, 
-                  options_from_collection_for_select(User.where.not(id: current_user.id), :id, :name, @personal_note.shared_with_users),
-                  { include_blank: true }, 
-                  { multiple: true, class: "form-select" }
+            .mb-3#shared-users-section{data: { target: "personal-notes.sharedUsersSection" }}
+              = form.label :email_addresses, t('personal_notes.shared_with_users'), class: "form-label"
+              = form.text_area :email_addresses, class: "form-control", rows: 3, placeholder: t('personal_notes.email_placeholder')
               %small.form-text.text-muted= t('personal_notes.shared_help')
-              - if @personal_note.errors[:shared_with_users].any?
-                .invalid-feedback.d-block= @personal_note.errors[:shared_with_users].first
+              - if @personal_note.errors[:email_addresses].any?
+                .invalid-feedback.d-block= @personal_note.errors[:email_addresses].first
             
             .mb-3
               .form-check

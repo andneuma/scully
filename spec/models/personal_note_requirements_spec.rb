@@ -22,7 +22,8 @@ RSpec.describe "Personal Note Requirements", type: :model do
     it "creates private notes by default" do
       note = create(:personal_note, user: user, school: school)
       expect(note.public).to be false
-      expect(note.shared_with_users).to be_present
+      # Private notes without email addresses are allowed to have empty shared_with_users
+      expect(note.shared_with_users).to eq([])
     end
 
     it "allows public notes when explicitly set" do

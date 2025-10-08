@@ -383,15 +383,17 @@ de:
   personal_notes:
     new_note: Neue Notiz
     edit_note: Notiz bearbeiten
-    title: Titel
+    title: Notizen
     text: Text
     public: Öffentlich
     public_help: Öffentliche Notizen sind für alle Benutzer sichtbar
     private: Privat
     shared_with_users: Geteilt mit Benutzern
-    shared_help: Wählen Sie Benutzer aus, mit denen Sie diese Notiz teilen möchten
+    shared_help: Geben Sie E-Mail-Adressen ein (durch Komma, Semikolon oder Zeilenumbruch getrennt), mit denen Sie diese Notiz teilen möchten
+    email_placeholder: benutzer1@beispiel.de, benutzer2@beispiel.de
     shared_with: Geteilt mit
     author: Autor
+    by: von
     visibility: Sichtbarkeit
     created_at: Erstellt am
     updated_at: Aktualisiert am

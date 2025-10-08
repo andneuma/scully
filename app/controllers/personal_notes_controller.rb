@@ -63,6 +63,6 @@ class PersonalNotesController < ApplicationController
   end
 
   def personal_note_params
-    params.require(:personal_note).permit(:title, :text, :public, shared_with_users: [])
+    params.require(:personal_note).permit(:title, :text, :public, :email_addresses)
   end
 end

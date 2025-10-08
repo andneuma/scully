@@ -6,7 +6,7 @@ module ControllerHelpers
       # For feature specs, we need to visit the login page and fill the form
       visit login_path
       fill_in 'Email', with: user.email
-      fill_in 'Password', with: 'password'
+      fill_in 'Password', with: 'password123'
       click_button 'Log In'
     else
       # For request specs, we need to set the session in the request

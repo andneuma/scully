@@ -177,6 +177,7 @@ class SchoolsController < ApplicationController
 
   def show
     @recent_matches = @school.recent_matches
+    @personal_notes = @school.personal_notes.visible_to_user(current_user).order(created_at: :desc)
   end
 
   def new

@@ -383,15 +383,17 @@ en:
   personal_notes:
     new_note: New Note
     edit_note: Edit Note
-    title: Title
+    title: Notes
     text: Text
     public: Public
     public_help: Public notes are visible to all users
     private: Private
     shared_with_users: Shared with Users
-    shared_help: Select users to share this note with
+    shared_help: Enter email addresses (separated by comma, semicolon, or line break) that you want to share this note with
+    email_placeholder: user1@example.com, user2@example.com
     shared_with: Shared with
     author: Author
+    by: by
     visibility: Visibility
     created_at: Created at
     updated_at: Updated at

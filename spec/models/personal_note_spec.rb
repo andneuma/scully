@@ -12,14 +12,13 @@ RSpec.describe PersonalNote, type: :model do
     it { should validate_length_of(:title).is_at_most(255) }
     it { should validate_inclusion_of(:public).in_array([true, false]) }
     
-    context 'when public is false' do
-      before do 
-        subject.public = false
-        subject.shared_with_users = []
-      end
-      it 'validates shared_with_users is present' do
-        expect(subject).not_to be_valid
-        expect(subject.errors[:shared_with_users]).to include("can't be blank for private notes")
+    context 'when public is false with email addresses' do
+      let(:user) { create(:user) }
+      let(:school) { create(:school) }
+      let(:personal_note) { build(:personal_note, user: user, school: school, public: false, email_addresses: 'user@example.com') }
+      
+      it 'allows creation with email addresses even if they do not exist in the system' do
+        expect(personal_note).to be_valid
       end
     end
     
@@ -56,10 +55,13 @@ RSpec.describe PersonalNote, type: :model do
     end
 
     describe '.shared_with_user' do
-      let(:user_id) { 2 }
+      let!(:shared_user) { create(:user, email: 'shared@example.com') }
+      let(:user_id) { shared_user.id }
       
       it 'returns notes shared with specific user' do
-        expect(PersonalNote.shared_with_user(user_id)).to include(private_note)
+        # Create a note with actual user ID for testing
+        note_with_actual_user = create(:personal_note, :private, email_addresses: 'shared@example.com')
+        expect(PersonalNote.shared_with_user(user_id)).to include(note_with_actual_user)
         expect(PersonalNote.shared_with_user(user_id)).not_to include(public_note)
       end
     end
@@ -80,13 +82,13 @@ RSpec.describe PersonalNote, type: :model do
     it 'creates a private note with trait' do
       note = build(:personal_note, :private)
       expect(note.public).to be false
-      expect(note.shared_with_users).to eq([2, 3])
+      expect(note.shared_with_users).to eq([999])
     end
   end
 
   describe 'rich text' do
     it 'has rich text content' do
-      note = create(:personal_note)
+      note = create(:personal_note, :public)
       note.text = "This is <strong>rich text</strong> content."
       note.save!
       

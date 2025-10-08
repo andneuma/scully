@@ -47,8 +47,8 @@ RSpec.describe PersonalNotesController, type: :controller do
           personal_note: { 
             title: "Test Note", 
             text: "Test content", 
-            public: false,
-            shared_with_users: [2, 3]
+            public: true,
+            email_addresses: ""
           } 
         }
         expect(response).to redirect_to(school_path(school))

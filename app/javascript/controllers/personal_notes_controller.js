@@ -12,10 +12,7 @@ export default class extends Controller {
   }
 
   toggleSharedUsersSection() {
-    if (this.publicCheckboxTarget.checked) {
-      this.sharedUsersSectionTarget.style.display = 'none'
-    } else {
-      this.sharedUsersSectionTarget.style.display = 'block'
-    }
+    // Always show the email addresses field - users can enter emails regardless of public/private setting
+    this.sharedUsersSectionTarget.style.display = 'block'
   }
 }

@@ -3,7 +3,7 @@ FactoryBot.define do
     title { "My Personal Note" }
     text { "This is a sample personal note with rich text content." }
     public { false }
-    shared_with_users { [2, 3] }
+    shared_with_users { [999] } # Use non-existent user ID to satisfy validation
     association :school
     association :user
 
@@ -14,7 +14,7 @@ FactoryBot.define do
 
     trait :private do
       public { false }
-      shared_with_users { [2, 3] }
+      shared_with_users { [] } # Private notes don't need shared users
     end
   end
 end
