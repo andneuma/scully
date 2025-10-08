@@ -117,7 +117,11 @@ class School < ApplicationRecord
       Degree.where(id: degrees_override)
     else
       # Otherwise, use school_type's degrees
-      school_type&.degrees || []
+      if school_type&.association(:degrees)&.loaded?
+        school_type.degrees
+      else
+        school_type&.degrees || []
+      end
     end
   end
   
@@ -150,14 +154,29 @@ class School < ApplicationRecord
   end
   
   # Demand statistics helpers
+  # Get current school year (e.g., "25/26")
+  def current_school_year
+    current_year = Date.current.year
+    next_year = current_year + 1
+    "#{current_year.to_s.last(2)}/#{next_year.to_s.last(2)}"
+  end
+
   # Get most recent demand statistic for current school year
   def current_demand
-    demand_statistics.recent.first
+    if demand_statistics.loaded?
+      demand_statistics.select { |ds| ds.school_year == current_school_year }.max_by(&:id)
+    else
+      demand_statistics.recent.first
+    end
   end
   
   # Check if school has any demand data
   def has_demand_data?
-    demand_statistics.exists?
+    if demand_statistics.loaded?
+      demand_statistics.any?
+    else
+      demand_statistics.exists?
+    end
   end
   
   # Display methods for presentation

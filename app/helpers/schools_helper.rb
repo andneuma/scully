@@ -18,6 +18,11 @@ module SchoolsHelper
   end
   
   # Render demand statistics
+  def subscribed_to?(school)
+    return false unless logged_in?
+    @subscribed_school_ids&.include?(school.id)
+  end
+
   def render_demand_stats(school)
     demand = school.current_demand
     return '' unless demand

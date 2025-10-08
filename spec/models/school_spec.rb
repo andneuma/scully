@@ -590,6 +590,51 @@ RSpec.describe School, type: :model do
       expect(school).to be_valid
     end
   end
+
+  describe '#current_school_year' do
+    it 'returns the current school year in the correct format' do
+      school = build(:school)
+      
+      # Mock the current date to ensure consistent testing
+      allow(Date).to receive(:current).and_return(Date.new(2025, 1, 15))
+      
+      expect(school.current_school_year).to eq('25/26')
+    end
+
+    it 'returns the correct school year for different years' do
+      school = build(:school)
+      
+      # Test with a different year
+      allow(Date).to receive(:current).and_return(Date.new(2024, 6, 15))
+      
+      expect(school.current_school_year).to eq('24/25')
+    end
+  end
+
+  describe '#available_degrees' do
+    let(:school_type) { create(:school_type) }
+    let(:degree1) { create(:degree, abbreviation: 'Abitur') }
+    let(:degree2) { create(:degree, abbreviation: 'Mittlere Reife') }
+    let(:school) { create(:school, school_type: school_type) }
+
+    before do
+      school_type.degrees << [degree1, degree2]
+    end
+
+    it 'returns school_type degrees when no override is set' do
+      expect(school.available_degrees).to include(degree1, degree2)
+    end
+
+    it 'returns override degrees when degrees_override is set' do
+      school.degrees_override = [degree1.id]
+      expect(school.available_degrees).to eq([degree1])
+    end
+
+    it 'handles nil school_type gracefully' do
+      school = create(:school, school_type: nil)
+      expect(school.available_degrees).to eq([])
+    end
+  end
 end
 
 

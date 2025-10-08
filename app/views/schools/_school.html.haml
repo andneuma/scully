@@ -5,7 +5,7 @@
         %h5.card-title.mb-0.text-white
           = school.name
         - if logged_in?
-          - if current_user.subscribed_to?(school)
+          - if subscribed_to?(school)
             %i.fas.fa-star.text-warning.fs-5{title: t('navigation.subscribed')}
           - else
             %i.far.fa-star.text-white.fs-5{title: t('navigation.not_subscribed')}

@@ -24,7 +24,12 @@ class SchoolsController < ApplicationController
     session[:school_filters] = @filters
     
     # Apply server-side filters from session
-    @schools = School.includes(:school_type, :subscriptions, :demand_statistics, :tags)
+    @schools = School.includes(:school_type, :subscriptions, :demand_statistics, :tags, school_type: :degrees)
+    
+    # Preload user's subscribed school IDs for efficient checking
+    if logged_in?
+      @subscribed_school_ids = current_user.subscriptions.pluck(:school_id).to_set
+    end
     
     # Search filter
     if @filters[:search].present?

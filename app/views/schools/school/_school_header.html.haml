@@ -10,7 +10,7 @@
         = link_to edit_school_path(school), class: "btn bg-powder-blue text-white" do
           %i.fas.fa-pencil.me-2
           = t('navigation.edit')
-        - if current_user.subscribed_to?(school)
+        - if subscribed_to?(school)
           = button_to unsubscribe_school_path(school), method: :delete, class: "btn bg-powder-blue text-white", data: { "turbo-method": :delete, "confirm": t('schools.confirm_unsubscribe', school_name: school.name) } do
             %i.fas.fa-star.me-2
             = t('navigation.unsubscribe')
