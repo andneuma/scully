@@ -24,3 +24,6 @@
 - Ensure all existing functionality remains intact
 - Document any new features or significant changes
 - Rather stop progressing and ask if you are unsure about things!!!
+
+## Data import
+- When querying entries from https://www.bildung.berlin.de/Schulverzeichnis/ we can safely assume, that there will ALWAYS be the school's base data!

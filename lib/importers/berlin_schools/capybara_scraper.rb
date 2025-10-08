@@ -76,7 +76,7 @@ module Importers
         {
           telephone: find('#ContentPlaceHolderMenuListe_lblTelefon').text.strip,
           email: find('#ContentPlaceHolderMenuListe_HLinkEMail')['href'].gsub('mailto:', ''),
-          school_website: find('#ContentPlaceHolderMenuListe_HLinkWeb')['href'],
+          school_website: find('#ContentPlaceHolderMenuListe_HLinkWeb', visible: false)['href'],
           street: find('#ContentPlaceHolderMenuListe_lblStrasse').text.strip,
           city: find('#ContentPlaceHolderMenuListe_lblOrt').text.strip,
           school_type_data: extract_school_type,
@@ -155,13 +155,23 @@ module Importers
         begin
           if has_link?('Schülerzahl')
             click_link('Schülerzahl')
-            sleep(3)
             
+            # Wait for the page to load and ensure we're on the right page
+            sleep(2)
+            
+            # Wait for either the specific table or any table with student data
             if page.has_content?('Schulporträt') || page.has_content?('Schülerschaft')
-              if page.has_css?('#ContentPlaceHolderMenuListe_GridViewJahrgansstufen')
+              # Wait for any student statistics table to appear
+              if page.has_css?('#ContentPlaceHolderMenuListe_GridViewJahrgansstufen', wait: 5) || 
+                 page.has_css?('#ContentPlaceHolderMenuListe_GridviewBildungsgang', wait: 5)
                 parse_student_statistics_table
               else
-                parse_student_statistics_alternative
+                # Wait for any table with student data to appear
+                if page.has_css?('table', wait: 5)
+                  parse_student_statistics_alternative
+                else
+                  {}
+                end
               end
             else
               {}
@@ -178,7 +188,17 @@ module Importers
         student_stats = {}
         table_caption = ""
         
-        table = find('#ContentPlaceHolderMenuListe_GridViewJahrgansstufen')
+        # Try to find either table type
+        table = nil
+        begin
+          table = find('#ContentPlaceHolderMenuListe_GridViewJahrgansstufen')
+        rescue
+          begin
+            table = find('#ContentPlaceHolderMenuListe_GridviewBildungsgang')
+          rescue
+            return {}
+          end
+        end
         
         # Extract table caption
         begin
@@ -188,17 +208,25 @@ module Importers
           # No caption found, use default
         end
         
-        rows = table.all('tr')[1..-2] # Skip header and total row
+        # Parse table agnostically - look for any row that contains student information
+        rows = table.all('tr')
         
         rows.each do |row|
           cells = row.all('td')
-          next if cells.count < 4
+          next if cells.count < 2
           
-          grade = cells[0].text.strip
-          total = cells[3].text.strip.to_i
-          
-          if total > 0
-            student_stats[grade] = total
+          # Look for rows that contain student information
+          row_text = row.text.strip
+          if (row_text.match?(/Jahrgangsstufe|Klasse|Stufe|Jahrgang|Bildungsgang|Schulzweig/) && 
+              !row_text.match?(/Insgesamt|Total|Summe|Header|Überschrift/)) ||
+             (cells.count >= 3 && cells.last.text.strip.match?(/^\d+$/))
+            # Try to extract grade/track and total from any column structure
+            grade = cells[0].text.strip
+            total = extract_total_from_row(cells, row_text)
+            
+            if total > 0 && grade.present? && !grade.match?(/Insgesamt|Total|Summe/)
+              student_stats[grade] = total
+            end
           end
         end
         
@@ -213,24 +241,31 @@ module Importers
       def parse_student_statistics_alternative
         student_stats = {}
         
+        # Wait a bit more for any dynamic content to load
+        sleep(1)
+        
         tables = page.all('table')
+        
         tables.each do |table|
-          if table.text.include?('Jahrgangsstufe') || table.text.include?('Schüler')
+          table_text = table.text
+          
+          # Look for tables that contain student/grade information
+          if table_text.include?('Jahrgangsstufe') || table_text.include?('Schüler') || table_text.include?('Klasse')
             rows = table.all('tr')
+            
             rows.each do |row|
               cells = row.all('td')
               next if cells.count < 2
               
-              text = row.text
-              if text.include?('Jahrgangsstufe') || text.include?('Kurshalbjahr')
-                numbers = text.scan(/\d+/)
-                if numbers.any?
-                  grade = cells[0].text.strip
-                  total = numbers.last.to_i
-                  
-                  if total > 0
-                    student_stats[grade] = total
-                  end
+              row_text = row.text.strip
+              
+              # Look for any row that contains grade information
+              if row_text.match?(/Jahrgangsstufe|Klasse|Stufe|Jahrgang/) && !row_text.match?(/Insgesamt|Total|Summe|Header|Überschrift/)
+                grade = cells[0].text.strip
+                total = extract_total_from_row(cells, row_text)
+                
+                if total > 0 && grade.present? && !grade.match?(/Insgesamt|Total|Summe/)
+                  student_stats[grade] = total
                 end
               end
             end
@@ -240,6 +275,34 @@ module Importers
         student_stats
       rescue => e
         {}
+      end
+      
+      def extract_total_from_row(cells, row_text)
+        # Try different strategies to find the total number of students
+        
+        # Strategy 1: Look for "Insgesamt" column (most common in new format)
+        cells.each_with_index do |cell, index|
+          if cell.text.strip.match?(/Insgesamt|Total|Summe/)
+            # Look for the number in the same cell or adjacent cells
+            numbers = cell.text.scan(/\d+/).map(&:to_i)
+            return numbers.max if numbers.any?
+          end
+        end
+        
+        # Strategy 2: Look for the largest number in the row (excluding percentages)
+        all_numbers = row_text.scan(/\d+/).map(&:to_i)
+        # Filter out percentages and small numbers (likely percentages)
+        significant_numbers = all_numbers.reject { |n| n < 10 || n > 1000 }
+        return significant_numbers.max if significant_numbers.any?
+        
+        # Strategy 3: Look in the last column (often contains totals)
+        if cells.count > 1
+          last_cell_numbers = cells.last.text.scan(/\d+/).map(&:to_i)
+          return last_cell_numbers.max if last_cell_numbers.any?
+        end
+        
+        # Strategy 4: Look for the largest number in any cell
+        all_numbers.max || 0
       end
       
       def format_student_statistics_html(student_stats, source_url)
