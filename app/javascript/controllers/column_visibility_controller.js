@@ -65,25 +65,21 @@ export default class extends Controller {
       columnStates[checkbox.dataset.column] = checkbox.checked
     })
     
-    // Convert to URL parameters
-    const params = new URLSearchParams()
-    Object.keys(columnStates).forEach(column => {
-      if (columnStates[column]) {
-        params.append('columns[]', column)
-      }
-    })
+    // Get base URL without query parameters
+    const baseUrl = window.location.origin + window.location.pathname
     
-    // Update URL without page reload
-    const url = new URL(window.location.href)
-    url.searchParams.delete('columns') // Remove existing columns
-    Object.keys(columnStates).forEach(column => {
-      if (columnStates[column]) {
-        url.searchParams.append('columns[]', column)
-      }
-    })
+    // Build new query parameters
+    const checkedColumns = Object.keys(columnStates).filter(column => columnStates[column])
     
-    // Navigate to new URL
-    window.location.href = url.toString()
+    // Create new URL
+    let newUrl = baseUrl
+    if (checkedColumns.length > 0) {
+      const params = checkedColumns.map(column => `columns[]=${encodeURIComponent(column)}`).join('&')
+      newUrl += '?' + params
+    }
+    
+    // Force reload by replacing the current URL
+    window.location.replace(newUrl)
   }
 
   getCheckedCount() {
