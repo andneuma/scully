@@ -183,6 +183,7 @@ en:
       district: District
       federal: Ownership
       name: Name
+      open_house_date: Open House Date
       students: Students
       teachers: Teachers
       type: School Type

@@ -73,6 +73,12 @@
                           %input.form-check-input#column-demand{type: "checkbox", checked: @column_visibility['demand'], data: {column: "demand", target: "column-visibility.checkbox"}}
                           %label.form-check-label{for: "column-demand"}
                             = t('schools.columns.demand')
+                    %li
+                      .dropdown-item-text
+                        %div.form-check
+                          %input.form-check-input#column-open-house-date{type: "checkbox", checked: @column_visibility['open_house_date'], data: {column: "open_house_date", target: "column-visibility.checkbox"}}
+                          %label.form-check-label{for: "column-open-house-date"}
+                            = t('schools.columns.open_house_date')
             
             = render 'schools/schools/table_view'
             = render 'schools/schools/mobile_view'

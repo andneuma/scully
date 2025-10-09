@@ -34,7 +34,8 @@ class SchoolsController < ApplicationController
         'federal' => visible_columns.include?('federal'),
         'students' => visible_columns.include?('students'),
         'teachers' => visible_columns.include?('teachers'),
-        'demand' => visible_columns.include?('demand')
+        'demand' => visible_columns.include?('demand'),
+        'open_house_date' => visible_columns.include?('open_house_date')
       }
     end
     @column_visibility = session[:column_visibility] || {
@@ -44,7 +45,8 @@ class SchoolsController < ApplicationController
       'federal' => false,
       'students' => false,
       'teachers' => false,
-      'demand' => false
+      'demand' => false,
+      'open_house_date' => false
     }
     
     # Apply server-side filters from session
@@ -178,9 +180,6 @@ class SchoolsController < ApplicationController
   def show
     @recent_matches = @school.recent_matches
     @personal_notes = @school.personal_notes.visible_to_user(current_user).order(created_at: :desc)
-    Rails.logger.debug "DEBUG: current_user = #{current_user.inspect}"
-    Rails.logger.debug "DEBUG: personal_notes count = #{@personal_notes.count}"
-    Rails.logger.debug "DEBUG: personal_notes = #{@personal_notes.map(&:title)}"
   end
 
   def new
