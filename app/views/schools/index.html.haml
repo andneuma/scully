@@ -2,7 +2,7 @@
   .row
     = render 'schools/schools/filter_form'
     
-    .col-lg-9.content-column{id: "contentColumn"}
+    .content-column{id: "contentColumn", class: @filter_hidden ? "col-lg-12" : "col-lg-9"}
       / Tabbed Content
       .tabbed-content
         / Tab Navigation

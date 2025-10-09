@@ -71,11 +71,26 @@ export default class extends Controller {
     // Build new query parameters
     const checkedColumns = Object.keys(columnStates).filter(column => columnStates[column])
     
+    // Get current filter bar state from URL
+    const currentUrl = new URL(window.location.href)
+    const isFilterHidden = currentUrl.searchParams.get('filter_hidden') === 'true'
+    
     // Create new URL
     let newUrl = baseUrl
+    const params = []
+    
     if (checkedColumns.length > 0) {
-      const params = checkedColumns.map(column => `columns[]=${encodeURIComponent(column)}`).join('&')
-      newUrl += '?' + params
+      checkedColumns.forEach(column => {
+        params.push(`columns[]=${encodeURIComponent(column)}`)
+      })
+    }
+    
+    if (isFilterHidden) {
+      params.push('filter_hidden=true')
+    }
+    
+    if (params.length > 0) {
+      newUrl += '?' + params.join('&')
     }
     
     // Force reload by replacing the current URL

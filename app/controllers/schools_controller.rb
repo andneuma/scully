@@ -49,6 +49,12 @@ class SchoolsController < ApplicationController
       'open_house_date' => false
     }
     
+    # Handle filter bar visibility from URL parameters or session
+    if params[:filter_hidden].present?
+      session[:filter_hidden] = params[:filter_hidden] == 'true'
+    end
+    @filter_hidden = session[:filter_hidden] || false
+    
     # Apply server-side filters from session
     @schools = School.includes(:school_type, :subscriptions, :demand_statistics, :tags, school_type: :degrees)
     

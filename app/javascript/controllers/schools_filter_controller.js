@@ -25,12 +25,25 @@ export default class extends Controller {
       filterColumn.style.display = 'block'
       contentColumn.classList.remove('col-lg-12')
       contentColumn.classList.add('col-lg-9')
+      this.updateFilterBarState(false)
     } else {
       // Hide filter
       filterColumn.style.display = 'none'
       contentColumn.classList.remove('col-lg-9')
       contentColumn.classList.add('col-lg-12')
+      this.updateFilterBarState(true)
     }
+  }
+  
+  updateFilterBarState(isHidden) {
+    // Navigate to URL with filter bar state
+    const url = new URL(window.location.href)
+    if (isHidden) {
+      url.searchParams.set('filter_hidden', 'true')
+    } else {
+      url.searchParams.delete('filter_hidden')
+    }
+    window.location.href = url.toString()
   }
   
   toggleFilter() {

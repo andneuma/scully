@@ -2,11 +2,16 @@
 .filter-toggle-bar.py-1
   .row
     .col-12
-      %button.btn.btn-outline-secondary.btn-sm{data: {action: "click->schools-filter#toggleFilterBar"}}
-        %i.fas.fa-filter.me-2
-        Filter ein-/ausblenden
+      - if @filter_hidden
+        = link_to schools_path(filter_hidden: 'false'), class: "btn btn-outline-secondary btn-sm" do
+          %i.fas.fa-filter.me-2
+          Filter ein-/ausblenden
+      - else
+        = link_to schools_path(filter_hidden: 'true'), class: "btn btn-outline-secondary btn-sm" do
+          %i.fas.fa-filter.me-2
+          Filter ein-/ausblenden
 
-.col-lg-3.filter-column{id: "filterColumn"}
+.col-lg-3.filter-column{id: "filterColumn", style: @filter_hidden ? "display: none;" : ""}
   .filter-sidebar.bg-light.p-3.rounded
     %h5.mb-3= t('schools.filter.title')
     
