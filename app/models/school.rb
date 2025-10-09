@@ -91,7 +91,7 @@ class School < ApplicationRecord
   
   # Geocoding callbacks
   after_save :geocode_address, if: :saved_change_to_address?
-  after_create :geocode_address, if: :address_present?
+  after_create :geocode_address, if: :address_present_and_not_saved_change?
 
   def recent_matches
     matches.where('found_at > ?', 1.week.ago).order(found_at: :desc)
@@ -356,6 +356,10 @@ class School < ApplicationRecord
     address_parts << country if country.present?
     
     address_parts.join(', ')
+  end
+
+  def address_present_and_not_saved_change?
+    address.present? && !saved_change_to_address?
   end
 
   private

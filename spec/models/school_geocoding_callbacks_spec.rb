@@ -5,8 +5,8 @@ RSpec.describe School, 'geocoding callbacks' do
   
   describe 'after_save callback' do
     it 'calls geocode_address when address changes' do
-      allow(school).to receive(:geocode_address)
       school.save!
+      allow(school).to receive(:geocode_address)
       
       school.address = 'New Address'
       school.save!
@@ -15,8 +15,8 @@ RSpec.describe School, 'geocoding callbacks' do
     end
     
     it 'does not call geocode_address when address does not change' do
-      allow(school).to receive(:geocode_address)
       school.save!
+      allow(school).to receive(:geocode_address)
       
       school.name = 'New Name'
       school.save!
@@ -25,8 +25,8 @@ RSpec.describe School, 'geocoding callbacks' do
     end
     
     it 'does not call geocode_address when only contact info changes' do
-      allow(school).to receive(:geocode_address)
       school.save!
+      allow(school).to receive(:geocode_address)
       
       school.email = 'new@email.com'
       school.telephone = '+49 30 123456'
@@ -46,10 +46,10 @@ RSpec.describe School, 'geocoding callbacks' do
     end
     
     it 'does not call geocode_address when creating a school without address' do
-      school_without_address = School.new(name: 'Test School', school_website: 'https://example.com')
+      school_without_address = School.new(name: 'Test School', school_website: 'https://example.com', address: nil)
       allow(school_without_address).to receive(:geocode_address)
       
-      school_without_address.save!
+      school_without_address.save!(validate: false)
       
       expect(school_without_address).not_to have_received(:geocode_address)
     end

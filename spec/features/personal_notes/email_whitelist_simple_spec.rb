@@ -6,6 +6,7 @@ RSpec.describe 'Personal Notes Email Whitelist - Simple Test', type: :feature, j
   let(:other_user) { create(:user) }
 
   before do
+    logout_user if respond_to?(:logout_user)
     login_user(user)
   end
 
@@ -35,6 +36,9 @@ RSpec.describe 'Personal Notes Email Whitelist - Simple Test', type: :feature, j
 
   it 'creates a private note and shows key icon' do
     visit new_school_personal_note_path(school)
+    
+    # Wait for the page to load
+    expect(page).to have_content('Neue Notiz')
     
     # Fill in the form
     fill_in 'Titel', with: 'Private Note'
