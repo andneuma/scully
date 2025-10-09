@@ -25,6 +25,19 @@ module Importers
           end
         end
         
+        # Import federal Sekundarschulen
+        puts "\n📚 Importing Federal Sekundarschulen..."
+        sekundarschule_scraper = Scrapers::FederalSekundarschulenScraper.new(@options)
+        sekundarschule_data = sekundarschule_scraper.scrape
+        
+        if sekundarschule_data.any?
+          puts "💾 Processing #{sekundarschule_data.count} federal Sekundarschulen..."
+          sekundarschule_data.each do |school_data|
+            @data_processor.process_school(school_data)
+            total_schools += 1
+          end
+        end
+        
         puts "\n" + "=" * 60
         puts "🎉 Low-effort import completed!"
         puts "📊 Total schools processed: #{total_schools}"

@@ -2,7 +2,7 @@
 # These are the canonical school types that the importer will map to
 def create_school_types
   school_types = [
-    # General Education Schools
+    # Core school types for federal and private imports
     {
       name: "Grundschule",
       text: "Primary school covering grades 1-6. No final qualification (transition school)."
@@ -18,40 +18,6 @@ def create_school_types
     {
       name: "Gemeinschaftsschule",
       text: "Community school with mixed-age learning. Leads to Abitur after 13 years. Possible qualifications: Abitur, MSA, EBBR, BBR."
-    },
-    {
-      name: "Förderschule",
-      text: "Special needs school for students with disabilities (consolidated from Lernen, Geistige Entwicklung, and Übrige). Possible qualifications: MSA, EBBR, BBR, BOA."
-    },
-    {
-      name: "Freie Waldorfschule",
-      text: "Waldorf school following alternative pedagogical approach. Possible qualifications vary."
-    },
-    
-    # Vocational Schools (OSZ - Oberstufenzentrum)
-    {
-      name: "Berufliches Gymnasium",
-      text: "Vocational upper secondary school leading to Abitur with vocational focus. Part of OSZ (Oberstufenzentrum)."
-    },
-    {
-      name: "Berufsoberschule",
-      text: "Vocational upper secondary school for students with completed vocational training. Leads to Abitur or Fachhochschulreife. Part of OSZ."
-    },
-    {
-      name: "Fachoberschule",
-      text: "Technical upper secondary school leading to Fachhochschulreife or MSA. Part of OSZ."
-    },
-    {
-      name: "Berufsschule",
-      text: "Vocational school providing dual education (school + apprenticeship). Can lead to BBR, EBBR, or MSA. Part of OSZ."
-    },
-    {
-      name: "Berufsfachschule",
-      text: "Full-time vocational school offering BBR, EBBR, MSA, or Fachhochschulreife. Part of OSZ. Consolidated from Berufsfachschule and Wirtschafts- u. Verwaltungsschule."
-    },
-    {
-      name: "Fachschule",
-      text: "Advanced vocational school for continuing education and specialization."
     }
   ]
 

@@ -49,6 +49,7 @@ module Importers
           attributes_to_update[:teachers_count] = school_data[:teachers_count] if school_data[:teachers_count].present? && school.teachers_count != school_data[:teachers_count]
           attributes_to_update[:school_website] = school_data[:school_website] if school_data[:school_website].present? && school.school_website != school_data[:school_website]
           attributes_to_update[:federal] = school_data[:federal] if school_data[:federal] != nil && school.federal != school_data[:federal]
+          attributes_to_update[:information] = school_data[:information] if school_data[:information].present? && school.information.to_plain_text != school_data[:information]
           
           # Skip specialization for now - focus on base data
           
@@ -69,14 +70,17 @@ module Importers
               @stats[:updated] += 1
               puts "  ↻ Updated: #{school.name} (#{processing_time.round(3)}s)"
             end
+            return true
           else
             @stats[:errors] += 1
             puts "  ❌ Failed to save #{school.name}: #{school.errors.full_messages.join(', ')}"
+            return false
           end
           
         rescue => e
           @stats[:errors] += 1
           puts "  ❌ Error processing #{school_data[:name]}: #{e.message}"
+          return false
         end
       end
       
