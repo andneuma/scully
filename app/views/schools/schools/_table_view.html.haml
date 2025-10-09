@@ -59,25 +59,13 @@
               - else
                 %span.text-muted= t('schools.table.not_available')
           %tr.collapse{id: "school-details-#{school.id}"}
-            %td{colspan: 5}
+            %td{colspan: 8}
               .p-3.bg-light.rounded
                 .row
                   .col-md-4
                     %h6.mb-3
                       %i.fas.fa-graduation-cap.me-2
                       Weitere Informationen
-                    .mb-2
-                      %span.text-muted.me-2 Adresse:
-                      %span
-                        - address_parts = []
-                        - address_parts << school.street if school.street.present?
-                        - address_parts << school.postal_code if school.postal_code.present?
-                        - address_parts << school.district if school.district.present?
-                        - address_parts << school.city if school.city.present?
-                        - if address_parts.any?
-                          = address_parts.join(', ')
-                        - else
-                          %span.text-muted= t('schools.table.not_available')
                     .mb-2
                       %span.text-muted.me-2 Schultyp:
                       - if school.school_type.present?
