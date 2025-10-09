@@ -10,50 +10,36 @@
     
     .row.mt-4
       .col-12
-        - if school.street.present? || school.city.present? || school.district.present?
-          %p
-            %strong= "#{t('schools.address')}:"
-            %br
-            - address_parts = []
-            - address_parts << school.street if school.street.present?
-            - if school.postal_code.present? && school.city.present?
-              - address_parts << "#{school.postal_code} #{school.city}"
-            - elsif school.city.present?
-              - address_parts << school.city
-            - elsif school.postal_code.present?
-              - address_parts << school.postal_code
-            - address_parts << school.district if school.district.present?
-            - address_parts << school.country if school.country.present?
-            = address_parts.join(', ')
-        - else
-          %p
-            %strong= "#{t('schools.address')}:"
-            %br
-            = simple_format(school.address)
+        - if school.formatted_address.present?
+          .mt-4
+            %p
+              %strong= "#{t('schools.address')}:"
+              %br
+              = school.formatted_address
         
-        %h5.mt-4.mb-3= t('schools.contact')
-        %p
-          %i.fas.fa-globe.me-2
-          = link_to school.school_website, school.school_website, target: "_blank", class: "text-decoration-none"
-        
-        - if school.telephone.present?
+        .mt-4
           %p
-            %i.fas.fa-phone.me-2
-            = link_to school.telephone, "tel:#{school.telephone}", class: "text-decoration-none"
-        
-        - if school.email.present?
+            %strong= "#{t('schools.contact')}:"
           %p
-            %i.fas.fa-envelope.me-2
-            = link_to school.email, "mailto:#{school.email}", class: "text-decoration-none"
+            %i.fas.fa-globe.me-2
+            = link_to school.school_website, school.school_website, target: "_blank", class: "text-decoration-none"
+          
+          - if school.telephone.present?
+            %p
+              %i.fas.fa-phone.me-2
+              = link_to school.telephone, "tel:#{school.telephone}", class: "text-decoration-none"
+          
+          - if school.email.present?
+            %p
+              %i.fas.fa-envelope.me-2
+              = link_to school.email, "mailto:#{school.email}", class: "text-decoration-none"
         
-        
-        - if school.open_school_date
-          %p
-            %strong= "#{t('schools.open_school_date')}:"
-            %br
-            = school.open_school_date
-        - else
-          %p
-            %strong= "#{t('schools.open_school_date')}:"
-            %br
-            %span.text-muted= t('schools.open_date_not_specified')
+        .mt-4
+          - if school.open_school_date
+            %p
+              %strong= "#{t('schools.open_school_date')}: "
+              = l(Date.parse(school.open_school_date.to_s))
+          - else
+            %p
+              %strong= "#{t('schools.open_school_date')}: "
+              %span.text-muted= t('schools.open_date_not_specified')

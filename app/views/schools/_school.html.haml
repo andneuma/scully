@@ -38,8 +38,8 @@
         .mb-3
           %p.card-text
             %i.fas.fa-calendar.me-2
-            %strong= "#{t('schools.open_school_date')}:"
-            = school.open_school_date
+            %strong= "#{t('schools.open_school_date')}: "
+            = l(Date.parse(school.open_school_date.to_s))
       - else
         .mb-3
           %p.card-text.text-muted

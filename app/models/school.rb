@@ -338,6 +338,26 @@ class School < ApplicationRecord
     end
   end
 
+  def formatted_address
+    return address if address.present?
+    
+    address_parts = []
+    address_parts << street if street.present?
+    
+    if postal_code.present? && city.present?
+      address_parts << "#{postal_code} #{city}"
+    elsif city.present?
+      address_parts << city
+    elsif postal_code.present?
+      address_parts << postal_code
+    end
+    
+    address_parts << district if district.present?
+    address_parts << country if country.present?
+    
+    address_parts.join(', ')
+  end
+
   private
 
   def try_extract_from_url(url)
