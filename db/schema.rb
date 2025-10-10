@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_10_08_200936) do
+ActiveRecord::Schema[8.0].define(version: 2025_10_10_154023) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -119,6 +119,16 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_08_200936) do
     t.index ["user_id"], name: "index_personal_notes_on_user_id"
   end
 
+  create_table "school_degrees", force: :cascade do |t|
+    t.bigint "school_id", null: false
+    t.bigint "degree_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["degree_id"], name: "index_school_degrees_on_degree_id"
+    t.index ["school_id", "degree_id"], name: "index_school_degrees_on_school_id_and_degree_id", unique: true
+    t.index ["school_id"], name: "index_school_degrees_on_school_id"
+  end
+
   create_table "school_tags", force: :cascade do |t|
     t.integer "school_id", null: false
     t.integer "tag_id", null: false
@@ -176,6 +186,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_08_200936) do
     t.string "specialization"
     t.string "school_base_data_website"
     t.index ["location"], name: "index_schools_on_location", using: :gist
+    t.index ["name", "latitude", "longitude"], name: "index_schools_on_name_and_coordinates", unique: true, where: "((latitude IS NOT NULL) AND (longitude IS NOT NULL))"
     t.index ["school_base_data_website"], name: "index_schools_on_school_base_data_website"
     t.index ["school_type_id"], name: "index_schools_on_school_type_id"
   end
@@ -215,6 +226,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_08_200936) do
   add_foreign_key "matches", "schools"
   add_foreign_key "personal_notes", "schools"
   add_foreign_key "personal_notes", "users"
+  add_foreign_key "school_degrees", "degrees"
+  add_foreign_key "school_degrees", "schools"
   add_foreign_key "school_tags", "schools"
   add_foreign_key "school_tags", "tags"
   add_foreign_key "school_type_degrees", "degrees"

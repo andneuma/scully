@@ -18,6 +18,8 @@ class School < ApplicationRecord
   has_many :comments, dependent: :destroy
   has_many :demand_statistics, dependent: :destroy
   has_many :personal_notes, dependent: :destroy
+  has_many :school_degrees, dependent: :destroy
+  has_many :degrees, through: :school_degrees
   belongs_to :school_type, optional: true
   has_rich_text :information
   has_rich_text :self_portrait
@@ -117,12 +119,8 @@ class School < ApplicationRecord
     if degrees_override.present? && degrees_override.is_a?(Array) && degrees_override.any?
       Degree.where(id: degrees_override)
     else
-      # Otherwise, use school_type's degrees
-      if school_type&.association(:degrees)&.loaded?
-        school_type.degrees
-      else
-        school_type&.degrees || []
-      end
+      # Use the school's direct degree associations
+      degrees
     end
   end
   
@@ -428,6 +426,15 @@ class School < ApplicationRecord
     ActiveRecord::Base.connection.execute(
       "UPDATE schools SET location = POINT(#{longitude}, #{latitude}) WHERE id = #{id}"
     )
+  end
+  
+  public
+  
+  def has_abitur?
+    # Query for Abitur degree instead of using a flag
+    abitur_degree = Degree.find_by(abbreviation: 'Abitur')
+    return false unless abitur_degree
+    degrees.include?(abitur_degree)
   end
   
   def location_point

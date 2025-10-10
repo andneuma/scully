@@ -28,9 +28,19 @@ module Importers
           )
           
           
-          # Map school type
-          school_type = find_school_type(school_data[:school_type])
-          school.school_type = school_type if school_type
+          # Map school type using SchoolType mapping
+          mapped_type = SchoolType.map_school_type(school_data[:school_type])
+          if mapped_type
+            school_type = SchoolType.find_by(name: mapped_type)
+            school.school_type = school_type if school_type
+          end
+          
+          # Handle degree associations for schools that can offer degrees
+          if school_type&.name == 'Integrierte Sekundarschule (ISS)'
+            assign_iss_degrees(school, school_data)
+          elsif school_type&.name == 'Gemeinschaftsschule'
+            assign_gemeinschaftsschule_degrees(school, school_data)
+          end
           
           # Update school attributes - only assign if they have values
           attributes_to_update = {}
@@ -87,7 +97,7 @@ module Importers
       private
       
       def find_school_type(type_name)
-        return nil unless type_name
+        return nil if type_name.blank?
         
         # Try to find existing school type
         school_type = SchoolType.find_by('LOWER(name) = ?', type_name.downcase)
@@ -102,6 +112,55 @@ module Importers
         end
         
         school_type
+      end
+
+      def assign_iss_degrees(school, school_data)
+        # Get the original school type name from the scraper
+        original_type = school_data[:school_type]
+        
+        # Determine degrees based on original type
+        degrees_to_assign = []
+        
+        if original_type&.include?('ohne gymnasialer Oberstufe')
+          # ISS ohne Oberstufe: MSA, EBBR, BBR (no Abitur)
+          degrees_to_assign = ['MSA', 'EBBR', 'BBR']
+        elsif original_type&.include?('mit gymnasialer Oberstufe')
+          # ISS mit Oberstufe: Abitur, MSA, EBBR, BBR
+          degrees_to_assign = ['Abitur', 'MSA', 'EBBR', 'BBR']
+        else
+          # Default ISS: assume mit Oberstufe (all degrees)
+          degrees_to_assign = ['Abitur', 'MSA', 'EBBR', 'BBR']
+        end
+        
+        # Clear existing degrees and assign new ones
+        school.degrees.clear
+        degrees_to_assign.each do |abbreviation|
+          degree = Degree.find_by(abbreviation: abbreviation)
+          if degree
+            school.degrees << degree
+          else
+            puts "  ⚠️  Degree not found: #{abbreviation}"
+          end
+        end
+        
+        # Degrees are now assigned, has_abitur? method will query them
+      end
+
+      def assign_gemeinschaftsschule_degrees(school, school_data)
+        # Gemeinschaftsschulen can offer all degrees including Abitur
+        # They are similar to ISS mit Oberstufe
+        degrees_to_assign = ['Abitur', 'MSA', 'EBBR', 'BBR']
+        
+        # Clear existing degrees and assign new ones
+        school.degrees.clear
+        degrees_to_assign.each do |abbreviation|
+          degree = Degree.find_by(abbreviation: abbreviation)
+          if degree
+            school.degrees << degree
+          else
+            puts "  ⚠️  Degree not found: #{abbreviation}"
+          end
+        end
       end
 
       def build_specialization(school_data)

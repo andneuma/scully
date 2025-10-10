@@ -15,6 +15,7 @@ RSpec.describe School, type: :model do
       
       school = create(:school, school_type: school_type)
       
+      school.degrees << [degree1, degree2]
       expect(school.available_degrees).to include(degree1, degree2)
       expect(school.available_degrees.count).to eq(2)
     end
@@ -136,13 +137,15 @@ RSpec.describe School, type: :model do
 
     describe '#available_degrees' do
       context 'without override' do
-        it 'returns school_type degrees' do
+        it 'returns school degrees' do
+          # Set up school degrees directly
+          school.degrees << [abitur, msa]
           expect(school.available_degrees).to match_array([abitur, msa])
         end
       end
 
       context 'with override set' do
-        it 'returns override degrees instead of school_type degrees' do
+        it 'returns override degrees instead of school degrees' do
           school.degrees_override = [bbr.id, ebbr.id]
           school.save!
 
@@ -152,8 +155,9 @@ RSpec.describe School, type: :model do
       end
 
       context 'with empty override' do
-        it 'returns school_type degrees' do
+        it 'returns school degrees' do
           school.degrees_override = []
+          school.degrees << [abitur, msa]
           school.save!
 
           expect(school.available_degrees).to match_array([abitur, msa])
@@ -204,6 +208,7 @@ RSpec.describe School, type: :model do
 
       context 'with nil' do
         it 'clears the override' do
+          school.degrees << [abitur, msa]
           school.degrees_override = [bbr.id]
           school.save!
           expect(school.has_degrees_override?).to be true
@@ -219,6 +224,7 @@ RSpec.describe School, type: :model do
 
       context 'with empty array' do
         it 'clears the override' do
+          school.degrees << [abitur, msa]
           school.degrees_override = [bbr.id]
           school.save!
           expect(school.has_degrees_override?).to be true
@@ -598,7 +604,8 @@ RSpec.describe School, type: :model do
       school_type.degrees << [degree1, degree2]
     end
 
-    it 'returns school_type degrees when no override is set' do
+    it 'returns school degrees when no override is set' do
+      school.degrees << [degree1, degree2]
       expect(school.available_degrees).to include(degree1, degree2)
     end
 

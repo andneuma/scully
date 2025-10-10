@@ -58,6 +58,8 @@ def create_degrees
     "Grundschule" => [],  # Transition school, no final qualifications
     "Gymnasium" => ["Abitur", "MSA"],  # MSA after grade 10, Abitur after grade 12
     "Integrierte Sekundarschule (ISS)" => ["Abitur", "MSA", "EBBR", "BBR"],  # All levels, Abitur after grade 13
+    "Integrierte Sekundarschule (mit Oberstufe)" => ["Abitur", "MSA", "EBBR", "BBR"],  # ISS with Abitur capability
+    "Integrierte Sekundarschule (ohne Oberstufe)" => ["MSA", "EBBR", "BBR"],  # ISS without Abitur capability
     "Gemeinschaftsschule" => ["Abitur", "MSA", "EBBR", "BBR"],  # All levels, Abitur after grade 13
     "Förderschule" => ["MSA", "EBBR", "BBR", "BOA"],  # Special education: all levels including BOA
     "Berufliches Gymnasium" => ["Abitur"],  # OSZ upper level: Abitur only (grades 11-13)
