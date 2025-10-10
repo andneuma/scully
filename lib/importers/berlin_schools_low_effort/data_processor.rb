@@ -50,6 +50,8 @@ module Importers
             assign_iss_degrees(school, school_data)
           elsif school_type&.name == 'Gemeinschaftsschule'
             assign_gemeinschaftsschule_degrees(school, school_data)
+          elsif school_type&.name == 'Gymnasium'
+            assign_gymnasium_degrees(school, school_data)
           end
           
           # Update school attributes - only assign if they have values
@@ -173,6 +175,23 @@ module Importers
           # Default Gemeinschaftsschule: assume mit Oberstufe (all degrees)
           degrees_to_assign = ['Abitur', 'MSA', 'EBBR', 'BBR']
         end
+        
+        # Clear existing degrees and assign new ones
+        school.degrees.clear
+        degrees_to_assign.each do |abbreviation|
+          degree = Degree.find_by(abbreviation: abbreviation)
+          if degree
+            school.degrees << degree
+          else
+            puts "  ⚠️  Degree not found: #{abbreviation}"
+          end
+        end
+      end
+
+      def assign_gymnasium_degrees(school, school_data)
+        # Gymnasien can offer all degrees: BBR, EBBR, MSA, Abitur
+        # According to Berlin education system
+        degrees_to_assign = ['Abitur', 'MSA', 'EBBR', 'BBR']
         
         # Clear existing degrees and assign new ones
         school.degrees.clear
