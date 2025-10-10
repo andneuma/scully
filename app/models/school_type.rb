@@ -18,6 +18,8 @@ class SchoolType < ApplicationRecord
     
     # Integrierte Sekundarschule → Integrierte Sekundarschule (ISS)
     'Integrierte Sekundarschule' => 'Integrierte Sekundarschule (ISS)',
+    'Integrierte Sekundarschule (ohne gymnasialer Oberstufe)' => 'Integrierte Sekundarschule (ISS)',
+    'Sekundarschule mit gymnasialer Oberstufe' => 'Integrierte Sekundarschule (ISS)',
     
     # Grundschule (keep as is)
     'Grundschule' => 'Grundschule',

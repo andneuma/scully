@@ -81,6 +81,9 @@ module Importers
               # Determine school type based on name
               school_type = determine_school_type(school_name)
               
+              # Skip schools that are Gemeinschaftsschulen (already imported)
+              next if school_type.nil?
+              
               # Avoid duplicates
               next if school_links.any? { |existing| existing[:name] == school_name }
               
@@ -99,8 +102,11 @@ module Importers
         end
 
         def determine_school_type(school_name)
+          # Since Gemeinschaftsschulen are imported first, 
+          # all schools in the Sekundarschulen list should be Sekundarschulen
+          # Skip any schools that are actually Gemeinschaftsschulen
           if school_name.include?('Gemeinschaftsschule')
-            'Gemeinschaftsschule'
+            nil # Skip Gemeinschaftsschulen as they're already imported
           else
             'Integrierte Sekundarschule (ISS)'
           end

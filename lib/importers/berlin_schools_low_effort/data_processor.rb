@@ -89,7 +89,19 @@ module Importers
       def find_school_type(type_name)
         return nil unless type_name
         
-        SchoolType.find_by('LOWER(name) = ?', type_name.downcase)
+        # Try to find existing school type
+        school_type = SchoolType.find_by('LOWER(name) = ?', type_name.downcase)
+        
+        # If not found, create it
+        if school_type.nil?
+          school_type = SchoolType.create!(
+            name: type_name,
+            text: "Imported from berlin.de"
+          )
+          puts "Created new school type: '#{school_type.name}'"
+        end
+        
+        school_type
       end
 
       def build_specialization(school_data)
