@@ -7,6 +7,10 @@ RSpec.describe SchoolTypeDegree, type: :model do
   end
 
   describe 'validations' do
+    let!(:school_type) { create(:school_type) }
+    let!(:degree) { create(:degree) }
+    subject { build(:school_type_degree, school_type: school_type, degree: degree) }
+    
     it { should validate_uniqueness_of(:school_type_id).scoped_to(:degree_id) }
   end
 
