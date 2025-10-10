@@ -14,7 +14,6 @@ class SchoolType < ApplicationRecord
   SCHOOL_TYPE_MAPPING = {
     # Gymnasien → Gymnasium
     'Gymnasien' => 'Gymnasium',
-    'Gymnasium' => 'Gymnasium',
     
     # Integrierte Sekundarschule → Integrierte Sekundarschule (ISS)
     'Integrierte Sekundarschule' => 'Integrierte Sekundarschule (ISS)',
@@ -111,9 +110,7 @@ class SchoolType < ApplicationRecord
     
     mapped_type = SCHOOL_TYPE_MAPPING[scraped_school_type]
     
-    if mapped_type.nil?
-      puts "  ⊘ Skipping school type: '#{scraped_school_type}' (not in mapping)"
-    end
+    return nil if mapped_type.nil?
     
     mapped_type
   end

@@ -33,6 +33,16 @@ module Importers
           if mapped_type
             school_type = SchoolType.find_by(name: mapped_type)
             school.school_type = school_type if school_type
+          else
+            # If mapping returns nil, try to find the school type directly
+            # This handles cases where the scraper already returns mapped types
+            school_type = SchoolType.find_by(name: school_data[:school_type])
+            if school_type
+              school.school_type = school_type
+              puts "  ✓ Found school type directly: #{school_type.name}"
+            else
+              puts "  ⚠️  School type not found: #{school_data[:school_type]}"
+            end
           end
           
           # Handle degree associations for schools that can offer degrees
@@ -147,9 +157,22 @@ module Importers
       end
 
       def assign_gemeinschaftsschule_degrees(school, school_data)
-        # Gemeinschaftsschulen can offer all degrees including Abitur
-        # They are similar to ISS mit Oberstufe
-        degrees_to_assign = ['Abitur', 'MSA', 'EBBR', 'BBR']
+        # Get the original school type name from the scraper
+        original_type = school_data[:school_type]
+        
+        # Determine degrees based on original type
+        degrees_to_assign = []
+        
+        if original_type&.include?('ohne gymnasialer Oberstufe')
+          # Gemeinschaftsschule ohne Oberstufe: MSA, EBBR, BBR (no Abitur)
+          degrees_to_assign = ['MSA', 'EBBR', 'BBR']
+        elsif original_type&.include?('mit gymnasialer Oberstufe')
+          # Gemeinschaftsschule mit Oberstufe: Abitur, MSA, EBBR, BBR
+          degrees_to_assign = ['Abitur', 'MSA', 'EBBR', 'BBR']
+        else
+          # Default Gemeinschaftsschule: assume mit Oberstufe (all degrees)
+          degrees_to_assign = ['Abitur', 'MSA', 'EBBR', 'BBR']
+        end
         
         # Clear existing degrees and assign new ones
         school.degrees.clear
