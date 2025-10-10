@@ -85,7 +85,7 @@ module Importers
             end
             
             # Check if this looks like a school link
-            if href&.match?(/^\/[a-z-]+$/) && 
+            if href&.match?(/^\/[a-z0-9-]+$/) && 
                school_name.length > 5 && 
                !school_name.match?(/Navigation|Karte|Statistik|Links|Berufliche|Volkshochschul|Zum Seitenanfang|Markt der Oberschulen|Sekundarschulen|Privatgymnasien|Home|Gymnasien|Direkt|Inhalt|Nachfrage|Tag der offenen Tür|Belastungsstufen|Schüler mit Migrationshintergrund|Schulnummern|Anmeldeverfahren|Private Gemeinschaftsschulen|Grundschulen in Berlin|Sekundarschulen mit gymnasialer Oberstufe|Sekundarschulen von A bis Z/i)
               

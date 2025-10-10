@@ -72,7 +72,7 @@ module Importers
             district = district_cell.text.strip
             
             # Check if this looks like a school link
-            if href&.match?(/^\/[a-z-]+$/) && 
+            if href&.match?(/^\/[a-z0-9-]+$/) && 
                school_name.length > 5 && 
                !school_name.match?(/Navigation|Karte|Statistik|Links|Berufliche|Volkshochschul|Zum Seitenanfang|Markt der Oberschulen|Sekundarschulen|Privatgymnasien|Home|Gymnasien|Direkt|Inhalt/i)
               
