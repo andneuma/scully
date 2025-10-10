@@ -55,8 +55,8 @@ module Importers
             text = link.text.strip
             
             # Check if this looks like a school link
-            if href&.match?(/^\/[a-z-]+$/) && 
-               text.match?(/Gymnasium|Schule/i) && 
+            if href&.match?(/^\/[a-z0-9-]+$/) && 
+               text.match?(/Gymnasium|Schule|Schulfarm/i) && 
                !text.match?(/Navigation|Karte|Statistik|Links|Berufliche|Volkshochschul|Zum Seitenanfang|Markt der Oberschulen|Sekundarschulen|Privatgymnasien|Home|Gymnasien|Direkt|Inhalt/i) &&
                text.length > 10 # Must be a reasonable school name length
               
