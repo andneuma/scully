@@ -12,27 +12,40 @@ module Importers
         
         total_schools = 0
         
-        # Import federal Gymnasium schools
-        puts "\n📚 Importing Federal Gymnasium schools..."
-        gymnasium_scraper = Scrapers::FederalGymnasiumScraper.new(@options)
-        gymnasium_data = gymnasium_scraper.scrape
+        # Import federal Gemeinschaftsschulen FIRST
+        puts "\n📚 Importing Federal Gemeinschaftsschulen FIRST..."
+        gemeinschaftsschule_scraper = Scrapers::FederalGemeinschaftsschulenScraper.new(@options)
+        gemeinschaftsschule_data = gemeinschaftsschule_scraper.scrape
         
-        if gymnasium_data.any?
-          puts "💾 Processing #{gymnasium_data.count} federal Gymnasium schools..."
-          gymnasium_data.each do |school_data|
+        if gemeinschaftsschule_data.any?
+          puts "💾 Processing #{gemeinschaftsschule_data.count} federal Gemeinschaftsschulen..."
+          gemeinschaftsschule_data.each do |school_data|
             @data_processor.process_school(school_data)
             total_schools += 1
           end
         end
         
-        # Import federal Sekundarschulen
-        puts "\n📚 Importing Federal Sekundarschulen..."
+        # Import federal Sekundarschulen SECOND
+        puts "\n📚 Importing Federal Sekundarschulen SECOND..."
         sekundarschule_scraper = Scrapers::FederalSekundarschulenScraper.new(@options)
         sekundarschule_data = sekundarschule_scraper.scrape
         
         if sekundarschule_data.any?
           puts "💾 Processing #{sekundarschule_data.count} federal Sekundarschulen..."
           sekundarschule_data.each do |school_data|
+            @data_processor.process_school(school_data)
+            total_schools += 1
+          end
+        end
+        
+        # Import federal Gymnasium schools THIRD
+        puts "\n📚 Importing Federal Gymnasium schools THIRD..."
+        gymnasium_scraper = Scrapers::FederalGymnasiumScraper.new(@options)
+        gymnasium_data = gymnasium_scraper.scrape
+        
+        if gymnasium_data.any?
+          puts "💾 Processing #{gymnasium_data.count} federal Gymnasium schools..."
+          gymnasium_data.each do |school_data|
             @data_processor.process_school(school_data)
             total_schools += 1
           end

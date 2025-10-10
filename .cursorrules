@@ -19,6 +19,7 @@
 - When writing views, displayed messages etc. respect, that this is an i18n enabled app, so we need translations in every language present!
 
 ## Development Workflow
+- In case of invalid ruby version do "rvm use 3.4.6"
 - Write specs first, than the implementation (test driven development; TDD)
 - Test changes incrementally
 - Ensure all existing functionality remains intact
