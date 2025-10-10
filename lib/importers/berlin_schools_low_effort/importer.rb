@@ -12,27 +12,27 @@ module Importers
         
         total_schools = 0
         
-        # Import federal Gemeinschaftsschulen FIRST
-        puts "\n📚 Importing Federal Gemeinschaftsschulen FIRST..."
-        gemeinschaftsschule_scraper = Scrapers::FederalGemeinschaftsschulenScraper.new(@options)
-        gemeinschaftsschule_data = gemeinschaftsschule_scraper.scrape
-        
-        if gemeinschaftsschule_data.any?
-          puts "💾 Processing #{gemeinschaftsschule_data.count} federal Gemeinschaftsschulen..."
-          gemeinschaftsschule_data.each do |school_data|
-            @data_processor.process_school(school_data)
-            total_schools += 1
-          end
-        end
-        
-        # Import federal Sekundarschulen SECOND
-        puts "\n📚 Importing Federal Sekundarschulen SECOND..."
+        # Import federal Sekundarschulen FIRST
+        puts "\n📚 Importing Federal Sekundarschulen FIRST..."
         sekundarschule_scraper = Scrapers::FederalSekundarschulenScraper.new(@options)
         sekundarschule_data = sekundarschule_scraper.scrape
         
         if sekundarschule_data.any?
           puts "💾 Processing #{sekundarschule_data.count} federal Sekundarschulen..."
           sekundarschule_data.each do |school_data|
+            @data_processor.process_school(school_data)
+            total_schools += 1
+          end
+        end
+        
+        # Import federal Gemeinschaftsschulen SECOND
+        puts "\n📚 Importing Federal Gemeinschaftsschulen SECOND..."
+        gemeinschaftsschule_scraper = Scrapers::FederalGemeinschaftsschulenScraper.new(@options)
+        gemeinschaftsschule_data = gemeinschaftsschule_scraper.scrape
+        
+        if gemeinschaftsschule_data.any?
+          puts "💾 Processing #{gemeinschaftsschule_data.count} federal Gemeinschaftsschulen..."
+          gemeinschaftsschule_data.each do |school_data|
             @data_processor.process_school(school_data)
             total_schools += 1
           end

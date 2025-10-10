@@ -56,8 +56,8 @@ module Importers
           doc = Nokogiri::HTML(URI.open(BASE_URL))
           
           # Extract school links from the single-column table
-          # Target: table.views-table tbody tr
-          doc.css('table.views-table tbody tr').each do |row|
+          # Target: .field-name-field-gemeinschulview table.views-table tbody tr
+          doc.css('.field-name-field-gemeinschulview table.views-table tbody tr').each do |row|
             # Each row has one cell with school name + district
             cell = row.at_css('td.views-field.views-field-title')
             next unless cell
