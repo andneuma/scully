@@ -9,14 +9,20 @@ RSpec.feature "Schools Table Filtering", type: :feature, js: true do
   let!(:school_type2) { create(:school_type, name: 'Gymnasium') }
   let!(:school_type3) { create(:school_type, name: 'Förderschule') }
   
-  let!(:school1) { create(:school, name: 'Alpha School', district: district1, school_type: school_type1, federal: true) }
-  let!(:school2) { create(:school, name: 'Beta School', district: district2, school_type: school_type2, federal: false) }
-  let!(:school3) { create(:school, name: 'Gamma School', district: district3, school_type: school_type3, federal: true) }
-  let!(:school4) { create(:school, name: 'Delta School', district: district1, school_type: school_type1, federal: false) }
-  let!(:school5) { create(:school, name: 'Echo School', district: district2, school_type: school_type2, federal: true) }
-  let!(:school6) { create(:school, name: 'Foxtrot School', district: district3, school_type: school_type3, federal: false) }
+  let!(:school1) { create(:school, name: 'Alpha School', district: district1, federal: true) }
+  let!(:school2) { create(:school, name: 'Beta School', district: district2, federal: false) }
+  let!(:school3) { create(:school, name: 'Gamma School', district: district3, federal: true) }
+  let!(:school4) { create(:school, name: 'Delta School', district: district1, federal: false) }
+  let!(:school5) { create(:school, name: 'Echo School', district: district2, federal: true) }
+  let!(:school6) { create(:school, name: 'Foxtrot School', district: district3, federal: false) }
 
   before do
+    school1.school_types << school_type1
+    school2.school_types << school_type2
+    school3.school_types << school_type3
+    school4.school_types << school_type1
+    school5.school_types << school_type2
+    school6.school_types << school_type3
     visit schools_path
   end
 

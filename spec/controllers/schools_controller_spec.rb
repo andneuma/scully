@@ -52,6 +52,53 @@ RSpec.describe SchoolsController, type: :controller do
       end
     end
 
+    describe 'school type filtering' do
+      let!(:school_type1) { create(:school_type, name: 'Gemeinschaftsschule') }
+      let!(:school_type2) { create(:school_type, name: 'Integrierte Sekundarschule (ISS)') }
+      let!(:school_type3) { create(:school_type, name: 'Gymnasium') }
+      let!(:school_with_one_type) { create(:school, name: 'Single Type School') }
+      let!(:school_with_multiple_types) { create(:school, name: 'Multiple Types School') }
+      let!(:school_with_different_type) { create(:school, name: 'Different Type School') }
+      
+      before do
+        school_with_one_type.school_types << school_type1
+        school_with_multiple_types.school_types << [school_type1, school_type2]
+        school_with_different_type.school_types << school_type3
+      end
+
+      it 'filters by single school type' do
+        get :index, params: { school_types: [school_type1.id] }
+        expect(assigns(:schools)).to include(school_with_one_type)
+        expect(assigns(:schools)).to include(school_with_multiple_types)
+        expect(assigns(:schools)).not_to include(school_with_different_type)
+      end
+
+      it 'includes schools with multiple types when filtering by any of their types' do
+        get :index, params: { school_types: [school_type2.id] }
+        expect(assigns(:schools)).to include(school_with_multiple_types)
+        expect(assigns(:schools)).not_to include(school_with_one_type)
+        expect(assigns(:schools)).not_to include(school_with_different_type)
+      end
+
+      it 'filters by multiple school types' do
+        get :index, params: { school_types: [school_type1.id, school_type3.id] }
+        expect(assigns(:schools)).to include(school_with_one_type)
+        expect(assigns(:schools)).to include(school_with_multiple_types)
+        expect(assigns(:schools)).to include(school_with_different_type)
+      end
+
+      it 'shows all schools when no school type filter is applied' do
+        get :index
+        expect(assigns(:schools)).to include(school_with_one_type, school_with_multiple_types, school_with_different_type)
+      end
+
+      it 'shows correct school types for schools with multiple types' do
+        get :index, params: { school_types: [school_type1.id] }
+        multiple_types_school = assigns(:schools).find { |s| s.name == 'Multiple Types School' }
+        expect(multiple_types_school.school_types).to include(school_type1, school_type2)
+      end
+    end
+
     describe 'sorting functionality' do
       let!(:school1) { create(:school, name: 'Alpha School', created_at: 3.days.ago) }
       let!(:school2) { create(:school, name: 'Beta School', created_at: 1.day.ago) }
@@ -481,6 +528,44 @@ RSpec.describe SchoolsController, type: :controller do
         it 'shows all schools when no school type filter is applied' do
           get :my_schools
           expect(assigns(:schools)).to include(typed_school1, typed_school2)
+        end
+      end
+
+      describe 'multiple school types filtering' do
+        let!(:school_type1) { create(:school_type, name: 'Gemeinschaftsschule') }
+        let!(:school_type2) { create(:school_type, name: 'Integrierte Sekundarschule (ISS)') }
+        let!(:school_type3) { create(:school_type, name: 'Gymnasium') }
+        let!(:school_with_one_type) { create(:school, name: 'Single Type School') }
+        let!(:school_with_multiple_types) { create(:school, name: 'Multiple Types School') }
+        let!(:school_with_different_type) { create(:school, name: 'Different Type School') }
+        
+        before do
+          school_with_one_type.school_types << school_type1
+          school_with_multiple_types.school_types << [school_type1, school_type2]
+          school_with_different_type.school_types << school_type3
+          user.subscribe_to(school_with_one_type)
+          user.subscribe_to(school_with_multiple_types)
+          user.subscribe_to(school_with_different_type)
+        end
+
+        it 'includes schools with multiple types when filtering by any of their types' do
+          get :my_schools, params: { school_type_id: school_type1.id }
+          expect(assigns(:schools)).to include(school_with_one_type)
+          expect(assigns(:schools)).to include(school_with_multiple_types)
+          expect(assigns(:schools)).not_to include(school_with_different_type)
+        end
+
+        it 'includes schools with multiple types when filtering by their other type' do
+          get :my_schools, params: { school_type_id: school_type2.id }
+          expect(assigns(:schools)).to include(school_with_multiple_types)
+          expect(assigns(:schools)).not_to include(school_with_one_type)
+          expect(assigns(:schools)).not_to include(school_with_different_type)
+        end
+
+        it 'shows correct school types for schools with multiple types' do
+          get :my_schools, params: { school_type_id: school_type1.id }
+          multiple_types_school = assigns(:schools).find { |s| s.name == 'Multiple Types School' }
+          expect(multiple_types_school.school_types).to include(school_type1, school_type2)
         end
       end
 

@@ -5,13 +5,13 @@ RSpec.feature "Schools Table Column Visibility - Filter Bar State", type: :featu
   let!(:school) { create(:school, 
     name: 'Test School', 
     district: 'Mitte', 
-    school_type: school_type,
     federal: true,
     students_count: 100,
     teachers_count: 10
   ) }
 
   before do
+    school.school_types << school_type
     visit schools_path
   end
 

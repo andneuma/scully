@@ -5,11 +5,14 @@ RSpec.feature "Schools Table Column Visibility - Filter Bar State (Manual)", typ
   let!(:school) { create(:school, 
     name: 'Test School', 
     district: 'Mitte', 
-    school_type: school_type,
     federal: true,
     students_count: 100,
     teachers_count: 10
   ) }
+  
+  before do
+    school.school_types << school_type
+  end
 
   scenario "filter bar is hidden when filter_hidden=true parameter is present" do
     # Visit page with filter_hidden=true parameter

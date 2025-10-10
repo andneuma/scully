@@ -5,12 +5,16 @@ RSpec.feature "Schools Table Sorting", type: :feature, js: true do
   let!(:school_type2) { create(:school_type, name: 'Gymnasium') }
   let!(:school_type3) { create(:school_type, name: 'Förderschule') }
   
-  let!(:school1) { create(:school, name: 'Alpha School', district: 'Mitte', school_type: school_type1, federal: true, students_count: 100, teachers_count: 10) }
-  let!(:school2) { create(:school, name: 'Beta School', district: 'Charlottenburg', school_type: school_type2, federal: false, students_count: 200, teachers_count: 20) }
-  let!(:school3) { create(:school, name: 'Gamma School', district: 'Friedrichshain', school_type: school_type3, federal: true, students_count: 150, teachers_count: 15) }
-  let!(:school4) { create(:school, name: 'Delta School', district: 'Mitte', school_type: school_type1, federal: false, students_count: 300, teachers_count: 30) }
+  let!(:school1) { create(:school, name: 'Alpha School', district: 'Mitte', federal: true, students_count: 100, teachers_count: 10) }
+  let!(:school2) { create(:school, name: 'Beta School', district: 'Charlottenburg', federal: false, students_count: 200, teachers_count: 20) }
+  let!(:school3) { create(:school, name: 'Gamma School', district: 'Friedrichshain', federal: true, students_count: 150, teachers_count: 15) }
+  let!(:school4) { create(:school, name: 'Delta School', district: 'Mitte', federal: false, students_count: 300, teachers_count: 30) }
 
   before do
+    school1.school_types << school_type1
+    school2.school_types << school_type2
+    school3.school_types << school_type3
+    school4.school_types << school_type1
     visit schools_path
   end
 

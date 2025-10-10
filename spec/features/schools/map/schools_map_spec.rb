@@ -2,14 +2,16 @@ require 'rails_helper'
 
 RSpec.feature "Schools Map", type: :feature, js: true do
   let!(:school_type) { create(:school_type, name: "Grundschule") }
-  let!(:school1) { create(:school, name: "Test School 1", latitude: 52.5200, longitude: 13.4050, school_type: school_type) }
-  let!(:school2) { create(:school, name: "Test School 2", latitude: 52.5300, longitude: 13.4150, school_type: school_type) }
+  let!(:school1) { create(:school, name: "Test School 1", latitude: 52.5200, longitude: 13.4050) }
+  let!(:school2) { create(:school, name: "Test School 2", latitude: 52.5300, longitude: 13.4150) }
   let!(:demand_statistic) { create(:demand_statistic, school: school1, available_spots: 100, first_choices: 95) }
 
   before do
     # Set coordinates directly to avoid geocoding
     school1.update!(latitude: 52.5200, longitude: 13.4050)
     school2.update!(latitude: 52.5300, longitude: 13.4150)
+    school1.school_types << school_type
+    school2.school_types << school_type
   end
 
          scenario "displays schools index with remaining tabs" do
@@ -172,12 +174,12 @@ RSpec.feature "Schools Map", type: :feature, js: true do
          scenario "clustering works with multiple schools" do
            # Create more schools for clustering test
            5.times do |i|
-             create(:school, 
+             school = create(:school, 
                name: "Cluster School #{i}", 
                latitude: 52.5200 + (i * 0.001), 
-               longitude: 13.4050 + (i * 0.001),
-               school_type: school_type
+               longitude: 13.4050 + (i * 0.001)
              )
+             school.school_types << school_type
            end
 
            visit schools_path

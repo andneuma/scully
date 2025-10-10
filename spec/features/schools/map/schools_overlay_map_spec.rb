@@ -2,8 +2,8 @@ require 'rails_helper'
 
 RSpec.feature "Schools Overlay Map", type: :feature, js: true do
   let!(:school_type) { create(:school_type, name: "Grundschule") }
-  let!(:school1) { create(:school, name: "Small School", latitude: 52.5200, longitude: 13.4050, school_type: school_type) }
-  let!(:school2) { create(:school, name: "Large School", latitude: 52.5300, longitude: 13.4150, school_type: school_type) }
+  let!(:school1) { create(:school, name: "Small School", latitude: 52.5200, longitude: 13.4050) }
+  let!(:school2) { create(:school, name: "Large School", latitude: 52.5300, longitude: 13.4150) }
   let!(:demand_stat1) { create(:demand_statistic, school: school1, available_spots: 100, first_choices: 85) }
   let!(:demand_stat2) { create(:demand_statistic, school: school2, available_spots: 100, first_choices: 115) }
 
@@ -11,6 +11,8 @@ RSpec.feature "Schools Overlay Map", type: :feature, js: true do
     # Set coordinates directly to avoid geocoding
     school1.update!(latitude: 52.5200, longitude: 13.4050)
     school2.update!(latitude: 52.5300, longitude: 13.4150)
+    school1.school_types << school_type
+    school2.school_types << school_type
   end
 
          scenario "overlay map displays with all toggle options" do
@@ -158,9 +160,9 @@ RSpec.feature "Schools Overlay Map", type: :feature, js: true do
            school_without_data = create(:school, 
              name: "No Data School", 
              latitude: 52.5400, 
-             longitude: 13.4250,
-             school_type: school_type
+             longitude: 13.4250
            )
+           school_without_data.school_types << school_type
 
            visit schools_path
            click_on "Karte"

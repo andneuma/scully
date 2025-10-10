@@ -9,12 +9,16 @@ RSpec.feature "Schools Table Sorting with Filters", type: :feature, js: true do
   let!(:school_type2) { create(:school_type, name: 'Gymnasium') }
   
   # Create multiple schools with same school type for proper sorting test
-  let!(:school1) { create(:school, name: 'Alpha Grundschule', district: 'Mitte', school_type: school_type1, federal: true) }
-  let!(:school2) { create(:school, name: 'Beta Grundschule', district: 'Charlottenburg', school_type: school_type1, federal: false) }
-  let!(:school3) { create(:school, name: 'Gamma Gymnasium', district: 'Friedrichshain', school_type: school_type2, federal: true) }
-  let!(:school4) { create(:school, name: 'Delta Gymnasium', district: 'Mitte', school_type: school_type2, federal: false) }
+  let!(:school1) { create(:school, name: 'Alpha Grundschule', district: 'Mitte', federal: true) }
+  let!(:school2) { create(:school, name: 'Beta Grundschule', district: 'Charlottenburg', federal: false) }
+  let!(:school3) { create(:school, name: 'Gamma Gymnasium', district: 'Friedrichshain', federal: true) }
+  let!(:school4) { create(:school, name: 'Delta Gymnasium', district: 'Mitte', federal: false) }
 
   before do
+    school1.school_types << school_type1
+    school2.school_types << school_type1
+    school3.school_types << school_type2
+    school4.school_types << school_type2
     visit schools_path
   end
 

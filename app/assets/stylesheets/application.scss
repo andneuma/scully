@@ -182,7 +182,7 @@ $fa-font-path: "font-awesome";
 
   .settings-form {
     .form-label {
-      font-weight: 600;
+  font-weight: 600;
       color: $ultra-violet;
       margin-bottom: 0.5rem;
       font-size: 0.9rem;
@@ -277,19 +277,19 @@ $fa-font-path: "font-awesome";
       border-radius: 8px;
       border: 1px solid #e9ecef;
       transition: all 0.3s ease;
-
-      &:hover {
+  
+  &:hover {
         background: #e9ecef;
         border-color: $ultra-violet;
-      }
+  }
 
       .form-check-input {
         margin-top: 0.25rem;
         transform: scale(1.2);
-      }
+}
 
       .form-check-label {
-        font-weight: 600;
+  font-weight: 600;
         color: #333;
         margin-left: 0.5rem;
         font-size: 1rem;
@@ -332,8 +332,8 @@ $fa-font-path: "font-awesome";
         padding: 1.5rem;
         transition: all 0.3s ease;
         border-left: 4px solid $ultra-violet;
-
-        &:hover {
+  
+  &:hover {
           transform: translateY(-2px);
           box-shadow: 0 4px 12px rgba(0,0,0,0.15);
         }
@@ -1096,14 +1096,14 @@ body {
   }
   
   dl {
-    font-size: 0.9rem;
+  font-size: 0.9rem;
     
     dt {
       font-weight: 500;
     }
     
     dd {
-      margin-bottom: 0.5rem;
+  margin-bottom: 0.5rem;
     }
   }
 }
