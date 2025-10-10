@@ -10,9 +10,10 @@
           - else
             %i.far.fa-star.text-white.fs-5{title: t('navigation.not_subscribed')}
     .card-body
-      - if school.school_type
+      - if school.school_types.any?
         .mb-3
-          %span.badge.rounded-pill.bg-ultra-violet-light.text-white= school.school_type.name
+          - school.school_types.each do |school_type|
+            %span.badge.rounded-pill.bg-ultra-violet-light.text-white.me-1= school_type.name
       
       .mb-3
         %p.card-text.text-muted

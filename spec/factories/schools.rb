@@ -75,6 +75,21 @@ FactoryBot.define do
         }
       end
     end
+
+    trait :with_school_type do
+      after(:create) do |school|
+        school_type = create(:school_type)
+        school.school_types << school_type
+      end
+    end
+
+    trait :with_multiple_school_types do
+      after(:create) do |school|
+        school_type1 = create(:school_type, name: 'ISS')
+        school_type2 = create(:school_type, name: 'Gemeinschaftsschule')
+        school.school_types << [school_type1, school_type2]
+      end
+    end
   end
 end
 

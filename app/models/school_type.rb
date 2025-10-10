@@ -1,5 +1,6 @@
 class SchoolType < ApplicationRecord
-  has_many :schools, dependent: :restrict_with_error
+  has_many :school_school_types, dependent: :destroy
+  has_many :schools, through: :school_school_types
   has_many :school_type_degrees, dependent: :destroy
   has_many :degrees, through: :school_type_degrees
 

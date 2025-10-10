@@ -38,8 +38,8 @@
               = link_to school.name, school_path(school), class: "text-decoration-none", target: "_blank"
             %td.column-district{class: @column_visibility['district'] ? '' : 'd-none'}= school.display_district
             %td.column-type{class: @column_visibility['type'] ? '' : 'd-none'}
-              - if school.school_type.present?
-                %span.badge{style: "background-color: #{school.school_type.color}; color: #{school.school_type.text_color};"}= school.display_school_type
+              - school.school_types.each do |school_type|
+                %span.badge.me-1{style: "background-color: #{school_type.color}; color: #{school_type.text_color};"}= school_type.name
             %td.column-federal{class: @column_visibility['federal'] ? '' : 'd-none'}
               - if school.federal
                 = t('schools.filter.federal_options.state')
@@ -68,8 +68,8 @@
                       Weitere Informationen
                     .mb-2
                       %span.text-muted.me-2 Schultyp:
-                      - if school.school_type.present?
-                        %span.badge{style: "background-color: #{school.school_type.color}; color: #{school.school_type.text_color};"}= school.display_school_type
+                      - school.school_types.each do |school_type|
+                        %span.badge.me-1{style: "background-color: #{school_type.color}; color: #{school_type.text_color};"}= school_type.name
                     .mb-2
                       %span.text-muted.me-2 Abschlüsse:
                       %span

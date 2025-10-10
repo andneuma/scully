@@ -462,10 +462,12 @@ RSpec.describe SchoolsController, type: :controller do
       describe 'school type filtering' do
         let!(:school_type1) { create(:school_type, name: 'Grundschule') }
         let!(:school_type2) { create(:school_type, name: 'Gymnasium') }
-        let!(:typed_school1) { create(:school, name: 'Typed School 1', school_type: school_type1) }
-        let!(:typed_school2) { create(:school, name: 'Typed School 2', school_type: school_type2) }
-
+        let!(:typed_school1) { create(:school, name: 'Typed School 1') }
+        let!(:typed_school2) { create(:school, name: 'Typed School 2') }
+        
         before do
+          typed_school1.school_types << school_type1
+          typed_school2.school_types << school_type2
           user.subscribe_to(typed_school1)
           user.subscribe_to(typed_school2)
         end
@@ -681,8 +683,13 @@ RSpec.describe SchoolsController, type: :controller do
 
   describe 'demand and federal sorting' do
     let!(:school_type) { create(:school_type, name: 'Gymnasium') }
-    let!(:school1) { create(:school, name: 'School A', federal: true, school_type: school_type) }
-    let!(:school2) { create(:school, name: 'School B', federal: false, school_type: school_type) }
+    let!(:school1) { create(:school, name: 'School A', federal: true) }
+    let!(:school2) { create(:school, name: 'School B', federal: false) }
+    
+    before do
+      school1.school_types << school_type
+      school2.school_types << school_type
+    end
     let!(:demand1) { create(:demand_statistic, school: school1, available_spots: 100, first_choices: 50) }
     let!(:demand2) { create(:demand_statistic, school: school2, available_spots: 100, first_choices: 80) }
 

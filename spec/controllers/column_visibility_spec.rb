@@ -2,8 +2,13 @@ require 'rails_helper'
 
 RSpec.describe SchoolsController, type: :controller do
   let!(:school_type) { create(:school_type, name: 'Gymnasium') }
-  let!(:school1) { create(:school, name: 'School A', district: 'Mitte', school_type: school_type, federal: true, students_count: 100, teachers_count: 10) }
-  let!(:school2) { create(:school, name: 'School B', district: 'Charlottenburg', school_type: school_type, federal: false, students_count: 200, teachers_count: 20) }
+  let!(:school1) { create(:school, name: 'School A', district: 'Mitte', federal: true, students_count: 100, teachers_count: 10) }
+  let!(:school2) { create(:school, name: 'School B', district: 'Charlottenburg', federal: false, students_count: 200, teachers_count: 20) }
+  
+  before do
+    school1.school_types << school_type
+    school2.school_types << school_type
+  end
 
   describe "sorting with all columns" do
     it "supports sorting by federal column" do

@@ -56,7 +56,7 @@ class SchoolsController < ApplicationController
     @filter_hidden = session[:filter_hidden] || false
     
     # Apply server-side filters from session
-    @schools = School.includes(:school_type, :subscriptions, :demand_statistics, :tags, school_type: :degrees)
+    @schools = School.includes(:school_types, :subscriptions, :demand_statistics, :tags, school_types: :degrees)
     
     # Preload user's subscribed school IDs for efficient checking
     if logged_in?
@@ -68,9 +68,11 @@ class SchoolsController < ApplicationController
       @schools = @schools.where("name ILIKE ?", "%#{@filters[:search]}%")
     end
     
-    # School type filter (array of IDs)
+    # School type filter (array of IDs) - include schools that have ANY of the selected types
     if @filters[:school_types].present?
-      @schools = @schools.where(school_type_id: @filters[:school_types])
+      @schools = @schools.where(
+        id: SchoolSchoolType.where(school_type_id: @filters[:school_types]).select(:school_id)
+      )
     end
     
     # District filter (array of names)
@@ -108,9 +110,9 @@ class SchoolsController < ApplicationController
     when 'district_desc'
       @schools = @schools.order(district: :desc)
     when 'type_asc'
-      @schools = @schools.joins(:school_type).order('school_types.name')
+      @schools = @schools.joins(:school_types).order('school_types.name')
     when 'type_desc'
-      @schools = @schools.joins(:school_type).order('school_types.name DESC')
+      @schools = @schools.joins(:school_types).order('school_types.name DESC')
     when 'demand_asc'
       @schools = @schools.left_joins(:demand_statistics)
         .order(Arel.sql('COALESCE((demand_statistics.first_choices::float / NULLIF(demand_statistics.available_spots, 0)) * 100, 0) ASC'))
@@ -158,9 +160,11 @@ class SchoolsController < ApplicationController
       @schools = @schools.where("name ILIKE ?", "%#{params[:search]}%")
     end
     
-    # Filter by school type if provided
+    # Filter by school type if provided - include schools that have this type (even if they have others)
     if params[:school_type_id].present?
-      @schools = @schools.where(school_type_id: params[:school_type_id])
+      @schools = @schools.where(
+        id: SchoolSchoolType.where(school_type_id: params[:school_type_id]).select(:school_id)
+      )
     end
     
     # Apply sorting
@@ -239,7 +243,11 @@ class SchoolsController < ApplicationController
   end
 
   def school_params
-    permitted_params = params.require(:school).permit(:name, :address, :school_website, :telephone, :email, :tag_names, :school_type_id, :open_school_date, :school_websites_open_school, :school_websites_sources, :self_portrait, :information)
+    permitted_params = params.require(:school).permit(
+      :name, :address, :school_website, :telephone, :email, :tag_names, 
+      { school_type_ids: [] }, :open_school_date, :school_websites_open_school, 
+      :school_websites_sources, :self_portrait, :information
+    )
     
     # Process school_websites_open_school to split by comma, semicolon, or newline
     if permitted_params[:school_websites_open_school].present?
@@ -296,8 +304,8 @@ class SchoolsController < ApplicationController
         name: school.name,
         latitude: school.latitude,
         longitude: school.longitude,
-        school_type: school.school_type&.name,
-        school_type_color: school.school_type&.color,
+        school_types: school.school_type_names,
+        school_type_colors: school.school_types.map(&:color),
         district: school.district,
         federal: school.federal,
         address: school.address,

@@ -6,6 +6,8 @@ RSpec.describe School, type: :model do
     it { should have_many(:subscriptions).dependent(:destroy) }
     it { should have_many(:users).through(:subscriptions) }
     it { should have_many(:demand_statistics).dependent(:destroy) }
+    it { should have_many(:school_school_types).dependent(:destroy) }
+    it { should have_many(:school_types).through(:school_school_types) }
     
     it 'can access degrees through school_type' do
       school_type = create(:school_type)
@@ -13,7 +15,8 @@ RSpec.describe School, type: :model do
       degree2 = create(:degree, abbreviation: 'MSA')
       school_type.degrees << [degree1, degree2]
       
-      school = create(:school, school_type: school_type)
+      school = create(:school)
+      school.school_types << school_type
       
       school.degrees << [degree1, degree2]
       expect(school.available_degrees).to include(degree1, degree2)
@@ -21,8 +24,53 @@ RSpec.describe School, type: :model do
     end
     
     it 'returns empty array when school has no school_type' do
-      school = create(:school, school_type: nil)
+      school = create(:school)
       expect(school.available_degrees).to eq([])
+    end
+  end
+
+  describe 'school_types association' do
+    let(:school) { create(:school) }
+    let(:school_type1) { create(:school_type, name: 'ISS') }
+    let(:school_type2) { create(:school_type, name: 'Gemeinschaftsschule') }
+
+    it 'can have multiple school types' do
+      school.school_types << [school_type1, school_type2]
+      expect(school.school_types).to contain_exactly(school_type1, school_type2)
+    end
+
+    it 'returns school_type_names as array of strings' do
+      school.school_types << [school_type1, school_type2]
+      expect(school.school_type_names).to contain_exactly('ISS', 'Gemeinschaftsschule')
+    end
+
+    it 'returns empty array when no school types' do
+      expect(school.school_type_names).to eq([])
+    end
+  end
+
+  describe 'scopes' do
+    let!(:school1) { create(:school) }
+    let!(:school2) { create(:school) }
+    let!(:school3) { create(:school) }
+    let!(:school_type1) { create(:school_type, name: 'ISS') }
+    let!(:school_type2) { create(:school_type, name: 'Gemeinschaftsschule') }
+    let!(:school_type3) { create(:school_type, name: 'Gymnasium') }
+
+    before do
+      school1.school_types << school_type1
+      school2.school_types << [school_type1, school_type2]
+      school3.school_types << school_type3
+    end
+
+    it 'filters by school_type_id' do
+      results = School.joins(:school_types).where(school_types: { id: school_type1.id })
+      expect(results).to contain_exactly(school1, school2)
+    end
+
+    it 'filters by multiple school_type_ids' do
+      results = School.joins(:school_types).where(school_types: { id: [school_type1.id, school_type3.id] })
+      expect(results).to contain_exactly(school1, school2, school3)
     end
   end
 
@@ -128,9 +176,10 @@ RSpec.describe School, type: :model do
     let!(:msa) { create(:degree, abbreviation: 'MSA', name: 'Mittlerer Schulabschluss') }
     let!(:bbr) { create(:degree, abbreviation: 'BBR', name: 'Berufsbildungsreife') }
     let!(:ebbr) { create(:degree, abbreviation: 'EBBR', name: 'Erweiterte Berufsbildungsreife') }
-    let(:school) { create(:school, school_type: school_type) }
-
+    let(:school) { create(:school) }
+    
     before do
+      school.school_types << school_type
       # Set up default degrees for school_type
       school_type.degrees << [abitur, msa]
     end
@@ -279,7 +328,7 @@ RSpec.describe School, type: :model do
 
     describe 'edge cases' do
       it 'handles school without school_type but with override' do
-        school_without_type = create(:school, school_type: nil)
+        school_without_type = create(:school)
         school_without_type.degrees_override = [abitur.id]
         school_without_type.save!
 
@@ -288,7 +337,8 @@ RSpec.describe School, type: :model do
 
       it 'handles school_type with no degrees but with override' do
         empty_school_type = create(:school_type)
-        school_with_empty_type = create(:school, school_type: empty_school_type)
+        school_with_empty_type = create(:school)
+        school_with_empty_type.school_types << empty_school_type
         school_with_empty_type.degrees_override = [msa.id]
         school_with_empty_type.save!
 
@@ -598,9 +648,10 @@ RSpec.describe School, type: :model do
     let(:school_type) { create(:school_type) }
     let(:degree1) { create(:degree, abbreviation: 'Abitur') }
     let(:degree2) { create(:degree, abbreviation: 'Mittlere Reife') }
-    let(:school) { create(:school, school_type: school_type) }
-
+    let(:school) { create(:school) }
+    
     before do
+      school.school_types << school_type
       school_type.degrees << [degree1, degree2]
     end
 
@@ -615,7 +666,7 @@ RSpec.describe School, type: :model do
     end
 
     it 'handles nil school_type gracefully' do
-      school = create(:school, school_type: nil)
+      school = create(:school)
       expect(school.available_degrees).to eq([])
     end
   end

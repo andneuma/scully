@@ -40,6 +40,76 @@ RSpec.describe Importers::BerlinSchoolsLowEffort::DataProcessor do
     end
   end
 
+  describe '#process_school with multiple school types' do
+    let!(:iss_type) { SchoolType.create!(name: 'Integrierte Sekundarschule (ISS)', text: 'ISS') }
+    let!(:gemeinschaft_type) { SchoolType.create!(name: 'Gemeinschaftsschule', text: 'Gemeinschaftsschule') }
+    
+    let(:school_data) do
+      {
+        name: 'Test School',
+        school_type: 'Integrierte Sekundarschule (ISS)',
+        address: 'Test Address',
+        school_website: 'https://example.com',
+        federal: true
+      }
+    end
+
+    it 'creates new school with school type association' do
+      expect { processor.process_school(school_data) }.to change(School, :count).by(1)
+      
+      school = School.find_by(name: 'Test School')
+      expect(school.school_types).to include(iss_type)
+      expect(school.school_types.count).to eq(1)
+    end
+
+    it 'adds additional school type to existing school' do
+      # Create school with first type
+      processor.process_school(school_data)
+      school = School.find_by(name: 'Test School')
+      expect(school.school_types).to include(iss_type)
+      
+      # Process same school with different type
+      school_data[:school_type] = 'Gemeinschaftsschule'
+      expect { processor.process_school(school_data) }.not_to change(School, :count)
+      
+      school.reload
+      expect(school.school_types).to include(iss_type, gemeinschaft_type)
+      expect(school.school_types.count).to eq(2)
+    end
+
+    it 'does not create duplicate school type associations' do
+      # Create school with first type
+      processor.process_school(school_data)
+      school = School.find_by(name: 'Test School')
+      
+      # Process same school with same type again
+      expect { processor.process_school(school_data) }.not_to change(SchoolSchoolType, :count)
+      
+      school.reload
+      expect(school.school_types).to include(iss_type)
+      expect(school.school_types.count).to eq(1)
+    end
+
+    it 'assigns degrees correctly for multiple school types' do
+      # Create degrees
+      abitur = Degree.create!(abbreviation: 'Abitur', name: 'Allgemeine Hochschulreife')
+      msa = Degree.create!(abbreviation: 'MSA', name: 'Mittlerer Schulabschluss')
+      
+      # First import as ISS
+      processor.process_school(school_data)
+      school = School.find_by(name: 'Test School')
+      expect(school.degrees).to include(abitur, msa)
+      
+      # Add Gemeinschaftsschule type
+      school_data[:school_type] = 'Gemeinschaftsschule'
+      processor.process_school(school_data)
+      
+      school.reload
+      expect(school.school_types.count).to eq(2)
+      expect(school.degrees).to include(abitur, msa)
+    end
+  end
+
   describe '#process_school' do
     let!(:school_type) { SchoolType.create!(name: 'Gymnasium', text: 'Test') }
     let(:school_data) do
@@ -58,7 +128,7 @@ RSpec.describe Importers::BerlinSchoolsLowEffort::DataProcessor do
       }.to change(School, :count).by(1)
       
       school = School.find_by(name: 'Test School')
-      expect(school.school_type).to eq(school_type)
+      expect(school.school_types).to include(school_type)
       expect(school.federal).to be true
     end
 
@@ -74,7 +144,7 @@ RSpec.describe Importers::BerlinSchoolsLowEffort::DataProcessor do
       
       school = School.find_by(name: 'Test School')
       expect(school).to be_present
-      expect(school.school_type).to eq(iss_without_oberstufe)
+      expect(school.school_types).to include(iss_without_oberstufe)
     end
 
     it 'should handle ISS mit Oberstufe school type' do
@@ -89,7 +159,7 @@ RSpec.describe Importers::BerlinSchoolsLowEffort::DataProcessor do
       
       school = School.find_by(name: 'Test School')
       expect(school).to be_present
-      expect(school.school_type).to eq(iss_with_oberstufe)
+      expect(school.school_types).to include(iss_with_oberstufe)
     end
   end
 end

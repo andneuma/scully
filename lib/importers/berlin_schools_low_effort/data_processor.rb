@@ -32,17 +32,20 @@ module Importers
           mapped_type = SchoolType.map_school_type(school_data[:school_type])
           if mapped_type
             school_type = SchoolType.find_by(name: mapped_type)
-            school.school_type = school_type if school_type
           else
             # If mapping returns nil, try to find the school type directly
             # This handles cases where the scraper already returns mapped types
             school_type = SchoolType.find_by(name: school_data[:school_type])
-            if school_type
-              school.school_type = school_type
-              puts "  ✓ Found school type directly: #{school_type.name}"
-            else
-              puts "  ⚠️  School type not found: #{school_data[:school_type]}"
-            end
+          end
+          
+          # Add school type to school if found and not already associated
+          if school_type && !school.school_types.include?(school_type)
+            school.school_types << school_type
+            puts "  ✓ Added school type: #{school_type.name}"
+          elsif school_type && school.school_types.include?(school_type)
+            puts "  → School type already associated: #{school_type.name}"
+          else
+            puts "  ⚠️  School type not found: #{school_data[:school_type]}"
           end
           
           # Handle degree associations for schools that can offer degrees

@@ -20,7 +20,8 @@ class School < ApplicationRecord
   has_many :personal_notes, dependent: :destroy
   has_many :school_degrees, dependent: :destroy
   has_many :degrees, through: :school_degrees
-  belongs_to :school_type, optional: true
+  has_many :school_school_types, dependent: :destroy
+  has_many :school_types, through: :school_school_types
   has_rich_text :information
   has_rich_text :self_portrait
   # Note: students_stats and teachers_stats now stored in JSONB columns
@@ -358,6 +359,14 @@ class School < ApplicationRecord
 
   def address_present_and_not_saved_change?
     address.present? && !saved_change_to_address?
+  end
+
+  def school_type_names
+    school_types.pluck(:name)
+  end
+
+  def school_type_ids
+    school_types.pluck(:id)
   end
 
   private
