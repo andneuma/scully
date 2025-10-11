@@ -9,7 +9,33 @@
     .col-12
       .card
         .card-body
-          %table#schools-table.table.table-striped.table-hover{ 'data-controller': 'schools-datatable' }
+          .d-flex.justify-content-between.align-items-center.mb-3
+            %h5.mb-0= t('schools.index.title', default: 'Schulen')
+            .dropdown{ 'data-controller': 'schools-datatable' }
+              %button.btn.btn-outline-secondary.dropdown-toggle{ type: 'button', 'data-bs-toggle': 'dropdown', 'aria-expanded': 'false' }
+                = t('schools.columns.visibility', default: 'Spalten')
+              %ul.dropdown-menu
+                %li
+                  %label.dropdown-item-text
+                    %input{ type: 'checkbox', checked: true, disabled: true, 'data-column': 'name' }
+                    = t('schools.name', default: 'Name')
+                %li
+                  %label.dropdown-item-text
+                    %input{ type: 'checkbox', checked: true, 'data-column': 'district', 'data-action': 'change->schools-datatable#toggleColumn' }
+                    = t('schools.district', default: 'Bezirk')
+                %li
+                  %label.dropdown-item-text
+                    %input{ type: 'checkbox', checked: true, 'data-column': 'school_types', 'data-action': 'change->schools-datatable#toggleColumn' }
+                    = t('schools.columns.school_types', default: 'Schultyp')
+                %li
+                  %label.dropdown-item-text
+                    %input{ type: 'checkbox', checked: true, 'data-column': 'address', 'data-action': 'change->schools-datatable#toggleColumn' }
+                    = t('schools.address', default: 'Adresse')
+                %li
+                  %label.dropdown-item-text
+                    %input{ type: 'checkbox', checked: true, 'data-column': 'federal', 'data-action': 'change->schools-datatable#toggleColumn' }
+                    = t('schools.columns.federal', default: 'Trägerschaft')
+          %table#schools-table.table.table-striped.table-hover
             %thead.table-dark
               %tr
                 %th= t('schools.name', default: 'Name')

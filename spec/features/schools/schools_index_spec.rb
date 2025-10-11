@@ -173,4 +173,156 @@ RSpec.describe 'Schools Index', type: :feature, js: true do
       expect(page).to have_content('Einträge anzeigen')
     end
   end
+
+  describe 'column visibility' do
+    it 'displays column toggle dropdown' do
+      visit schools_path
+
+      # Wait for DataTable to load
+      expect(page).to have_css('#schools-table tbody tr', wait: 10)
+
+      # Check that column toggle dropdown exists
+      expect(page).to have_css('.dropdown')
+      expect(page).to have_content('Spalten')
+    end
+
+    it 'shows all column checkboxes and they are checked by default' do
+      visit schools_path
+
+      # Wait for DataTable to load
+      expect(page).to have_css('#schools-table tbody tr', wait: 10)
+
+      # Open the dropdown to make checkboxes visible
+      page.find('.dropdown button[data-bs-toggle="dropdown"]').click
+
+      # Check that all column checkboxes exist and are checked
+      expect(page).to have_css('input[data-column="name"]')
+      expect(page).to have_css('input[data-column="district"]')
+      expect(page).to have_css('input[data-column="school_types"]')
+      expect(page).to have_css('input[data-column="address"]')
+      expect(page).to have_css('input[data-column="federal"]')
+
+      # Check that name column is disabled (always visible)
+      name_checkbox = page.find('input[data-column="name"]')
+      expect(name_checkbox).to be_disabled
+
+      # Check that other columns are enabled and checked by default
+      district_checkbox = page.find('input[data-column="district"]')
+      school_types_checkbox = page.find('input[data-column="school_types"]')
+      address_checkbox = page.find('input[data-column="address"]')
+      federal_checkbox = page.find('input[data-column="federal"]')
+
+      expect(district_checkbox).to be_checked
+      expect(school_types_checkbox).to be_checked
+      expect(address_checkbox).to be_checked
+      expect(federal_checkbox).to be_checked
+    end
+
+    it 'hides column when checkbox is unchecked' do
+      visit schools_path
+
+      # Wait for DataTable to load
+      expect(page).to have_css('#schools-table tbody tr', wait: 10)
+
+      # Initially all columns should be visible
+      expect(page).to have_css('#schools-table th', count: 5)
+
+      # Open the dropdown
+      page.find('.dropdown button[data-bs-toggle="dropdown"]').click
+
+      # Uncheck district column
+      district_checkbox = page.find('input[data-column="district"]')
+      district_checkbox.uncheck
+
+      # Wait for column to be hidden
+      sleep(2)
+
+      # Check that district column is hidden (should have 4 visible columns now)
+      expect(page).to have_css('#schools-table th', count: 4)
+    end
+
+    it 'shows column when checkbox is checked' do
+      visit schools_path
+
+      # Wait for DataTable to load
+      expect(page).to have_css('#schools-table tbody tr', wait: 10)
+
+      # Open the dropdown
+      page.find('.dropdown button[data-bs-toggle="dropdown"]').click
+
+      # Uncheck district column first
+      district_checkbox = page.find('input[data-column="district"]')
+      district_checkbox.uncheck
+      sleep(1)
+
+      # Check that district column is hidden
+      expect(page).to have_css('#schools-table th', count: 4)
+
+      # Check district column again
+      district_checkbox.check
+      sleep(1)
+
+      # Check that district column is visible again
+      expect(page).to have_css('#schools-table th', count: 5)
+    end
+
+    it 'allows toggling multiple columns' do
+      visit schools_path
+
+      # Wait for DataTable to load
+      expect(page).to have_css('#schools-table tbody tr', wait: 10)
+
+      # Initially all columns should be visible
+      expect(page).to have_css('#schools-table th', count: 5)
+
+      # Open the dropdown
+      page.find('.dropdown button[data-bs-toggle="dropdown"]').click
+
+      # Uncheck multiple columns
+      page.find('input[data-column="district"]').uncheck
+      page.find('input[data-column="address"]').uncheck
+      sleep(1)
+
+      # Check that only 3 columns are visible (name, school_types, federal)
+      expect(page).to have_css('#schools-table th', count: 3)
+
+      # Check one column back
+      page.find('input[data-column="district"]').check
+      sleep(1)
+
+      # Check that 4 columns are visible now
+      expect(page).to have_css('#schools-table th', count: 4)
+    end
+
+    it 'persists column visibility across page reloads' do
+      visit schools_path
+
+      # Wait for DataTable to load
+      expect(page).to have_css('#schools-table tbody tr', wait: 10)
+
+      # Open the dropdown
+      page.find('.dropdown button[data-bs-toggle="dropdown"]').click
+
+      # Uncheck district column
+      district_checkbox = page.find('input[data-column="district"]')
+      district_checkbox.uncheck
+      sleep(1)
+
+      # Reload the page
+      visit schools_path
+
+      # Wait for DataTable to load again
+      expect(page).to have_css('#schools-table tbody tr', wait: 10)
+
+      # Check that district column is still hidden
+      expect(page).to have_css('#schools-table th', count: 4)
+
+      # Open dropdown again to check checkbox state
+      page.find('.dropdown button[data-bs-toggle="dropdown"]').click
+
+      # Check that the checkbox is still unchecked
+      district_checkbox = page.find('input[data-column="district"]')
+      expect(district_checkbox).not_to be_checked
+    end
+  end
 end

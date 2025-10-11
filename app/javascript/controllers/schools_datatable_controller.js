@@ -4,16 +4,20 @@ import "datatables.net"
 
 export default class extends Controller {
   connect() {
+    this.table = null
     this.initializeDataTable()
+    this.initializeColumnToggles()
   }
 
   initializeDataTable() {
+    const tableElement = document.getElementById('schools-table')
+    
     // Check if DataTable is already initialized
-    if (window.$.fn.DataTable.isDataTable(this.element)) {
+    if (window.$.fn.DataTable.isDataTable(tableElement)) {
       return
     }
 
-    const table = window.$(this.element).DataTable({
+    this.table = window.$(tableElement).DataTable({
       ajax: {
         url: '/schools',
         type: 'GET',
@@ -100,6 +104,104 @@ export default class extends Controller {
           sortDescending: ": activate to sort column descending"
         }
       }
+    }
+  }
+
+  initializeColumnToggles() {
+    // Load saved column visibility from localStorage
+    const savedVisibility = this.getSavedColumnVisibility()
+    
+    // Apply saved settings to checkboxes (look in the entire document since dropdown is outside table)
+    Object.keys(savedVisibility).forEach(column => {
+      const checkbox = document.querySelector(`input[data-column="${column}"]`)
+      if (checkbox) {
+        checkbox.checked = savedVisibility[column]
+      }
+    })
+
+    // Apply saved settings to DataTable when it's ready
+    if (this.table) {
+      this.applyColumnVisibility(savedVisibility)
+    } else {
+      // Wait for DataTable to be initialized
+      setTimeout(() => {
+        if (this.table) {
+          this.applyColumnVisibility(savedVisibility)
+        }
+      }, 100)
+    }
+  }
+
+  toggleColumn(event) {
+    const checkbox = event.target
+    const column = checkbox.dataset.column
+    const isVisible = checkbox.checked
+
+    // Wait for table to be ready if not available yet
+    if (!this.table) {
+      setTimeout(() => {
+        this.toggleColumn(event)
+      }, 100)
+      return
+    }
+
+    const columnIndex = this.getColumnIndex(column)
+    if (columnIndex !== -1) {
+      this.table.column(columnIndex).visible(isVisible)
+    }
+
+    // Save to localStorage
+    this.saveColumnVisibility(column, isVisible)
+  }
+
+  getColumnIndex(column) {
+    const columnMap = {
+      'name': 0,
+      'district': 1,
+      'school_types': 2,
+      'address': 3,
+      'federal': 4
+    }
+    return columnMap[column] || -1
+  }
+
+  applyColumnVisibility(visibility) {
+    if (!this.table) return
+
+    Object.keys(visibility).forEach(column => {
+      const columnIndex = this.getColumnIndex(column)
+      if (columnIndex !== -1) {
+        this.table.column(columnIndex).visible(visibility[column])
+      }
+    })
+  }
+
+  getSavedColumnVisibility() {
+    try {
+      const saved = localStorage.getItem('schools_table_column_visibility')
+      if (saved) {
+        return JSON.parse(saved)
+      }
+    } catch (e) {
+      console.warn('Failed to load column visibility from localStorage:', e)
+    }
+    
+    // Default visibility - all columns visible except name is always visible
+    return {
+      district: true,
+      school_types: true,
+      address: true,
+      federal: true
+    }
+  }
+
+  saveColumnVisibility(column, isVisible) {
+    try {
+      const current = this.getSavedColumnVisibility()
+      current[column] = isVisible
+      localStorage.setItem('schools_table_column_visibility', JSON.stringify(current))
+    } catch (e) {
+      console.warn('Failed to save column visibility to localStorage:', e)
     }
   }
 }
