@@ -191,6 +191,16 @@ de:
       teachers: Lehrer*innen
       type: Schultyp
       visibility: Spalten
+    filters:
+      title: Filter
+      clear: Filter zurücksetzen
+      federal: Trägerschaft
+      school_type: Schultyp
+      district: Bezirk
+      all: Alle
+      federal_options:
+        state: Staatlich
+        private: Privat
     comment_by: von
     comment_content: Kommentar
     comment_title: Titel

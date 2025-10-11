@@ -1,4 +1,4 @@
-.container-fluid
+.container-fluid{ 'data-controller': 'schools-datatable' }
   .row
     .col-12
       .d-flex.justify-content-between.align-items-center.mb-4
@@ -6,12 +6,39 @@
         = link_to t('schools.new.title', default: 'Neue Schule'), new_school_path, class: 'btn btn-primary' if logged_in?
 
   .row
-    .col-12
+    .col-md-3
+      .card
+        .card-header
+          %h5.mb-0= t('schools.filters.title', default: 'Filter')
+        .card-body
+          .mb-3
+            %label.form-label= t('schools.filters.federal', default: 'Trägerschaft')
+            %select.form-select{ 'data-action': 'change->schools-datatable#filterByFederal', 'data-schools-datatable-target': 'federalFilter' }
+              %option{ value: '' }= t('schools.filters.all', default: 'Alle')
+              %option{ value: 'Staatlich' }= t('schools.filters.federal_options.state', default: 'Staatlich')
+              %option{ value: 'Privat' }= t('schools.filters.federal_options.private', default: 'Privat')
+          
+          .mb-3
+            %label.form-label= t('schools.filters.school_type', default: 'Schultyp')
+            .form-check-container{ style: 'max-height: 150px; overflow-y: auto; border: 1px solid #dee2e6; border-radius: 0.375rem; padding: 0.5rem;' }
+              #school-type-checkboxes{ 'data-schools-datatable-target': 'schoolTypeFilter' }
+                // Checkboxes will be populated via JavaScript
+          
+          .mb-3
+            %label.form-label= t('schools.filters.district', default: 'Bezirk')
+            .form-check-container{ style: 'max-height: 150px; overflow-y: auto; border: 1px solid #dee2e6; border-radius: 0.375rem; padding: 0.5rem;' }
+              #district-checkboxes{ 'data-schools-datatable-target': 'districtFilter' }
+                // Checkboxes will be populated via JavaScript
+          
+          %button.btn.btn-secondary.w-100{ 'data-action': 'click->schools-datatable#clearFilters' }
+            = t('schools.filters.clear', default: 'Filter zurücksetzen')
+
+    .col-md-9
       .card
         .card-body
           .d-flex.justify-content-between.align-items-center.mb-3
             %h5.mb-0= t('schools.index.title', default: 'Schulen')
-            .dropdown{ 'data-controller': 'schools-datatable' }
+            .dropdown
               %button.btn.btn-outline-secondary.dropdown-toggle{ type: 'button', 'data-bs-toggle': 'dropdown', 'aria-expanded': 'false' }
                 = t('schools.columns.visibility', default: 'Spalten')
               %ul.dropdown-menu

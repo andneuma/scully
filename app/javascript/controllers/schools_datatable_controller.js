@@ -3,8 +3,17 @@ import "jquery"
 import "datatables.net"
 
 export default class extends Controller {
+  static targets = ["federalFilter", "schoolTypeFilter", "districtFilter"]
+
   connect() {
     this.table = null
+    this.allSchools = []
+    this.filteredSchools = []
+    this.filterState = {
+      federal: '',
+      schoolType: [],
+      district: []
+    }
     this.initializeDataTable()
     this.initializeColumnToggles()
   }
@@ -19,12 +28,18 @@ export default class extends Controller {
 
     this.table = window.$(tableElement).DataTable({
       ajax: {
-        url: '/schools',
+        url: '/schools.json',
         type: 'GET',
         dataType: 'json',
-        dataSrc: function(json) {
-          console.log('AJAX response:', json)
-          return json
+        dataSrc: (json) => {
+          // Store all schools data for filtering
+          this.allSchools = json.schools || []
+          this.filteredSchools = [...this.allSchools]
+          
+          // Populate filter dropdowns
+          this.populateFilterOptions(json.filter_options)
+          
+          return this.filteredSchools
         },
         error: function(xhr, status, error) {
           console.error('DataTable AJAX error:', error)
@@ -203,5 +218,141 @@ export default class extends Controller {
     } catch (e) {
       console.warn('Failed to save column visibility to localStorage:', e)
     }
+  }
+
+  // Filter methods
+  populateFilterOptions(filterOptions) {
+    if (!filterOptions) return
+
+    // Populate school type filter (checkboxes)
+    if (this.hasSchoolTypeFilterTarget && filterOptions.school_types) {
+      const schoolTypeContainer = this.schoolTypeFilterTarget
+      // Clear existing checkboxes
+      schoolTypeContainer.innerHTML = ''
+      
+      filterOptions.school_types.forEach(type => {
+        const div = document.createElement('div')
+        div.className = 'form-check'
+        div.innerHTML = `
+          <input class="form-check-input" type="checkbox" value="${type}" id="school-type-${type}" data-action="change->schools-datatable#filterBySchoolType">
+          <label class="form-check-label" for="school-type-${type}">
+            ${type}
+          </label>
+        `
+        schoolTypeContainer.appendChild(div)
+      })
+    }
+
+    // Populate district filter (checkboxes)
+    if (this.hasDistrictFilterTarget && filterOptions.districts) {
+      const districtContainer = this.districtFilterTarget
+      // Clear existing checkboxes
+      districtContainer.innerHTML = ''
+      
+      filterOptions.districts.forEach(district => {
+        const div = document.createElement('div')
+        div.className = 'form-check'
+        div.innerHTML = `
+          <input class="form-check-input" type="checkbox" value="${district}" id="district-${district}" data-action="change->schools-datatable#filterByDistrict">
+          <label class="form-check-label" for="district-${district}">
+            ${district}
+          </label>
+        `
+        districtContainer.appendChild(div)
+      })
+    }
+  }
+
+  filterByFederal(event) {
+    this.filterState.federal = event.target.value
+    this.applyFilters()
+  }
+
+  filterBySchoolType(event) {
+    // Get all checked checkboxes for school type
+    const checkedBoxes = this.schoolTypeFilterTarget.querySelectorAll('input[type="checkbox"]:checked')
+    this.filterState.schoolType = Array.from(checkedBoxes).map(checkbox => checkbox.value)
+    this.applyFilters()
+  }
+
+  filterByDistrict(event) {
+    // Get all checked checkboxes for district
+    const checkedBoxes = this.districtFilterTarget.querySelectorAll('input[type="checkbox"]:checked')
+    this.filterState.district = Array.from(checkedBoxes).map(checkbox => checkbox.value)
+    this.applyFilters()
+  }
+
+  applyFilters() {
+    // Filter the schools based on current filter state
+    this.filteredSchools = this.allSchools.filter(school => {
+      // Federal filter
+      if (this.filterState.federal && school.federal_text !== this.filterState.federal) {
+        return false
+      }
+      
+      // School type filter (multi-select)
+      if (this.filterState.schoolType.length > 0) {
+        const schoolHasSelectedType = this.filterState.schoolType.some(selectedType => 
+          school.school_types.includes(selectedType)
+        )
+        if (!schoolHasSelectedType) {
+          return false
+        }
+      }
+      
+      // District filter (multi-select)
+      if (this.filterState.district.length > 0) {
+        if (!this.filterState.district.includes(school.district)) {
+          return false
+        }
+      }
+      
+      return true
+    })
+
+
+    // Update DataTable with filtered data
+    if (this.table) {
+      this.table.clear()
+      this.table.rows.add(this.filteredSchools)
+      this.table.draw()
+    }
+
+    // Dispatch event for map integration
+    this.dispatch('schoolsFiltered', { 
+      detail: { 
+        schools: this.filteredSchools,
+        filterState: this.filterState
+      } 
+    })
+  }
+
+  clearFilters() {
+    // Reset filter state
+    this.filterState = {
+      federal: '',
+      schoolType: [],
+      district: []
+    }
+
+    // Reset filter dropdowns
+    if (this.hasFederalFilterTarget) {
+      this.federalFilterTarget.value = ''
+    }
+    if (this.hasSchoolTypeFilterTarget) {
+      // Uncheck all checkboxes
+      this.schoolTypeFilterTarget.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+        checkbox.checked = false
+      })
+    }
+    if (this.hasDistrictFilterTarget) {
+      // Uncheck all checkboxes
+      this.districtFilterTarget.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+        checkbox.checked = false
+      })
+    }
+
+    // Apply filters (will show all schools)
+    this.applyFilters()
   }
 }

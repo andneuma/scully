@@ -2,28 +2,40 @@ class SchoolsController < ApplicationController
   before_action :set_school, only: [:show, :edit, :update, :destroy, :subscribe, :unsubscribe]
   before_action :require_login, except: [:index, :show]
 
-  def index
-    @schools = School.includes(:school_types)
-    
-    respond_to do |format|
-      format.html # Render the index view
-      format.json do
-        schools_data = @schools.map do |school|
-          {
-            id: school.id,
-            name: school.name,
-            district: school.district,
-            school_types: school.school_type_names.present? ? school.school_type_names.join(', ') : '',
-            address: school.address,
-            federal: school.federal,
-            federal_text: school.federal? ? 'Staatlich' : 'Privat'
-          }
+      def index
+        @schools = School.includes(:school_types)
+
+        respond_to do |format|
+          format.html # Render the index view
+          format.json do
+            schools_data = @schools.map do |school|
+              {
+                id: school.id,
+                name: school.name,
+                district: school.district,
+                school_types: school.school_type_names.present? ? school.school_type_names.join(', ') : '',
+                address: school.address,
+                federal: school.federal,
+                federal_text: school.federal? ? 'Staatlich' : 'Privat',
+                latitude: school.latitude,
+                longitude: school.longitude
+              }
+            end
+
+            # Get filter options
+            districts = School.distinct.pluck(:district).compact.sort
+            school_types = SchoolType.joins(:schools).distinct.pluck(:name).sort
+
+            render json: {
+              schools: schools_data,
+              filter_options: {
+                districts: districts,
+                school_types: school_types
+              }
+            }
+          end
         end
-        
-        render json: schools_data
       end
-    end
-  end
 
   def my_schools
     # Only show subscribed schools for the current user

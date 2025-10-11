@@ -191,6 +191,16 @@ en:
       teachers: Teachers
       type: School Type
       visibility: Columns
+    filters:
+      title: Filter
+      clear: Clear Filters
+      federal: Ownership
+      school_type: School Type
+      district: District
+      all: All
+      federal_options:
+        state: State
+        private: Private
     comment_by: by
     comment_content: Comment
     comment_title: Title
