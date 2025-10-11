@@ -46,18 +46,42 @@ export default class extends Controller {
           console.error('Response:', xhr.responseText)
         }
       },
-      columns: [
-        { 
-          data: 'name',
-          render: (data, type, row) => {
-            return `<a href="/schools/${row.id}" target="_blank">${data}</a>`
-          }
-        },
-        { data: 'district' },
-        { data: 'school_types' },
-        { data: 'address' },
-        { data: 'federal_text' }
-      ],
+          columns: [
+            {
+              data: 'name',
+              render: (data, type, row) => {
+                return `<a href="/schools/${row.id}" target="_blank">${data}</a>`
+              }
+            },
+            { data: 'district' },
+            { data: 'school_types' },
+            { data: 'address' },
+            { data: 'federal_text' },
+            { 
+              data: 'students_count',
+              render: (data, type, row) => {
+                return data ? data.toLocaleString() : '-'
+              }
+            },
+            { 
+              data: 'teachers_count',
+              render: (data, type, row) => {
+                return data ? data.toLocaleString() : '-'
+              }
+            },
+            { 
+              data: 'demand',
+              render: (data, type, row) => {
+                return data ? `${data}%` : '-'
+              }
+            },
+            { 
+              data: 'open_house_date',
+              render: (data, type, row) => {
+                return data ? new Date(data).toLocaleDateString('de-DE') : '-'
+              }
+            }
+          ],
       pageLength: 25,
       searching: true,
       ordering: true,
@@ -169,16 +193,20 @@ export default class extends Controller {
     this.saveColumnVisibility(column, isVisible)
   }
 
-  getColumnIndex(column) {
-    const columnMap = {
-      'name': 0,
-      'district': 1,
-      'school_types': 2,
-      'address': 3,
-      'federal': 4
-    }
-    return columnMap[column] || -1
-  }
+      getColumnIndex(column) {
+        const columnMap = {
+          'name': 0,
+          'district': 1,
+          'school_types': 2,
+          'address': 3,
+          'federal': 4,
+          'students_count': 5,
+          'teachers_count': 6,
+          'demand': 7,
+          'open_house_date': 8
+        }
+        return columnMap[column] || -1
+      }
 
   applyColumnVisibility(visibility) {
     if (!this.table) return
@@ -201,13 +229,17 @@ export default class extends Controller {
       console.warn('Failed to load column visibility from localStorage:', e)
     }
     
-    // Default visibility - all columns visible except name is always visible
-    return {
-      district: true,
-      school_types: true,
-      address: true,
-      federal: true
-    }
+        // Default visibility - all columns visible except name is always visible
+        return {
+          district: true,
+          school_types: true,
+          address: true,
+          federal: true,
+          students_count: true,
+          teachers_count: true,
+          demand: true,
+          open_house_date: true
+        }
   }
 
   saveColumnVisibility(column, isVisible) {

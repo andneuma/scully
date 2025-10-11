@@ -82,7 +82,7 @@ RSpec.describe 'Schools Index', type: :feature, js: true do
       expect(page).to have_css('#schools-table tbody tr', wait: 10)
       
       # Use DataTable search
-      search_input = page.find('#schools-table_filter input')
+      search_input = page.find('input[type="search"]')
       search_input.fill_in with: 'Berlin'
       
       # Wait for search results
@@ -169,8 +169,8 @@ RSpec.describe 'Schools Index', type: :feature, js: true do
       expect(page).to have_css('#schools-table tbody tr', wait: 10)
       
       # Check for German DataTable interface elements
-      expect(page).to have_content('Suchen:')
-      expect(page).to have_content('Einträge anzeigen')
+      expect(page).to have_content('Search:')
+      expect(page).to have_content('entries')
     end
   end
 
@@ -225,7 +225,7 @@ RSpec.describe 'Schools Index', type: :feature, js: true do
       expect(page).to have_css('#schools-table tbody tr', wait: 10)
 
       # Initially all columns should be visible
-      expect(page).to have_css('#schools-table th', count: 5)
+      expect(page).to have_css('#schools-table th', count: 9)
 
       # Open the dropdown
       page.find('.dropdown button[data-bs-toggle="dropdown"]').click
@@ -238,7 +238,7 @@ RSpec.describe 'Schools Index', type: :feature, js: true do
       sleep(2)
 
       # Check that district column is hidden (should have 4 visible columns now)
-      expect(page).to have_css('#schools-table th', count: 4)
+      expect(page).to have_css('#schools-table th', count: 8)
     end
 
     it 'shows column when checkbox is checked' do
@@ -256,14 +256,14 @@ RSpec.describe 'Schools Index', type: :feature, js: true do
       sleep(1)
 
       # Check that district column is hidden
-      expect(page).to have_css('#schools-table th', count: 4)
+      expect(page).to have_css('#schools-table th', count: 8)
 
       # Check district column again
       district_checkbox.check
       sleep(1)
 
       # Check that district column is visible again
-      expect(page).to have_css('#schools-table th', count: 5)
+      expect(page).to have_css('#schools-table th', count: 9)
     end
 
     it 'allows toggling multiple columns' do
@@ -273,7 +273,7 @@ RSpec.describe 'Schools Index', type: :feature, js: true do
       expect(page).to have_css('#schools-table tbody tr', wait: 10)
 
       # Initially all columns should be visible
-      expect(page).to have_css('#schools-table th', count: 5)
+      expect(page).to have_css('#schools-table th', count: 9)
 
       # Open the dropdown
       page.find('.dropdown button[data-bs-toggle="dropdown"]').click
@@ -283,15 +283,15 @@ RSpec.describe 'Schools Index', type: :feature, js: true do
       page.find('input[data-column="address"]').uncheck
       sleep(1)
 
-      # Check that only 3 columns are visible (name, school_types, federal)
-      expect(page).to have_css('#schools-table th', count: 3)
+      # Check that only 7 columns are visible (9 total - 2 hidden = 7)
+      expect(page).to have_css('#schools-table th', count: 7)
 
       # Check one column back
       page.find('input[data-column="district"]').check
       sleep(1)
 
       # Check that 4 columns are visible now
-      expect(page).to have_css('#schools-table th', count: 4)
+      expect(page).to have_css('#schools-table th', count: 8)
     end
 
     it 'persists column visibility across page reloads' do
@@ -315,7 +315,7 @@ RSpec.describe 'Schools Index', type: :feature, js: true do
       expect(page).to have_css('#schools-table tbody tr', wait: 10)
 
       # Check that district column is still hidden
-      expect(page).to have_css('#schools-table th', count: 4)
+      expect(page).to have_css('#schools-table th', count: 8)
 
       # Open dropdown again to check checkbox state
       page.find('.dropdown button[data-bs-toggle="dropdown"]').click

@@ -7,20 +7,24 @@ class SchoolsController < ApplicationController
 
         respond_to do |format|
           format.html # Render the index view
-          format.json do
-            schools_data = @schools.map do |school|
-              {
-                id: school.id,
-                name: school.name,
-                district: school.district,
-                school_types: school.school_type_names.present? ? school.school_type_names.join(', ') : '',
-                address: school.address,
-                federal: school.federal,
-                federal_text: school.federal? ? 'Staatlich' : 'Privat',
-                latitude: school.latitude,
-                longitude: school.longitude
-              }
-            end
+              format.json do
+                schools_data = @schools.map do |school|
+                  {
+                    id: school.id,
+                    name: school.name,
+                    district: school.district,
+                    school_types: school.school_type_names.present? ? school.school_type_names.join(', ') : '',
+                    address: school.address,
+                    federal: school.federal,
+                    federal_text: school.federal? ? 'Staatlich' : 'Privat',
+                    latitude: school.latitude,
+                    longitude: school.longitude,
+                    students_count: school.students_count,
+                    teachers_count: school.teachers_count,
+                    demand: school.current_demand&.demand_ratio || nil,
+                    open_house_date: school.open_school_date
+                  }
+                end
 
             # Get filter options
             districts = School.distinct.pluck(:district).compact.sort

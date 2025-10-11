@@ -2,7 +2,7 @@ import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
   static targets = ["mapContainer"]
-
+  
   connect() {
     this.map = null
     this.markers = []
@@ -31,13 +31,13 @@ export default class extends Controller {
     if (this.initialized || !this.hasMapContainerTarget) {
       return
     }
-
+    
     // Check if Leaflet is available
     if (typeof L === 'undefined') {
       console.error('Leaflet library not loaded')
       return
     }
-
+    
     try {
       // Initialize Leaflet map
       this.map = L.map(this.mapContainerTarget).setView([52.52, 13.405], 11)
@@ -45,8 +45,8 @@ export default class extends Controller {
       // Add OpenStreetMap tiles
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-      }).addTo(this.map)
-
+    }).addTo(this.map)
+    
       this.initialized = true
       
       // Load initial data
@@ -96,7 +96,7 @@ export default class extends Controller {
 
   createPopupContent(school) {
     return `
-      <div class="school-popup">
+          <div class="school-popup">
         <h6 class="mb-2">${school.name}</h6>
         <p class="mb-1"><strong>Bezirk:</strong> ${school.district}</p>
         <p class="mb-1"><strong>Adresse:</strong> ${school.address}</p>

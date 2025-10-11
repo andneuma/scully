@@ -74,6 +74,22 @@
                       %label.dropdown-item-text
                         %input{ type: 'checkbox', checked: true, 'data-column': 'federal', 'data-action': 'change->schools-datatable#toggleColumn' }
                         = t('schools.columns.federal', default: 'Trägerschaft')
+                    %li
+                      %label.dropdown-item-text
+                        %input{ type: 'checkbox', checked: true, 'data-column': 'students_count', 'data-action': 'change->schools-datatable#toggleColumn' }
+                        = t('schools.columns.students', default: 'Schüler')
+                    %li
+                      %label.dropdown-item-text
+                        %input{ type: 'checkbox', checked: true, 'data-column': 'teachers_count', 'data-action': 'change->schools-datatable#toggleColumn' }
+                        = t('schools.columns.teachers', default: 'Lehrer')
+                    %li
+                      %label.dropdown-item-text
+                        %input{ type: 'checkbox', checked: true, 'data-column': 'demand', 'data-action': 'change->schools-datatable#toggleColumn' }
+                        = t('schools.columns.demand', default: 'Nachfrage')
+                    %li
+                      %label.dropdown-item-text
+                        %input{ type: 'checkbox', checked: true, 'data-column': 'open_house_date', 'data-action': 'change->schools-datatable#toggleColumn' }
+                        = t('schools.columns.open_house_date', default: 'Tag der offenen Tür')
               %table#schools-table.table.table-striped.table-hover
                 %thead.table-dark
                   %tr
@@ -82,6 +98,10 @@
                     %th= t('schools.columns.school_types', default: 'Schultyp')
                     %th= t('schools.address', default: 'Adresse')
                     %th= t('schools.columns.federal', default: 'Trägerschaft')
+                    %th= t('schools.columns.students', default: 'Schüler')
+                    %th= t('schools.columns.teachers', default: 'Lehrer')
+                    %th= t('schools.columns.demand', default: 'Nachfrage')
+                    %th= t('schools.columns.open_house_date', default: 'Tag der offenen Tür')
                 %tbody
                   // Data will be loaded via AJAX
             
