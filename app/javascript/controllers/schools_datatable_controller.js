@@ -355,4 +355,21 @@ export default class extends Controller {
     // Apply filters (will show all schools)
     this.applyFilters()
   }
+
+  // Tab switching methods
+  switchToTable() {
+    // Ensure DataTable is visible and properly sized
+    if (this.table) {
+      // Trigger DataTable to recalculate its size
+      setTimeout(() => {
+        this.table.columns.adjust().draw()
+      }, 100)
+    }
+  }
+
+  switchToMap() {
+    // Placeholder for future map initialization
+    // This will be implemented when we add Leaflet map
+    console.log('Switching to map view - will be implemented with Leaflet')
+  }
 }

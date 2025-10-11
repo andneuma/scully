@@ -201,6 +201,12 @@ de:
       federal_options:
         state: Staatlich
         private: Privat
+    tabs:
+      table: Tabelle
+      map: Karte
+    map:
+      coming_soon: Karte wird in Kürze verfügbar sein
+      placeholder: Karte wird hier angezeigt
     comment_by: von
     comment_content: Kommentar
     comment_title: Titel

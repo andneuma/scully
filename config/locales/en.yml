@@ -201,6 +201,12 @@ en:
       federal_options:
         state: State
         private: Private
+    tabs:
+      table: Table
+      map: Map
+    map:
+      coming_soon: Map will be available soon
+      placeholder: Map will be displayed here
     comment_by: by
     comment_content: Comment
     comment_title: Title
