@@ -1,4 +1,4 @@
-.container-fluid{ 'data-controller': 'schools-datatable' }
+.container-fluid{ 'data-controller': 'schools-datatable schools-map' }
   .row
     .col-12
       .d-flex.justify-content-between.align-items-center.mb-4
@@ -88,8 +88,4 @@
             #map-pane.tab-pane.fade{ role: 'tabpanel', 'aria-labelledby': 'map-tab' }
               .d-flex.justify-content-between.align-items-center.mb-3.mt-3
                 %h5.mb-0= t('schools.tabs.map', default: 'Karte')
-                .text-muted
-                  = t('schools.map.coming_soon', default: 'Karte wird in Kürze verfügbar sein')
-              #map-container{ style: 'height: 500px; background-color: #f8f9fa; border: 1px solid #dee2e6; border-radius: 0.375rem; display: flex; align-items: center; justify-content: center;' }
-                .text-muted
-                  = t('schools.map.placeholder', default: 'Karte wird hier angezeigt')
+              #map-container{ 'data-schools-map-target': 'mapContainer', style: 'height: 600px; border: 1px solid #dee2e6; border-radius: 0.375rem;' }

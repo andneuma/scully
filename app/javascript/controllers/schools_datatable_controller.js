@@ -318,13 +318,14 @@ export default class extends Controller {
       this.table.draw()
     }
 
-    // Dispatch event for map integration
-    this.dispatch('schoolsFiltered', { 
-      detail: { 
-        schools: this.filteredSchools,
-        filterState: this.filterState
-      } 
-    })
+        // Dispatch event for map integration
+        const event = new CustomEvent('schoolsFiltered', { 
+          detail: { 
+            schools: this.filteredSchools,
+            filterState: this.filterState
+          } 
+        })
+        this.element.dispatchEvent(event)
   }
 
   clearFilters() {
@@ -368,8 +369,13 @@ export default class extends Controller {
   }
 
   switchToMap() {
-    // Placeholder for future map initialization
-    // This will be implemented when we add Leaflet map
-    console.log('Switching to map view - will be implemented with Leaflet')
+    // Dispatch initial schoolsFiltered event to initialize map with current filtered schools
+    const event = new CustomEvent('schoolsFiltered', { 
+      detail: { 
+        schools: this.filteredSchools,
+        filterState: this.filterState
+      } 
+    })
+    this.element.dispatchEvent(event)
   }
 }

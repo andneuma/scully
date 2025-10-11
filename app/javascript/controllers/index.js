@@ -1,12 +1,12 @@
 import { application } from "application"
-import SchoolsFilterController from "controllers/schools_filter_controller"
 import SchoolsMapController from "controllers/schools_map_controller"
 
-console.log("Registering schools-filter controller")
-application.register("schools-filter", SchoolsFilterController)
-console.log("Schools-filter controller registered")
+alert("Controllers index.js loaded!")
 
+alert("About to register schools-map controller")
 console.log("Registering schools-map controller")
+console.log("SchoolsMapController:", SchoolsMapController)
 application.register("schools-map", SchoolsMapController)
 console.log("Schools-map controller registered")
+alert("Schools-map controller registered!")
 
