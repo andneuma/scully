@@ -1,7 +1,29 @@
 class SchoolsController < ApplicationController
   before_action :set_school, only: [:show, :edit, :update, :destroy, :subscribe, :unsubscribe]
-  before_action :require_login, except: [:show]
+  before_action :require_login, except: [:index, :show]
 
+  def index
+    @schools = School.includes(:school_types)
+    
+    respond_to do |format|
+      format.html # Render the index view
+      format.json do
+        schools_data = @schools.map do |school|
+          {
+            id: school.id,
+            name: school.name,
+            district: school.district,
+            school_types: school.school_type_names.present? ? school.school_type_names.join(', ') : '',
+            address: school.address,
+            federal: school.federal,
+            federal_text: school.federal? ? 'Staatlich' : 'Privat'
+          }
+        end
+        
+        render json: schools_data
+      end
+    end
+  end
 
   def my_schools
     # Only show subscribed schools for the current user

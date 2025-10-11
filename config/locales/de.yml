@@ -163,6 +163,8 @@ de:
     unsubscribe: Abonnement beenden
     update: Aktualisieren
   schools:
+    index:
+      title: Schulen
     add_comment: Kommentar hinzufügen
     add_first_school: Erste Schule hinzufügen
     add_school: Schule hinzufügen
@@ -184,6 +186,7 @@ de:
       federal: Trägerschaft
       name: Name
       open_house_date: Tag der offenen Tür
+      school_types: Schultyp
       students: Schüler*innen
       teachers: Lehrer*innen
       type: Schultyp

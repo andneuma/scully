@@ -163,6 +163,8 @@ en:
     unsubscribe: Unsubscribe
     update: Update
   schools:
+    index:
+      title: Schools
     add_comment: Add Comment
     add_first_school: Add First School
     add_school: Add School

@@ -13,6 +13,47 @@ RSpec.describe SchoolsController, type: :controller do
     })
   end
 
+  describe 'GET #index' do
+    it 'returns a successful response' do
+      get :index
+      expect(response).to be_successful
+    end
+
+    it 'assigns all schools to @schools' do
+      school1 = create(:school)
+      school2 = create(:school)
+      get :index
+      expect(assigns(:schools)).to match_array([school1, school2])
+    end
+
+    it 'returns JSON format with school data' do
+      school = create(:school, name: 'Test School', district: 'Test District', federal: true)
+      school.school_types << create(:school_type, name: 'Gymnasium')
+      
+      get :index, format: :json
+      expect(response).to be_successful
+      
+      json_response = JSON.parse(response.body)
+      puts "JSON Response: #{json_response.inspect}"
+      expect(json_response).to be_an(Array)
+      expect(json_response.first['name']).to eq('Test School')
+      expect(json_response.first['district']).to eq('Test District')
+      expect(json_response.first['federal']).to be true
+      expect(json_response.first['federal_text']).to eq('Staatlich')
+      expect(json_response.first['school_types']).to include('Gymnasium')
+    end
+
+    it 'includes school_types in JSON response' do
+      school = create(:school)
+      school_type = create(:school_type, name: 'Grundschule')
+      school.school_types << school_type
+      
+      get :index, format: :json
+      json_response = JSON.parse(response.body)
+      
+      expect(json_response.first['school_types']).to include('Grundschule')
+    end
+  end
 
   describe 'GET #show' do
     it 'returns a successful response' do

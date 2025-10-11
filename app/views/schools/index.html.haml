@@ -1,0 +1,21 @@
+.container-fluid
+  .row
+    .col-12
+      .d-flex.justify-content-between.align-items-center.mb-4
+        %h1.mb-0= t('schools.index.title', default: 'Schulen')
+        = link_to t('schools.new.title', default: 'Neue Schule'), new_school_path, class: 'btn btn-primary' if logged_in?
+
+  .row
+    .col-12
+      .card
+        .card-body
+          %table#schools-table.table.table-striped.table-hover{ 'data-controller': 'schools-datatable' }
+            %thead.table-dark
+              %tr
+                %th= t('schools.name', default: 'Name')
+                %th= t('schools.district', default: 'Bezirk')
+                %th= t('schools.columns.school_types', default: 'Schultyp')
+                %th= t('schools.address', default: 'Adresse')
+                %th= t('schools.columns.federal', default: 'Trägerschaft')
+            %tbody
+              // Data will be loaded via AJAX

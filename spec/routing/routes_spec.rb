@@ -2,6 +2,10 @@ require 'rails_helper'
 
 RSpec.describe 'Routes', type: :routing do
   describe 'schools routes' do
+    it 'routes to schools#index' do
+      expect(get: '/schools').to route_to('schools#index')
+    end
+
     it 'routes to schools#show' do
       expect(get: '/schools/1').to route_to('schools#show', id: '1')
     end

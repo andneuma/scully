@@ -9,15 +9,9 @@ application.debug = false
 window.Stimulus = application
 
 // Import controllers directly to avoid circular dependency
-import SchoolsFilterController from "controllers/schools_filter_controller"
-import SchoolsMapController from "controllers/schools_map_controller"
-import SchoolsSortingController from "controllers/schools_sorting_controller"
-import ColumnVisibilityController from "controllers/column_visibility_controller"
+import SchoolsDatatableController from "controllers/schools_datatable_controller"
 
-application.register("schools-filter", SchoolsFilterController)
-application.register("schools-map", SchoolsMapController)
-application.register("schools-sorting", SchoolsSortingController)
-application.register("column-visibility", ColumnVisibilityController)
+application.register("schools-datatable", SchoolsDatatableController)
 
 // School comments functionality
 window.toggleReplyForm = function(commentId) {
