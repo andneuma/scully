@@ -6,10 +6,6 @@
   .card-body
     .row
       .col-12
-        = render 'schools/map', school: school
-    
-    .row.mt-4
-      .col-12
         - if school.formatted_address.present?
           .mt-4
             %p

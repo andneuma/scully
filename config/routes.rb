@@ -2,7 +2,7 @@ Rails.application.routes.draw do
   root "home#index"
 
   # School management
-  resources :schools do
+  resources :schools, only: [:show, :new, :create, :edit, :update, :destroy] do
     member do
       post :subscribe
       delete :unsubscribe
