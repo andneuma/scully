@@ -54,6 +54,12 @@ class School < ApplicationRecord
     greater_than_or_equal_to: 0 
   }, allow_blank: true
   
+  # Berlin school ID validation (format: 2 digits - 1 letter - 2 digits, e.g., 06K11, 09P09)
+  validates :berlin_school_id, format: { 
+    with: /\A\d{2}[A-Z]\d{2}\z/, 
+    message: "must be in format 2 digits, 1 letter, 2 digits (e.g., 06K11)" 
+  }, allow_blank: true, uniqueness: { allow_blank: true }
+  
   # Custom validation for school_websites_open_school URLs
   validate :validate_school_websites_open_school_urls
 

@@ -119,7 +119,8 @@ module Importers
             information: extract_profile_information(doc),
             federal: link_data[:federal],
             school_type: link_data[:school_type],
-            school_base_data_website: link_data[:detail_url]
+            school_base_data_website: link_data[:detail_url],
+            berlin_school_id: extract_berlin_school_id(doc)
           }
           
           # Extract contact information
@@ -231,6 +232,25 @@ module Importers
           end
           
           contact_info
+        end
+
+        def extract_berlin_school_id(doc)
+          # Look for "Schulnummer:" followed by the ID
+          doc.css('p').each do |p|
+            if p.text.include?('Schulnummer:')
+              # Extract text after "Schulnummer:"
+              match = p.text.match(/Schulnummer:\s*(\S+)/)
+              if match && match[1]
+                school_id = match[1].strip
+                # Validate the format (2 digits - 1 letter - 2 digits)
+                if school_id.match?(/\A\d{2}[A-Z]\d{2}\z/)
+                  return school_id
+                end
+              end
+            end
+          end
+          
+          nil
         end
 
         def extract_profile_information(doc)

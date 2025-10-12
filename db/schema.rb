@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_10_10_202734) do
+ActiveRecord::Schema[8.0].define(version: 2025_10_12_201853) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -194,6 +194,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_10_202734) do
     t.text "school_websites_sources", default: [], array: true
     t.string "specialization"
     t.string "school_base_data_website"
+    t.string "berlin_school_id"
+    t.index ["berlin_school_id"], name: "index_schools_on_berlin_school_id", unique: true
     t.index ["location"], name: "index_schools_on_location", using: :gist
     t.index ["name", "latitude", "longitude"], name: "index_schools_on_name_and_coordinates", unique: true, where: "((latitude IS NOT NULL) AND (longitude IS NOT NULL))"
     t.index ["school_base_data_website"], name: "index_schools_on_school_base_data_website"

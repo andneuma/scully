@@ -54,7 +54,8 @@ export default class extends Controller {
             {
               data: 'name',
               render: (data, type, row) => {
-                return `<a href="/schools/${row.id}" target="_blank">${data}</a>`
+                const schoolId = row.berlin_school_id ? ` (${row.berlin_school_id})` : ''
+                return `<a href="/schools/${row.id}" target="_blank">${data}${schoolId}</a>`
               }
             },
             { data: 'district' },
