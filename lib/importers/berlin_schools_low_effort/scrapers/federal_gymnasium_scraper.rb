@@ -100,7 +100,8 @@ module Importers
             schnelllernerklassen: extract_schnelllernerklassen(doc),
             federal: link_data[:federal],
             school_type: link_data[:school_type],
-            school_base_data_website: link_data[:detail_url]
+            school_base_data_website: link_data[:detail_url],
+            berlin_school_id: extract_berlin_school_id(doc)
           }
           
                  # Try to extract contact information from Berlin education statistics
@@ -372,6 +373,23 @@ module Importers
           end
           
           contact_info
+        end
+
+        def extract_berlin_school_id(doc)
+          # Search for "Schulnummer:" in the .field-name-schule section
+          target_section = doc.at_css('.field-name-schule')
+          return nil unless target_section
+          
+          # Find the paragraph containing "Schulnummer:"
+          target_section.css('p').each do |p|
+            if p.text.include?('Schulnummer:')
+              # Extract ID after "Schulnummer:"
+              match = p.text.match(/Schulnummer:\s*(\d{2}[A-Z]\d{2})/)
+              return match[1] if match
+            end
+          end
+          
+          nil
         end
       end
     end

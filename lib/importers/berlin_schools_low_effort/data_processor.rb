@@ -92,6 +92,7 @@ module Importers
           attributes_to_update[:school_website] = school_data[:school_website] if school_data[:school_website].present? && school.school_website != school_data[:school_website]
           attributes_to_update[:federal] = school_data[:federal] if school_data[:federal] != nil && school.federal != school_data[:federal]
           attributes_to_update[:information] = school_data[:information] if school_data[:information].present? && school.information.to_plain_text != school_data[:information]
+          attributes_to_update[:berlin_school_id] = school_data[:berlin_school_id] if school_data[:berlin_school_id].present? && school.berlin_school_id != school_data[:berlin_school_id]
           
           # Skip specialization for now - focus on base data
           
