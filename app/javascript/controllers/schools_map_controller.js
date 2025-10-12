@@ -49,6 +49,9 @@ export default class extends Controller {
     
       this.initialized = true
       
+      // Add legend
+      this.addLegend()
+      
       // Load initial data
       this.loadInitialData()
     } catch (error) {
@@ -73,7 +76,10 @@ export default class extends Controller {
 
     // Add markers for each school
     schoolsWithCoords.forEach(school => {
-      const marker = L.marker([school.latitude, school.longitude])
+      const markerIcon = this.createMarkerIcon(school)
+      const marker = L.marker([school.latitude, school.longitude], {
+        icon: markerIcon
+      })
         .addTo(this.map)
         .bindPopup(this.createPopupContent(school))
       
@@ -94,16 +100,175 @@ export default class extends Controller {
     this.markers = []
   }
 
+  getDemandColor(demandPercentage) {
+    if (!demandPercentage) return '#6C757D' // Grey for no data
+    if (demandPercentage < 90) return '#28a745' // Green
+    if (demandPercentage < 110) return '#ffc107' // Yellow
+    return '#dc3545' // Red
+  }
+
+  createMarkerIcon(school) {
+    const color = this.getDemandColor(school.demand)
+    const shape = this.getMarkerShape(school.school_types)
+    
+    return L.divIcon({
+      className: 'custom-marker',
+      html: shape.html(color),
+      iconSize: [32, 32],
+      iconAnchor: shape.anchor
+    })
+  }
+
+  getMarkerShape(schoolTypes) {
+    const type = schoolTypes?.toLowerCase() || ''
+    
+    if (type.includes('gymnasium')) {
+      // Drop shape (teardrop)
+      return {
+        html: (color) => `<div style="
+          background-color: ${color};
+          width: 32px;
+          height: 32px;
+          border-radius: 50% 50% 50% 0;
+          border: 2px solid #000;
+          box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+          transform: rotate(-45deg);
+        "></div>`,
+        anchor: [16, 32]
+      }
+    } else if (type.includes('gemeinschaftsschule')) {
+      // Circle shape
+      return {
+        html: (color) => `<div style="
+          background-color: ${color};
+          width: 28px;
+          height: 28px;
+          border-radius: 50%;
+          border: 2px solid #000;
+          box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        "></div>`,
+        anchor: [14, 14]
+      }
+    } else if (type.includes('integrierte sekundarschule') || type.includes('iss')) {
+      // Square shape
+      return {
+        html: (color) => `<div style="
+          background-color: ${color};
+          width: 24px;
+          height: 24px;
+          border: 2px solid #000;
+          box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        "></div>`,
+        anchor: [12, 12]
+      }
+    } else {
+      // Triangle shape for others
+      return {
+        html: (color) => `<div style="
+          width: 0;
+          height: 0;
+          border-left: 14px solid transparent;
+          border-right: 14px solid transparent;
+          border-bottom: 28px solid ${color};
+          filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+          position: relative;
+        "><div style="
+          position: absolute;
+          top: 2px;
+          left: -12px;
+          width: 24px;
+          height: 24px;
+          border: 2px solid #000;
+          border-top: none;
+          border-right: none;
+          transform: rotate(-45deg);
+        "></div></div>`,
+        anchor: [14, 28]
+      }
+    }
+  }
+
   createPopupContent(school) {
-    return `
-          <div class="school-popup">
-        <h6 class="mb-2">${school.name}</h6>
+    let popupHtml = `
+      <div class="school-popup">
+        <h6 class="mb-2">
+          <a href="/schools/${school.id}" target="_blank" class="text-decoration-none">
+            ${school.name}
+          </a>
+        </h6>
+        <p class="mb-1"><strong>Schultyp:</strong> ${school.school_types || 'Nicht angegeben'}</p>
         <p class="mb-1"><strong>Bezirk:</strong> ${school.district}</p>
-        <p class="mb-1"><strong>Adresse:</strong> ${school.address}</p>
         <p class="mb-1"><strong>Trägerschaft:</strong> ${school.federal_text}</p>
-        ${school.school_types ? `<p class="mb-0"><strong>Schultyp:</strong> ${school.school_types}</p>` : ''}
-      </div>
     `
+    
+    if (school.demand) {
+      popupHtml += `<p class="mb-1"><strong>Nachfrage:</strong> ${school.demand}%</p>`
+    }
+    
+    if (school.students_count) {
+      popupHtml += `<p class="mb-1"><strong>Schüler:</strong> ${school.students_count}</p>`
+    }
+    
+    if (school.teachers_count) {
+      popupHtml += `<p class="mb-1"><strong>Lehrer:</strong> ${school.teachers_count}</p>`
+    }
+    
+    popupHtml += `</div>`
+    return popupHtml
+  }
+
+  addLegend() {
+    const legend = L.control({position: 'topright'})
+    
+    legend.onAdd = function(map) {
+      const div = L.DomUtil.create('div', 'map-legend')
+      div.innerHTML = `
+        <div class="legend-content">
+          <h6>Schultypen (Form)</h6>
+          <div class="legend-section">
+            <div class="legend-item">
+              <span class="legend-shape drop"></span>
+              <span>Gymnasium</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-shape circle"></span>
+              <span>Gemeinschaftsschule</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-shape square"></span>
+              <span>ISS</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-shape triangle"></span>
+              <span>Andere</span>
+            </div>
+          </div>
+          
+          <h6 class="mt-3">Nachfrage (Farbe)</h6>
+          <div class="legend-section">
+            <div class="legend-item">
+              <span class="legend-color" style="background-color: #28a745;"></span>
+              <span>&lt; 90%</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-color" style="background-color: #ffc107;"></span>
+              <span>90-110%</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-color" style="background-color: #dc3545;"></span>
+              <span>&gt; 110%</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-color" style="background-color: #6C757D;"></span>
+              <span>Keine Daten</span>
+            </div>
+          </div>
+        </div>
+      `
+      return div
+    }
+    
+    legend.addTo(this.map)
   }
 
   handleSchoolsFiltered(event) {

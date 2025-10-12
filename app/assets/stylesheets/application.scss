@@ -1174,3 +1174,70 @@ trix-editor {
   }
 }
 
+// Map legend styles
+.map-legend {
+  background: white;
+  padding: 10px;
+  border-radius: 5px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  font-size: 12px;
+  
+  h6 {
+    margin: 0 0 8px 0;
+    font-size: 13px;
+    font-weight: bold;
+  }
+  
+  .legend-section {
+    margin-bottom: 8px;
+  }
+  
+  .legend-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 4px;
+    
+    span:last-child {
+      margin-left: 8px;
+    }
+  }
+  
+  .legend-shape {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 1px solid #000;
+    
+    &.drop {
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      background-color: #ddd;
+    }
+    
+    &.circle {
+      border-radius: 50%;
+      background-color: #ddd;
+    }
+    
+    &.square {
+      background-color: #ddd;
+    }
+    
+    &.triangle {
+      width: 0;
+      height: 0;
+      border: none;
+      border-left: 8px solid transparent;
+      border-right: 8px solid transparent;
+      border-bottom: 16px solid #ddd;
+    }
+  }
+  
+  .legend-color {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 1px solid #000;
+  }
+}
+
