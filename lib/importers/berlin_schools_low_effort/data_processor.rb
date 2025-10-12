@@ -109,6 +109,8 @@ module Importers
             attributes_to_update[:email] = school_data[:email] if school_data[:email].present? && school.email != school_data[:email]
             attributes_to_update[:telephone] = school_data[:phone] if school_data[:phone].present? && school.telephone != school_data[:phone]
             attributes_to_update[:school_website] = school_data[:school_website] if school_data[:school_website].present? && school.school_website != school_data[:school_website]
+            attributes_to_update[:students_count] = school_data[:students_count] if school_data[:students_count].present? && school.students_count != school_data[:students_count]
+            attributes_to_update[:teachers_count] = school_data[:teachers_count] if school_data[:teachers_count].present? && school.teachers_count != school_data[:teachers_count]
           end
           
           # Only assign attributes that have values
@@ -261,7 +263,8 @@ module Importers
 
       def should_fetch_from_bildung_berlin?(school_data)
         school_data[:berlin_school_id].present? &&
-        (school_data[:email].blank? || school_data[:phone].blank?)
+        (school_data[:email].blank? || school_data[:phone].blank? || 
+         school_data[:students_count].blank? || school_data[:teachers_count].blank?)
       end
 
       def fetch_from_bildung_berlin(berlin_school_id)
@@ -277,6 +280,8 @@ module Importers
         school_data[:email] ||= bildung_data[:email]
         school_data[:phone] ||= bildung_data[:telephone]
         school_data[:school_website] ||= bildung_data[:school_website]
+        school_data[:students_count] = bildung_data[:students_count] if school_data[:students_count].blank? && bildung_data[:students_count].present?
+        school_data[:teachers_count] = bildung_data[:teachers_count] if school_data[:teachers_count].blank? && bildung_data[:teachers_count].present?
         school_data
       end
     end
