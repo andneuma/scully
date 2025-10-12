@@ -143,15 +143,27 @@ export default class extends Controller {
     return '#dc3545' // Red
   }
 
+  getMarkerSize(studentsCount) {
+    if (!studentsCount || studentsCount === 0) return 20 // Default size for no data
+    
+    // Size ranges: 20px (small) to 36px (large) - more balanced spread
+    // Student count ranges: 0-200 (small), 200-500 (medium), 500+ (large)
+    if (studentsCount < 200) return 20
+    if (studentsCount < 500) return 26
+    if (studentsCount < 1000) return 32
+    return 36 // Large schools with 1000+ students
+  }
+
   createMarkerIcon(school) {
     const color = this.getDemandColor(school.demand)
     const shape = this.getMarkerShape(school.school_types)
+    const size = this.getMarkerSize(school.students_count)
     
     return L.divIcon({
       className: 'custom-marker',
-      html: shape.html(color),
-      iconSize: [32, 32],
-      iconAnchor: shape.anchor
+      html: shape.html(color, size),
+      iconSize: [size, size],
+      iconAnchor: shape.anchor(size)
     })
   }
 
@@ -161,65 +173,65 @@ export default class extends Controller {
     if (type.includes('gymnasium')) {
       // Drop shape (teardrop)
       return {
-        html: (color) => `<div style="
+        html: (color, size) => `<div style="
           background-color: ${color};
-          width: 32px;
-          height: 32px;
+          width: ${size}px;
+          height: ${size}px;
           border-radius: 50% 50% 50% 0;
           border: 2px solid #000;
           box-shadow: 0 2px 4px rgba(0,0,0,0.3);
           transform: rotate(-45deg);
         "></div>`,
-        anchor: [16, 32]
+        anchor: (size) => [size/2, size]
       }
     } else if (type.includes('gemeinschaftsschule')) {
       // Circle shape
       return {
-        html: (color) => `<div style="
+        html: (color, size) => `<div style="
           background-color: ${color};
-          width: 28px;
-          height: 28px;
+          width: ${size}px;
+          height: ${size}px;
           border-radius: 50%;
           border: 2px solid #000;
           box-shadow: 0 2px 4px rgba(0,0,0,0.3);
         "></div>`,
-        anchor: [14, 14]
+        anchor: (size) => [size/2, size/2]
       }
     } else if (type.includes('integrierte sekundarschule') || type.includes('iss')) {
       // Square shape
       return {
-        html: (color) => `<div style="
+        html: (color, size) => `<div style="
           background-color: ${color};
-          width: 24px;
-          height: 24px;
+          width: ${size}px;
+          height: ${size}px;
           border: 2px solid #000;
           box-shadow: 0 2px 4px rgba(0,0,0,0.3);
         "></div>`,
-        anchor: [12, 12]
+        anchor: (size) => [size/2, size/2]
       }
     } else {
       // Triangle shape for others
       return {
-        html: (color) => `<div style="
+        html: (color, size) => `<div style="
           width: 0;
           height: 0;
-          border-left: 14px solid transparent;
-          border-right: 14px solid transparent;
-          border-bottom: 28px solid ${color};
+          border-left: ${size/2}px solid transparent;
+          border-right: ${size/2}px solid transparent;
+          border-bottom: ${size}px solid ${color};
           filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
           position: relative;
         "><div style="
           position: absolute;
           top: 2px;
-          left: -12px;
-          width: 24px;
-          height: 24px;
+          left: -${size/2 - 2}px;
+          width: ${size - 4}px;
+          height: ${size - 4}px;
           border: 2px solid #000;
           border-top: none;
           border-right: none;
           transform: rotate(-45deg);
         "></div></div>`,
-        anchor: [14, 28]
+        anchor: (size) => [size/2, size]
       }
     }
   }
@@ -280,25 +292,45 @@ export default class extends Controller {
             </div>
           </div>
           
-          <h6 class="mt-3">Nachfrage (Farbe)</h6>
-          <div class="legend-section">
-            <div class="legend-item">
-              <span class="legend-color" style="background-color: #28a745;"></span>
-              <span>&lt; 90%</span>
-            </div>
-            <div class="legend-item">
-              <span class="legend-color" style="background-color: #ffc107;"></span>
-              <span>90-110%</span>
-            </div>
-            <div class="legend-item">
-              <span class="legend-color" style="background-color: #dc3545;"></span>
-              <span>&gt; 110%</span>
-            </div>
-            <div class="legend-item">
-              <span class="legend-color" style="background-color: #6C757D;"></span>
-              <span>Keine Daten</span>
-            </div>
-          </div>
+              <h6 class="mt-3">Nachfrage (Farbe)</h6>
+              <div class="legend-section">
+                <div class="legend-item">
+                  <span class="legend-color" style="background-color: #28a745;"></span>
+                  <span>&lt; 90%</span>
+                </div>
+                <div class="legend-item">
+                  <span class="legend-color" style="background-color: #ffc107;"></span>
+                  <span>90-110%</span>
+                </div>
+                <div class="legend-item">
+                  <span class="legend-color" style="background-color: #dc3545;"></span>
+                  <span>&gt; 110%</span>
+                </div>
+                <div class="legend-item">
+                  <span class="legend-color" style="background-color: #6C757D;"></span>
+                  <span>Keine Daten</span>
+                </div>
+              </div>
+              
+              <h6 class="mt-3">Schulgröße (Größe)</h6>
+              <div class="legend-section">
+                <div class="legend-item">
+                  <span class="legend-size" style="width: 20px; height: 20px; background-color: #ddd; border: 1px solid #000; display: inline-block; border-radius: 50%;"></span>
+                  <span>&lt; 200 Schüler</span>
+                </div>
+                <div class="legend-item">
+                  <span class="legend-size" style="width: 26px; height: 26px; background-color: #ddd; border: 1px solid #000; display: inline-block; border-radius: 50%;"></span>
+                  <span>200-500 Schüler</span>
+                </div>
+                <div class="legend-item">
+                  <span class="legend-size" style="width: 32px; height: 32px; background-color: #ddd; border: 1px solid #000; display: inline-block; border-radius: 50%;"></span>
+                  <span>500-1000 Schüler</span>
+                </div>
+                <div class="legend-item">
+                  <span class="legend-size" style="width: 36px; height: 36px; background-color: #ddd; border: 1px solid #000; display: inline-block; border-radius: 50%;"></span>
+                  <span>&gt; 1000 Schüler</span>
+                </div>
+              </div>
           
         </div>
       `

@@ -1244,12 +1244,18 @@ trix-editor {
     }
   }
   
-  .legend-color {
-    display: inline-block;
-    width: 16px;
-    height: 16px;
-    border: 1px solid #000;
-  }
+      .legend-color {
+        display: inline-block;
+        width: 16px;
+        height: 16px;
+        border: 1px solid #000;
+      }
+      
+      .legend-size {
+        display: inline-block;
+        border: 1px solid #000;
+        vertical-align: middle;
+      }
 }
 
 
