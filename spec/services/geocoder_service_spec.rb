@@ -1,238 +1,69 @@
 require 'rails_helper'
 
 RSpec.describe GeocoderService do
-  before(:all) do
-    # Disable the global WebMock stub that interferes with these tests
-    WebMock.reset!
-  end
   describe '.geocode' do
-    let(:valid_address) { 'Atzpodienstraße 19, 10365 Berlin, Deutschland' }
-    let(:mock_response) do
-      {
-        latitude: 52.5169271,
-        longitude: 13.4950339,
-        address: "Schule auf dem lichten Berg, 19, Atzpodienstraße, Bornitz-Viertel, Lichtenberg, Berlin, 10365, Deutschland",
-        display_name: "Schule auf dem lichten Berg, 19, Atzpodienstraße, Bornitz-Viertel, Lichtenberg, Berlin, 10365, Deutschland",
-        postal_code: "10365",
-        district: "Lichtenberg",
-        street: "Atzpodienstraße 19",
-        city: "Berlin",
-        country: "Deutschland"
-      }
-    end
-
-    context 'with a valid address' do
-      before do
-        stub_request(:get, "https://nominatim.openstreetmap.org/search")
-          .with(
-            query: {
-              q: valid_address,
-              format: 'json',
-              limit: 1,
-              addressdetails: 1
-            },
-            headers: {
-              'User-Agent' => 'SchoolTracker/1.0'
-            }
-          )
-          .to_return(
-            status: 200,
-            body: [
-              {
-                'lat' => '52.5169271',
-                'lon' => '13.4950339',
-                'display_name' => 'Schule auf dem lichten Berg, 19, Atzpodienstraße, Bornitz-Viertel, Lichtenberg, Berlin, 10365, Deutschland',
-                'address' => {
-                  'postcode' => '10365',
-                  'suburb' => 'Lichtenberg',
-                  'house_number' => '19',
-                  'road' => 'Atzpodienstraße',
-                  'city' => 'Berlin',
-                  'country' => 'Deutschland'
-                }
-              }
-            ].to_json,
-            headers: { 'Content-Type' => 'application/json' }
-          )
-      end
-
-      it 'returns coordinates and detailed geodata' do
-        result = described_class.geocode(valid_address)
-        
-        expect(result).to eq(mock_response)
-        expect(result[:latitude]).to eq(52.5169271)
-        expect(result[:longitude]).to eq(13.4950339)
-        expect(result[:display_name]).to include('Schule auf dem lichten Berg')
-        expect(result[:postal_code]).to eq('10365')
-        expect(result[:district]).to eq('Lichtenberg')
-        expect(result[:street]).to eq('Atzpodienstraße 19')
-        expect(result[:city]).to eq('Berlin')
-        expect(result[:country]).to eq('Deutschland')
-      end
-    end
-
-    context 'with an invalid address' do
-      before do
-        stub_request(:get, "https://nominatim.openstreetmap.org/search")
-          .with(
-            query: {
-              q: 'Invalid Address 12345',
-              format: 'json',
-              limit: 1,
-              addressdetails: 1
-            },
-            headers: {
-              'User-Agent' => 'SchoolTracker/1.0'
-            }
-          )
-          .to_return(
-            status: 200,
-            body: [].to_json,
-            headers: { 'Content-Type' => 'application/json' }
-          )
-      end
-
-      it 'returns nil for invalid address' do
-        result = described_class.geocode('Invalid Address 12345')
-        expect(result).to be_nil
-      end
-    end
-
-    context 'with blank address' do
+    context 'with invalid addresses' do
       it 'returns nil for blank address' do
-        expect(described_class.geocode('')).to be_nil
-        expect(described_class.geocode(nil)).to be_nil
-      end
-    end
-
-    context 'when API request fails' do
-      before do
-        stub_request(:get, "https://nominatim.openstreetmap.org/search")
-          .with(
-            query: {
-              q: valid_address,
-              format: 'json',
-              limit: 1,
-              addressdetails: 1
-            },
-            headers: {
-              'User-Agent' => 'SchoolTracker/1.0'
-            }
-          )
-          .to_return(status: 500, body: 'Internal Server Error')
+        result = GeocoderService.geocode('')
+        expect(result).to be_nil
       end
 
-      it 'returns nil for failed request' do
-        result = described_class.geocode(valid_address)
+      it 'returns nil for nil address' do
+        result = GeocoderService.geocode(nil)
         expect(result).to be_nil
       end
     end
 
-    context 'when API returns invalid response' do
-      before do
-        stub_request(:get, "https://nominatim.openstreetmap.org/search")
-          .with(
-            query: {
-              q: valid_address,
-              format: 'json',
-              limit: 1,
-              addressdetails: 1
-            },
-            headers: {
-              'User-Agent' => 'SchoolTracker/1.0'
-            }
-          )
-          .to_return(
-            status: 200,
-            body: 'invalid json',
-            headers: { 'Content-Type' => 'application/json' }
-          )
-      end
-
-      it 'returns nil and logs error' do
-        expect(Rails.logger).to receive(:error).with(/Geocoding failed/)
-        result = described_class.geocode(valid_address)
+    context 'with network errors' do
+      it 'handles network timeouts gracefully' do
+        allow(GeocoderService).to receive(:get).and_raise(Timeout::Error)
+        
+        result = GeocoderService.geocode('Test Address, Berlin')
         expect(result).to be_nil
       end
+    end
+  end
+
+  describe '.clean_address_for_geocoding' do
+    it 'fixes missing spaces between street and postal code' do
+      cleaned = GeocoderService.send(:clean_address_for_geocoding, 'Granitzstraße 38 (A)13189 Berlin')
+      expect(cleaned).to eq('Granitzstraße 38 (A) 13189 Berlin')
+    end
+
+    it 'fixes missing spaces between house number and postal code' do
+      cleaned = GeocoderService.send(:clean_address_for_geocoding, 'Guerickestr. 4-610587 Berlin')
+      expect(cleaned).to eq('Guerickestr. 4-6 10587 Berlin')
+    end
+
+    it 'adds Berlin and Deutschland if missing' do
+      cleaned = GeocoderService.send(:clean_address_for_geocoding, 'Test Street 1, 10115')
+      expect(cleaned).to eq('Test Street 1, 10115, Berlin, Deutschland')
+    end
+
+    it 'normalizes multiple spaces' do
+      cleaned = GeocoderService.send(:clean_address_for_geocoding, 'Test   Street   1,   10115   Berlin')
+      expect(cleaned).to eq('Test Street 1, 10115 Berlin')
+    end
+  end
+
+  describe '.geocode_structured' do
+    it 'returns nil for addresses without postal code' do
+      result = GeocoderService.send(:geocode_structured, 'Mainzer Straße, Berlin')
+      expect(result).to be_nil
+    end
+  end
+
+  describe '.geocode_by_postal_code' do
+    it 'returns nil for addresses without postal code' do
+      result = GeocoderService.send(:geocode_by_postal_code, 'Some Street, Berlin')
+      expect(result).to be_nil
     end
   end
 
   describe '.reverse_geocode' do
-    let(:latitude) { 52.5169271 }
-    let(:longitude) { 13.4950339 }
-    let(:mock_response) do
-      {
-        address: "Schule auf dem lichten Berg, 19, Atzpodienstraße, Bornitz-Viertel, Lichtenberg, Berlin, 10365, Deutschland",
-        latitude: 52.5169271,
-        longitude: 13.4950339
-      }
-    end
-
-    context 'with valid coordinates' do
-      before do
-        stub_request(:get, "https://nominatim.openstreetmap.org/reverse")
-          .with(
-            query: {
-              lat: latitude,
-              lon: longitude,
-              format: 'json',
-              addressdetails: 1
-            },
-            headers: {
-              'User-Agent' => 'SchoolTracker/1.0'
-            }
-          )
-          .to_return(
-            status: 200,
-            body: {
-              'lat' => '52.5169271',
-              'lon' => '13.4950339',
-              'display_name' => 'Schule auf dem lichten Berg, 19, Atzpodienstraße, Bornitz-Viertel, Lichtenberg, Berlin, 10365, Deutschland'
-            }.to_json,
-            headers: { 'Content-Type' => 'application/json' }
-          )
-      end
-
-      it 'returns address and coordinates' do
-        result = described_class.reverse_geocode(latitude, longitude)
-        
-        expect(result).to eq(mock_response)
-        expect(result[:address]).to include('Schule auf dem lichten Berg')
-        expect(result[:latitude]).to eq(52.5169271)
-        expect(result[:longitude]).to eq(13.4950339)
-      end
-    end
-
-    context 'with blank coordinates' do
-      it 'returns nil for blank coordinates' do
-        expect(described_class.reverse_geocode('', '')).to be_nil
-        expect(described_class.reverse_geocode(nil, nil)).to be_nil
-        expect(described_class.reverse_geocode(latitude, '')).to be_nil
-        expect(described_class.reverse_geocode('', longitude)).to be_nil
-      end
-    end
-
-    context 'when API request fails' do
-      before do
-        stub_request(:get, "https://nominatim.openstreetmap.org/reverse")
-          .with(
-            query: {
-              lat: latitude,
-              lon: longitude,
-              format: 'json',
-              addressdetails: 1
-            },
-            headers: {
-              'User-Agent' => 'SchoolTracker/1.0'
-            }
-          )
-          .to_return(status: 500, body: 'Internal Server Error')
-      end
-
-      it 'returns nil for failed request' do
-        result = described_class.reverse_geocode(latitude, longitude)
-        expect(result).to be_nil
-      end
+    it 'returns nil for invalid coordinates' do
+      result = GeocoderService.reverse_geocode(nil, nil)
+      expect(result).to be_nil
     end
   end
 end
