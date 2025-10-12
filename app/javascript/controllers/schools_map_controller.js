@@ -8,6 +8,7 @@ export default class extends Controller {
     this.markers = []
     this.initialized = false
     this.hasInitializedBounds = false
+    this.legendVisible = true
     
     // Listen for schoolsFiltered events
     this.element.addEventListener('schoolsFiltered', this.handleSchoolsFiltered.bind(this))
@@ -271,6 +272,12 @@ export default class extends Controller {
     legend.onAdd = function(map) {
       const div = L.DomUtil.create('div', 'map-legend')
       div.innerHTML = `
+        <div class="legend-header">
+          <button type="button" class="legend-toggle" data-action="click->schools-map#toggleLegend">
+            <i class="fas fa-chevron-up"></i>
+          </button>
+          <span class="legend-title" data-action="click->schools-map#toggleLegend">Legende</span>
+        </div>
         <div class="legend-content">
           <h6>Schultypen (Form)</h6>
           <div class="legend-section">
@@ -379,5 +386,20 @@ export default class extends Controller {
         }, 100)
       }
     }, 300)
+  }
+
+  // Legend toggle functionality
+  toggleLegend() {
+    this.legendVisible = !this.legendVisible
+    const legendContent = document.querySelector('.legend-content')
+    const toggleButton = document.querySelector('.legend-toggle i')
+    
+    if (legendContent) {
+      legendContent.style.display = this.legendVisible ? 'block' : 'none'
+    }
+    
+    if (toggleButton) {
+      toggleButton.className = this.legendVisible ? 'fas fa-chevron-up' : 'fas fa-chevron-down'
+    }
   }
 }
