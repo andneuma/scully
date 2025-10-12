@@ -100,6 +100,17 @@ module Importers
           attributes_to_update[:email] = school_data[:email] if school_data[:email].present? && school.email != school_data[:email]
           attributes_to_update[:telephone] = school_data[:phone] if school_data[:phone].present? && school.telephone != school_data[:phone]
           
+          # Fallback: Try to fetch missing data from Bildung Berlin
+          if should_fetch_from_bildung_berlin?(school_data)
+            bildung_data = fetch_from_bildung_berlin(school_data[:berlin_school_id])
+            school_data = merge_bildung_data(school_data, bildung_data)
+            
+            # Update attributes with fetched data if original fields were blank
+            attributes_to_update[:email] = school_data[:email] if school_data[:email].present? && school.email != school_data[:email]
+            attributes_to_update[:telephone] = school_data[:phone] if school_data[:phone].present? && school.telephone != school_data[:phone]
+            attributes_to_update[:school_website] = school_data[:school_website] if school_data[:school_website].present? && school.school_website != school_data[:school_website]
+          end
+          
           # Only assign attributes that have values
           school.assign_attributes(attributes_to_update) if attributes_to_update.any?
           
@@ -246,6 +257,27 @@ module Importers
         parts << "Besonderheiten: #{features.join(', ')}" if features.any?
         
         parts.join(' | ')
+      end
+
+      def should_fetch_from_bildung_berlin?(school_data)
+        school_data[:berlin_school_id].present? &&
+        (school_data[:email].blank? || school_data[:phone].blank?)
+      end
+
+      def fetch_from_bildung_berlin(berlin_school_id)
+        scraper = Scrapers::BildungBerlinScraper.new
+        scraper.scrape_by_school_id(berlin_school_id)
+      rescue => e
+        puts "  ⚠️  Bildung Berlin fallback failed: #{e.message}"
+        {}
+      end
+
+      def merge_bildung_data(school_data, bildung_data)
+        # Only use bildung_data if original field is blank
+        school_data[:email] ||= bildung_data[:email]
+        school_data[:phone] ||= bildung_data[:telephone]
+        school_data[:school_website] ||= bildung_data[:school_website]
+        school_data
       end
     end
   end

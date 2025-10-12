@@ -221,13 +221,28 @@ module Importers
             end
           end
           
-          # Look for phone numbers in the page text
-          doc.text.scan(/0\d{2,3}\s*[\/\-]?\s*\d{6,}/).each do |phone_match|
-            # Clean up the phone number
-            phone = phone_match.gsub(/\s+/, ' ').strip
-            if phone.match?(/^0\d{2,3}\s*[\/\-]?\s*\d{6,}$/)
-              contact_info[:phone] = phone
-              break
+          # Look for phone numbers - be more specific to avoid encoded data
+          # Look for phone numbers in specific contexts (not in encoded data)
+          doc.css('p, div, span').each do |element|
+            text = element.text.strip
+            # Look for phone numbers that are clearly formatted
+            if text.match?(/Tel\.?\s*:?\s*(\+?49\s*\(?0?\d{2,4}\)?\s*[\d\s\/\-]{6,})/)
+              phone_match = text.match(/Tel\.?\s*:?\s*(\+?49\s*\(?0?\d{2,4}\)?\s*[\d\s\/\-]{6,})/)
+              if phone_match
+                phone = phone_match[1].strip
+                # Validate it's a reasonable phone number (not too long)
+                if phone.length < 30 && phone.match?(/^[\+]?[0-9\s\-\(\)]{7,}$/)
+                  contact_info[:phone] = phone
+                  break
+                end
+              end
+            elsif text.match?(/^(\+?49\s*\(?0?\d{2,4}\)?\s*[\d\s\/\-]{6,})$/)
+              phone = text.strip
+              # Validate it's a reasonable phone number (not too long)
+              if phone.length < 30 && phone.match?(/^[\+]?[0-9\s\-\(\)]{7,}$/)
+                contact_info[:phone] = phone
+                break
+              end
             end
           end
           
@@ -235,17 +250,15 @@ module Importers
         end
 
         def extract_berlin_school_id(doc)
-          # Look for "Schulnummer:" followed by the ID
-          doc.css('p').each do |p|
-            if p.text.include?('Schulnummer:')
-              # Extract text after "Schulnummer:"
-              match = p.text.match(/Schulnummer:\s*(\S+)/)
-              if match && match[1]
-                school_id = match[1].strip
-                # Validate the format (2 digits - 1 letter - 2 digits)
-                if school_id.match?(/\A\d{2}[A-Z]\d{2}\z/)
-                  return school_id
-                end
+          # Look for the specific field structure for private schools
+          schulnummer_field = doc.at_css('.field-name-field-schulnummer')
+          if schulnummer_field
+            field_item = schulnummer_field.at_css('.field-item')
+            if field_item
+              school_id = field_item.text.strip
+              # Validate the format (2 digits - 1 letter - 2 digits)
+              if school_id.match?(/\A\d{2}[A-Z]\d{2}\z/)
+                return school_id
               end
             end
           end
@@ -256,13 +269,18 @@ module Importers
         def extract_profile_information(doc)
           profile_sections = []
           
-          # Extract main content from the page
+          # Extract main content from the page, but be more selective
           content_fields = doc.css('.field-name-toptext-schule, .field-name-body, .content')
           content_fields.each do |field|
             paragraphs = field.css('p').map(&:text).reject(&:empty?)
             if paragraphs.any?
               content_text = paragraphs.join(' ')
-              profile_sections << content_text if content_text.length > 50
+              # Filter out common footer/header content
+              next if content_text.match?(/Impressum|Datenschutz|Startseite|Berlin|Brandenburg|Copyright|©|AGB|Nutzungsbedingungen/i)
+              # Only include substantial content
+              if content_text.length > 100 && content_text.length < 2000
+                profile_sections << content_text
+              end
             end
           end
           
