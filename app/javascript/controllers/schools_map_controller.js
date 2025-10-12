@@ -7,6 +7,7 @@ export default class extends Controller {
     this.map = null
     this.markers = []
     this.initialized = false
+    this.hasInitializedBounds = false
     
     // Listen for schoolsFiltered events
     this.element.addEventListener('schoolsFiltered', this.handleSchoolsFiltered.bind(this))
@@ -86,10 +87,11 @@ export default class extends Controller {
       this.markers.push(marker)
     })
 
-    // Fit map to show all markers if there are any
-    if (this.markers.length > 0) {
+    // Only fit bounds on initial load, not when filtering
+    if (this.markers.length > 0 && !this.hasInitializedBounds) {
       const group = new L.featureGroup(this.markers)
       this.map.fitBounds(group.getBounds().pad(0.1))
+      this.hasInitializedBounds = true
     }
   }
 
