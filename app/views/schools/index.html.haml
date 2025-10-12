@@ -19,14 +19,18 @@
               %option{ value: 'Privat' }= t('schools.filters.federal_options.private', default: 'Privat')
           
           .mb-3
-            %label.form-label= t('schools.filters.school_type', default: 'Schultyp')
-            .form-check-container{ style: 'max-height: 150px; overflow-y: auto; border: 1px solid #dee2e6; border-radius: 0.375rem; padding: 0.5rem;' }
+            .filter-section-header{ 'data-action': 'click->schools-datatable#toggleFilterSection', 'data-filter-section': 'school-type' }
+              %label.form-label.mb-0= t('schools.filters.school_type', default: 'Schultyp')
+              %i.fas.fa-chevron-up.filter-toggle-icon
+            .form-check-container{ style: 'border: 1px solid #dee2e6; border-radius: 0.375rem; padding: 0.5rem;' }
               #school-type-checkboxes{ 'data-schools-datatable-target': 'schoolTypeFilter' }
                 // Checkboxes will be populated via JavaScript
           
           .mb-3
-            %label.form-label= t('schools.filters.district', default: 'Bezirk')
-            .form-check-container{ style: 'max-height: 150px; overflow-y: auto; border: 1px solid #dee2e6; border-radius: 0.375rem; padding: 0.5rem;' }
+            .filter-section-header{ 'data-action': 'click->schools-datatable#toggleFilterSection', 'data-filter-section': 'district' }
+              %label.form-label.mb-0= t('schools.filters.district', default: 'Bezirk')
+              %i.fas.fa-chevron-up.filter-toggle-icon
+            .form-check-container{ style: 'border: 1px solid #dee2e6; border-radius: 0.375rem; padding: 0.5rem;' }
               #district-checkboxes{ 'data-schools-datatable-target': 'districtFilter' }
                 // Checkboxes will be populated via JavaScript
           

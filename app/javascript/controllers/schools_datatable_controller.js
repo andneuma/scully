@@ -14,6 +14,10 @@ export default class extends Controller {
       schoolType: [],
       district: []
     }
+    this.filterSectionsVisible = {
+      'school-type': true,
+      'district': true
+    }
     this.initializeDataTable()
     this.initializeColumnToggles()
   }
@@ -252,48 +256,58 @@ export default class extends Controller {
     }
   }
 
-  // Filter methods
-  populateFilterOptions(filterOptions) {
-    if (!filterOptions) return
+      // Filter methods
+      populateFilterOptions(filterOptions) {
+        if (!filterOptions) return
 
-    // Populate school type filter (checkboxes)
-    if (this.hasSchoolTypeFilterTarget && filterOptions.school_types) {
-      const schoolTypeContainer = this.schoolTypeFilterTarget
-      // Clear existing checkboxes
-      schoolTypeContainer.innerHTML = ''
-      
-      filterOptions.school_types.forEach(type => {
-        const div = document.createElement('div')
-        div.className = 'form-check'
-        div.innerHTML = `
-          <input class="form-check-input" type="checkbox" value="${type}" id="school-type-${type}" data-action="change->schools-datatable#filterBySchoolType">
-          <label class="form-check-label" for="school-type-${type}">
-            ${type}
-          </label>
-        `
-        schoolTypeContainer.appendChild(div)
-      })
-    }
+        // Populate school type filter (checkboxes)
+        if (this.hasSchoolTypeFilterTarget && filterOptions.school_types) {
+          const schoolTypeContainer = this.schoolTypeFilterTarget
+          // Clear existing checkboxes
+          schoolTypeContainer.innerHTML = ''
+          
+          filterOptions.school_types.forEach(type => {
+            const div = document.createElement('div')
+            div.className = 'form-check'
+            div.innerHTML = `
+              <input class="form-check-input" type="checkbox" value="${type}" id="school-type-${type}" data-action="change->schools-datatable#filterBySchoolType">
+              <label class="form-check-label" for="school-type-${type}">
+                ${type}
+              </label>
+            `
+            schoolTypeContainer.appendChild(div)
+          })
+          
+          // Auto-collapse if more than 5 items
+          if (filterOptions.school_types.length > 5) {
+            this.autoCollapseSection('school-type')
+          }
+        }
 
-    // Populate district filter (checkboxes)
-    if (this.hasDistrictFilterTarget && filterOptions.districts) {
-      const districtContainer = this.districtFilterTarget
-      // Clear existing checkboxes
-      districtContainer.innerHTML = ''
-      
-      filterOptions.districts.forEach(district => {
-        const div = document.createElement('div')
-        div.className = 'form-check'
-        div.innerHTML = `
-          <input class="form-check-input" type="checkbox" value="${district}" id="district-${district}" data-action="change->schools-datatable#filterByDistrict">
-          <label class="form-check-label" for="district-${district}">
-            ${district}
-          </label>
-        `
-        districtContainer.appendChild(div)
-      })
-    }
-  }
+        // Populate district filter (checkboxes)
+        if (this.hasDistrictFilterTarget && filterOptions.districts) {
+          const districtContainer = this.districtFilterTarget
+          // Clear existing checkboxes
+          districtContainer.innerHTML = ''
+          
+          filterOptions.districts.forEach(district => {
+            const div = document.createElement('div')
+            div.className = 'form-check'
+            div.innerHTML = `
+              <input class="form-check-input" type="checkbox" value="${district}" id="district-${district}" data-action="change->schools-datatable#filterByDistrict">
+              <label class="form-check-label" for="district-${district}">
+                ${district}
+              </label>
+            `
+            districtContainer.appendChild(div)
+          })
+          
+          // Auto-collapse if more than 5 items
+          if (filterOptions.districts.length > 5) {
+            this.autoCollapseSection('district')
+          }
+        }
+      }
 
   filterByFederal(event) {
     this.filterState.federal = event.target.value
@@ -400,14 +414,43 @@ export default class extends Controller {
     }
   }
 
-  switchToMap() {
-    // Dispatch initial schoolsFiltered event to initialize map with current filtered schools
-    const event = new CustomEvent('schoolsFiltered', { 
-      detail: { 
-        schools: this.filteredSchools,
-        filterState: this.filterState
-      } 
-    })
-    this.element.dispatchEvent(event)
-  }
-}
+      switchToMap() {
+        // Dispatch initial schoolsFiltered event to initialize map with current filtered schools
+        const event = new CustomEvent('schoolsFiltered', { 
+          detail: { 
+            schools: this.filteredSchools,
+            filterState: this.filterState
+          } 
+        })
+        this.element.dispatchEvent(event)
+      }
+
+      // Filter section toggle functionality
+      toggleFilterSection(event) {
+        const section = event.currentTarget.dataset.filterSection
+        this.filterSectionsVisible[section] = !this.filterSectionsVisible[section]
+        
+        const container = document.querySelector(`#${section === 'school-type' ? 'school-type' : 'district'}-checkboxes`).parentElement
+        const icon = event.currentTarget.querySelector('.filter-toggle-icon')
+        
+        if (this.filterSectionsVisible[section]) {
+          container.style.display = 'block'
+          icon.className = 'fas fa-chevron-up filter-toggle-icon'
+        } else {
+          container.style.display = 'none'
+          icon.className = 'fas fa-chevron-down filter-toggle-icon'
+        }
+      }
+
+      // Auto-collapse section if it has more than 5 items
+      autoCollapseSection(section) {
+        this.filterSectionsVisible[section] = false
+        
+        const container = document.querySelector(`#${section === 'school-type' ? 'school-type' : 'district'}-checkboxes`).parentElement
+        const header = document.querySelector(`[data-filter-section="${section}"]`)
+        const icon = header.querySelector('.filter-toggle-icon')
+        
+        container.style.display = 'none'
+        icon.className = 'fas fa-chevron-down filter-toggle-icon'
+      }
+    }

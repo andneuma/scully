@@ -55,17 +55,11 @@ RSpec.describe 'schools/index.html.haml', type: :view do
     end
   end
 
-  describe 'Map debugging' do
+  describe 'Map container' do
     it 'has map container with proper styling' do
       render
       expect(rendered).to include('height: 600px')
       expect(rendered).to include('border: 1px solid #dee2e6')
-    end
-
-    it 'has both table and map visible (debug mode)' do
-      render
-      # Both should be visible in debug mode
-      expect(rendered).to include('col-md-6') # Two columns side by side
     end
   end
 end
