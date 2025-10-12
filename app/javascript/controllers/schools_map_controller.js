@@ -40,13 +40,47 @@ export default class extends Controller {
     }
     
     try {
-      // Initialize Leaflet map
-      this.map = L.map(this.mapContainerTarget).setView([52.52, 13.405], 11)
+        // Initialize Leaflet map
+        this.map = L.map(this.mapContainerTarget, {
+          zoomControl: false
+        }).setView([52.52, 13.405], 11)
 
-      // Add OpenStreetMap tiles
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-    }).addTo(this.map)
+      // Define base layers
+      const baseLayers = {
+        "OpenStreetMap": L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }),
+        "CartoDB Light": L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+          attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors © <a href="https://carto.com/attributions">CARTO</a>'
+        })
+      }
+
+      // Define overlay layers for public transport
+      const overlays = {
+        "S-Bahn & U-Bahn": L.tileLayer('https://tiles.openrailwaymap.org/standard/{z}/{x}/{y}.png', {
+          attribution: '© <a href="https://www.openrailwaymap.org/">OpenRailwayMap</a> contributors',
+          maxZoom: 18
+        })
+      }
+
+      // Add default base layer
+      baseLayers["OpenStreetMap"].addTo(this.map)
+
+      // Add layer control with custom styling
+      const layerControl = L.control.layers(baseLayers, overlays, {
+        position: 'topright',
+        collapsed: false
+      }).addTo(this.map)
+      
+      // Add custom headline to layer control
+      const layerControlElement = document.querySelector('.leaflet-control-layers')
+      if (layerControlElement) {
+        const headline = document.createElement('div')
+        headline.className = 'layer-control-headline'
+        // Get the headline text from the data attribute set in the view
+        headline.textContent = this.element.dataset.mapStyleHeadline || 'Map style'
+        layerControlElement.insertBefore(headline, layerControlElement.firstChild)
+      }
     
       this.initialized = true
       
@@ -220,7 +254,7 @@ export default class extends Controller {
   }
 
   addLegend() {
-    const legend = L.control({position: 'topright'})
+    const legend = L.control({position: 'topleft'})
     
     legend.onAdd = function(map) {
       const div = L.DomUtil.create('div', 'map-legend')
@@ -265,13 +299,16 @@ export default class extends Controller {
               <span>Keine Daten</span>
             </div>
           </div>
+          
         </div>
       `
+      
       return div
     }
     
     legend.addTo(this.map)
   }
+
 
   handleSchoolsFiltered(event) {
     const schools = event.detail.schools

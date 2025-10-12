@@ -1200,6 +1200,17 @@ trix-editor {
     span:last-child {
       margin-left: 8px;
     }
+    
+    input[type="radio"] {
+      margin-right: 6px;
+      margin-bottom: 0;
+    }
+    
+    label {
+      margin-bottom: 0;
+      font-size: 12px;
+      cursor: pointer;
+    }
   }
   
   .legend-shape {
@@ -1238,6 +1249,34 @@ trix-editor {
     width: 16px;
     height: 16px;
     border: 1px solid #000;
+  }
+}
+
+
+// Layer control styling
+.leaflet-control-layers {
+  background: white;
+  border-radius: 5px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  
+  .layer-control-headline {
+    font-weight: bold;
+    font-size: 13px;
+    padding: 8px 10px 4px 10px;
+    border-bottom: 1px solid #e9ecef;
+    margin-bottom: 4px;
+    color: #495057;
+  }
+  
+  .leaflet-control-layers-list {
+    margin: 0;
+    padding: 5px;
+    
+    label {
+      font-size: 12px;
+      margin-bottom: 2px;
+      display: block;
+    }
   }
 }
 

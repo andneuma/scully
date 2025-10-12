@@ -207,6 +207,7 @@ en:
     map:
       coming_soon: Map will be available soon
       placeholder: Map will be displayed here
+      style_headline: Map style
     comment_by: by
     comment_content: Comment
     comment_title: Title

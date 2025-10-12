@@ -207,6 +207,7 @@ de:
     map:
       coming_soon: Karte wird in Kürze verfügbar sein
       placeholder: Karte wird hier angezeigt
+      style_headline: Kartenansicht
     comment_by: von
     comment_content: Kommentar
     comment_title: Titel
