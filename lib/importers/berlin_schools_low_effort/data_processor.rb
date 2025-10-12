@@ -16,6 +16,23 @@ module Importers
         }
       end
       
+      def process_private_sekundarschulen_data(schools_data)
+        puts "🏫 Processing #{schools_data.count} private Sekundarschulen schools..."
+        
+        schools_data.each do |school_data|
+          process_school(school_data)
+        end
+        
+        puts "✅ Private Sekundarschulen processing complete:"
+        puts "  📊 Processed: #{@stats[:processed]}"
+        puts "  ➕ Created: #{@stats[:created]}"
+        puts "  ↻ Updated: #{@stats[:updated]}"
+        puts "  ⚠️  Skipped: #{@stats[:skipped]}"
+        puts "  ❌ Errors: #{@stats[:errors]}"
+        
+        @stats
+      end
+
       def process_school(school_data)
         @stats[:processed] += 1
         start_time = Time.current

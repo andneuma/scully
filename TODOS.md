@@ -8,8 +8,9 @@
     * Degrees
 * Possibility to CRUD users
     
-### Handle double entries in CSV
-* Due to multiple school types under one roof!
+### Fetch berlin_school_id
+- [ ] Fetch the school ID ("03P45") when scraping for schools
+- [ ] Use that if no stats have been found to query berlin schulverzeichnis via capybara
 
 ### Cyclic scraping
 - [ ] Connector to berlin.de calendar, cyclic scraping

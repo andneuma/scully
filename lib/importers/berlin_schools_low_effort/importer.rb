@@ -51,10 +51,53 @@ module Importers
           end
         end
         
+        # Import private Sekundarschulen FOURTH
+        puts "\n📚 Importing Private Sekundarschulen FOURTH..."
+        private_sekundarschule_scraper = Scrapers::PrivateSekundarschulenScraper.new(@options)
+        private_sekundarschule_data = private_sekundarschule_scraper.scrape
+        
+        if private_sekundarschule_data.any?
+          puts "💾 Processing #{private_sekundarschule_data.count} private Sekundarschulen..."
+          private_sekundarschule_data.each do |school_data|
+            @data_processor.process_school(school_data)
+            total_schools += 1
+          end
+        end
+        
         puts "\n" + "=" * 60
         puts "🎉 Low-effort import completed!"
         puts "📊 Total schools processed: #{total_schools}"
         puts "=" * 60
+      end
+
+      def import_private_sekundarschulen(limit: nil)
+        puts "🏫 Starting private Sekundarschulen import..."
+        puts "=" * 60
+        
+        # Initialize the private sekundarschulen scraper
+        scraper = Scrapers::PrivateSekundarschulenScraper.new(@options)
+        
+        # Scrape schools data
+        schools_data = scraper.scrape(limit: limit)
+        
+        if schools_data.any?
+          puts "\n💾 Processing #{schools_data.count} private Sekundarschulen schools..."
+          stats = @data_processor.process_private_sekundarschulen_data(schools_data)
+          
+          puts "\n" + "=" * 60
+          puts "🎉 Private Sekundarschulen import completed!"
+          puts "📊 Total schools processed: #{stats[:processed]}"
+          puts "➕ Created: #{stats[:created]}"
+          puts "↻ Updated: #{stats[:updated]}"
+          puts "⚠️  Skipped: #{stats[:skipped]}"
+          puts "❌ Errors: #{stats[:errors]}"
+          puts "=" * 60
+          
+          stats
+        else
+          puts "⚠️  No private Sekundarschulen schools found to import"
+          { processed: 0, created: 0, updated: 0, skipped: 0, errors: 0 }
+        end
       end
     end
   end
