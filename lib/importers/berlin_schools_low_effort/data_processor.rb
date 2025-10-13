@@ -111,6 +111,8 @@ module Importers
             attributes_to_update[:school_website] = school_data[:school_website] if school_data[:school_website].present? && school.school_website != school_data[:school_website]
             attributes_to_update[:students_count] = school_data[:students_count] if school_data[:students_count].present? && school.students_count != school_data[:students_count]
             attributes_to_update[:teachers_count] = school_data[:teachers_count] if school_data[:teachers_count].present? && school.teachers_count != school_data[:teachers_count]
+            attributes_to_update[:students_stats_data] = school_data[:students_stats_data] if school_data[:students_stats_data].present? && school.students_stats_data != school_data[:students_stats_data]
+            attributes_to_update[:teachers_stats_data] = school_data[:teachers_stats_data] if school_data[:teachers_stats_data].present? && school.teachers_stats_data != school_data[:teachers_stats_data]
           end
           
           # Only assign attributes that have values
@@ -264,7 +266,8 @@ module Importers
       def should_fetch_from_bildung_berlin?(school_data)
         school_data[:berlin_school_id].present? &&
         (school_data[:email].blank? || school_data[:phone].blank? || 
-         school_data[:students_count].blank? || school_data[:teachers_count].blank?)
+         school_data[:students_count].blank? || school_data[:teachers_count].blank? ||
+         school_data[:students_stats_data].blank? || school_data[:teachers_stats_data].blank?)
       end
 
       def fetch_from_bildung_berlin(berlin_school_id)
@@ -282,6 +285,8 @@ module Importers
         school_data[:school_website] ||= bildung_data[:school_website]
         school_data[:students_count] = bildung_data[:students_count] if school_data[:students_count].blank? && bildung_data[:students_count].present?
         school_data[:teachers_count] = bildung_data[:teachers_count] if school_data[:teachers_count].blank? && bildung_data[:teachers_count].present?
+        school_data[:students_stats_data] = bildung_data[:students_stats_data] if school_data[:students_stats_data].blank? && bildung_data[:students_stats_data].present?
+        school_data[:teachers_stats_data] = bildung_data[:teachers_stats_data] if school_data[:teachers_stats_data].blank? && bildung_data[:teachers_stats_data].present?
         school_data
       end
     end

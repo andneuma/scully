@@ -117,7 +117,27 @@ module Importers
                 if student_stats.any?
                   total_students = calculate_total_students(student_stats)
                   puts "  ✅ Found #{total_students} total students"
-                  { students_count: total_students }
+                  
+                  # Build structured JSON data
+                  source_url = page.current_url
+                  caption = student_stats.delete(:caption)
+                  school_year = extract_school_year_from_caption(caption)
+                  
+                  students_stats_data = {
+                    "caption" => caption || "Schülerschaft",
+                    "school_year" => school_year,
+                    "source_url" => source_url,
+                    "columns" => [
+                      {"name" => "Jahrgangsstufe", "type" => "text", "align" => "left"},
+                      {"name" => "Schüler*innen", "type" => "number", "align" => "right"}
+                    ],
+                    "rows" => student_stats.map { |grade, count| [grade, count] }
+                  }
+                  
+                  { 
+                    students_count: total_students,
+                    students_stats_data: students_stats_data
+                  }
                 else
                   puts "  ⚠️  No student statistics found"
                   {}
@@ -148,15 +168,74 @@ module Importers
               sleep(1)
               find('#ContentPlaceHolderMenuListe_GridViewPersonal')
               
-              # Extract total teachers from the last row
+              # Extract teacher data from the table
+              teacher_stats_data = []
+              total_teachers = 0
+              
+              # Find all rows in the table (skip header and total row)
               table = find('#ContentPlaceHolderMenuListe_GridViewPersonal')
+              rows = table.all('tr')[1..-2] # Skip header (first) and total (last) rows
+              
+              rows.each do |row|
+                cells = row.all('td')
+                next if cells.length < 4
+                
+                category = cells[0].text.strip
+                female_percent = cells[1].text.strip
+                male_percent = cells[2].text.strip
+                count = cells[3].text.strip.to_i
+                
+                teacher_stats_data << {
+                  category: category,
+                  female_percent: female_percent,
+                  male_percent: male_percent,
+                  count: count
+                }
+              end
+              
+              # Extract total from the last row
               total_row = table.all('tr').last
               total_cells = total_row.all('td')
-              
+              totals_array = nil
               if total_cells.length >= 4
                 total_teachers = total_cells[3].text.strip.to_i
+                # Extract total row data
+                totals_array = [
+                  total_cells[0].text.strip,  # "Insgesamt"
+                  total_cells[1].text.strip,  # e.g. "63 %"
+                  total_cells[2].text.strip,  # e.g. "37 %"
+                  total_teachers
+                ]
+              end
+              
+              # Get the school year from the caption
+              caption = table.find('caption').text.strip rescue 'Personal'
+              school_year = extract_school_year_from_caption(caption)
+              
+              # Get the source URL
+              source_url = page.current_url
+              
+              # Prepare structured JSON data with metadata and column definitions
+              teachers_stats_data = {
+                "caption" => caption,
+                "school_year" => school_year,
+                "source_url" => source_url,
+                "columns" => [
+                  {"name" => "Bezeichnung", "type" => "text", "align" => "left"},
+                  {"name" => "Weiblich (in %)", "type" => "percent", "align" => "right"},
+                  {"name" => "Männlich (in %)", "type" => "percent", "align" => "right"},
+                  {"name" => "Insgesamt", "type" => "number", "align" => "right"}
+                ],
+                "rows" => teacher_stats_data.map { |row| [row[:category], row[:female_percent], row[:male_percent], row[:count]] },
+                "totals" => totals_array
+              }
+              
+              if total_teachers > 0
                 puts "  ✅ Found #{total_teachers} total teachers"
-                { teachers_count: total_teachers }
+                { 
+                  teachers_count: total_teachers,
+                  teachers_stats_data: teachers_stats_data
+                }
               else
                 puts "  ⚠️  Could not extract teacher count"
                 {}
@@ -290,6 +369,19 @@ module Importers
           page.has_link?(text)
         rescue
           false
+        end
+        
+        def extract_school_year_from_caption(caption)
+          return nil unless caption.present?
+          
+          # Extract year like "2024/25" from caption like "Schülerschaft 2024/25"
+          match = caption.match(/(\d{4}\/\d{2})/)
+          if match
+            # Convert "2024/25" to "24/25"
+            full_year = match[1]
+            year_parts = full_year.split('/')
+            "#{year_parts[0][-2..-1]}/#{year_parts[1]}"
+          end
         end
       end
     end
