@@ -23,7 +23,8 @@ class SchoolsController < ApplicationController
                     teachers_count: school.teachers_count,
                     demand: school.current_demand&.demand_ratio || nil,
                     open_house_date: school.open_school_date,
-                    berlin_school_id: school.berlin_school_id
+                    berlin_school_id: school.berlin_school_id,
+                    subscription_status: current_user&.subscribed_to?(school) ? 'subscribed' : 'not_subscribed'
                   }
                 end
 

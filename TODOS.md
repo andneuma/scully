@@ -53,3 +53,22 @@
 
 ### School type <-> degree mapping
 - [x] Map degrees to school types
+
+### Deployment
+- [ ] Gitlab CI file => check how done elsewhere (incl rspec, sec scanning, etc)
+- [ ] Deploy on hetzner server
+- [ ] Register with coderat DNS
+
+
+### Datatable / Filter improv
+- [ ] In the filter section we want to filter for schools, that provide Abitur as degree. If toggled only schools with degree "Abitur" shall be displayed
+
+### Checkup periodics
+- [ ] We also need to prepare for periodically scraping data. We should introduce a ruby gem that does the job: @https://github.com/javan/whenever 
+
+=> Whenever gem is cool!
+
+We want to query
+
+* DemandStats: once a month (first of month)
+* Open school dates: daily!

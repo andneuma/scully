@@ -230,7 +230,7 @@ RSpec.describe 'Schools Index', type: :feature, js: true do
       expect(page).to have_css('#schools-table tbody tr', wait: 10)
 
       # Initially all columns should be visible
-      expect(page).to have_css('#schools-table th', count: 9)
+      expect(page).to have_css('#schools-table th', count: 10)
 
       # Open the dropdown
       page.find('.dropdown button[data-bs-toggle="dropdown"]').click
@@ -243,7 +243,7 @@ RSpec.describe 'Schools Index', type: :feature, js: true do
       sleep(2)
 
       # Check that district column is hidden (should have 4 visible columns now)
-      expect(page).to have_css('#schools-table th', count: 8)
+      expect(page).to have_css('#schools-table th', count: 9)
     end
 
     it 'shows column when checkbox is checked' do
@@ -261,14 +261,14 @@ RSpec.describe 'Schools Index', type: :feature, js: true do
       sleep(1)
 
       # Check that district column is hidden
-      expect(page).to have_css('#schools-table th', count: 8)
+      expect(page).to have_css('#schools-table th', count: 9)
 
       # Check district column again
       district_checkbox.check
       sleep(1)
 
       # Check that district column is visible again
-      expect(page).to have_css('#schools-table th', count: 9)
+      expect(page).to have_css('#schools-table th', count: 10)
     end
 
     it 'allows toggling multiple columns' do
@@ -278,7 +278,7 @@ RSpec.describe 'Schools Index', type: :feature, js: true do
       expect(page).to have_css('#schools-table tbody tr', wait: 10)
 
       # Initially all columns should be visible
-      expect(page).to have_css('#schools-table th', count: 9)
+      expect(page).to have_css('#schools-table th', count: 10)
 
       # Open the dropdown
       page.find('.dropdown button[data-bs-toggle="dropdown"]').click
@@ -289,14 +289,14 @@ RSpec.describe 'Schools Index', type: :feature, js: true do
       sleep(1)
 
       # Check that only 7 columns are visible (9 total - 2 hidden = 7)
-      expect(page).to have_css('#schools-table th', count: 7)
+      expect(page).to have_css('#schools-table th', count: 8)
 
       # Check one column back
       page.find('input[data-column="district"]').check
       sleep(1)
 
       # Check that 4 columns are visible now
-      expect(page).to have_css('#schools-table th', count: 8)
+      expect(page).to have_css('#schools-table th', count: 9)
     end
 
     it 'persists column visibility across page reloads' do
@@ -320,7 +320,7 @@ RSpec.describe 'Schools Index', type: :feature, js: true do
       expect(page).to have_css('#schools-table tbody tr', wait: 10)
 
       # Check that district column is still hidden
-      expect(page).to have_css('#schools-table th', count: 8)
+      expect(page).to have_css('#schools-table th', count: 9)
 
       # Open dropdown again to check checkbox state
       page.find('.dropdown button[data-bs-toggle="dropdown"]').click
