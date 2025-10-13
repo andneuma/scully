@@ -100,14 +100,19 @@ RSpec.describe 'Schools Index', type: :feature, js: true do
       end
     end
 
-    it 'shows pagination controls' do
+    it 'shows pagination controls when needed' do
+      # Create more than 25 schools to trigger pagination
+      30.times do |i|
+        create(:school, name: "Test School #{i}")
+      end
+      
       visit schools_path
       
       # Wait for DataTable to load
       expect(page).to have_css('#schools-table tbody tr', wait: 10)
       
-      # Check for pagination controls
-      expect(page).to have_css('.dataTables_paginate')
+      # Check for pagination controls (try multiple possible selectors)
+      expect(page).to have_css('.dataTables_paginate, .dataTables_wrapper .pagination, .dataTables_wrapper .dt-paging')
     end
   end
 

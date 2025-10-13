@@ -11,9 +11,11 @@ window.Stimulus = application
 // Import controllers directly to avoid circular dependency
 import SchoolsDatatableController from "controllers/schools_datatable_controller"
 import SchoolsMapController from "controllers/schools_map_controller"
+import SchoolMapController from "controllers/school_map_controller"
 
 application.register("schools-datatable", SchoolsDatatableController)
 application.register("schools-map", SchoolsMapController)
+application.register("school-map", SchoolMapController)
 
 // School comments functionality
 window.toggleReplyForm = function(commentId) {

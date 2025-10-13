@@ -1,6 +1,17 @@
 // Import ActionText/Trix styles
 @import "actiontext";
 
+// School map styling
+[data-controller="school-map"] {
+  min-height: 200px;
+  background-color: #f8f9fa;
+  
+  .leaflet-container {
+    height: 100% !important;
+    width: 100% !important;
+  }
+}
+
 // Custom Bootstrap theme - Ultra Violet Palette
 $primary: #5b507a;        // ultra-violet
 $secondary: #5b618a;       // ultra-violet-2
