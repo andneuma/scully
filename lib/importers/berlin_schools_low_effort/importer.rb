@@ -77,6 +77,19 @@ module Importers
           end
         end
         
+        # Import private Gemeinschaftsschulen SIXTH
+        puts "\n📚 Importing Private Gemeinschaftsschulen SIXTH..."
+        private_gemeinschaftsschule_scraper = Scrapers::PrivateGemeinschaftsschulenScraper.new(@options)
+        private_gemeinschaftsschule_data = private_gemeinschaftsschule_scraper.scrape
+        
+        if private_gemeinschaftsschule_data.any?
+          puts "💾 Processing #{private_gemeinschaftsschule_data.count} private Gemeinschaftsschulen..."
+          private_gemeinschaftsschule_data.each do |school_data|
+            @data_processor.process_school(school_data)
+            total_schools += 1
+          end
+        end
+        
         puts "\n" + "=" * 60
         puts "🎉 Low-effort import completed!"
         puts "📊 Total schools processed: #{total_schools}"
@@ -148,6 +161,45 @@ module Importers
           stats
         else
           puts "⚠️  No private Gymnasium schools found to import"
+          { processed: 0, created: 0, updated: 0, skipped: 0, errors: 0 }
+        end
+      end
+
+      def import_private_gemeinschaftsschulen(limit: nil)
+        puts "🏫 Starting private Gemeinschaftsschulen import..."
+        puts "=" * 60
+        
+        # Initialize the private gemeinschaftsschulen scraper
+        scraper = Scrapers::PrivateGemeinschaftsschulenScraper.new(@options)
+        
+        # Scrape schools with optional limit
+        schools_data = scraper.scrape(limit: limit)
+        
+        if schools_data.any?
+          puts "\n💾 Processing #{schools_data.count} private Gemeinschaftsschulen schools..."
+          stats = { processed: 0, created: 0, updated: 0, skipped: 0, errors: 0 }
+          
+          schools_data.each do |school_data|
+            result = @data_processor.process_school(school_data)
+            stats[:processed] += 1
+            if result == true
+              stats[:created] += 1
+            elsif result == false
+              stats[:errors] += 1
+            end
+          end
+          
+          puts "\n✅ Private Gemeinschaftsschulen processing complete:"
+          puts "  📊 Processed: #{stats[:processed]}"
+          puts "  ➕ Created: #{stats[:created]}"
+          puts "  ↻ Updated: #{stats[:updated]}"
+          puts "  ⚠️  Skipped: #{stats[:skipped]}"
+          puts "  ❌ Errors: #{stats[:errors]}"
+          puts "=" * 60
+          
+          stats
+        else
+          puts "⚠️  No private Gemeinschaftsschulen schools found to import"
           { processed: 0, created: 0, updated: 0, skipped: 0, errors: 0 }
         end
       end
