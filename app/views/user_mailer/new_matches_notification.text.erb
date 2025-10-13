@@ -5,7 +5,7 @@ Hello <%= @user.name %>,
 Great news! We found new open house announcements for a school you're following:
 
 School: <%= @school.name %>
-Address: <%= @school.address %>
+Address: <%= @school.formatted_address_from_components %>
 Website: <%= @school.school_website %>
 
 New Announcements Found:

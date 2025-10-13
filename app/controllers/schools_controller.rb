@@ -14,7 +14,7 @@ class SchoolsController < ApplicationController
                     name: school.name,
                     district: school.district,
                     school_types: school.school_type_names.present? ? school.school_type_names.join(', ') : '',
-                    address: school.address,
+                    address: school.formatted_address_from_components,
                     federal: school.federal,
                     federal_text: school.federal? ? 'Staatlich' : 'Privat',
                     latitude: school.latitude,

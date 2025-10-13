@@ -363,6 +363,21 @@ class School < ApplicationRecord
     address_parts.join(', ')
   end
 
+  def formatted_address_from_components
+    address_parts = []
+    address_parts << street if street.present?
+    
+    if postal_code.present? && city.present?
+      address_parts << "#{postal_code} #{city}"
+    elsif city.present?
+      address_parts << city
+    elsif postal_code.present?
+      address_parts << postal_code
+    end
+    
+    address_parts.join(', ')
+  end
+
   def simple_address
     address_parts = []
     address_parts << street if street.present?

@@ -22,7 +22,7 @@
                 .card-body
                   %h5.card-title
                     = link_to school.name, school, class: "text-decoration-none"
-                  %p.card-text.text-muted= school.address
+                  %p.card-text.text-muted= school.formatted_address_from_components
                   %p.card-text
                     %small.text-muted
                       = t('home.added_ago', time: time_ago_in_words(school.created_at))

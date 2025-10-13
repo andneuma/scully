@@ -6,12 +6,12 @@
   .card-body
     .row
       .col-12
-        - if school.simple_address.present?
+        - if school.formatted_address_from_components.present?
           .mt-4
             %p
               %strong= "#{t('schools.address')}:"
               %br
-              = school.simple_address
+              = school.formatted_address_from_components
           
           - if school.latitude.present? && school.longitude.present?
             .mt-3

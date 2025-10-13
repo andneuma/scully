@@ -27,7 +27,7 @@
           - elsif school.district.present?
             = school.district
           - else
-            = school.address
+            = school.formatted_address_from_components
       
       .mb-3
         %p.card-text
