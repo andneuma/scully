@@ -1,0 +1,107 @@
+---
+image: ruby:3.4.6-slim
+stages:
+  - test
+  - build
+  - security
+
+variables:
+  DOCKER_DRIVER: overlay2
+  DOCKER_HOST: tcp://docker:2375
+  TEST_IMAGE: $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_NAME-test
+  RELEASE_IMAGE: $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_NAME
+  FF_NETWORK_PER_BUILD: 1
+  RAILS_ENV: test
+  NODE_OPTIONS: --openssl-legacy-provider
+
+before_script:
+  - apt-get update -qq
+  - apt-get install --no-install-recommends -y build-essential git tzdata postgresql-dev libpq-dev nodejs npm libvips
+  - gem install bundler
+  - bundle config set --local path 'vendor'
+  - time bundle install -j $(nproc)
+
+cleanup:
+  stage: .post
+  script:
+    - docker rmi $TEST_IMAGE || true
+    - docker rmi $RELEASE_IMAGE || true
+
+# TEST STAGE
+rspec:
+  stage: test
+  allow_failure: false
+  cache:
+    key: gems_and_packages
+    paths:
+      - vendor
+  services:
+    - name: postgres:alpine
+      alias: school-tracker_postgres
+  variables:
+    POSTGRES_USER: school_tracker
+    POSTGRES_PASSWORD: testtest
+    POSTGRES_HOSTNAME: school-tracker_postgres
+    DATABASE_URL: postgresql://school_tracker:testtest@school-tracker_postgres:5432/school_tracker_test
+  script:
+    - bundle exec rails db:test:prepare
+    - time bundle exec rake assets:precompile
+    - time bundle exec rspec
+  artifacts:
+    when: always
+    paths:
+      - tmp/capybara/
+
+bundler-audit:
+  stage: test
+  allow_failure: false
+  cache:
+    key: gems_and_packages
+    paths:
+      - vendor
+  script:
+    - bundle exec bundle-audit update
+    - bundle exec bundle-audit
+
+brakeman:
+  stage: test
+  allow_failure: true
+  cache:
+    key: gems_and_packages
+    paths:
+      - vendor
+  script:
+    - bundle exec brakeman --no-exit-on-warn --quiet
+
+# BUILD STAGE
+build:
+  stage: build
+  services:
+    - docker:dind
+  script:
+    - docker pull $TEST_IMAGE || true
+    - docker build --cache-from $TEST_IMAGE -t $TEST_IMAGE .
+    - docker push $TEST_IMAGE
+    - docker tag $TEST_IMAGE $RELEASE_IMAGE
+    - docker push $RELEASE_IMAGE
+
+# SECURITY STAGE
+trivy-scan:
+  stage: security
+  services:
+    - docker:dind
+  variables:
+    TRIVY_NO_PROGRESS: "true"
+    TRIVY_EXIT_CODE: "0"
+    TRIVY_FORMAT: "table"
+    TRIVY_CACHE_DIR: ".trivycache"
+  cache:
+    key: trivy-cache
+    paths:
+      - .trivycache
+  script:
+    - docker pull $RELEASE_IMAGE
+    - docker run --rm -v /var/run/docker.sock:/var/run/docker.sock
+      -v $PWD/.trivycache:/root/.cache/trivy
+      aquasec/trivy:latest image --exit-code 0 --severity HIGH,CRITICAL $RELEASE_IMAGE
+  allow_failure: true

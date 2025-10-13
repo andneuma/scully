@@ -8,6 +8,10 @@ gem "rails", "~> 8.0.0"
 gem "sprockets-rails"
 # Use PostgreSQL as the database for Active Record
 gem "pg", "~> 1.1"
+
+# Security updates for vulnerable gems
+gem "rack", ">= 3.2.3"
+gem "uri", ">= 1.0.4"
 # PostGIS support for spatial queries
 gem "activerecord-postgis-adapter"
 # Use the Puma web server [https://github.com/puma/puma]
@@ -58,6 +62,8 @@ gem "dotenv-rails"
 group :development, :test do
   # Static analysis for security vulnerabilities [https://brakemanscanner.org/]
   gem "brakeman", require: false
+  # Security audit for Ruby gems [https://github.com/rubysec/bundler-audit]
+  gem "bundler-audit", require: false
 
   # Use pry for debugging instead of debug gem
   gem "pry-rails"
