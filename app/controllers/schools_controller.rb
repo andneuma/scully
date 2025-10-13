@@ -4,6 +4,11 @@ class SchoolsController < ApplicationController
 
       def index
         @schools = School.includes(:school_types, :demand_statistics)
+        
+        # Eager load user subscriptions to avoid N+1 queries
+        if current_user
+          @user_subscriptions = current_user.subscriptions.pluck(:school_id).to_set
+        end
 
         respond_to do |format|
           format.html # Render the index view
@@ -24,7 +29,7 @@ class SchoolsController < ApplicationController
                     demand: school.current_demand&.demand_ratio || nil,
                     open_house_date: school.open_school_date,
                     berlin_school_id: school.berlin_school_id,
-                    subscription_status: current_user&.subscribed_to?(school) ? 'subscribed' : 'not_subscribed'
+                    subscription_status: (@user_subscriptions&.include?(school.id)) ? 'subscribed' : 'not_subscribed'
                   }
                 end
 
