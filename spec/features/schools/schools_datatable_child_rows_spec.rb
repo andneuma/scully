@@ -114,16 +114,17 @@ RSpec.describe 'Schools DataTable Child Rows', type: :feature, js: true do
     end
 
     it 'handles schools without berlin_school_id' do
-      school1.update(berlin_school_id: nil)
+      school1.update!(berlin_school_id: nil)
       
       visit schools_path
       
       # Wait for DataTable to load
       expect(page).to have_css('#schools-table tbody tr', wait: 10)
       
-      # Click expand icon
-      first_expand_icon = page.first('.expand-icon')
-      first_expand_icon.click
+      # Find the row for school1 and click its expand icon
+      school1_row = page.find('tr', text: 'Test Gymnasium')
+      expand_icon = school1_row.find('.expand-icon')
+      expand_icon.click
       
       # Check that School Number is not displayed
       within('.child-row .col-md-4:first-child') do
@@ -132,16 +133,17 @@ RSpec.describe 'Schools DataTable Child Rows', type: :feature, js: true do
     end
 
     it 'handles schools without student/teacher counts' do
-      school1.update(students_count: nil, teachers_count: nil)
+      school1.update!(students_count: nil, teachers_count: nil)
       
       visit schools_path
       
       # Wait for DataTable to load
       expect(page).to have_css('#schools-table tbody tr', wait: 10)
       
-      # Click expand icon
-      first_expand_icon = page.first('.expand-icon')
-      first_expand_icon.click
+      # Find the row for school1 and click its expand icon
+      school1_row = page.find('tr', text: 'Test Gymnasium')
+      expand_icon = school1_row.find('.expand-icon')
+      expand_icon.click
       
       # Check that "Not available" is displayed
       within('.child-row .col-md-4:nth-child(2)') do
@@ -175,16 +177,17 @@ RSpec.describe 'Schools DataTable Child Rows', type: :feature, js: true do
     end
 
     it 'handles schools with open house dates' do
-      school1.update(open_school_date: '2024-03-15')
+      school1.update!(open_school_date: '2024-03-15')
       
       visit schools_path
       
       # Wait for DataTable to load
       expect(page).to have_css('#schools-table tbody tr', wait: 10)
       
-      # Click expand icon
-      first_expand_icon = page.first('.expand-icon')
-      first_expand_icon.click
+      # Find the row for school1 and click its expand icon
+      school1_row = page.find('tr', text: 'Test Gymnasium')
+      expand_icon = school1_row.find('.expand-icon')
+      expand_icon.click
       
       # Check that open house date is displayed
       within('.child-row .col-md-4:last-child') do

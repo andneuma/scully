@@ -72,3 +72,6 @@ We want to query
 
 * DemandStats: once a month (first of month)
 * Open school dates: daily!
+
+### Tag der offenen Tür scraper
+* Add Schnuppertage to query string (May-Ayim-Schule)

@@ -535,7 +535,7 @@ export default class extends Controller {
               <div class="container-fluid p-3">
                 <div class="row mt-3">
                   <div class="col-md-4">
-                    <h6 class="text-primary mb-3"><i class="fas fa-database"></i>${generalDataTitle}</h6>
+                    <h6 class="text-primary mb-3"><i class="fas fa-info-circle"></i>${generalDataTitle}</h6>
                     ${generalData}
                   </div>
                   <div class="col-md-4">
