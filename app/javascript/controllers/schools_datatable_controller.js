@@ -73,19 +73,6 @@ export default class extends Controller {
       },
           columns: [
             {
-              data: 'subscription_status',
-              width: '3%',
-              orderable: false,
-              searchable: false,
-              render: (data, type, row) => {
-                if (data === 'subscribed') {
-                  return '<i class="fas fa-star text-warning" style="cursor: pointer;" title="Subscribed"></i>'
-                } else {
-                  return '<i class="far fa-star text-muted" style="cursor: pointer;" title="Not subscribed"></i>'
-                }
-              }
-            },
-            {
               data: 'name',
               width: '22%',
       render: (data, type, row) => {
@@ -576,7 +563,7 @@ export default class extends Controller {
         
         return window.$(
           `<tr class="child-row mt-3">
-            <td colspan="10">
+            <td colspan="9">
               <div class="container-fluid p-3">
                 <div class="row mt-3">
                   <div class="col-md-4">

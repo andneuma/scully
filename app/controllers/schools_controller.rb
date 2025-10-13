@@ -26,10 +26,9 @@ class SchoolsController < ApplicationController
                     longitude: school.longitude,
                     students_count: school.students_count,
                     teachers_count: school.teachers_count,
-                    demand: school.current_demand&.demand_ratio || nil,
-                    open_house_date: school.open_school_date,
-                    berlin_school_id: school.berlin_school_id,
-                    subscription_status: (@user_subscriptions&.include?(school.id)) ? 'subscribed' : 'not_subscribed'
+                      demand: school.current_demand&.demand_ratio || nil,
+                      open_house_date: school.open_school_date,
+                      berlin_school_id: school.berlin_school_id
                   }
                 end
 
