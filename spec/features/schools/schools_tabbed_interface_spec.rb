@@ -102,25 +102,6 @@ RSpec.describe 'Schools Tabbed Interface', type: :feature, js: true do
     end
   end
 
-  describe 'map tab content' do
-    it 'displays map placeholder content' do
-      visit schools_path
-
-      # Wait for DataTable to load
-      expect(page).to have_css('#schools-table tbody tr', wait: 10)
-
-      # Switch to map tab
-      page.find('#map-tab').click
-
-      # Check map tab content
-      expect(page).to have_content('Karte')
-      expect(page).to have_content('Karte wird in Kürze verfügbar sein')
-      expect(page).to have_content('Karte wird hier angezeigt')
-      
-      # Check map container exists
-      expect(page).to have_css('#map-container')
-    end
-  end
 
   describe 'filters work across tabs' do
     it 'applies filters and maintains them when switching tabs' do
@@ -130,8 +111,8 @@ RSpec.describe 'Schools Tabbed Interface', type: :feature, js: true do
       expect(page).to have_css('#schools-table tbody tr', wait: 10)
 
       # Apply a filter
-      federal_select = page.find('select[data-schools-datatable-target="federalFilter"]')
-      federal_select.select('Staatlich')
+      federal_radio = page.find('input[type="radio"][name="federal"][value="Staatlich"]')
+      federal_radio.choose
 
       # Wait for filtering
       sleep(1)

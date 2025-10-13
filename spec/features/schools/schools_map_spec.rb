@@ -41,7 +41,7 @@ RSpec.describe 'Schools Map', type: :feature, js: true do
 
       # Check map container has proper height
       map_container = page.find('#map-container')
-      expect(map_container['style']).to include('height: 600px')
+      expect(map_container['style']).to include('height: 800px')
     end
   end
 
@@ -183,8 +183,8 @@ RSpec.describe 'Schools Map', type: :feature, js: true do
       sleep(3)
 
       # Apply federal filter
-      federal_select = page.find('select[data-schools-datatable-target="federalFilter"]')
-      federal_select.select('Staatlich')
+      federal_radio = page.find('input[type="radio"][name="federal"][value="Staatlich"]')
+      federal_radio.choose
 
       # Wait for filter to apply
       sleep(2)
@@ -272,8 +272,8 @@ RSpec.describe 'Schools Map', type: :feature, js: true do
       sleep(2)
 
       # Apply filter from map view
-      federal_select = page.find('select[data-schools-datatable-target="federalFilter"]')
-      federal_select.select('Staatlich')
+      federal_radio = page.find('input[type="radio"][name="federal"][value="Staatlich"]')
+      federal_radio.choose
 
       # Wait for filter to apply
       sleep(2)

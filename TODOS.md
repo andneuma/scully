@@ -75,3 +75,4 @@ We want to query
 
 ### Tag der offenen Tür scraper
 * Add Schnuppertage to query string (May-Ayim-Schule)
+* Follow links, e.g. news posts and search there!

@@ -191,7 +191,7 @@ RSpec.describe 'Schools Index', type: :feature, js: true do
       expect(page).to have_content('Tabellenspalten')
     end
 
-    it 'shows all column checkboxes and they are checked by default' do
+    it 'shows default column checkboxes and they are checked by default' do
       visit schools_path
 
       # Wait for DataTable to load
@@ -200,27 +200,39 @@ RSpec.describe 'Schools Index', type: :feature, js: true do
       # Open the dropdown to make checkboxes visible
       page.find('.dropdown button[data-bs-toggle="dropdown"]').click
 
-      # Check that all column checkboxes exist and are checked
+      # Check that all column checkboxes exist
       expect(page).to have_css('input[data-column="name"]')
       expect(page).to have_css('input[data-column="district"]')
       expect(page).to have_css('input[data-column="school_types"]')
       expect(page).to have_css('input[data-column="address"]')
       expect(page).to have_css('input[data-column="federal"]')
+      expect(page).to have_css('input[data-column="students_count"]')
+      expect(page).to have_css('input[data-column="teachers_count"]')
+      expect(page).to have_css('input[data-column="demand"]')
+      expect(page).to have_css('input[data-column="open_house_date"]')
 
       # Check that name column is disabled (always visible)
       name_checkbox = page.find('input[data-column="name"]')
       expect(name_checkbox).to be_disabled
 
-      # Check that other columns are enabled and checked by default
+      # Check default visibility: only district and school_types are checked by default
       district_checkbox = page.find('input[data-column="district"]')
       school_types_checkbox = page.find('input[data-column="school_types"]')
       address_checkbox = page.find('input[data-column="address"]')
       federal_checkbox = page.find('input[data-column="federal"]')
+      students_count_checkbox = page.find('input[data-column="students_count"]')
+      teachers_count_checkbox = page.find('input[data-column="teachers_count"]')
+      demand_checkbox = page.find('input[data-column="demand"]')
+      open_house_date_checkbox = page.find('input[data-column="open_house_date"]')
 
       expect(district_checkbox).to be_checked
       expect(school_types_checkbox).to be_checked
-      expect(address_checkbox).to be_checked
-      expect(federal_checkbox).to be_checked
+      expect(address_checkbox).not_to be_checked
+      expect(federal_checkbox).not_to be_checked
+      expect(students_count_checkbox).not_to be_checked
+      expect(teachers_count_checkbox).not_to be_checked
+      expect(demand_checkbox).not_to be_checked
+      expect(open_house_date_checkbox).not_to be_checked
     end
 
     it 'hides column when checkbox is unchecked' do
@@ -286,17 +298,20 @@ RSpec.describe 'Schools Index', type: :feature, js: true do
       # Uncheck multiple columns
       page.find('input[data-column="district"]').uncheck
       page.find('input[data-column="address"]').uncheck
+      page.find('input[data-column="students_count"]').check  # This should be unchecked by default, so we check it
+      page.find('input[data-column="teachers_count"]').check  # This should be unchecked by default, so we check it
       sleep(1)
 
-      # Check that only 7 columns are visible (9 total - 2 hidden = 7)
+      # Check that columns are toggled correctly
+      expect(page).to have_css('#schools-table th', count: 10)  # All columns visible
+
+      # Uncheck more columns
+      page.find('input[data-column="students_count"]').uncheck
+      page.find('input[data-column="teachers_count"]').uncheck
+      sleep(1)
+
+      # Check that fewer columns are visible
       expect(page).to have_css('#schools-table th', count: 8)
-
-      # Check one column back
-      page.find('input[data-column="district"]').check
-      sleep(1)
-
-      # Check that 4 columns are visible now
-      expect(page).to have_css('#schools-table th', count: 9)
     end
 
     it 'persists column visibility across page reloads' do
@@ -328,6 +343,59 @@ RSpec.describe 'Schools Index', type: :feature, js: true do
       # Check that the checkbox is still unchecked
       district_checkbox = page.find('input[data-column="district"]')
       expect(district_checkbox).not_to be_checked
+    end
+
+    it 'tests each individual column toggle to catch column selection bugs' do
+      visit schools_path
+
+      # Wait for DataTable to load
+      expect(page).to have_css('#schools-table tbody tr', wait: 10)
+
+      # Open the dropdown
+      page.find('.dropdown button[data-bs-toggle="dropdown"]').click
+
+      # Test each toggleable column individually
+      toggleable_columns = [
+        'district',
+        'school_types', 
+        'address',
+        'federal',
+        'students_count',
+        'teachers_count',
+        'demand',
+        'open_house_date'
+      ]
+
+      toggleable_columns.each do |column|
+        # Get initial column count
+        initial_count = page.all('#schools-table th').count
+        
+        # Toggle the column
+        checkbox = page.find("input[data-column='#{column}']")
+        if checkbox.checked?
+          checkbox.uncheck
+          expected_count = initial_count - 1
+        else
+          checkbox.check
+          expected_count = initial_count + 1
+        end
+        
+        sleep(0.5)  # Wait for DataTable to update
+        
+        # Verify the column count changed
+        new_count = page.all('#schools-table th').count
+        expect(new_count).to eq(expected_count), 
+          "Column '#{column}' toggle failed. Expected #{expected_count} columns, got #{new_count}"
+        
+        # Toggle back to original state
+        if checkbox.checked?
+          checkbox.uncheck
+        else
+          checkbox.check
+        end
+        
+        sleep(0.5)  # Wait for DataTable to update
+      end
     end
   end
 end

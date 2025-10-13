@@ -288,16 +288,16 @@ export default class extends Controller {
       console.warn('Failed to load column visibility from localStorage:', e)
     }
     
-        // Default visibility - all columns visible except name is always visible
+        // Default visibility - only show Name, District, and School Type by default
         return {
           district: true,
           school_types: true,
-          address: true,
-          federal: true,
-          students_count: true,
-          teachers_count: true,
-          demand: true,
-          open_house_date: true
+          address: false,
+          federal: false,
+          students_count: false,
+          teachers_count: false,
+          demand: false,
+          open_house_date: false
         }
   }
 
