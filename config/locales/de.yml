@@ -186,6 +186,7 @@ de:
       federal: Trägerschaft
       name: Name
       open_house_date: Tag der offenen Tür
+      visibility: Tabellenspalten
     child_rows:
       general_data: Allgemeine Daten
       people_at_school: Schulgröße

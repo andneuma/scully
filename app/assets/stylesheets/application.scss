@@ -1449,3 +1449,29 @@ trix-editor {
   transition: all 0.3s ease;
 }
 
+// DataTable styling improvements
+.dataTables_wrapper {
+  .dataTables_length {
+    margin-bottom: 1rem; // Add more space after entry amount selection
+    
+    // Add more space between select and label
+    .dt-length {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem; // Add space between select and label
+    }
+  }
+  
+  .dataTables_filter {
+    margin-bottom: 1rem; // Add more space after search
+  }
+  
+  // Style the search input placeholder
+  .dataTables_filter input {
+    &::placeholder {
+      color: #6c757d;
+      font-style: italic;
+    }
+  }
+}
+

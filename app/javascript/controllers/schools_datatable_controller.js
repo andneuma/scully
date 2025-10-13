@@ -32,7 +32,15 @@ export default class extends Controller {
       return
     }
 
+    // Get current locale from HTML lang attribute or default to 'en'
+    const currentLocale = document.documentElement.lang || 'en'
+    const languageUrl = `/dataTables/${currentLocale}.json`
+    
     this.table = window.$(tableElement).DataTable({
+      language: {
+        url: languageUrl,
+        search: ""
+      },
       ajax: {
         url: '/schools.json',
         type: 'GET',
@@ -197,6 +205,17 @@ export default class extends Controller {
         checkbox.checked = savedVisibility[column]
       }
     })
+
+    // Set search placeholder after DataTable is initialized
+    setTimeout(() => {
+      const searchInput = document.querySelector('input[id^="dt-search"]')
+      if (searchInput) {
+        // Get current locale from HTML lang attribute or default to 'en'
+        const currentLocale = document.documentElement.lang || 'en'
+        const searchPlaceholder = currentLocale === 'de' ? 'Suchen...' : 'Search...'
+        searchInput.placeholder = searchPlaceholder
+      }
+    }, 500)
 
     // Apply saved settings to DataTable when it's ready
     if (this.table) {

@@ -174,8 +174,8 @@ RSpec.describe 'Schools Index', type: :feature, js: true do
       expect(page).to have_css('#schools-table tbody tr', wait: 10)
       
       # Check for German DataTable interface elements
-      expect(page).to have_content('Search:')
-      expect(page).to have_content('entries')
+      expect(page).to have_content('Suchen:')
+      expect(page).to have_content('Einträge')
     end
   end
 
@@ -188,7 +188,7 @@ RSpec.describe 'Schools Index', type: :feature, js: true do
 
       # Check that column toggle dropdown exists
       expect(page).to have_css('.dropdown')
-      expect(page).to have_content('Spalten')
+      expect(page).to have_content('Tabellenspalten')
     end
 
     it 'shows all column checkboxes and they are checked by default' do

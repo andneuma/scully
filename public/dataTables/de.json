@@ -1,0 +1,25 @@
+{
+  "processing": "Verarbeitung...",
+  "search": "Suchen:",
+  "lengthMenu": "Zeige _MENU_ Einträge",
+  "info": "Zeige _START_ bis _END_ von _TOTAL_ Einträgen",
+  "infoEmpty": "Zeige 0 bis 0 von 0 Einträgen",
+  "infoFiltered": "(gefiltert von _MAX_ Einträgen)",
+  "infoPostFix": "",
+  "loadingRecords": "Lade...",
+  "zeroRecords": "Keine passenden Einträge gefunden",
+  "emptyTable": "Keine Daten in der Tabelle verfügbar",
+  "paginate": {
+    "first": "Erste",
+    "previous": "Vorherige",
+    "next": "Nächste",
+    "last": "Letzte"
+  },
+  "aria": {
+    "sortAscending": ": aktivieren, um Spalte aufsteigend zu sortieren",
+    "sortDescending": ": aktivieren, um Spalte absteigend zu sortieren"
+  },
+  "buttons": {
+    "colvis": "Spalten"
+  }
+}
