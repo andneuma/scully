@@ -3,7 +3,7 @@ class SchoolsController < ApplicationController
   before_action :require_login, except: [:index, :show]
 
       def index
-        @schools = School.includes(:school_types)
+        @schools = School.includes(:school_types, :demand_statistics)
 
         respond_to do |format|
           format.html # Render the index view
