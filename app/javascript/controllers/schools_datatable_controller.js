@@ -91,6 +91,7 @@ export default class extends Controller {
             { 
               data: 'students_count',
               width: '6%',
+              className: 'text-center',
               render: (data, type, row) => {
                 return data ? data.toLocaleString() : '-'
               }
@@ -98,6 +99,7 @@ export default class extends Controller {
             { 
               data: 'teachers_count',
               width: '6%',
+              className: 'text-center',
               render: (data, type, row) => {
                 return data ? data.toLocaleString() : '-'
               }
@@ -105,6 +107,7 @@ export default class extends Controller {
             { 
               data: 'demand',
               width: '6%',
+              className: 'text-center',
               render: (data, type, row) => {
                 return data ? `${data}%` : '-'
               }
@@ -112,6 +115,7 @@ export default class extends Controller {
             { 
               data: 'open_house_date',
               width: '8%',
+              className: 'text-center',
               render: (data, type, row) => {
                 return data ? new Date(data).toLocaleDateString('de-DE') : '-'
               }
