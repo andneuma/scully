@@ -633,8 +633,39 @@ export default class extends Controller {
         // Get translations
         const degreesLabel = this.element.dataset.childRowsDegrees || 'Degrees'
         
-        // This would need to be enhanced based on actual data structure
-        // For now, return a placeholder
-        return `<p><strong>${degreesLabel}:</strong> Abitur (A-levels)</p>`
+        // Map school types to their possible degree abbreviations
+        // Based on German school system reality
+        const schoolTypeDegrees = {
+          'Gymnasium': ['MSA', 'EBBR', 'BBR', 'Abitur'],
+          'Integrierte Sekundarschule (ISS)': ['MSA', 'EBBR', 'BBR', 'Abitur'],
+          'Gemeinschaftsschule': ['MSA', 'EBBR', 'BBR', 'Abitur'],
+          'Grundschule': ['BOA'],
+          'Förderschule': ['BOA'],
+          'Berufliches Gymnasium': ['Abitur', 'Fachhochschulreife'],
+          'Berufsoberschule': ['Abitur', 'Fachhochschulreife'],
+          'Fachoberschule': ['Fachhochschulreife'],
+          'Berufsschule': ['BBR'],
+          'Berufsfachschule': ['MSA', 'EBBR'],
+          'Freie Waldorfschule': ['Abitur', 'MSA']
+        }
+        
+        // Get school types from the data
+        const schoolTypes = data.school_types ? data.school_types.split(', ') : []
+        
+        // Collect all possible degrees for this school's types
+        const allDegrees = new Set()
+        schoolTypes.forEach(schoolType => {
+          const degrees = schoolTypeDegrees[schoolType] || []
+          degrees.forEach(degree => allDegrees.add(degree))
+        })
+        
+        // If no specific degrees found, show a generic message
+        if (allDegrees.size === 0) {
+          return `<p><strong>${degreesLabel}:</strong> Nicht verfügbar</p>`
+        }
+        
+        // Convert set to array and join with commas
+        const degreesList = Array.from(allDegrees).join(', ')
+        return `<p><strong>${degreesLabel}:</strong> ${degreesList}</p>`
       }
     }
