@@ -1436,3 +1436,16 @@ trix-editor {
   }
 }
 
+// Filter bar toggle styling
+[data-schools-datatable-target="filterBar"] {
+  transition: all 0.3s ease;
+  
+  &.d-none {
+    display: none !important;
+  }
+}
+
+[data-schools-datatable-target="contentArea"] {
+  transition: all 0.3s ease;
+}
+

@@ -3,7 +3,7 @@ import "jquery"
 import "datatables.net"
 
 export default class extends Controller {
-  static targets = ["federalFilter", "schoolTypeFilter", "districtFilter"]
+  static targets = ["federalFilter", "schoolTypeFilter", "districtFilter", "filterBar", "contentArea", "filterToggle"]
 
   connect() {
     this.table = null
@@ -19,6 +19,7 @@ export default class extends Controller {
       'school-type': true,
       'district': true
     }
+    this.filterBarVisible = true
     this.initializeDataTable()
     this.initializeColumnToggles()
   }
@@ -502,6 +503,27 @@ export default class extends Controller {
         
         container.style.display = 'none'
         icon.className = 'fas fa-chevron-down filter-toggle-icon'
+      }
+
+      // Toggle filter bar visibility
+      toggleFilterBar() {
+        this.filterBarVisible = !this.filterBarVisible
+        
+        if (this.filterBarVisible) {
+          // Show filter bar
+          this.filterBarTarget.style.display = 'block'
+          this.filterBarTarget.classList.remove('d-none')
+          this.contentAreaTarget.classList.remove('col-12')
+          this.contentAreaTarget.classList.add('col-md-9')
+          this.filterToggleTarget.innerHTML = '<i class="fas fa-filter me-2"></i>Filter'
+        } else {
+          // Hide filter bar
+          this.filterBarTarget.style.display = 'none'
+          this.filterBarTarget.classList.add('d-none')
+          this.contentAreaTarget.classList.remove('col-md-9')
+          this.contentAreaTarget.classList.add('col-12')
+          this.filterToggleTarget.innerHTML = '<i class="fas fa-filter me-2"></i>Filter anzeigen'
+        }
       }
 
       // Child row functionality
