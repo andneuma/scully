@@ -1,32 +1,44 @@
 require 'rails_helper'
 
 RSpec.describe 'Berlin School ID Display in DataTable', type: :feature, js: true do
-  let!(:school_with_id) { create(:school, name: 'Test School', berlin_school_id: '06K11') }
-  let!(:school_without_id) { create(:school, name: 'Another School', berlin_school_id: nil) }
+  describe 'berlin_school_id display in child rows' do
+    it 'displays berlin_school_id in child row when present' do
+      school = create(:school, name: 'Test School', berlin_school_id: '06K11', federal: true, latitude: 52.5200, longitude: 13.4050)
+      school_type = create(:school_type, name: 'Gymnasium')
+      school.school_types << school_type
 
-  before do
-    visit schools_path
-    expect(page).to have_css('#schools-table tbody tr', wait: 10)
-  end
+      visit schools_path
 
-  describe 'berlin_school_id display in name column' do
-    it 'displays school name with berlin_school_id when present' do
-      # Check that the school with berlin_school_id shows the ID in parentheses
-      expect(page).to have_content('Test School (06K11)')
+      # Wait for DataTable to load
+      expect(page).to have_css('#schools-table tbody tr', wait: 10)
+
+      # Click expand icon
+      first_expand_icon = page.first('.expand-icon')
+      first_expand_icon.click
+
+      # Check that school ID appears in child row General Data section
+      within('.child-row .col-md-4:first-child') do
+        expect(page).to have_content('School Number: 06K11')
+      end
     end
 
-    it 'displays school name without berlin_school_id when not present' do
-      # Check that the school without berlin_school_id shows just the name
-      expect(page).to have_content('Another School')
-      expect(page).not_to have_content('Another School (')
-    end
+    it 'does not display School Number field when berlin_school_id is blank' do
+      school = create(:school, name: 'Another School', berlin_school_id: nil, federal: false, latitude: 52.5200, longitude: 13.4050)
+      school_type = create(:school_type, name: 'Integrierte Sekundarschule (ISS)')
+      school.school_types << school_type
 
+      visit schools_path
 
-    it 'renders the berlin_school_id in the DataTable name column' do
-      # Check that the DataTable renders the name with berlin_school_id
-      within('#schools-table tbody') do
-        expect(page).to have_link('Test School (06K11)', href: "/schools/#{school_with_id.id}")
-        expect(page).to have_link('Another School', href: "/schools/#{school_without_id.id}")
+      # Wait for DataTable to load
+      expect(page).to have_css('#schools-table tbody tr', wait: 10)
+
+      # Click expand icon
+      first_expand_icon = page.first('.expand-icon')
+      first_expand_icon.click
+
+      # Check that School Number field is not displayed
+      within('.child-row .col-md-4:first-child') do
+        expect(page).not_to have_content('School Number:')
       end
     end
   end

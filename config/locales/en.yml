@@ -191,6 +191,19 @@ en:
       teachers: Teachers
       type: School Type
       visibility: Columns
+    child_rows:
+      general_data: General Data
+      people_at_school: School Size
+      stats: Stats
+      school_number: School Number
+      degrees: Degrees
+      federal_status: Ownership
+      students: Students
+      teachers: Teachers
+      demand: Demand
+      open_house: Open House
+      not_available: Not available
+      not_scheduled: Not scheduled
     filters:
       title: Filter
       clear: Clear Filters

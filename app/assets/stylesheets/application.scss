@@ -12,6 +12,76 @@
   }
 }
 
+// DataTable child rows styling
+.child-row {
+  background-color: #f8f9fa !important;
+  
+  td {
+    border-top: none !important;
+    padding: 0 !important;
+  }
+  
+  .container-fluid {
+    background-color: #ffffff;
+    border: 1px solid #dee2e6;
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+  
+  h6 {
+    font-weight: 600;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    
+    i {
+      margin-right: 0.5rem;
+    }
+  }
+  
+  p {
+    margin-top: 1rem; // mt-3 equivalent
+    margin-bottom: 0.75rem;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    
+    strong {
+      color: #495057;
+      font-weight: 600;
+    }
+  }
+  
+  // Responsive design for mobile
+  @media (max-width: 768px) {
+    .col-md-4 {
+      margin-bottom: 1rem;
+      
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+    
+    h6 {
+      font-size: 0.95rem;
+    }
+    
+    p {
+      font-size: 0.85rem;
+    }
+  }
+}
+
+.expand-icon {
+  transition: all 0.2s ease;
+  cursor: pointer;
+  color: #6c757d !important; // Neutral gray color
+  
+  &:hover {
+    transform: scale(1.1);
+    color: #495057 !important; // Slightly darker on hover
+  }
+}
+
 // Custom Bootstrap theme - Ultra Violet Palette
 $primary: #5b507a;        // ultra-violet
 $secondary: #5b618a;       // ultra-violet-2

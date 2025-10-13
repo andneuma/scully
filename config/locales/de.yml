@@ -186,11 +186,19 @@ de:
       federal: Trägerschaft
       name: Name
       open_house_date: Tag der offenen Tür
-      school_types: Schultyp
+    child_rows:
+      general_data: Allgemeine Daten
+      people_at_school: Schulgröße
+      stats: Statistiken
+      school_number: Schulnummer
+      degrees: Abschlüsse
+      federal_status: Trägerschaft
       students: Schüler*innen
       teachers: Lehrer*innen
-      type: Schultyp
-      visibility: Spalten
+      demand: Nachfrage
+      open_house: Tag der offenen Tür
+      not_available: Nicht verfügbar
+      not_scheduled: Nicht geplant
     filters:
       title: Filter
       clear: Filter zurücksetzen

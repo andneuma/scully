@@ -51,14 +51,25 @@ export default class extends Controller {
           console.error('Response:', xhr.responseText)
         }
       },
+      createdRow: (row, data, dataIndex) => {
+        // Add click handler for expand/collapse
+        const expandIcon = row.querySelector('.expand-icon')
+        if (expandIcon) {
+          expandIcon.addEventListener('click', (e) => {
+            e.preventDefault()
+            e.stopPropagation()
+            this.toggleChildRow(row, data, dataIndex)
+          })
+        }
+      },
           columns: [
             {
               data: 'name',
               width: '25%',
-              render: (data, type, row) => {
-                const schoolId = row.berlin_school_id ? ` (${row.berlin_school_id})` : ''
-                return `<a href="/schools/${row.id}" target="_blank">${data}${schoolId}</a>`
-              }
+      render: (data, type, row) => {
+        const expandIcon = `<i class="fas fa-chevron-right expand-icon me-2" style="cursor: pointer; color: #6c757d;"></i>`
+        return `${expandIcon}<a href="/schools/${row.id}" target="_blank">${data}</a>`
+      }
             },
             { data: 'district', width: '12%' },
             { data: 'school_types', width: '15%' },
@@ -474,5 +485,117 @@ export default class extends Controller {
         
         container.style.display = 'none'
         icon.className = 'fas fa-chevron-down filter-toggle-icon'
+      }
+
+      // Child row functionality
+      toggleChildRow(row, data, dataIndex) {
+        const tr = window.$(row)
+        const expandIcon = row.querySelector('.expand-icon')
+        
+        if (tr.next().hasClass('child-row')) {
+          // Collapse
+          tr.next().remove()
+          expandIcon.classList.remove('fa-chevron-down')
+          expandIcon.classList.add('fa-chevron-right')
+        } else {
+          // Expand
+          const childRow = this.createChildRow(data)
+          tr.after(childRow)
+          expandIcon.classList.remove('fa-chevron-right')
+          expandIcon.classList.add('fa-chevron-down')
+        }
+      }
+
+      createChildRow(data) {
+        const generalData = this.createGeneralDataSection(data)
+        const peopleData = this.createPeopleDataSection(data)
+        const statsData = this.createStatsDataSection(data)
+        
+        // Get translations from data attributes
+        const generalDataTitle = this.element.dataset.childRowsGeneralData || 'General Data'
+        const peopleAtSchoolTitle = this.element.dataset.childRowsPeopleAtSchool || 'People at School'
+        const statsTitle = this.element.dataset.childRowsStats || 'Stats'
+        
+        return window.$(
+          `<tr class="child-row mt-3">
+            <td colspan="9">
+              <div class="container-fluid p-3">
+                <div class="row mt-3">
+                  <div class="col-md-4">
+                    <h6 class="text-primary mb-3"><i class="fas fa-database"></i>${generalDataTitle}</h6>
+                    ${generalData}
+                  </div>
+                  <div class="col-md-4">
+                    <h6 class="text-success mb-3"><i class="fas fa-people-roof"></i>${peopleAtSchoolTitle}</h6>
+                    ${peopleData}
+                  </div>
+                  <div class="col-md-4">
+                    <h6 class="text-info mb-3"><i class="fas fa-chart-line"></i>${statsTitle}</h6>
+                    ${statsData}
+                  </div>
+                </div>
+              </div>
+            </td>
+          </tr>`
+        )
+      }
+
+      createGeneralDataSection(data) {
+        // Get translations
+        const schoolNumberLabel = this.element.dataset.childRowsSchoolNumber || 'School Number'
+        const degreesLabel = this.element.dataset.childRowsDegrees || 'Degrees'
+        const federalStatusLabel = this.element.dataset.childRowsFederalStatus || 'Ownership'
+        
+        const schoolNumber = data.berlin_school_id ? `<p class="mt-3"><strong>${schoolNumberLabel}:</strong> ${data.berlin_school_id}</p>` : ''
+        const degrees = this.getPossibleDegrees(data)
+        const traegerschaft = `<p><strong>${federalStatusLabel}:</strong> ${data.federal_text}</p>`
+        
+        return `
+          ${schoolNumber}
+          ${degrees}
+          ${traegerschaft}
+        `
+      }
+
+      createPeopleDataSection(data) {
+        // Get translations
+        const studentsLabel = this.element.dataset.childRowsStudents || 'Students'
+        const teachersLabel = this.element.dataset.childRowsTeachers || 'Teachers'
+        const notAvailableLabel = this.element.dataset.childRowsNotAvailable || 'Not available'
+        
+        const students = data.students_count ? `<p class="mt-3"><strong>${studentsLabel}:</strong> ${data.students_count.toLocaleString()}</p>` : `<p class="mt-3"><strong>${studentsLabel}:</strong> ${notAvailableLabel}</p>`
+        const teachers = data.teachers_count ? `<p><strong>${teachersLabel}:</strong> ${data.teachers_count.toLocaleString()}</p>` : `<p><strong>${teachersLabel}:</strong> ${notAvailableLabel}</p>`
+        
+        return `${students}${teachers}`
+      }
+
+      createStatsDataSection(data) {
+        // Get translations
+        const demandLabel = this.element.dataset.childRowsDemand || 'Demand'
+        const openHouseLabel = this.element.dataset.childRowsOpenHouse || 'Open House'
+        const notAvailableLabel = this.element.dataset.childRowsNotAvailable || 'Not available'
+        const notScheduledLabel = this.element.dataset.childRowsNotScheduled || 'Not scheduled'
+        
+        const demand = data.demand ? `<p class="mt-3"><strong>${demandLabel}:</strong> ${data.demand}%</p>` : `<p class="mt-3"><strong>${demandLabel}:</strong> ${notAvailableLabel}</p>`
+        
+        let openHouse = `<p><strong>${openHouseLabel}:</strong> ${notScheduledLabel}</p>`
+        if (data.open_house_date) {
+          const date = new Date(data.open_house_date)
+          const day = String(date.getDate()).padStart(2, '0')
+          const month = String(date.getMonth() + 1).padStart(2, '0')
+          const year = date.getFullYear()
+          openHouse = `<p><strong>${openHouseLabel}:</strong> ${day}.${month}.${year}</p>`
+        }
+        
+        return `${demand}${openHouse}`
+      }
+
+      getPossibleDegrees(data) {
+        // Get translations
+        const degreesLabel = this.element.dataset.childRowsDegrees || 'Degrees'
+        
+        // This would need to be enhanced based on actual data structure
+        // For now, return a placeholder
+        return `<p><strong>${degreesLabel}:</strong> Abitur (A-levels)</p>`
       }
     }

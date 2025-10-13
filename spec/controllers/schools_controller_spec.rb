@@ -34,13 +34,16 @@ RSpec.describe SchoolsController, type: :controller do
       expect(response).to be_successful
       
       json_response = JSON.parse(response.body)
-      puts "JSON Response: #{json_response.inspect}"
-      expect(json_response).to be_an(Array)
-      expect(json_response.first['name']).to eq('Test School')
-      expect(json_response.first['district']).to eq('Test District')
-      expect(json_response.first['federal']).to be true
-      expect(json_response.first['federal_text']).to eq('Staatlich')
-      expect(json_response.first['school_types']).to include('Gymnasium')
+      expect(json_response).to be_a(Hash)
+      expect(json_response['schools']).to be_an(Array)
+      expect(json_response['filter_options']).to be_a(Hash)
+      
+      school_data = json_response['schools'].first
+      expect(school_data['name']).to eq('Test School')
+      expect(school_data['district']).to eq('Test District')
+      expect(school_data['federal']).to be true
+      expect(school_data['federal_text']).to eq('Staatlich')
+      expect(school_data['school_types']).to include('Gymnasium')
     end
 
     it 'includes school_types in JSON response' do
@@ -51,7 +54,8 @@ RSpec.describe SchoolsController, type: :controller do
       get :index, format: :json
       json_response = JSON.parse(response.body)
       
-      expect(json_response.first['school_types']).to include('Grundschule')
+      school_data = json_response['schools'].first
+      expect(school_data['school_types']).to include('Grundschule')
     end
   end
 
