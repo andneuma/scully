@@ -12,11 +12,22 @@
           %h5.mb-0= t('schools.filters.title', default: 'Filter')
         .card-body
           .mb-3
-            %label.form-label= t('schools.filters.federal', default: 'Trägerschaft')
-            %select.form-select{ 'data-action': 'change->schools-datatable#filterByFederal', 'data-schools-datatable-target': 'federalFilter' }
-              %option{ value: '' }= t('schools.filters.all', default: 'Alle')
-              %option{ value: 'Staatlich' }= t('schools.filters.federal_options.state', default: 'Staatlich')
-              %option{ value: 'Privat' }= t('schools.filters.federal_options.private', default: 'Privat')
+            .filter-section-header{ 'data-action': 'click->schools-datatable#toggleFilterSection', 'data-filter-section': 'federal' }
+              %label.form-label.mb-0= t('schools.filters.federal', default: 'Trägerschaft')
+              %i.fas.fa-chevron-up.filter-toggle-icon
+            .form-check-container{ style: 'border: 1px solid #dee2e6; border-radius: 0.375rem; padding: 0.5rem;', 'data-schools-datatable-target': 'federalFilter' }
+              .form-check
+                %input.form-check-input{ type: 'radio', name: 'federal', value: '', id: 'federal-all', checked: true, 'data-action': 'change->schools-datatable#filterByFederal' }
+                %label.form-check-label{ for: 'federal-all' }
+                  = t('schools.filters.all', default: 'Alle')
+              .form-check
+                %input.form-check-input{ type: 'radio', name: 'federal', value: 'Staatlich', id: 'federal-state', 'data-action': 'change->schools-datatable#filterByFederal' }
+                %label.form-check-label{ for: 'federal-state' }
+                  = t('schools.filters.federal_options.state', default: 'Staatlich')
+              .form-check
+                %input.form-check-input{ type: 'radio', name: 'federal', value: 'Privat', id: 'federal-private', 'data-action': 'change->schools-datatable#filterByFederal' }
+                %label.form-check-label{ for: 'federal-private' }
+                  = t('schools.filters.federal_options.private', default: 'Privat')
           
           .mb-3
             .filter-section-header{ 'data-action': 'click->schools-datatable#toggleFilterSection', 'data-filter-section': 'school-type' }

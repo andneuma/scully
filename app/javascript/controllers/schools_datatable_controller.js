@@ -15,6 +15,7 @@ export default class extends Controller {
       district: []
     }
     this.filterSectionsVisible = {
+      'federal': true,
       'school-type': true,
       'district': true
     }
@@ -53,35 +54,40 @@ export default class extends Controller {
           columns: [
             {
               data: 'name',
+              width: '25%',
               render: (data, type, row) => {
                 const schoolId = row.berlin_school_id ? ` (${row.berlin_school_id})` : ''
                 return `<a href="/schools/${row.id}" target="_blank">${data}${schoolId}</a>`
               }
             },
-            { data: 'district' },
-            { data: 'school_types' },
-            { data: 'address' },
-            { data: 'federal_text' },
+            { data: 'district', width: '12%' },
+            { data: 'school_types', width: '15%' },
+            { data: 'address', width: '20%' },
+            { data: 'federal_text', width: '8%' },
             { 
               data: 'students_count',
+              width: '6%',
               render: (data, type, row) => {
                 return data ? data.toLocaleString() : '-'
               }
             },
             { 
               data: 'teachers_count',
+              width: '6%',
               render: (data, type, row) => {
                 return data ? data.toLocaleString() : '-'
               }
             },
             { 
               data: 'demand',
+              width: '6%',
               render: (data, type, row) => {
                 return data ? `${data}%` : '-'
               }
             },
             { 
               data: 'open_house_date',
+              width: '8%',
               render: (data, type, row) => {
                 return data ? new Date(data).toLocaleDateString('de-DE') : '-'
               }
@@ -383,9 +389,14 @@ export default class extends Controller {
       district: []
     }
 
-    // Reset filter dropdowns
+    // Reset filter radio buttons
     if (this.hasFederalFilterTarget) {
-      this.federalFilterTarget.value = ''
+      // Check the "Alle" (all) radio button to reset federal filter
+      const allRadio = this.federalFilterTarget.querySelector('input[type="radio"][value=""]')
+      if (allRadio) {
+        // Use click to trigger the change event as well
+        allRadio.click()
+      }
     }
     if (this.hasSchoolTypeFilterTarget) {
       // Uncheck all checkboxes
@@ -431,7 +442,12 @@ export default class extends Controller {
         const section = event.currentTarget.dataset.filterSection
         this.filterSectionsVisible[section] = !this.filterSectionsVisible[section]
         
-        const container = document.querySelector(`#${section === 'school-type' ? 'school-type' : 'district'}-checkboxes`).parentElement
+        let container
+        if (section === 'federal') {
+          container = document.querySelector('[data-schools-datatable-target="federalFilter"]')
+        } else {
+          container = document.querySelector(`#${section === 'school-type' ? 'school-type' : 'district'}-checkboxes`).parentElement
+        }
         const icon = event.currentTarget.querySelector('.filter-toggle-icon')
         
         if (this.filterSectionsVisible[section]) {
@@ -447,7 +463,12 @@ export default class extends Controller {
       autoCollapseSection(section) {
         this.filterSectionsVisible[section] = false
         
-        const container = document.querySelector(`#${section === 'school-type' ? 'school-type' : 'district'}-checkboxes`).parentElement
+        let container
+        if (section === 'federal') {
+          container = document.querySelector('[data-schools-datatable-target="federalFilter"]')
+        } else {
+          container = document.querySelector(`#${section === 'school-type' ? 'school-type' : 'district'}-checkboxes`).parentElement
+        }
         const header = document.querySelector(`[data-filter-section="${section}"]`)
         const icon = header.querySelector('.filter-toggle-icon')
         

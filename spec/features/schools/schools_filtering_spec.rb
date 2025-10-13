@@ -31,10 +31,14 @@ RSpec.describe 'Schools Filtering', type: :feature, js: true do
       expect(page).to have_content('Filter')
       
       # Check all filter controls exist
-      expect(page).to have_css('select[data-schools-datatable-target="federalFilter"]')
+      expect(page).to have_css('input[type="radio"][name="federal"]')
       expect(page).to have_css('#school-type-checkboxes')
       expect(page).to have_css('#district-checkboxes')
       expect(page).to have_button('Filter zurücksetzen')
+      
+      # Check that federal section has toggle functionality
+      expect(page).to have_css('[data-filter-section="federal"]')
+      expect(page).to have_css('[data-filter-section="federal"] .filter-toggle-icon')
     end
 
         it 'populates filter dropdowns with correct options' do
@@ -47,11 +51,15 @@ RSpec.describe 'Schools Filtering', type: :feature, js: true do
           expect(page).to have_css('#school-type-checkboxes input[value="Gymnasium"]', wait: 10)
           expect(page).to have_css('#district-checkboxes input[value="Mitte"]', wait: 10)
 
-          # Check federal filter options
-          federal_select = page.find('select[data-schools-datatable-target="federalFilter"]')
-          expect(federal_select).to have_css('option[value=""]', text: 'Alle')
-          expect(federal_select).to have_css('option[value="Staatlich"]', text: 'Staatlich')
-          expect(federal_select).to have_css('option[value="Privat"]', text: 'Privat')
+          # Check federal filter radio buttons
+          expect(page).to have_css('input[type="radio"][name="federal"][value=""]')
+          expect(page).to have_css('input[type="radio"][name="federal"][value="Staatlich"]')
+          expect(page).to have_css('input[type="radio"][name="federal"][value="Privat"]')
+          
+          # Check that the labels exist
+          expect(page).to have_content('Alle')
+          expect(page).to have_content('Staatlich')
+          expect(page).to have_content('Privat')
 
           # Check school type filter is populated (checkboxes)
           school_type_container = page.find('#school-type-checkboxes')
@@ -79,8 +87,8 @@ RSpec.describe 'Schools Filtering', type: :feature, js: true do
       expect(page).to have_content('Realschule München')
 
       # Filter by federal schools only
-      federal_select = page.find('select[data-schools-datatable-target="federalFilter"]')
-      federal_select.select('Staatlich')
+      federal_radio = page.find('input[type="radio"][name="federal"][value="Staatlich"]')
+      federal_radio.choose
 
       # Wait for filtering to complete
       sleep(1)
@@ -98,8 +106,8 @@ RSpec.describe 'Schools Filtering', type: :feature, js: true do
       expect(page).to have_css('#schools-table tbody tr', wait: 10)
 
       # Filter by private schools only
-      federal_select = page.find('select[data-schools-datatable-target="federalFilter"]')
-      federal_select.select('Privat')
+      federal_radio = page.find('input[type="radio"][name="federal"][value="Privat"]')
+      federal_radio.choose
 
       # Wait for filtering to complete
       sleep(1)
@@ -215,8 +223,8 @@ RSpec.describe 'Schools Filtering', type: :feature, js: true do
       expect(page).to have_css('#schools-table tbody tr', wait: 10)
 
       # Apply federal filter
-      federal_select = page.find('select[data-schools-datatable-target="federalFilter"]')
-      federal_select.select('Staatlich')
+      federal_radio = page.find('input[type="radio"][name="federal"][value="Staatlich"]')
+      federal_radio.choose
 
       # Apply district filter (checkbox)
       district_checkbox = page.find('#district-checkboxes input[value="Mitte"]')
@@ -238,8 +246,8 @@ RSpec.describe 'Schools Filtering', type: :feature, js: true do
       expect(page).to have_css('#schools-table tbody tr', wait: 10)
 
       # Apply all filters
-      federal_select = page.find('select[data-schools-datatable-target="federalFilter"]')
-      federal_select.select('Staatlich')
+      federal_radio = page.find('input[type="radio"][name="federal"][value="Staatlich"]')
+      federal_radio.choose
 
       school_type_checkbox = page.find('#school-type-checkboxes input[value="Gymnasium"]')
       school_type_checkbox.check
@@ -263,8 +271,8 @@ RSpec.describe 'Schools Filtering', type: :feature, js: true do
       expect(page).to have_css('#schools-table tbody tr', wait: 10)
 
       # Apply federal filter
-      federal_select = page.find('select[data-schools-datatable-target="federalFilter"]')
-      federal_select.select('Staatlich')
+      federal_radio = page.find('input[type="radio"][name="federal"][value="Staatlich"]')
+      federal_radio.choose
 
       # Apply multiple school types (checkboxes)
       school_type_checkbox1 = page.find('#school-type-checkboxes input[value="Gymnasium"]')
@@ -288,6 +296,32 @@ RSpec.describe 'Schools Filtering', type: :feature, js: true do
     end
   end
 
+  describe 'federal section toggle works' do
+    it 'toggles federal section visibility' do
+      visit schools_path
+
+      # Wait for DataTable to load
+      expect(page).to have_css('#schools-table tbody tr', wait: 10)
+
+      # Initially federal section should be visible (unfolded by default)
+      federal_container = page.find('[data-schools-datatable-target="federalFilter"]')
+      expect(federal_container).to be_visible
+
+      # Click the federal section header to toggle
+      federal_header = page.find('[data-filter-section="federal"]')
+      federal_header.click
+
+      # Federal section should now be hidden
+      expect(federal_container).not_to be_visible
+
+      # Click again to show
+      federal_header.click
+
+      # Federal section should be visible again
+      expect(federal_container).to be_visible
+    end
+  end
+
   describe 'clear filters works' do
     it 'resets all filters and shows all data' do
       visit schools_path
@@ -296,8 +330,8 @@ RSpec.describe 'Schools Filtering', type: :feature, js: true do
       expect(page).to have_css('#schools-table tbody tr', wait: 10)
 
       # Apply some filters first
-      federal_select = page.find('select[data-schools-datatable-target="federalFilter"]')
-      federal_select.select('Staatlich')
+      federal_radio = page.find('input[type="radio"][name="federal"][value="Staatlich"]')
+      federal_radio.choose
 
       district_checkbox = page.find('#district-checkboxes input[value="Mitte"]')
       district_checkbox.check
@@ -321,8 +355,13 @@ RSpec.describe 'Schools Filtering', type: :feature, js: true do
       expect(page).to have_content('Grundschule Hamburg')
       expect(page).to have_content('Realschule München')
 
-      # Check that filter dropdowns are reset
-      expect(federal_select.value).to eq('')
+      # Check that filter radio buttons are reset (Alle should be selected)
+      federal_radio_all = page.find('input[type="radio"][name="federal"][value=""]')
+      federal_radio_state = page.find('input[type="radio"][name="federal"][value="Staatlich"]')
+      federal_radio_private = page.find('input[type="radio"][name="federal"][value="Privat"]')
+      expect(federal_radio_all.checked?).to be true
+      expect(federal_radio_state.checked?).to be false
+      expect(federal_radio_private.checked?).to be false
       # For checkboxes, check that none are checked
       expect(district_checkbox.checked?).to be false
     end
@@ -346,8 +385,8 @@ RSpec.describe 'Schools Filtering', type: :feature, js: true do
       ")
 
       # Apply a filter
-      federal_select = page.find('select[data-schools-datatable-target="federalFilter"]')
-      federal_select.select('Staatlich')
+      federal_radio = page.find('input[type="radio"][name="federal"][value="Staatlich"]')
+      federal_radio.choose
 
       # Wait for filtering and event
       sleep(2)
