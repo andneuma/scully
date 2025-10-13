@@ -20,34 +20,34 @@ RSpec.describe 'Schools DataTable Star Column', type: :feature, js: true do
       school1_row = page.find('tr', text: 'Test School 1')
       school2_row = page.find('tr', text: 'Test School 2')
       
-      # Check for empty star icons
+      # Check for empty heart icons (but we don't show empty hearts anymore)
+      # Since we only show hearts when subscribed, there should be no hearts when not authenticated
       within(school1_row) do
-        expect(page).to have_css('.far.fa-star.text-muted')
-        expect(page).to have_css('[title="Not subscribed"]')
+        expect(page).not_to have_css('.fa-heart')
       end
       
       within(school2_row) do
-        expect(page).to have_css('.far.fa-star.text-muted')
-        expect(page).to have_css('[title="Not subscribed"]')
+        expect(page).not_to have_css('.fa-heart')
       end
     end
 
-    it 'has star column as first column' do
-      # Check that the first column contains star icons
-      expect(page).to have_css('#schools-table tbody tr td:first-child .fa-star', count: 2)
+    it 'has heart column as first column' do
+      # Check that the first column contains heart icons (but we don't show empty hearts anymore)
+      # Since we only show hearts when subscribed, there should be no hearts when not authenticated
+      expect(page).not_to have_css('#schools-table tbody tr td:first-child .fa-heart')
     end
 
     it 'displays correct number of columns' do
-      # Should have 10 columns now (including the new star column)
-      expect(page).to have_css('#schools-table thead th', count: 10)
+      # Should have 3 columns visible by default (Name, Bezirk, School Type)
+      expect(page).to have_css('#schools-table thead th', count: 3)
     end
 
-    it 'star column has proper styling' do
+    it 'heart column has proper styling' do
       school1_row = page.find('tr', text: 'Test School 1')
       
       within(school1_row) do
-        star_icon = page.find('.far.fa-star.text-muted')
-        expect(star_icon).to be_present
+        # Since we don't show empty hearts, there should be no heart icons
+        expect(page).not_to have_css('.fa-heart')
       end
     end
   end

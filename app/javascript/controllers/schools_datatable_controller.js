@@ -77,7 +77,14 @@ export default class extends Controller {
               width: '22%',
       render: (data, type, row) => {
         const expandIcon = `<i class="fas fa-chevron-right expand-icon me-2" style="cursor: pointer; color: #6c757d;"></i>`
-        return `${expandIcon}<a href="/schools/${row.id}" target="_blank">${data}</a>`
+        
+        // Add subscription status as superscripted icon (only show filled heart if subscribed)
+        let subscriptionIcon = ''
+        if (row.subscription_status === 'subscribed') {
+          subscriptionIcon = `<sup><i class="fas fa-heart text-danger mx-1" title="Subscribed"></i></sup>`
+        }
+        
+        return `${expandIcon}<a href="/schools/${row.id}" target="_blank">${data}</a>${subscriptionIcon}`
       }
             },
             { data: 'district', width: '12%' },

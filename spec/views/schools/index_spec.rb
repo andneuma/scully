@@ -58,7 +58,7 @@ RSpec.describe 'schools/index.html.haml', type: :view do
   describe 'Map container' do
     it 'has map container with proper styling' do
       render
-      expect(rendered).to include('height: 600px')
+      expect(rendered).to include('height: 800px')
       expect(rendered).to include('border: 1px solid #dee2e6')
     end
   end

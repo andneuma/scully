@@ -18,7 +18,7 @@ RSpec.describe 'Berlin School ID Display in DataTable', type: :feature, js: true
 
       # Check that school ID appears in child row General Data section
       within('.child-row .col-md-4:first-child') do
-        expect(page).to have_content('School Number: 06K11')
+        expect(page).to have_content('Schulnummer: 06K11')
       end
     end
 

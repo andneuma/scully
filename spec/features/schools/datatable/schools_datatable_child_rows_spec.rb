@@ -95,7 +95,7 @@ RSpec.describe 'Schools DataTable Child Rows', type: :feature, js: true do
         expect(page).to have_content('Allgemeine Daten')
         expect(page).to have_content('Schulnummer: 01Y01')
         expect(page).to have_content('Trägerschaft: Staatlich')
-        expect(page).to have_content('Abschlüsse: Abitur')
+        expect(page).to have_content('Abschlüsse: MSA, EBBR, BBR, Abitur')
       end
       
       # Check School Size section

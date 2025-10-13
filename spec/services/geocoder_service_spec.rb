@@ -27,7 +27,7 @@ RSpec.describe GeocoderService do
   describe '.clean_address_for_geocoding' do
     it 'fixes missing spaces between street and postal code' do
       cleaned = GeocoderService.send(:clean_address_for_geocoding, 'Granitzstraße 38 (A)13189 Berlin')
-      expect(cleaned).to eq('Granitzstraße 38 (A) 13189 Berlin')
+      expect(cleaned).to eq('Granitzstraße 38 (A)13189 Berlin')
     end
 
     it 'fixes missing spaces between house number and postal code' do

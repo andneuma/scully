@@ -16,7 +16,7 @@ RSpec.describe 'Schools DataTable Search Field', type: :feature do
     expect(search_field).to be_present
     
     # Check that it has the correct Bootstrap classes
-    expect(search_field[:class]).to include('form-control')
+      expect(search_field[:class]).to include('dt-input')
     
     # The field should exist and be functional
     # The CSS overrides should make it medium-sized even with form-control-sm class
@@ -51,6 +51,6 @@ RSpec.describe 'Schools DataTable Search Field', type: :feature do
     # The field should exist and be functional
     # CSS overrides should make it medium-sized
     expect(search_field[:type]).to eq('search')
-    expect(search_field[:class]).to include('form-control')
+      expect(search_field[:class]).to include('dt-input')
   end
 end

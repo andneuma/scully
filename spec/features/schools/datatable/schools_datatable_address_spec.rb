@@ -6,6 +6,10 @@ RSpec.describe 'Schools DataTable Address Column', type: :feature, js: true do
   before do
     visit schools_path
     expect(page).to have_css('#schools-table tbody tr', wait: 10)
+    
+    # Make the address column visible
+    page.find('button[data-bs-toggle="dropdown"]').click
+    page.find('input[data-column="address"]').check
   end
 
   describe 'address column display' do
