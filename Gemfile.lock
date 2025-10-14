@@ -254,7 +254,7 @@ GEM
       racc (~> 1.4)
     nokogiri (1.18.10-x86_64-linux-musl)
       racc (~> 1.4)
-    openai (0.28.0)
+    openai (0.31.0)
       connection_pool
     parser (3.3.9.0)
       ast (~> 2.4.1)
@@ -477,7 +477,7 @@ DEPENDENCIES
   importmap-rails
   jbuilder
   nokogiri
-  openai (~> 0.28)
+  openai (~> 0.31)
   pg (~> 1.1)
   pry-rails
   puma (>= 5.0)
