@@ -50,7 +50,7 @@ gem "font-awesome-sass", "~> 6.0"
 # Web scraping and parsing (nokogiri already included above)
 
 # AI integration for intelligent parsing
-gem "openai", "~> 0.28"
+gem "openai", "~> 0.33"
 
 # Environment variable management
 gem "dotenv-rails"
