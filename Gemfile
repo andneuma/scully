@@ -70,7 +70,7 @@ group :development, :test do
 end
 
 group :test do
-  gem "shoulda-matchers", "~> 6.0"
+  gem "shoulda-matchers", "~> 7.0"
   gem "webmock"
   gem "vcr"
   gem "i18n-tasks"
